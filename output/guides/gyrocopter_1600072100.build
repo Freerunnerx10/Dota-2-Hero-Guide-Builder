@@ -1,0 +1,513 @@
+"guidedata"
+{
+	"Hero"		"gyrocopter"
+	"Title"		"Gyrocopter Carry · Pos 1 · 49% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Gyrocopter Carry · Pos 1 · 49% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 668 matches · 49% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Flak Cannon | 2. Homing Missile | 3. Flak Cannon | 4. Homing Missile | 5. Flak Cannon | 6. Call Down | 7. Flak Cannon | 8. Homing Missile | 9. Homing Missile | 11. +150 Health | 12. Call Down | 13. +150 Health | 14. +150 Health | 16. +150 Health | 18. Call Down
+ALTERNATIVE ORDER (3% of games, 74% WR): Rocket Barrage | Flak Cannon | Rocket Barrage | Flak Cannon | Rocket Barrage | Call Down | Rocket Barrage | Flak Cannon | Flak Cannon | +150 Health. It matches the main order until level 1, where it takes Rocket Barrage instead of Flak Cannon. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +150 Health — 95% picked, 49% WR. Other option: +25% Homing Missile Damage (5% picked, 50% WR)
+Level 15: +25 Flak Cannon Damage — 99% picked, 49% WR. Other option: +0.3s Homing Missile Stun Duration (1% picked, 40% WR)
+Level 20: +3 Flak Cannon Attacks — 98% picked, 51% WR. Other option: +14 Rocket Barrage Damage (2% picked, 50% WR)
+Level 25: -6s Flak Cannon Cooldown — 97% picked, 57% WR. Other option: -40s Call Down Cooldown (3% picked, 50% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6934"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_faerie_fire"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_falcon_blade"
+				"item"		"item_power_treads"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_lesser_crit"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_lifesteal"
+				"item"		"item_black_king_bar"
+				"item"		"item_greater_crit"
+				"item"		"item_satanic"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_butterfly"
+				"item"		"item_manta"
+				"item"		"item_blink"
+				"item"		"item_monkey_king_bar"
+				"item"		"item_hurricane_pike"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_possessed_mask"
+				"item"		"item_weighted_dice"
+				"item"		"item_defiant_shell"
+				"item"		"item_mana_draught"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_flayers_bota"
+				"item"		"item_divine_regalia"
+				"item"		"item_desolator_2"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_faerie_fire"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_magic_wand"		"CORE · 79% picked · 48% WR · avg min 2
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_falcon_blade"		"CORE · 88% picked · 48% WR · avg min 5
+
+WHAT IT DOES
+Stats: +200 Health, +1.8 Mana Regeneration, +14 Damage
+
+USE IT FOR
+Damage and mana."
+			"item_power_treads"		"CORE · 96% picked · 48% WR · avg min 7
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_lesser_crit"		"CORE · 93% picked · 49% WR · avg min 16
+
+WHAT IT DOES
+Stats: +32 Damage
+PASSIVE - Critical Strike: Grants each attack a 30% chance to deal 160% damage.
+
+USE IT FOR
+Critical strike and damage.
+
+PAIRS WITH
+- Mask of Madness: more attacks means more crit chances.
+
+BUILDS INTO
+Daedalus, Revenant's Brooch"
+			"item_ultimate_scepter"		"CORE · 77% picked · 49% WR · avg min 18
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+ON GYROCOPTER
+- Adds Side Gunner: Gyrocopter gains a Side Gunner that attacks enemy units in a 700 unit radius every 1.3s with his attack. Prioritizes furthest unit away within its range.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_lifesteal"		"CORE · 59% picked · 54% WR · avg min 24
+
+WHAT IT DOES
+Stats: +18% Lifesteal
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Lifesteal.
+
+BUILDS INTO
+Vladmir's Offering, Satanic, Mask of Madness"
+			"item_black_king_bar"		"CORE · 61% picked · 42% WR · avg min 27
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+ON GYROCOPTER
+Keeps you from being disabled while Rocket Barrage and Flak Cannon are up.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_greater_crit"		"CORE · 75% picked · 55% WR · avg min 28
+
+WHAT IT DOES
+Stats: +88 Damage
+PASSIVE - Critical Strike: Grants each attack a 30% chance to deal 225% damage.
+
+USE IT FOR
+Large critical strike chance.
+
+PAIRS WITH
+- Desolator / Blight Stone: armor reduction makes big crits hit harder.
+- Mask of Madness: more attacks means more crit chances."
+			"item_satanic"		"CORE · 68% picked · 59% WR · avg min 31
+
+WHAT IT DOES
+Stats: +25 Strength, +25 Damage, +30% Lifesteal
+ACTIVE - Unholy Rage: Increases Lifesteal percentage to 175% for 6 seconds.
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Lifesteal active and strength.
+
+PAIRS WITH
+- Butterfly / Greater Crit: Satanic sustain keeps you alive while you deal damage."
+			"item_butterfly"		"SITUATIONAL · 28% picked · 61% WR · avg min 32
+
+WHAT IT DOES
+Stats: +35 Agility, +35% Evasion, +20% Base Attack Speed Percentage, +25 Damage
+
+USE IT FOR
+Evasion and attack speed.
+
+BUY IT WHEN
+Buy vs heavy right-click when the enemy has no MKB.
+
+PAIRS WITH
+- Moon Shard: more attack speed and evasion for a fast carry."
+			"item_manta"		"SITUATIONAL · 27% picked · 53% WR · avg min 19
+
+WHAT IT DOES
+Stats: +10 Strength, +26 Agility, +10 Intelligence, +15 Attack Speed, +10% Movement Speed
+ACTIVE - Mirror Image: Creates 2 images of your hero that last 18 seconds.  Melee images deal 33% damage, while Ranged images deal 28%.
+
+USE IT FOR
+Illusions that dodge disables.
+
+BUY IT WHEN
+Buy vs Silence/Dispel or to split-push.
+
+PAIRS WITH
+- Skadi: stat item plus slow lets you stay on a target."
+			"item_blink"		"SITUATIONAL · 21% picked · 57% WR · avg min 33
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+BUY IT WHEN
+Standard initiation tool for most heroes.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_monkey_king_bar"		"SITUATIONAL · 16% picked · 49% WR · avg min 35
+
+WHAT IT DOES
+Stats: +50 Damage, +50 Attack Speed, +50 Attack Range (Melee Only)
+PASSIVE - Pierce: Grants each attack a 80% chance to pierce through evasion and deal 70 bonus magical damage.
+
+USE IT FOR
+True strike and bonus damage.
+
+BUY IT WHEN
+Buy vs evasion (Phantom Assassin, Windranger, Bloodseeker w/ Butterfly).
+
+PAIRS WITH
+- Disables: stun the target first so evasion heroes can't dodge your pierce hits."
+			"item_hurricane_pike"		"SITUATIONAL · 15% picked · 55% WR · avg min 27
+
+WHAT IT DOES
+Stats: +15 Intelligence, +200 Health, +20 Agility, +15 Strength, +130 Attack Range (Ranged Only)
+ACTIVE - Hurricane Thrust: Pushes you and target enemy 425 units away from each other, and for 6 seconds, allows you to make 5 attacks against the target without range restrictions and with +100 attack speed.  Can be…
+
+USE IT FOR
+Self or enemy push that increases attack range.
+
+BUY IT WHEN
+Buy vs melee carries that jump on you.
+
+PAIRS WITH
+- Force Staff effect: Pike pushes you away from a melee carry and lets you right-click from range."
+			"item_aghanims_shard"		"STAPLE · 7% picked · 61% WR · avg min 31
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON GYROCOPTER
+- Homing Missile: Homing Missiles now constantly fires the current level of Rocket Barrage in a 700 area of effect after 1 second of being cast. This Rocket Barrage prioritizes the Homing Missile target."
+			"item_swift_blink"		"STAPLE · 11% picked · 76% WR · avg min 41
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON GYROCOPTER
+- Adds Side Gunner: Gyrocopter gains a Side Gunner that attacks enemy units in a 700 unit radius every 1.3s with his attack. Prioritizes furthest unit away within its range.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · 1% picked · 50% WR · avg min 46
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_possessed_mask"		"NEUTRAL · Tier 1 · 28% picked · 48% WR
+
+WHAT IT DOES
+Stats: +0 Primary Attribute
+PASSIVE - Lifesteal: Heals the attacker for 5 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain."
+			"item_weighted_dice"		"NEUTRAL · Tier 1 · 16% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Loaded: Increases your base damage maximum by 6.  When calculating your base damage or creep bounty from last hits, the value is computed 2 times and the highest value is taken.
+
+USE IT FOR
+T1. Better damage rolls and last-hit gold."
+			"item_defiant_shell"		"NEUTRAL · Tier 2 · 16% picked · 42% WR
+
+WHAT IT DOES
+PASSIVE - Reciprocity: When attacked, the hero counter-attacks a target within their attack range for 80% of their regular attack damage.
+
+USE IT FOR
+T2. Counter-attacks when you are attacked."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 12% picked · 54% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 38% picked · 45% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 27% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 27% picked · 43% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_flayers_bota"		"NEUTRAL · Tier 4 · 24% picked · 47% WR
+
+WHAT IT DOES
+ACTIVE - Bloodthirst: Gain 15% base damage and 30 attack speed for 6 seconds.
+PASSIVE - Bloodrush: Enemy heroes dying within 1200 units reset the cooldown of Bloodthirst.
+
+USE IT FOR
+T4. Damage and attack speed; resets on kills."
+			"item_divine_regalia"		"NEUTRAL · Tier 5 · 63% picked · 40% WR
+
+WHAT IT DOES
+PASSIVE - Exalted: Increases outgoing damage by 20%.  Dying permanently disables this Neutral Item and the current Enchantment is lost.
+
+USE IT FOR
+T5. More outgoing damage; dying disables it."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 13% picked · 0% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"gyrocopter_flak_cannon"
+			"2"		"gyrocopter_homing_missile"
+			"3"		"gyrocopter_flak_cannon"
+			"4"		"gyrocopter_homing_missile"
+			"5"		"gyrocopter_flak_cannon"
+			"6"		"gyrocopter_call_down"
+			"7"		"gyrocopter_flak_cannon"
+			"8"		"gyrocopter_homing_missile"
+			"9"		"gyrocopter_homing_missile"
+			"10"		"special_bonus_hp_150"
+			"11"		"special_bonus_hp_150"
+			"12"		"gyrocopter_call_down"
+			"13"		"special_bonus_hp_150"
+			"14"		"special_bonus_hp_150"
+			"15"		"special_bonus_unique_gyrocopter_flak_cannon_bonus_damage"
+			"16"		"special_bonus_hp_150"
+			"18"		"gyrocopter_call_down"
+			"20"		"special_bonus_unique_gyrocopter_2"
+			"25"		"special_bonus_unique_gyrocopter_1"
+		}
+		"AbilityTooltips"
+		{
+			"gyrocopter_flak_cannon"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Gyrocopter's attacks hit all enemy units in an area around it for a limited number of attacks.  Only the main target of attacks will receive attack bonuses such as Critical Strike.  Lasts %abilityduration% seconds or until the attacks are used.
+Cooldown: 25s
+Mana: 50 / 60 / 70 / 80
+Pierces BKB: Yes
+
+USE IT FOR
+Your attacks hit all enemies around you for a few attacks. Use it to farm and in team fights.
+
+GOOD TO KNOW
+- Only the main target gets attack bonuses like crits."
+			"gyrocopter_homing_missile"		"ABILITY · skill it at levels 2, 4, 8, 9
+
+WHAT IT DOES
+Fires a homing missile to seek the targeted enemy unit.  The missile gains speed over time, dealing damage and stunning when it impacts the target.  Enemy units can destroy the missile before it reaches its target.
+Cooldown: 26 / 21 / 16 / 11s
+Mana: 120
+Pierces BKB: No
+
+USE IT FOR
+A missile that locks on, then stuns. Enemies can destroy it before it lands, so use it from out of reach. Great to start a fight or finish a target.
+
+GOOD TO KNOW
+- Only heroes, illusions, towers and the fountain can damage the missile.
+- It follows and hits invisible units.
+
+AGHANIM'S SHARD
+Homing Missiles now constantly fires the current level of Rocket Barrage in a 700 area of effect after 1 second of being cast. This Rocket Barrage prioritizes the Homing Missile target."
+			"gyrocopter_call_down"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Call down 3 aerial missile strikes that slow and damage enemy units in a target area.  Each strike is 500 distance from the previous one.
+Cooldown: 75 / 65 / 55s
+Mana: 150 / 200 / 250
+Pierces BKB: No
+
+USE IT FOR
+Three missile strikes that slow and damage an area. Use it in team fights and to zone enemies.
+
+GOOD TO KNOW
+- It cannot be stopped once cast, even if you die.
+- Each strike lands 500 from the last."
+			"special_bonus_hp_150"		"TALENT · level 10 · 95% picked · 49% WR
+
+WHAT IT DOES
++150 Health
+
+OTHER OPTION
++25% Homing Missile Damage (5% picked, 50% WR)"
+			"special_bonus_unique_gyrocopter_flak_cannon_bonus_damage"		"TALENT · level 15 · 99% picked · 49% WR
+
+WHAT IT DOES
++25 Flak Cannon Damage
+
+OTHER OPTION
++0.3s Homing Missile Stun Duration (1% picked, 40% WR)"
+			"special_bonus_unique_gyrocopter_2"		"TALENT · level 20 · 98% picked · 51% WR
+
+WHAT IT DOES
++3 Flak Cannon Attacks
+
+OTHER OPTION
++14 Rocket Barrage Damage (2% picked, 50% WR)"
+			"special_bonus_unique_gyrocopter_1"		"TALENT · level 25 · 97% picked · 57% WR
+
+WHAT IT DOES
+-6s Flak Cannon Cooldown
+
+OTHER OPTION
+-40s Call Down Cooldown (3% picked, 50% WR)"
+		}
+	}
+}

@@ -1,0 +1,464 @@
+"guidedata"
+{
+	"Hero"		"earth_spirit"
+	"Title"		"Earth Spirit Mid · Pos 2 · 53% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Earth Spirit Mid · Pos 2 · 53% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 4070 matches · 53% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Boulder Smash | 2. Geomagnetic Grip | 3. Boulder Smash | 4. Rolling Boulder | 5. Boulder Smash | 6. Magnetize | 7. Boulder Smash | 8. Geomagnetic Grip | 9. Geomagnetic Grip | 11. Geomagnetic Grip | 12. Magnetize | 13. Rolling Boulder | 14. Rolling Boulder | 16. Rolling Boulder | 18. Magnetize
+ALTERNATIVE ORDER (10% of games, 52% WR): Boulder Smash | Rolling Boulder | Boulder Smash | Geomagnetic Grip | Boulder Smash | Magnetize | Boulder Smash | Geomagnetic Grip | Geomagnetic Grip | Geomagnetic Grip. It matches the main order until level 2, where it takes Rolling Boulder instead of Geomagnetic Grip. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +150 Rolling Boulder Distance — 94% picked, 54% WR. Other option: -2s Boulder Smash Cooldown (6% picked, 48% WR)
+Level 15: +80 Boulder Smash Damage — 95% picked, 56% WR. Other option: +0.3s Rolling Boulder Stun Duration (5% picked, 56% WR)
+Level 20: +35 Magnetize Damage Per Second — 90% picked, 61% WR. Other option: +200 Geomagnetic Grip Remnant Damage (10% picked, 65% WR)
+Level 25: Earth Spirit Magnetizes himself — 92% picked, 63% WR. Other option: +250% Rolling Boulder Damage from Strength (8% picked, 65% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6964"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_ward_observer"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_bottle"
+				"item"		"item_magic_wand"
+				"item"		"item_urn_of_shadows"
+				"item"		"item_power_treads"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_spirit_vessel"
+				"item"		"item_kaya"
+				"item"		"item_black_king_bar"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_shivas_guard"
+				"item"		"item_kaya_and_sange"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_overwhelming_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_chipped_vest"
+				"item"		"item_dormant_curio"
+				"item"		"item_searing_signet"
+				"item"		"item_mana_draught"
+				"item"		"item_cloak_of_flames"
+				"item"		"item_partisans_brand"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_prophets_pendulum"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_divine_regalia"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_observer"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_bottle"		"CORE · 99% picked · 53% WR · avg min 1
+
+WHAT IT DOES
+ACTIVE - Regenerate: Consumes a charge to restore 110 health and 60 mana over 2. 7 seconds.
+PASSIVE - Store Rune: Runes can be stored in the Bottle for later use by right-clicking them.  Unused runes will automatically activate after 90 seconds.
+
+USE IT FOR
+Restores health and mana and stores runes."
+			"item_magic_wand"		"CORE · 93% picked · 54% WR · avg min 5
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_urn_of_shadows"		"CORE · 95% picked · 53% WR · avg min 7
+
+WHAT IT DOES
+Stats: +1.25 Mana Regeneration, +2 All Attributes, +2 Armor
+ACTIVE - Soul Release: Provides 30 health regeneration when cast on allies, and deals 25 damage per second when cast on enemies.  Lasts 8 seconds.
+
+USE IT FOR
+Heal or damage over time.
+
+PAIRS WITH
+- Spirit Vessel: Urn is its recipe, so you can upgrade later.
+
+BUILDS INTO
+Spirit Vessel, Essence Distiller"
+			"item_power_treads"		"CORE · 85% picked · 54% WR · avg min 10
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_spirit_vessel"		"CORE · 92% picked · 54% WR · avg min 12
+
+WHAT IT DOES
+Stats: +1.75 Mana Regeneration, +10 All Attributes, +2 Armor, +0 Health
+ACTIVE - Soul Release: When used against enemies, it reduces health by 4% of current health per second, and reduces Health Restoration by 70%.  Deals 25 damage per second.
+
+USE IT FOR
+Reduces enemy healing and burns health.
+
+PAIRS WITH
+- Orchid / Dagon: reduce healing and burn health on tanky targets."
+			"item_kaya"		"CORE · 69% picked · 56% WR · avg min 20
+
+WHAT IT DOES
+Stats: +16 Intelligence, +10% Spell Amplification, +30% Mana Regen Amplification
+
+USE IT FOR
+Spell amplification and mana.
+
+BUILDS INTO
+Meteor Hammer, Kaya and Sange, Yasha and Kaya"
+			"item_black_king_bar"		"CORE · 76% picked · 55% WR · avg min 24
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_shivas_guard"		"SITUATIONAL · 41% picked · 64% WR · avg min 32
+
+WHAT IT DOES
+Stats: +0 Health Regeneration, +17 Armor, +75 Area of Effect
+ACTIVE - Arctic Blast: Emits a freezing wave that deals 260 magical damage to enemies and slows their movement by -40% for 4 seconds.
+PASSIVE - Freezing Aura: Reduces the attack speed of all enemies by -45.
+
+USE IT FOR
+Aura that slows attack speed and gives a nova.
+
+BUY IT WHEN
+Buy vs attack-speed carries and illusion or summon heroes.
+
+PAIRS WITH
+- Assault Cuirass: both armor items for a long teamfight."
+			"item_kaya_and_sange"		"SITUATIONAL · 39% picked · 63% WR · avg min 29
+
+WHAT IT DOES
+Stats: +16 Strength, +16 Intelligence, +25% Slow Resistance, +40% Mana Regen Amplification, +12% Spell Amplification
+
+USE IT FOR
+Spell amp and status resistance.
+
+BUY IT WHEN
+Buy on tanky casters."
+			"item_aghanims_shard"		"STAPLE · 10% picked · 68% WR · avg min 37
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON EARTH SPIRIT
+- Geomagnetic Grip: Decreases cooldown to 3s and increases allied unit cast range and pull speed."
+			"item_overwhelming_blink"		"STAPLE · 0% picked · 58% WR · avg min 49
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON EARTH SPIRIT
+- Adds Enchant Remnant: Earth Spirit temporarily enchants a hero, granting them the properties of a Stone Remnant. After a short duration the remnant shatters, releasing the hero and damaging nearby enemies. Can be cast on…
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_chipped_vest"		"NEUTRAL · Tier 1 · 25% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Chipper: Every time you are attacked, you return 30 damage to heroes and 15 damage to creeps.
+
+USE IT FOR
+T1. Returns damage to every attacker."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 15% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_searing_signet"		"NEUTRAL · Tier 2 · 37% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 17% picked · 52% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_cloak_of_flames"		"NEUTRAL · Tier 3 · 36% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Immolate: Burns enemy units in a 375 unit radius for 40 damage per second.  Illusions deal 25 damage per second.
+
+USE IT FOR
+T3. Aura that burns nearby enemies."
+			"item_partisans_brand"		"NEUTRAL · Tier 3 · 19% picked · 56% WR
+
+WHAT IT DOES
+PASSIVE - Brand: Increases spell damage dealt to player controlled units by 9%.
+
+USE IT FOR
+T3. More spell damage to player heroes."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 5 · 23% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_prophets_pendulum"		"NEUTRAL · Tier 4 · 12% picked · 55% WR
+
+WHAT IT DOES
+PASSIVE - Linger: 30% of incoming damage is delayed over 5 seconds.
+
+USE IT FOR
+T4. Delays part of incoming damage."
+			"item_divine_regalia"		"NEUTRAL · Tier 5 · 17% picked · 11% WR
+
+WHAT IT DOES
+PASSIVE - Exalted: Increases outgoing damage by 20%.  Dying permanently disables this Neutral Item and the current Enchantment is lost.
+
+USE IT FOR
+T5. More outgoing damage; dying disables it."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"earth_spirit_boulder_smash"
+			"2"		"earth_spirit_geomagnetic_grip"
+			"3"		"earth_spirit_boulder_smash"
+			"4"		"earth_spirit_rolling_boulder"
+			"5"		"earth_spirit_boulder_smash"
+			"6"		"earth_spirit_magnetize"
+			"7"		"earth_spirit_boulder_smash"
+			"8"		"earth_spirit_geomagnetic_grip"
+			"9"		"earth_spirit_geomagnetic_grip"
+			"10"		"special_bonus_unique_earth_spirit_4"
+			"11"		"earth_spirit_geomagnetic_grip"
+			"12"		"earth_spirit_magnetize"
+			"13"		"earth_spirit_rolling_boulder"
+			"14"		"earth_spirit_rolling_boulder"
+			"15"		"special_bonus_unique_earth_spirit_6"
+			"16"		"earth_spirit_rolling_boulder"
+			"18"		"earth_spirit_magnetize"
+			"20"		"special_bonus_unique_earth_spirit_8"
+			"25"		"special_bonus_unique_earth_spirit_2"
+		}
+		"AbilityTooltips"
+		{
+			"earth_spirit_boulder_smash"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Earth Spirit smashes the target enemy or ally, sending them in the direction he is facing.  If Earth Spirit targets an area, he will smash the nearest unit in a 200 radius, prioritizing Stone Remnants.  The travelling unit or Remnant damages all enemy units it hits.  If an enemy is hit by a Stone Remnant, they are also slowed.
+Cooldown: 20 / 17 / 14 / 11s
+Mana: 100
+Pierces BKB: No
+
+USE IT FOR
+Smash an enemy, ally or Remnant in a direction. Initiate, save an ally, or send a Remnant into enemies."
+			"earth_spirit_geomagnetic_grip"		"ABILITY · skill it at levels 2, 8, 9, 11
+
+WHAT IT DOES
+Earth Spirit pulls the target Stone Remnant or Allied Unit.  Enemies struck by the gripped target will be silenced.  Pulled Remnants also deal damage to struck enemies.  Cast range is reduced when targeting an ally.
+Cooldown: 13s
+Mana: 75
+Pierces BKB: No
+
+USE IT FOR
+Pull a Remnant or ally to you; enemies it hits are silenced. Use it to silence a group or pull an ally out.
+
+GOOD TO KNOW
+- It does not work on a unit inside Chronosphere, Duel or Black Hole.
+
+AGHANIM'S SHARD
+Decreases cooldown to 3s and increases allied unit cast range and pull speed."
+			"earth_spirit_rolling_boulder"		"ABILITY · skill it at levels 4, 13, 14, 16
+
+WHAT IT DOES
+Earth Spirit gathers himself into a boulder and, after a 0. 6s delay, rolls toward the target location, dealing 60 / 70 / 80 / 90 + 100% STR damage and stunning enemy units.  He will stop if he collides with an enemy hero or is stunned.  If he rolls over a Stone Remnant, he will travel further and faster, and stun enemies for longer.
+Cooldown: 16 / 12 / 8 / 4s
+Mana: 50
+Pierces BKB: No
+
+USE IT FOR
+Roll to stun enemies, and roll over a Remnant to speed up. Use it to start a fight or chase.
+
+GOOD TO KNOW
+- You are untargetable and invulnerable while rolling.
+- It destroys a Remnant you roll over."
+			"earth_spirit_magnetize"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Magnetizes units in a small nearby area, causing them to take damage for a short duration.  Magnetized heroes cause nearby Stone Remnants to explode, destroying the remnant and refreshing Magnetize's duration on all nearby enemies.  This process can repeat multiple times.  If an enemy hero is affected by Geomagnetic Grip or Boulder Smash, all magnetized heroes share the effects.
+Cooldown: 100 / 90 / 80s
+Mana: 100
+Pierces BKB: Yes
+
+USE IT FOR
+Damages nearby enemies; magnetized heroes make Remnants explode and refresh it. Use it after placing Remnants."
+			"special_bonus_unique_earth_spirit_4"		"TALENT · level 10 · 94% picked · 54% WR
+
+WHAT IT DOES
++150 Rolling Boulder Distance
+
+OTHER OPTION
+-2s Boulder Smash Cooldown (6% picked, 48% WR)"
+			"special_bonus_unique_earth_spirit_6"		"TALENT · level 15 · 95% picked · 56% WR
+
+WHAT IT DOES
++80 Boulder Smash Damage
+
+OTHER OPTION
++0.3s Rolling Boulder Stun Duration (5% picked, 56% WR)"
+			"special_bonus_unique_earth_spirit_8"		"TALENT · level 20 · 90% picked · 61% WR
+
+WHAT IT DOES
++35 Magnetize Damage Per Second
+
+OTHER OPTION
++200 Geomagnetic Grip Remnant Damage (10% picked, 65% WR)"
+			"special_bonus_unique_earth_spirit_2"		"TALENT · level 25 · 92% picked · 63% WR
+
+WHAT IT DOES
+Earth Spirit Magnetizes himself
+
+OTHER OPTION
++250% Rolling Boulder Damage from Strength (8% picked, 65% WR)"
+		}
+	}
+}

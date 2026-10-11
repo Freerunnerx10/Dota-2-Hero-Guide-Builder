@@ -1,0 +1,514 @@
+"guidedata"
+{
+	"Hero"		"grimstroke"
+	"Title"		"Grimstroke Soft Support · Pos 4 · 51% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Grimstroke Soft Support · Pos 4 · 51% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 3762 matches · 51% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Stroke of Fate | 2. Ink Swell | 3. Stroke of Fate | 4. Phantom's Embrace | 5. Stroke of Fate | 6. Soulbind | 7. Stroke of Fate | 8. Phantom's Embrace | 9. Phantom's Embrace | 11. Phantom's Embrace | 12. Soulbind | 13. Ink Swell | 14. Ink Swell | 16. Ink Swell | 18. Soulbind
+ALTERNATIVE ORDER (5% of games, 48% WR): Stroke of Fate | Ink Swell | Stroke of Fate | Phantom's Embrace | Stroke of Fate | Soulbind | Stroke of Fate | Phantom's Embrace | Phantom's Embrace | Ink Swell. It matches the main order until level 11, where it takes Ink Swell instead of Phantom's Embrace. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +65 Phantom's Embrace DPS — 68% picked, 54% WR. Other option: -4s Ink Swell Cooldown (32% picked, 48% WR)
+Level 15: +25% Soulbind Spell Damage — 88% picked, 58% WR. Other option: +15% Ink Swell Movement Speed (12% picked, 63% WR)
+Level 20: +80% Stroke of Fate Damage — 60% picked, 62% WR. Other option: +2 Attacks to Destroy Phantom (40% picked, 68% WR)
+Level 25: +70% Stroke of Fate Speed and Travel Range — 62% picked, 60% WR. Other option: +150 Ink Swell Radius (38% picked, 73% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB696B"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_ward_sentry"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_arcane_boots"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_blink"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_ghost"
+				"item"		"item_glimmer_cape"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_sheepstick"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_dormant_curio"
+				"item"		"item_kobold_cup"
+				"item"		"item_searing_signet"
+				"item"		"item_mana_draught"
+				"item"		"item_searing_signet"
+				"item"		"item_psychic_headband"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_demonicon"
+				"item"		"item_dezun_bloodrite"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_sentry"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_magic_stick"		"STARTING · in 70% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_magic_wand"		"CORE · 64% picked · 51% WR · avg min 7
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_arcane_boots"		"CORE · 89% picked · 52% WR · avg min 10
+
+WHAT IT DOES
+Stats: +45 Movement Speed, +0.25 Mana Regeneration, +125 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_blink"		"CORE · 81% picked · 56% WR · avg min 21
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_aghanims_shard"		"SITUATIONAL · 39% picked · 56% WR · avg min 27
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON GRIMSTROKE
+- Ink Swell: Ink Swell dispels the allied unit when cast. Causes Ink Swell to deal 40% more damage and heal the target for 40% of the damage Ink Swell deals. DISPEL TYPE: Basic Dispel"
+			"item_ultimate_scepter"		"SITUATIONAL · 36% picked · 57% WR · avg min 31
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON GRIMSTROKE
+- Adds Dark Portrait: Creates an ink illusion of a target enemy hero. Illusion is debuff immune, has 90% magic resistance, and has bonus movement speed and attack damage.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_ghost"		"SITUATIONAL · 25% picked · 57% WR · avg min 29
+
+WHAT IT DOES
+Stats: +5 All Attributes
+ACTIVE - Ghost Form: You enter ghost form for 4 seconds, becoming immune to physical damage, but are unable to attack and -30% more vulnerable to magic damage.
+
+USE IT FOR
+Ethereal form that blocks physical damage.
+
+BUY IT WHEN
+Buy vs right-click carries (Sven, PA, Troll, Void).
+
+BUILDS INTO
+Crella's Crozier, Ethereal Blade"
+			"item_glimmer_cape"		"SITUATIONAL · 23% picked · 55% WR · avg min 26
+
+WHAT IT DOES
+Stats: +20% Magic Resistance
+ACTIVE - Glimmer: After a 0. 5 second delay, grants invisibility, 20 movement speed and a magic damage barrier that absorbs up to 375 damage to you or a target allied unit for 5 seconds.
+
+USE IT FOR
+Makes allies invisible and adds magic resist.
+
+BUY IT WHEN
+Buy vs magic damage or to save a target.
+
+ON GRIMSTROKE
+Protect yourself or an ally while you set up Soulbind.
+
+PAIRS WITH
+- Pipe / Mekansm: team defense items stack against magic burst."
+			"item_sheepstick"		"SITUATIONAL · 17% picked · 64% WR · avg min 39
+
+WHAT IT DOES
+Stats: +30 Intelligence, +8.5 Mana Regeneration
+ACTIVE - Hex: Turns a target unit into a harmless critter for 2. 8 seconds.
+
+USE IT FOR
+Hex that disables and slows.
+
+BUY IT WHEN
+Buy to lock down the most dangerous carry.
+
+PAIRS WITH
+- Blink Dagger: Hex the target right after you arrive."
+			"item_black_king_bar"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_arcane_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON GRIMSTROKE
+- Adds Dark Portrait: Creates an ink illusion of a target enemy hero. Illusion is debuff immune, has 90% magic resistance, and has bonus movement speed and attack damage.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 20% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_kobold_cup"		"NEUTRAL · Tier 1 · 16% picked · 51% WR
+
+WHAT IT DOES
+ACTIVE - One for the Road: Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 6 seconds.
+
+USE IT FOR
+T1. Team move speed burst."
+			"item_searing_signet"		"NEUTRAL · Tier 3 · 17% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 19% picked · 52% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_psychic_headband"		"NEUTRAL · Tier 3 · 13% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Psychic Push: Pushes the target enemy unit away from you 400 distance.
+
+USE IT FOR
+T3. Pushes an enemy away."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 39% picked · 54% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 17% picked · 55% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_demonicon"		"NEUTRAL · Tier 5 · 33% picked · 53% WR
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit, reveals invisible units, and deals magical damage to whoever kills it.
+
+USE IT FOR
+T5. Summons warriors and archers."
+			"item_dezun_bloodrite"		"NEUTRAL · Tier 5 · 17% picked · 60% WR
+
+WHAT IT DOES
+PASSIVE - Blood Invocation: Spells have a 16% larger Area of Effect, but now additionally cost health equal to 35% of their mana cost.
+
+USE IT FOR
+T5. Larger spell area at a health cost."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"grimstroke_dark_artistry"
+			"2"		"grimstroke_spirit_walk"
+			"3"		"grimstroke_dark_artistry"
+			"4"		"grimstroke_ink_creature"
+			"5"		"grimstroke_dark_artistry"
+			"6"		"grimstroke_soul_chain"
+			"7"		"grimstroke_dark_artistry"
+			"8"		"grimstroke_ink_creature"
+			"9"		"grimstroke_ink_creature"
+			"10"		"special_bonus_unique_grimstroke_8"
+			"11"		"grimstroke_ink_creature"
+			"12"		"grimstroke_soul_chain"
+			"13"		"grimstroke_spirit_walk"
+			"14"		"grimstroke_spirit_walk"
+			"15"		"special_bonus_unique_grimstroke_soul_chain_reflect_damage"
+			"16"		"grimstroke_spirit_walk"
+			"18"		"grimstroke_soul_chain"
+			"20"		"special_bonus_unique_grimstroke_2"
+			"25"		"special_bonus_unique_grimstroke_3"
+		}
+		"AbilityTooltips"
+		{
+			"grimstroke_dark_artistry"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Grimstroke paints a curved path of ink with his brush, damaging and slowing enemies.  The damage is increased with each enemy the ink hits.  Can be put on alt-cast to have the path be straight.
+Cooldown: 11 / 9 / 7 / 5s
+Mana: 100 / 110 / 120 / 130
+Pierces BKB: No
+
+USE IT FOR
+Paint a path that damages and slows. The damage grows with every enemy it hits. Use it to harass in lane and to hit groups.
+
+GOOD TO KNOW
+- Alt-cast for a straight path.
+- The damage increase has no cap."
+			"grimstroke_spirit_walk"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+Grimstroke shrouds an allied unit in ink, increasing its movement speed.  Enemies in range of the allied unit are damaged with inky tendrils over time.  After 3 seconds it applies damage and stun in an area around the unit in proportion to how long ink tendril was near any hero.
+Cooldown: 27 / 24 / 21 / 18s
+Mana: 120 / 130 / 140 / 150
+
+USE IT FOR
+Speed and area damage on an ally (or yourself), then a stun. Dive in, escape, or hit enemies near a teammate.
+
+GOOD TO KNOW
+- The stun and damage grow with how many tendril hits landed.
+
+AGHANIM'S SHARD
+Ink Swell dispels the allied unit when cast. Causes Ink Swell to deal 40% more damage and heal the target for 40% of the damage Ink Swell deals. DISPEL TYPE: Basic Dispel"
+			"grimstroke_ink_creature"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Summons a phantom that moves quickly towards the target, latching to it when she arrives.  Once latched, the phantom damages and silences.  If she survives the full latch duration she rends her victim for heavy damage and refreshes Phantom's Embrace's cooldown.  Hero attacks against the phantom count as 3 attacks each.
+Cooldown: 30 / 26 / 22 / 18s
+Mana: 80 / 100 / 120 / 140
+Pierces BKB: No
+
+USE IT FOR
+Send a phantom that latches on, silences and damages a hero. If it lasts the full duration it deals heavy damage and the cooldown refreshes. Use it to shut down a caster.
+
+GOOD TO KNOW
+- The phantom can be attacked and killed before it reaches the target.
+- It falls off if the target turns invisible or spell immune."
+			"grimstroke_soul_chain"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Binds a targeted enemy hero to its nearest allied hero within the bind radius, preventing both from moving away from each other.  Any unit-targeted ability that either bound hero receives also gets cast on the other hero.  If the bind is broken before the duration expires, the initial target will be bound to its nearest allied hero in the radius.
+Cooldown: 70 / 65 / 60s
+Mana: 150 / 200 / 250
+Pierces BKB: Yes
+
+USE IT FOR
+Binds an enemy hero to the nearest allied hero so they cannot move apart. Any targeted ability on one also hits the other.
+
+GOOD TO KNOW
+- Bound heroes cannot blink.
+- It gives vision of both heroes."
+			"special_bonus_unique_grimstroke_8"		"TALENT · level 10 · 68% picked · 54% WR
+
+WHAT IT DOES
++65 Phantom's Embrace DPS
+
+OTHER OPTION
+-4s Ink Swell Cooldown (32% picked, 48% WR)"
+			"special_bonus_unique_grimstroke_soul_chain_reflect_damage"		"TALENT · level 15 · 88% picked · 58% WR
+
+WHAT IT DOES
++25% Soulbind Spell Damage
+
+OTHER OPTION
++15% Ink Swell Movement Speed (12% picked, 63% WR)"
+			"special_bonus_unique_grimstroke_2"		"TALENT · level 20 · 60% picked · 62% WR
+
+WHAT IT DOES
++80% Stroke of Fate Damage
+
+OTHER OPTION
++2 Attacks to Destroy Phantom (40% picked, 68% WR)"
+			"special_bonus_unique_grimstroke_3"		"TALENT · level 25 · 62% picked · 60% WR
+
+WHAT IT DOES
++70% Stroke of Fate Speed and Travel Range
+
+OTHER OPTION
++150 Ink Swell Radius (38% picked, 73% WR)"
+		}
+	}
+}

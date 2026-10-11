@@ -1,0 +1,474 @@
+"guidedata"
+{
+	"Hero"		"kunkka"
+	"Title"		"Kunkka Offlane · Pos 3 · 53% WR"
+	"Role"		"#DOTA_HeroGuide_Role_OffLane"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Kunkka Offlane · Pos 3 · 53% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 1264 matches · 53% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Tidebringer | 2. Torrent | 3. Tidebringer | 4. X Marks the Spot | 5. Tidebringer | 6. Ghostship | 7. Tidebringer | 8. X Marks the Spot | 9. X Marks the Spot | 11. X Marks the Spot | 12. Ghostship | 13. Torrent | 14. Torrent | 16. Torrent | 18. Ghostship
+ALTERNATIVE ORDER (12% of games, 62% WR): Torrent | Tidebringer | Tidebringer | X Marks the Spot | Tidebringer | Ghostship | Tidebringer | X Marks the Spot | X Marks the Spot | X Marks the Spot. It matches the main order until level 1, where it takes Torrent instead of Tidebringer. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: Tidebringer applies 60% slow for 60_durations — 75% picked, 53% WR. Other option: +1s Admiral's Rum Buff Duration (25% picked, 56% WR)
+Level 15: +25% Torrent Damage/Knock Up Duration — 67% picked, 55% WR. Other option: +75 Tidebringer Damage (33% picked, 54% WR)
+Level 20: -4s Torrent Cooldown — 81% picked, 57% WR. Other option: +80% Tidebringer Cleave Damage (19% picked, 54% WR)
+Level 25: +100 Spell Area of Effect — 89% picked, 63% WR. Other option: Tidebringer Ignores 25% Armor (11% picked, 51% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB68E0"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_quelling_blade"
+				"item"		"item_gauntlets"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_circlet"
+				"item"		"item_tango"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_phase_boots"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_ultimate_scepter"
+				"item"		"item_aghanims_shard"
+				"item"		"item_black_king_bar"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_shivas_guard"
+				"item"		"item_blade_mail"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_overwhelming_blink"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_chipped_vest"
+				"item"		"item_polliwog_charm"
+				"item"		"item_poor_mans_shield"
+				"item"		"item_searing_signet"
+				"item"		"item_cloak_of_flames"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_giant_maul"
+				"item"		"item_dezun_bloodrite"
+				"item"		"item_demonicon"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_quelling_blade"		"STARTING · in 64% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Chop Tree: Destroy a target tree.
+PASSIVE - Quell: Increases attack damage against non-hero units by 8 for melee heroes, and 4 for ranged.
+
+USE IT FOR
+Last-hit creeps better and cut trees for pathing.
+
+PAIRS WITH
+- Trees: cut trees for pathing. DO NOT chop your own planted Iron Branch; keep it for upgrading a Magic Stick into a Magic Wand, or to eat with a Tango for longer health regen.
+
+BUILDS INTO
+Battle Fury"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_circlet"		"STARTING · in 6% of starting inventories
+
+WHAT IT DOES
+Stats: +2 All Attributes
+
+USE IT FOR
+All attributes.
+
+BUILDS INTO
+Bracer, Wraith Band, Null Talisman, Urn of Shadows"
+			"item_gauntlets"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +3 Strength
+
+USE IT FOR
+Cheap strength.
+
+BUILDS INTO
+Bracer, Soul Ring"
+			"item_magic_wand"		"CORE · 68% picked · 54% WR · avg min 6
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_phase_boots"		"CORE · 98% picked · 53% WR · avg min 7
+
+WHAT IT DOES
+Stats: +50 Movement Speed, +18 Damage (MELEE), +12 Damage (RANGED), +4 Armor
+ACTIVE - Phase: Gives 20% increased movement speed on melee heroes, and 10% on ranged heroes, and lets you move through units and turn more quickly for 3 seconds.
+
+USE IT FOR
+Move speed, damage, and phase to chase or escape.
+
+PAIRS WITH
+- Blink Dagger: Phase to close in, then Blink on cooldown to start the fight."
+			"item_ultimate_scepter"		"CORE · 88% picked · 55% WR · avg min 22
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+ON KUNKKA
+- Ghostship: Ghostship creates a fleet of 2 ships at the target point on a 2.5 second interval. Each ship now also fires 3 waves of cannonballs from the port and starboard side that deal 40% of Ghostship's damage as they pass throug…
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_aghanims_shard"		"CORE · 77% picked · 53% WR · avg min 27
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON KUNKKA
+- Adds Tidal Wave: Releases a Tidal Wave that spawns behind Kunkka. Deals damage and drags enemies along it. Enemies cannot attack while being dragged."
+			"item_black_king_bar"		"CORE · 57% picked · 53% WR · avg min 28
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+ON KUNKKA
+Lets you finish your combo without being disabled.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_shivas_guard"		"SITUATIONAL · 47% picked · 61% WR · avg min 31
+
+WHAT IT DOES
+Stats: +0 Health Regeneration, +17 Armor, +75 Area of Effect
+ACTIVE - Arctic Blast: Emits a freezing wave that deals 260 magical damage to enemies and slows their movement by -40% for 4 seconds.
+PASSIVE - Freezing Aura: Reduces the attack speed of all enemies by -45.
+
+USE IT FOR
+Aura that slows attack speed and gives a nova.
+
+BUY IT WHEN
+Buy vs attack-speed carries and illusion or summon heroes.
+
+PAIRS WITH
+- Assault Cuirass: both armor items for a long teamfight."
+			"item_blade_mail"		"SITUATIONAL · 33% picked · 53% WR · avg min 13
+
+WHAT IT DOES
+Stats: +15 Damage, +7 Armor
+ACTIVE - Damage Return: For 5. 5 seconds, return all incoming damage, increasing the percentage by 85%.
+PASSIVE - Damage Return: Everytime you are attacked, you return 10 damage plus 15% of the attack damage dealt to you.
+
+USE IT FOR
+Reflects damage back to attackers.
+
+BUY IT WHEN
+Buy vs burst right-click or Spell-reflect-vulnerable heroes (Spectre, PA, Troll, Huskar)."
+			"item_overwhelming_blink"		"STAPLE · 1% picked · 55% WR · avg min 54
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_arcane_blink"		"STAPLE · 0% picked · 0% WR · avg min 73
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON KUNKKA
+- Ghostship: Ghostship creates a fleet of 2 ships at the target point on a 2.5 second interval. Each ship now also fires 3 waves of cannonballs from the port and starboard side that deal 40% of Ghostship's damage as they pass throug…
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_chipped_vest"		"NEUTRAL · Tier 1 · 26% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Chipper: Every time you are attacked, you return 30 damage to heroes and 15 damage to creeps.
+
+USE IT FOR
+T1. Returns damage to every attacker."
+			"item_polliwog_charm"		"NEUTRAL · Tier 1 · 11% picked · 54% WR
+
+WHAT IT DOES
+ACTIVE - Ribbit: Increases the health regeneration of a target ally by 8 for 14 seconds.  While standing in water, the blessed unit also moves 10% faster.
+
+USE IT FOR
+T1. Health regen for an ally; faster in water."
+			"item_poor_mans_shield"		"NEUTRAL · Tier 2 · 17% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Damage Block: Gives a 100% chance to block 30 damage from incoming attacks on melee heroes, and 20 damage on ranged.  Has a 50% chance to block damage from creeps.
+
+USE IT FOR
+T2. Blocks damage from every attack."
+			"item_searing_signet"		"NEUTRAL · Tier 2 · 12% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_cloak_of_flames"		"NEUTRAL · Tier 3 · 30% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Immolate: Burns enemy units in a 375 unit radius for 40 damage per second.  Illusions deal 25 damage per second.
+
+USE IT FOR
+T3. Aura that burns nearby enemies."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 23% picked · 47% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 36% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 13% picked · 47% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_dezun_bloodrite"		"NEUTRAL · Tier 5 · 23% picked · 29% WR
+
+WHAT IT DOES
+PASSIVE - Blood Invocation: Spells have a 16% larger Area of Effect, but now additionally cost health equal to 35% of their mana cost.
+
+USE IT FOR
+T5. Larger spell area at a health cost."
+			"item_demonicon"		"NEUTRAL · Tier 5 · 16% picked · 80% WR
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit, reveals invisible units, and deals magical damage to whoever kills it.
+
+USE IT FOR
+T5. Summons warriors and archers."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"kunkka_tidebringer"
+			"2"		"kunkka_torrent"
+			"3"		"kunkka_tidebringer"
+			"4"		"kunkka_x_marks_the_spot"
+			"5"		"kunkka_tidebringer"
+			"6"		"kunkka_ghostship"
+			"7"		"kunkka_tidebringer"
+			"8"		"kunkka_x_marks_the_spot"
+			"9"		"kunkka_x_marks_the_spot"
+			"10"		"special_bonus_unique_kunkka_tidebringer_slow"
+			"11"		"kunkka_x_marks_the_spot"
+			"12"		"kunkka_ghostship"
+			"13"		"kunkka_torrent"
+			"14"		"kunkka_torrent"
+			"15"		"special_bonus_unique_kunkka_7"
+			"16"		"kunkka_torrent"
+			"18"		"kunkka_ghostship"
+			"20"		"special_bonus_unique_kunkka_torrent_cooldown"
+			"25"		"special_bonus_spell_aoe_100"
+		}
+		"AbilityTooltips"
+		{
+			"kunkka_tidebringer"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Kunkka's legendary sword grants increased damage and cleaves a large area of effect in front of him for a single strike.
+Cooldown: 13 / 10 / 7 / 4s
+
+USE IT FOR
+A big cleaving strike when off cooldown. Use it on creep waves to farm, and on a group in a fight."
+			"kunkka_torrent"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+Summons a rising torrent that, after a short delay, hurls enemy units into the sky, stunning, dealing damage and slowing movement speed.
+Cooldown: 16 / 14 / 12 / 10s
+Mana: 90
+Pierces BKB: No
+
+USE IT FOR
+Delayed torrent that tosses enemies up, stunning and slowing them. Use it on a target you expect to stay put, or on a group.
+
+GOOD TO KNOW
+- Tossed units can still be attacked.
+- The warning effect is only visible to allies."
+			"kunkka_x_marks_the_spot"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Targets a friendly or enemy Hero, marks their position with an X, and returns them to it after several seconds.  Kunkka can trigger the return at any time during the duration.  Lasts twice as long on allied heroes.
+Cooldown: 24 / 20 / 16 / 12s
+Mana: 50
+Pierces BKB: No
+
+USE IT FOR
+Marks a hero's position and drags them back after a few seconds. Use it on an enemy to pull them out of a fight, or on yourself or an ally to escape.
+
+GOOD TO KNOW
+- It lasts twice as long on allies.
+- It interrupts channeling when the target returns."
+			"kunkka_ghostship"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Summons a ghostly ship that sails through the battle before smashing apart, damaging and stunning all enemies caught near the wreckage.  Allied heroes touched by the Ghostship are given a 2x strong swig of The Admiral's Rum.
+Cooldown: 90 / 80 / 70s
+Mana: 125 / 175 / 225
+Damage: 350/475/600 (Magical)
+Pierces BKB: No
+
+USE IT FOR
+A ship that crashes in, stunning enemies; allies it passes through get a damage-reducing rum. Combine it with X Marks the Spot and Torrent.
+
+GOOD TO KNOW
+- The real area is larger than the ship.
+- The Rum Hangover afterward is a small penalty.
+
+AGHANIM'S SCEPTER
+Ghostship creates a fleet of 2 ships at the target point on a 2.5 second interval. Each ship now also fires 3 waves of cannonballs from the port and starboard side that deal 40% of Ghostship's damage as they pass through enemies."
+			"special_bonus_unique_kunkka_tidebringer_slow"		"TALENT · level 10 · 75% picked · 53% WR
+
+WHAT IT DOES
+Tidebringer applies 60% slow for 60_durations
+
+OTHER OPTION
++1s Admiral's Rum Buff Duration (25% picked, 56% WR)"
+			"special_bonus_unique_kunkka_7"		"TALENT · level 15 · 67% picked · 55% WR
+
+WHAT IT DOES
++25% Torrent Damage/Knock Up Duration
+
+OTHER OPTION
++75 Tidebringer Damage (33% picked, 54% WR)"
+			"special_bonus_unique_kunkka_torrent_cooldown"		"TALENT · level 20 · 81% picked · 57% WR
+
+WHAT IT DOES
+-4s Torrent Cooldown
+
+OTHER OPTION
++80% Tidebringer Cleave Damage (19% picked, 54% WR)"
+			"special_bonus_spell_aoe_100"		"TALENT · level 25 · 89% picked · 63% WR
+
+WHAT IT DOES
++100 Spell Area of Effect
+
+OTHER OPTION
+Tidebringer Ignores 25% Armor (11% picked, 51% WR)"
+		}
+	}
+}

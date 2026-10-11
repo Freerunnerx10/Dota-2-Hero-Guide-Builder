@@ -1,0 +1,531 @@
+"guidedata"
+{
+	"Hero"		"chen"
+	"Title"		"Chen Hard Support · Pos 5 · 50% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Chen Hard Support · Pos 5 · 50% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 592 matches · 50% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Penitence | 2. Holy Persuasion | 3. Holy Persuasion | 4. Penitence | 5. Holy Persuasion | 6. Hand of God | 7. Holy Persuasion | 8. Penitence | 9. Penitence | 11. Divine Favor | 12. Hand of God | 13. Divine Favor | 14. Divine Favor | 16. Divine Favor | 18. Hand of God
+ALTERNATIVE ORDER (13% of games, 48% WR): Penitence | Holy Persuasion | Holy Persuasion | Divine Favor | Holy Persuasion | Hand of God | Holy Persuasion | Divine Favor | Divine Favor | Divine Favor. It matches the main order until level 4, where it takes Divine Favor instead of Penitence. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +75 Penitence Damage — 51% picked, 52% WR. Other option: +25% Zealot Health/Damage (49% picked, 51% WR)
+Level 15: +15% Penitence Slow — 55% picked, 57% WR. Other option: +12% Holy Persuasion Damage (45% picked, 59% WR)
+Level 20: +1300 Holy Persuasion Minimum Health — 73% picked, 55% WR. Other option: +15% Divine Favor Heal Amplification (28% picked, 64% WR)
+Level 25: Hand of God applies a Strong Dispel — 97% picked, 53% WR. Other option: Hand of God Fully Heals Chen and His Creeps (3% picked, 100% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB692E"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_ward_sentry"
+				"item"		"item_tango"
+				"item"		"item_blood_grenade"
+				"item"		"item_orb_of_frost"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_ancient_janggo"
+				"item"		"item_arcane_boots"
+				"item"		"item_mekansm"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_guardian_greaves"
+				"item"		"item_aghanims_shard"
+				"item"		"item_pipe"
+				"item"		"item_vladmir"
+				"item"		"item_solar_crest"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_ultimate_scepter"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_kobold_cup"
+				"item"		"item_ash_legion_shield"
+				"item"		"item_medallion_of_courage"
+				"item"		"item_mana_draught"
+				"item"		"item_psychic_headband"
+				"item"		"item_mana_draught"
+				"item"		"item_prophets_pendulum"
+				"item"		"item_dandelion_amulet"
+				"item"		"item_demonicon"
+				"item"		"item_minotaur_horn"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_tango"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_sentry"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_orb_of_frost"		"STARTING · in 40% of starting inventories
+
+WHAT IT DOES
+PASSIVE - Frost: Your attacks slow the target's movement by -13% (-6% against melee targets), and reduces Health Restoration by 13%.  Lasts for 3 seconds.
+
+USE IT FOR
+Slows and reduces healing on attack.
+
+BUILDS INTO
+Eye of Skadi, Orb of Corrosion"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_magic_wand"		"CORE · 54% picked · 51% WR · avg min 9
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_ancient_janggo"		"CORE · 51% picked · 51% WR · avg min 12
+
+WHAT IT DOES
+Stats: +8 Strength, +0 Intelligence
+ACTIVE - Endurance: Gives +35 attack speed and +13% movement speed to nearby allies for 6 seconds.
+PASSIVE - Swiftness Aura: Grants 15 movement speed and 2. 5 health regeneration to allies.
+
+USE IT FOR
+Team speed and attack boost with charges.
+
+PAIRS WITH
+- Mekansm: team buff plus heal for a push.
+
+BUILDS INTO
+Boots of Bearing"
+			"item_arcane_boots"		"CORE · 76% picked · 54% WR · avg min 14
+
+WHAT IT DOES
+Stats: +45 Movement Speed, +0.25 Mana Regeneration, +125 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_mekansm"		"CORE · 55% picked · 52% WR · avg min 17
+
+WHAT IT DOES
+Stats: +5 Armor
+ACTIVE - Restore: Restores 250 health to allied units in a 1200 radius.
+PASSIVE - Mekansm Aura: Grants 2. 5 health regeneration to allied units in a 1200 radius.
+
+USE IT FOR
+Team heal and armor burst.
+
+ON CHEN
+A second team heal alongside Hand of God.
+
+PAIRS WITH
+- Guardian Greaves: both heal, Greaves also gives armor and mana.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_guardian_greaves"		"SITUATIONAL · 36% picked · 57% WR · avg min 25
+
+WHAT IT DOES
+Stats: +50 Movement Speed, +5 Armor, +150 Mana, +1.0 Mana Regeneration
+ACTIVE - Mend: Restores 325 health and 200 mana to nearby allies, and removes most negative effects from the caster.
+PASSIVE - Guardian Aura: Grants 2. 5 health regeneration and 1.
+
+USE IT FOR
+Team heal, armor and mana restore.
+
+BUY IT WHEN
+Buy to sustain teamfights and push high ground.
+
+PAIRS WITH
+- Boots of Bearing: do not buy both; pick Greaves for sustain or Bearing for speed."
+			"item_aghanims_shard"		"SITUATIONAL · 25% picked · 56% WR · avg min 26
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON CHEN
+- Holy Persuasion: Allows Holy Persuasion to target Ancient creeps. Can control up to 1/2/3 Ancient creeps based on Hand of God's level. Additionally levels up some abilities of creeps by 1 level."
+			"item_pipe"		"SITUATIONAL · 21% picked · 58% WR · avg min 29
+
+WHAT IT DOES
+Stats: +14 Health Regeneration, +20% Magic Resistance
+ACTIVE - Barrier: Gives a magic damage barrier that absorbs 425 damage to all nearby allies.  Lasts 8 seconds.
+PASSIVE - Insight Aura: Gives allied units 8% magic resistance.
+
+USE IT FOR
+Team shield against magic damage.
+
+BUY IT WHEN
+Buy vs magic-heavy teams (Lina, Zeus, Skywrath, Lion, Queen of Pain).
+
+PAIRS WITH
+- Glimmer Cape: Pipe blocks magic burst, Glimmer protects a single ally."
+			"item_vladmir"		"SITUATIONAL · 21% picked · 61% WR · avg min 25
+
+WHAT IT DOES
+Stats: +1 Armor, +0.75 Mana Regeneration
+PASSIVE - Vladmir's Aura: Grants 20% lifesteal, 18% bonus damage, 1 mana regeneration, and 2 armor to nearby allies.
+
+USE IT FOR
+Offensive aura with lifesteal, damage and armor.
+
+BUY IT WHEN
+Buy to push or make a team of right-click heroes stronger.
+
+PAIRS WITH
+- Right-click allies: lifesteal and damage for a team that fights as one."
+			"item_solar_crest"		"SITUATIONAL · 15% picked · 58% WR · avg min 24
+
+WHAT IT DOES
+Stats: +7 Armor, +0 All Attributes, +25 Movement Speed, +200 Mana, +200 Health
+ACTIVE - Shine: When cast on an ally, grants them 5 armor, 60 attack speed, 15% movement speed and a 350 physical damage barrier.  Does not grant bonus armor, movement or attack speed if used on self.
+
+USE IT FOR
+Reduces target armor and speeds an ally.
+
+BUY IT WHEN
+Buy to speed up killing a high-armor hero or to save a carry.
+
+PAIRS WITH
+- Desolator / Medallion: armor reduction on a target for a quick kill."
+			"item_ultimate_scepter"		"SITUATIONAL · 17% picked · 56% WR · avg min 35
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON CHEN
+- Hand of God: Decreases the cooldown of Hand of God to 40s and it becomes a channelled spell that lasts for up to 6 seconds. The initial heal happens at the start of the channel, and while channeling other nearby allied units become…
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_black_king_bar"		"STAPLE · 2% picked · 56% WR · avg min 43
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_arcane_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON CHEN
+- Hand of God: Decreases the cooldown of Hand of God to 40s and it becomes a channelled spell that lasts for up to 6 seconds. The initial heal happens at the start of the channel, and while channeling other nearby allied units become…
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_kobold_cup"		"NEUTRAL · Tier 1 · 21% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - One for the Road: Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 6 seconds.
+
+USE IT FOR
+T1. Team move speed burst."
+			"item_ash_legion_shield"		"NEUTRAL · Tier 1 · 19% picked · 46% WR
+
+WHAT IT DOES
+ACTIVE - Shield Wall: Reduce your own movement speed by 20 to provide a 160 physical damage barrier to allied player controlled units in a 800 unit radius.  Lasts for 6 seconds.
+
+USE IT FOR
+T1. Physical damage barrier for nearby allies."
+			"item_medallion_of_courage"		"NEUTRAL · Tier 2 · 18% picked · 58% WR
+
+WHAT IT DOES
+ACTIVE - Valor: Increases armor by 7 or decreases armor by -4 for 8s depending on if cast on an ally or enemy.  Cannot be cast on self.
+
+USE IT FOR
+T2. Lowers an enemy's armor or raises an ally's.
+
+PAIRS WITH
+- Solar Crest: it upgrades Medallion."
+			"item_mana_draught"		"NEUTRAL · Tier 3 · 12% picked · 46% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_psychic_headband"		"NEUTRAL · Tier 3 · 16% picked · 55% WR
+
+WHAT IT DOES
+ACTIVE - Psychic Push: Pushes the target enemy unit away from you 400 distance.
+
+USE IT FOR
+T3. Pushes an enemy away."
+			"item_prophets_pendulum"		"NEUTRAL · Tier 4 · 25% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Linger: 30% of incoming damage is delayed over 5 seconds.
+
+USE IT FOR
+T4. Delays part of incoming damage."
+			"item_dandelion_amulet"		"NEUTRAL · Tier 4 · 17% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Magical Damage Block: Every 12s, blocks up to 300 magic damage from damage instances over 75 damage.
+
+USE IT FOR
+T4. Blocks a large magic damage hit periodically."
+			"item_demonicon"		"NEUTRAL · Tier 5 · 42% picked · 20% WR
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit, reveals invisible units, and deals magical damage to whoever kills it.
+
+USE IT FOR
+T5. Summons warriors and archers."
+			"item_minotaur_horn"		"NEUTRAL · Tier 5 · 42% picked · 20% WR
+
+WHAT IT DOES
+ACTIVE - Lesser Avatar: Applies a basic dispel.  Grants 50% magic resistance and immunity to reflected and pure damage for 2s.
+
+USE IT FOR
+T5. Short BKB-like spell immunity."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"chen_penitence"
+			"2"		"chen_holy_persuasion"
+			"3"		"chen_holy_persuasion"
+			"4"		"chen_penitence"
+			"5"		"chen_holy_persuasion"
+			"6"		"chen_hand_of_god"
+			"7"		"chen_holy_persuasion"
+			"8"		"chen_penitence"
+			"9"		"chen_penitence"
+			"10"		"special_bonus_unique_chen_11"
+			"11"		"chen_divine_favor"
+			"12"		"chen_hand_of_god"
+			"13"		"chen_divine_favor"
+			"14"		"chen_divine_favor"
+			"15"		"special_bonus_unique_chen_8"
+			"16"		"chen_divine_favor"
+			"18"		"chen_hand_of_god"
+			"20"		"special_bonus_unique_chen_4"
+			"25"		"special_bonus_unique_chen_12"
+		}
+		"AbilityTooltips"
+		{
+			"chen_penitence"		"ABILITY · skill it at levels 1, 4, 8, 9
+
+WHAT IT DOES
+Damages enemy unit, forces it to move slower and lets allies attack it more quickly.
+Cooldown: 20 / 17 / 14 / 11s
+Mana: 80 / 90 / 100 / 110
+Pierces BKB: No
+
+USE IT FOR
+Slow an enemy and let your allies attack it faster. Use it on the target your team is hitting."
+			"chen_holy_persuasion"		"ABILITY · skill it at levels 2, 3, 5, 7
+
+WHAT IT DOES
+Chen takes control of an enemy or neutral creep and receives a percentage of its bounty.  Its maximum health is set to 400.  Converted creeps will have increased movement speed and bonus damage.  Chen may globally target his own creep if it has not taken damage in the last 3 seconds to unsummon it.
+Cooldown: 15s
+Mana: 110 / 130 / 150 / 170
+Pierces BKB: Yes
+
+USE IT FOR
+Take control of a neutral creep and receive its bounty. Use it to farm and to push with strong creeps.
+
+GOOD TO KNOW
+- Persuaded creeps have their health set to 400.
+- Going over the unit limit kills the oldest creep.
+- With the Shard, ancient creeps can be targeted.
+
+AGHANIM'S SHARD
+Allows Holy Persuasion to target Ancient creeps. Can control up to 1/2/3 Ancient creeps based on Hand of God's level. Additionally levels up some abilities of creeps by 1 level."
+			"chen_hand_of_god"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Heals all allied heroes on the map as well as all units under Chen's control.  A large heal is applied at first and a slow heal over time is applied for 10 seconds afterwards.
+Cooldown: 150 / 130 / 110s
+Mana: 200 / 300 / 400
+Pierces BKB: Yes
+
+USE IT FOR
+Heals all allied heroes on the map and your units. Use it to save your team from anywhere.
+
+GOOD TO KNOW
+- It can heal invulnerable and hidden allies.
+
+AGHANIM'S SCEPTER
+Decreases the cooldown of Hand of God to 40s and it becomes a channelled spell that lasts for up to 6 seconds. The initial heal happens at the start of the channel, and while channeling other nearby allied units become debuff immune with 6…"
+			"chen_divine_favor"		"ABILITY · skill it at levels 11, 13, 14, 16
+
+WHAT IT DOES
+Passively provides an aura that grants increased health regeneration.  Can be cast on allies to provide them with bonus armor and increasing the healing and health regeneration they receive.  If cast on Chen, all units controlled by Chen receive the buff.
+Cooldown: 20 / 18 / 16 / 14s
+Mana: 75
+Pierces BKB: Yes
+
+USE IT FOR
+Aura that grants regeneration; cast it on allies for armor and better healing. On yourself it buffs all your units."
+			"special_bonus_unique_chen_11"		"TALENT · level 10 · 51% picked · 52% WR
+
+WHAT IT DOES
++75 Penitence Damage
+
+OTHER OPTION
++25% Zealot Health/Damage (49% picked, 51% WR)"
+			"special_bonus_unique_chen_8"		"TALENT · level 15 · 55% picked · 57% WR
+
+WHAT IT DOES
++15% Penitence Slow
+
+OTHER OPTION
++12% Holy Persuasion Damage (45% picked, 59% WR)"
+			"special_bonus_unique_chen_4"		"TALENT · level 20 · 73% picked · 55% WR
+
+WHAT IT DOES
++1300 Holy Persuasion Minimum Health
+
+OTHER OPTION
++15% Divine Favor Heal Amplification (28% picked, 64% WR)"
+			"special_bonus_unique_chen_12"		"TALENT · level 25 · 97% picked · 53% WR
+
+WHAT IT DOES
+Hand of God applies a Strong Dispel
+
+OTHER OPTION
+Hand of God Fully Heals Chen and His Creeps (3% picked, 100% WR)"
+		}
+	}
+}

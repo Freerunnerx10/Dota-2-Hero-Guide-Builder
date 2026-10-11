@@ -1,0 +1,510 @@
+"guidedata"
+{
+	"Hero"		"bristleback"
+	"Title"		"Bristleback Offlane · Pos 3 · 45% WR"
+	"Role"		"#DOTA_HeroGuide_Role_OffLane"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Bristleback Offlane · Pos 3 · 45% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 1299 matches · 45% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Quill Spray | 2. Bristleback | 3. Quill Spray | 4. Viscous Nasal Goo | 5. Quill Spray | 6. Warpath | 7. Quill Spray | 8. Bristleback | 9. Bristleback | 11. Bristleback | 12. Warpath | 13. Viscous Nasal Goo | 14. Viscous Nasal Goo | 16. Viscous Nasal Goo | 18. Warpath
+ALTERNATIVE ORDER (16% of games, 45% WR): Quill Spray | Bristleback | Quill Spray | Bristleback | Quill Spray | Warpath | Quill Spray | Bristleback | Bristleback | Viscous Nasal Goo. It matches the main order until level 4, where it takes Bristleback instead of Viscous Nasal Goo. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +25 Attack Speed — 61% picked, 44% WR. Other option: +1.5 Mana Regen (39% picked, 46% WR)
+Level 15: +8%/4% Bristleback Back/Side Damage Reduction — 76% picked, 47% WR. Other option: +250 Goo Cast Range (24% picked, 49% WR)
+Level 20: +20 Quill Stack Damage — 54% picked, 53% WR. Other option: +25 Health Regen (46% picked, 60% WR)
+Level 25: +18 Warpath Damage Per Stack — 74% picked, 65% WR. Other option: -30 Bristleback Damage Threshold (26% picked, 52% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6952"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_gauntlets"
+				"item"		"item_gauntlets"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_soul_ring"
+				"item"		"item_power_treads"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_lotus_orb"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_sange_and_yasha"
+				"item"		"item_consecrated_wraps"
+				"item"		"item_black_king_bar"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_heart"
+				"item"		"item_blade_mail"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_chipped_vest"
+				"item"		"item_occult_bracelet"
+				"item"		"item_poor_mans_shield"
+				"item"		"item_mana_draught"
+				"item"		"item_cloak_of_flames"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_rattlecage"
+				"item"		"item_prophets_pendulum"
+				"item"		"item_minotaur_horn"
+				"item"		"item_fallen_sky"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_magic_stick"		"STARTING · in 46% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_gauntlets"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +3 Strength
+
+USE IT FOR
+Cheap strength.
+
+BUILDS INTO
+Bracer, Soul Ring"
+			"item_magic_wand"		"CORE · 77% picked · 46% WR · avg min 6
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_soul_ring"		"CORE · 61% picked · 46% WR · avg min 7
+
+WHAT IT DOES
+Stats: +6 Strength, +2 Armor
+ACTIVE - Sacrifice: Consume %abilityhealthcost% health to temporarily gain 170 mana.  Lasts 10 seconds.
+
+USE IT FOR
+Sacrifice health for mana.
+
+PAIRS WITH
+- Spell casters with cheap spells: convert health into mana for an extra cast."
+			"item_power_treads"		"CORE · 69% picked · 45% WR · avg min 9
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_aghanims_shard"		"CORE · 90% picked · 47% WR · avg min 19
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON BRISTLEBACK
+- Adds Hairball: Coughs a quill-packed hairball towards the target location. Erupts at the location, hitting enemies with Viscous Nasal Goo stacks and Quill Spray."
+			"item_lotus_orb"		"CORE · 56% picked · 47% WR · avg min 21
+
+WHAT IT DOES
+Stats: +10 Armor, +6.5 Health Regeneration, +4.0 Mana Regeneration, +250 Mana
+ACTIVE - Echo Shell: Applies a shield to the target unit for 5 seconds which re-casts most targeted spells back to their caster.  The shielded unit will still take damage from the spell.
+
+USE IT FOR
+Reflects targeted spells and dispels.
+
+PAIRS WITH
+- Pipe: Lotus reflects targeted spells and Pipe blocks magic burst."
+			"item_sange_and_yasha"		"SITUATIONAL · 46% picked · 57% WR · avg min 26
+
+WHAT IT DOES
+Stats: +16 Strength, +16 Agility, +16% Status Resistance, +20 Attack Speed, +12% Movement Speed
+
+USE IT FOR
+Move speed and slow resist.
+
+BUY IT WHEN
+Buy on carries that need stats and chase."
+			"item_consecrated_wraps"		"SITUATIONAL · 34% picked · 46% WR · avg min 16
+
+WHAT IT DOES
+Stats: +15% Magic Resistance, +6 All Attributes, +250 Health
+PASSIVE - Hallowed: Gain a stack every 3s, up to a maximum of 3 stacks.  Upon gaining a stack, your movement speed is increased by 20% for 7s.
+
+USE IT FOR
+Magic resistance, speed and health with stacking speed boost.
+
+BUY IT WHEN
+Buy vs magic damage on tanky heroes that move a lot.
+
+PAIRS WITH
+- Pipe: magic resist items for a team fight."
+			"item_black_king_bar"		"SITUATIONAL · 34% picked · 48% WR · avg min 31
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+ON BRISTLEBACK
+Keeps you casting so Warpath and Quill Spray stack up.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_ultimate_scepter"		"SITUATIONAL · 34% picked · 47% WR · avg min 20
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON BRISTLEBACK
+- Bristleback: Adds active ability to Bristleback. Bristleback rotates towards the targeted direction and, after 0.5s, forcefully ejects 5 sequential Quill Sprays in a tight conical pattern out of his back every 0.4s. Bristleback's fa…
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_heart"		"SITUATIONAL · 31% picked · 66% WR · avg min 32
+
+WHAT IT DOES
+Stats: +40 Strength, +1% Max Health Regen
+PASSIVE - Behemoth's Blood: Your health regeneration is increased by 1. 5% of your missing health.
+
+USE IT FOR
+Massive health and regeneration.
+
+BUY IT WHEN
+Buy on frontline heroes for survivability.
+
+ON BRISTLEBACK
+Health and regeneration on a hero that already takes reduced rear damage.
+
+PAIRS WITH
+- Blade Mail / Crimson Guard: HP tank that deals damage when attacked."
+			"item_blade_mail"		"SITUATIONAL · 17% picked · 43% WR · avg min 19
+
+WHAT IT DOES
+Stats: +15 Damage, +7 Armor
+ACTIVE - Damage Return: For 5. 5 seconds, return all incoming damage, increasing the percentage by 85%.
+PASSIVE - Damage Return: Everytime you are attacked, you return 10 damage plus 15% of the attack damage dealt to you.
+
+USE IT FOR
+Reflects damage back to attackers.
+
+BUY IT WHEN
+Buy vs burst right-click or Spell-reflect-vulnerable heroes (Spectre, PA, Troll, Huskar)."
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · 0% picked · 80% WR · avg min 51
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON BRISTLEBACK
+- Bristleback: Adds active ability to Bristleback. Bristleback rotates towards the targeted direction and, after 0.5s, forcefully ejects 5 sequential Quill Sprays in a tight conical pattern out of his back every 0.4s. Bristleback's fa…
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_chipped_vest"		"NEUTRAL · Tier 1 · 28% picked · 47% WR
+
+WHAT IT DOES
+PASSIVE - Chipper: Every time you are attacked, you return 30 damage to heroes and 15 damage to creeps.
+
+USE IT FOR
+T1. Returns damage to every attacker."
+			"item_occult_bracelet"		"NEUTRAL · Tier 1 · 14% picked · 39% WR
+
+WHAT IT DOES
+PASSIVE - Rites of Eloshar: Each time the wearer is attacked, they gain a stack of 0. 4 mana regen, up to 5 stacks.
+
+USE IT FOR
+T1. Mana regen that stacks as you are attacked."
+			"item_poor_mans_shield"		"NEUTRAL · Tier 2 · 20% picked · 43% WR
+
+WHAT IT DOES
+PASSIVE - Damage Block: Gives a 100% chance to block 30 damage from incoming attacks on melee heroes, and 20 damage on ranged.  Has a 50% chance to block damage from creeps.
+
+USE IT FOR
+T2. Blocks damage from every attack."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 17% picked · 49% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_cloak_of_flames"		"NEUTRAL · Tier 3 · 33% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Immolate: Burns enemy units in a 375 unit radius for 40 damage per second.  Illusions deal 25 damage per second.
+
+USE IT FOR
+T3. Aura that burns nearby enemies."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 16% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_rattlecage"		"NEUTRAL · Tier 4 · 25% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Reverberate: After taking 220 damage from any source, the wearer fires a projectile at up to 2 random enemies in a 600 radius, prioritizing heroes, that deal 110 physical damage and slow the targets mov…
+
+USE IT FOR
+T4. Fires projectiles when you take damage."
+			"item_prophets_pendulum"		"NEUTRAL · Tier 4 · 19% picked · 45% WR
+
+WHAT IT DOES
+PASSIVE - Linger: 30% of incoming damage is delayed over 5 seconds.
+
+USE IT FOR
+T4. Delays part of incoming damage."
+			"item_minotaur_horn"		"NEUTRAL · Tier 5 · 22% picked · 20% WR
+
+WHAT IT DOES
+ACTIVE - Lesser Avatar: Applies a basic dispel.  Grants 50% magic resistance and immunity to reflected and pure damage for 2s.
+
+USE IT FOR
+T5. Short BKB-like spell immunity."
+			"item_fallen_sky"		"NEUTRAL · Tier 5 · 17% picked · 0% WR
+
+WHAT IT DOES
+ACTIVE - Fallen Sky: Transform into a meteor that strikes down at the target area after 1 seconds in a 315 AoE, stunning enemies for 1. 6 seconds and dealing impact damage.
+
+USE IT FOR
+T5. Meteor that stuns an area."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"bristleback_quill_spray"
+			"2"		"bristleback_bristleback"
+			"3"		"bristleback_quill_spray"
+			"4"		"bristleback_viscous_nasal_goo"
+			"5"		"bristleback_quill_spray"
+			"6"		"bristleback_warpath"
+			"7"		"bristleback_quill_spray"
+			"8"		"bristleback_bristleback"
+			"9"		"bristleback_bristleback"
+			"10"		"special_bonus_attack_speed_25"
+			"11"		"bristleback_bristleback"
+			"12"		"bristleback_warpath"
+			"13"		"bristleback_viscous_nasal_goo"
+			"14"		"bristleback_viscous_nasal_goo"
+			"15"		"special_bonus_unique_bristleback_6"
+			"16"		"bristleback_viscous_nasal_goo"
+			"18"		"bristleback_warpath"
+			"20"		"special_bonus_unique_bristleback_2"
+			"25"		"special_bonus_unique_bristleback_3"
+		}
+		"AbilityTooltips"
+		{
+			"bristleback_quill_spray"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Sprays enemy units with quills dealing damage in an area of effect around Bristleback.  Deals bonus damage for every time a unit was hit by Quill Spray in the last 14 seconds.
+Cooldown: 3 / 3 / 3 / 3s
+Mana: 35 / 35 / 35 / 35
+Pierces BKB: Yes
+
+USE IT FOR
+Area damage that grows with each hit on the same unit. Spam it in fights and while farming.
+
+GOOD TO KNOW
+- It is not reduced by damage block.
+- Casting it grants a Warpath stack."
+			"bristleback_bristleback"		"ABILITY · skill it at levels 2, 8, 9, 11
+
+WHAT IT DOES
+Bristleback takes less damage if hit on the sides or rear.  If Bristleback takes enough damage from the rear, he releases a Quill Spray of the current level.
+
+USE IT FOR
+Take less damage from the sides and especially the rear. Turn your back to the enemy and fight while retreating.
+
+GOOD TO KNOW
+- Your rear is within 70 degrees of your back; your sides within 110.
+- Taking enough rear damage releases a free Quill Spray.
+
+AGHANIM'S SCEPTER
+Adds active ability to Bristleback. Bristleback rotates towards the targeted direction and, after 0.5s, forcefully ejects 5 sequential Quill Sprays in a tight conical pattern out of his back every 0.4s. Bristleback's facing is locked durin…"
+			"bristleback_viscous_nasal_goo"		"ABILITY · skill it at levels 4, 13, 14, 16
+
+WHAT IT DOES
+Covers a target in snot, causing it to have reduced armor and movement speed for 5 seconds.  Multiple casts stack and refresh the duration.
+Cooldown: 1.75s
+Mana: 12 / 16 / 20 / 24
+Pierces BKB: No
+
+USE IT FOR
+Armor and slow that stack. Keep it on the target you are fighting to wear down armor.
+
+GOOD TO KNOW
+- Casting it grants a Warpath stack."
+			"bristleback_warpath"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Bristleback works himself up into a fury every time he casts a spell, increasing his movement speed and damage.
+
+USE IT FOR
+Gain damage and speed each time you cast. Keep casting to stack it.
+
+GOOD TO KNOW
+- Items do not trigger Warpath.
+- Break stops you gaining new stacks."
+			"special_bonus_attack_speed_25"		"TALENT · level 10 · 61% picked · 44% WR
+
+WHAT IT DOES
++25 Attack Speed
+
+OTHER OPTION
++1.5 Mana Regen (39% picked, 46% WR)"
+			"special_bonus_unique_bristleback_6"		"TALENT · level 15 · 76% picked · 47% WR
+
+WHAT IT DOES
++8%/4% Bristleback Back/Side Damage Reduction
+
+OTHER OPTION
++250 Goo Cast Range (24% picked, 49% WR)"
+			"special_bonus_unique_bristleback_2"		"TALENT · level 20 · 54% picked · 53% WR
+
+WHAT IT DOES
++20 Quill Stack Damage
+
+OTHER OPTION
++25 Health Regen (46% picked, 60% WR)"
+			"special_bonus_unique_bristleback_3"		"TALENT · level 25 · 74% picked · 65% WR
+
+WHAT IT DOES
++18 Warpath Damage Per Stack
+
+OTHER OPTION
+-30 Bristleback Damage Threshold (26% picked, 52% WR)"
+		}
+	}
+}

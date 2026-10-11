@@ -1,0 +1,526 @@
+"guidedata"
+{
+	"Hero"		"muerta"
+	"Title"		"Muerta Carry · Pos 1 · 49% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Muerta Carry · Pos 1 · 49% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 1575 matches · 49% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Dead Shot | 2. The Calling | 3. Dead Shot | 4. Gunslinger | 5. Dead Shot | 6. Pierce the Veil | 7. Dead Shot | 8. Gunslinger | 9. Gunslinger | 11. Gunslinger | 12. Pierce the Veil | 13. The Calling | 14. The Calling | 16. The Calling | 18. Pierce the Veil
+ALTERNATIVE ORDER (15% of games, 48% WR): Dead Shot | Gunslinger | Dead Shot | Gunslinger | Dead Shot | Pierce the Veil | Dead Shot | Gunslinger | Gunslinger | The Calling. It matches the main order until level 2, where it takes Gunslinger instead of The Calling. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +20 Attack Speed — 88% picked, 50% WR. Other option: +300 Dead Shot Cast Range (12% picked, 47% WR)
+Level 15: +15 Intelligence — 90% picked, 53% WR. Other option: +3% Max HP Regen while inside The Calling (10% picked, 45% WR)
+Level 20: +2s Pierce the Veil Duration — 99% picked, 58% WR. Other option: The Calling summons 2 additional revenants (1% picked, 36% WR)
+Level 25: +20% Gunslinger chance — 96% picked, 63% WR. Other option: 2 Dead Shot Charges (4% picked, 56% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6971"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_faerie_fire"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_falcon_blade"
+				"item"		"item_power_treads"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_maelstrom"
+				"item"		"item_mjollnir"
+				"item"		"item_dragon_lance"
+				"item"		"item_hurricane_pike"
+				"item"		"item_black_king_bar"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_blink"
+				"item"		"item_greater_crit"
+				"item"		"item_mask_of_madness"
+				"item"		"item_wind_lace"
+				"item"		"item_silver_edge"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_swift_blink"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_possessed_mask"
+				"item"		"item_weighted_dice"
+				"item"		"item_mana_draught"
+				"item"		"item_searing_signet"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_flayers_bota"
+				"item"		"item_desolator_2"
+				"item"		"item_minotaur_horn"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_magic_wand"		"CORE · 92% picked · 50% WR · avg min 0
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_falcon_blade"		"CORE · 66% picked · 50% WR · avg min 5
+
+WHAT IT DOES
+Stats: +200 Health, +1.8 Mana Regeneration, +14 Damage
+
+USE IT FOR
+Damage and mana."
+			"item_power_treads"		"CORE · 98% picked · 50% WR · avg min 7
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_maelstrom"		"CORE · 94% picked · 49% WR · avg min 14
+
+WHAT IT DOES
+Stats: +25 Damage, +25 Attack Speed
+PASSIVE - Chain Lightning: Grants a 25% chance on attack to release a bolt of electricity that leaps between 4 targets within a 650 radius, dealing 110 magical damage to each.  Lightning proc pierces evasion.
+
+USE IT FOR
+Chain lightning and attack speed.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed items stack with Maelstrom's lightning.
+
+BUILDS INTO
+Mjollnir"
+			"item_mjollnir"		"CORE · 80% picked · 55% WR · avg min 20
+
+WHAT IT DOES
+Stats: +25 Damage, +90 Attack Speed
+ACTIVE - Static Charge: Places a charged shield on a target unit for 15 seconds which has a 20% chance to release a 225 magical damage shocking bolt at a nearby attacker and 4 additional enemies.
+PASSIVE - Chain Lightning: Grants a 25% chance on attack to release a bolt of electricity that leaps between 12 targets within a 650 radius, dealing 180 magical damage to each.  Lightning proc pierces evasion.
+
+USE IT FOR
+Chain lightning and attack speed.
+
+PAIRS WITH
+- Maelstrom component: Mjollnir is the upgrade; farm with Maelstrom first."
+			"item_dragon_lance"		"CORE · 72% picked · 53% WR · avg min 21
+
+WHAT IT DOES
+Stats: +15 Agility, +10 Strength, +130 Attack Range (Ranged Only)
+
+USE IT FOR
+Attribute stats and bonus range.
+
+BUILDS INTO
+Hurricane Pike, Hydra's Breath"
+			"item_hurricane_pike"		"CORE · 50% picked · 61% WR · avg min 27
+
+WHAT IT DOES
+Stats: +15 Intelligence, +200 Health, +20 Agility, +15 Strength, +130 Attack Range (Ranged Only)
+ACTIVE - Hurricane Thrust: Pushes you and target enemy 425 units away from each other, and for 6 seconds, allows you to make 5 attacks against the target without range restrictions and with +100 attack speed.  Can be…
+
+USE IT FOR
+Self or enemy push that increases attack range.
+
+PAIRS WITH
+- Force Staff effect: Pike pushes you away from a melee carry and lets you right-click from range."
+			"item_black_king_bar"		"CORE · 64% picked · 54% WR · avg min 28
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_blink"		"SITUATIONAL · 40% picked · 62% WR · avg min 31
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+BUY IT WHEN
+Standard initiation tool for most heroes.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_greater_crit"		"SITUATIONAL · 38% picked · 66% WR · avg min 34
+
+WHAT IT DOES
+Stats: +88 Damage
+PASSIVE - Critical Strike: Grants each attack a 30% chance to deal 225% damage.
+
+USE IT FOR
+Large critical strike chance.
+
+BUY IT WHEN
+Buy on carries to burst targets, towers and Roshan.
+
+PAIRS WITH
+- Desolator / Blight Stone: armor reduction makes big crits hit harder.
+- Mask of Madness: more attacks means more crit chances."
+			"item_mask_of_madness"		"SITUATIONAL · 31% picked · 51% WR · avg min 14
+
+WHAT IT DOES
+Stats: +20 Damage, +24% Lifesteal
+ACTIVE - Berserk: Gives 100 attack speed, 8% / 12% movement speed (ranged/melee), and 30% slow resistance, but reduces your armor by 7 and silences you.  Lasts 6 seconds.
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Short burst of attack speed and move speed for early fights and chasing. Also great for farming fast: activate it on a camp or wave for extra speed and damage.
+
+BUY IT WHEN
+Buy on melee carries that want to snowball early; avoid when you need armor to survive.
+
+PAIRS WITH
+- Echo Sabre: both speed up farming; cast your spells first, since Berserk silences you."
+			"item_wind_lace"		"SITUATIONAL · 17% picked · 51% WR · avg min 12
+
+WHAT IT DOES
+Stats: +15 Movement Speed
+
+USE IT FOR
+Move speed.
+
+BUY IT WHEN
+Used in Tranquil Boots.
+
+BUILDS INTO
+Eul's Scepter of Divinity, Drum of Endurance, Solar Crest, Tranquil Boots"
+			"item_silver_edge"		"SITUATIONAL · 16% picked · 57% WR · avg min 30
+
+WHAT IT DOES
+Stats: +70 Damage, +35 Attack Speed
+ACTIVE - Shadow Walk: Makes you invisible for 17 seconds, or until you attack or cast a spell.  While invisible, you move 25% faster and can move through units.
+
+USE IT FOR
+Invisibility and break.
+
+BUY IT WHEN
+Buy vs passive-heavy heroes and to pick off targets.
+
+PAIRS WITH
+- Blink Dagger: Silver Edge breaks passives after a Blink initiation."
+			"item_swift_blink"		"SITUATIONAL · 17% picked · 71% WR · avg min 42
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_aghanims_shard"		"STAPLE · 8% picked · 63% WR · avg min 40
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON MUERTA
+- Adds Spectral Slug: Muerta shoots a spectral bullet at an enemy, dealing damage, knocking them back, and turning them ethereal for 3s - rendering them immune to physical damage and unable to attack. The target is slowed…
+- Pierce the Veil: Muerta gains %spell_lifesteal%% Spell Lifesteal during Pierce the Veil. While Pierce the Veil is active Muerta permanently gains %spell_amp_steal%% spell amplification each time she kills an enemy Hero or they die in he…"
+			"item_arcane_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON MUERTA
+- Dead Shot: Dead Shot damage is increased. Dead Shot expands after it ricochets and pierces through enemy heroes as it fears them.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · 2% picked · 60% WR · avg min 40
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_possessed_mask"		"NEUTRAL · Tier 1 · 26% picked · 46% WR
+
+WHAT IT DOES
+Stats: +0 Primary Attribute
+PASSIVE - Lifesteal: Heals the attacker for 5 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain."
+			"item_weighted_dice"		"NEUTRAL · Tier 1 · 18% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Loaded: Increases your base damage maximum by 6.  When calculating your base damage or creep bounty from last hits, the value is computed 2 times and the highest value is taken.
+
+USE IT FOR
+T1. Better damage rolls and last-hit gold."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 14% picked · 49% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_searing_signet"		"NEUTRAL · Tier 2 · 14% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 39% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 24% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 24% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_flayers_bota"		"NEUTRAL · Tier 4 · 20% picked · 52% WR
+
+WHAT IT DOES
+ACTIVE - Bloodthirst: Gain 15% base damage and 30 attack speed for 6 seconds.
+PASSIVE - Bloodrush: Enemy heroes dying within 1200 units reset the cooldown of Bloodthirst.
+
+USE IT FOR
+T4. Damage and attack speed; resets on kills."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 37% picked · 40% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_minotaur_horn"		"NEUTRAL · Tier 5 · 26% picked · 71% WR
+
+WHAT IT DOES
+ACTIVE - Lesser Avatar: Applies a basic dispel.  Grants 50% magic resistance and immunity to reflected and pure damage for 2s.
+
+USE IT FOR
+T5. Short BKB-like spell immunity."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"muerta_dead_shot"
+			"2"		"muerta_the_calling"
+			"3"		"muerta_dead_shot"
+			"4"		"muerta_gunslinger"
+			"5"		"muerta_dead_shot"
+			"6"		"muerta_pierce_the_veil"
+			"7"		"muerta_dead_shot"
+			"8"		"muerta_gunslinger"
+			"9"		"muerta_gunslinger"
+			"10"		"special_bonus_attack_speed_20"
+			"11"		"muerta_gunslinger"
+			"12"		"muerta_pierce_the_veil"
+			"13"		"muerta_the_calling"
+			"14"		"muerta_the_calling"
+			"15"		"special_bonus_intelligence_15"
+			"16"		"muerta_the_calling"
+			"18"		"muerta_pierce_the_veil"
+			"20"		"special_bonus_unique_muerta_pierce_the_veil_duration"
+			"25"		"special_bonus_unique_muerta_gunslinger_double_shot_chance"
+		}
+		"AbilityTooltips"
+		{
+			"muerta_dead_shot"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Muerta fires a ghostly trickshot at an enemy unit or tree.  When the bullet strikes, it damages and briefly slows, then ricochets in the targeted direction.  The ricochet damages all units that it passes through, stopping when it hits a hero.  Heroes hit by the ricochet are feared away from the impact.
+Cooldown: 16 / 14 / 12 / 10s
+Mana: 100 / 120 / 140 / 160
+Pierces BKB: No
+
+USE IT FOR
+Fire a ricocheting bullet that fears the target. Aim it to bounce off trees onto a target.
+
+GOOD TO KNOW
+- Feared enemies are phased and unslowable.
+- The ricochet will travel 1.5x Dead Shot's cast range.
+- Can ricochet off of magic immune targets.
+
+AGHANIM'S SCEPTER
+Dead Shot damage is increased. Dead Shot expands after it ricochets and pierces through enemy heroes as it fears them."
+			"muerta_the_calling"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+Summons a group of 4 revenants that slowly circle the targeted location.  Enemies within the area are slowed.  Revenants deal damage and silence enemies as they pass through them.
+Cooldown: 30 / 28 / 26 / 24s
+Mana: 135 / 150 / 165 / 180
+Pierces BKB: No
+
+USE IT FOR
+Summon spirits around you that silence enemies. Use it to stop casters."
+			"muerta_gunslinger"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Toggleable.  When toggled on, Muerta's attacks have a chance to fire a second shot at another target.
+
+USE IT FOR
+Passive: a chance to fire a second shot at another enemy. Good for farming and fighting.
+
+GOOD TO KNOW
+- If no other units are in range, she fires both guns at the original target.
+- Secondary shots can hit units within Muerta's attack range plus 175.
+- The secondary shot can trigger attack modifiers."
+			"muerta_pierce_the_veil"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Muerta transforms, becoming ethereal, gaining bonus base damage and phased movement.  Passively allows Muerta to always attack ethereal targets and attack when she is ethereal.  When either she or her target is ethereal, all of her attack damage is dealt as magical damage and her physical lifesteal is treated as spell lifesteal.
+Cooldown: 75 / 60 / 45s
+Mana: 150 / 250 / 350
+
+USE IT FOR
+Ultimate: become ethereal with more damage. Use it to fight safely in a team fight.
+
+GOOD TO KNOW
+- Muerta will dodge projectiles upon transformation.
+- Muerta cannot attack buildings while transformed.
+
+AGHANIM'S SHARD
+Muerta gains %spell_lifesteal%% Spell Lifesteal during Pierce the Veil. While Pierce the Veil is active Muerta permanently gains %spell_amp_steal%% spell amplification each time she kills an enemy Hero or they die in her vicinity. Bonus ap…"
+			"special_bonus_attack_speed_20"		"TALENT · level 10 · 88% picked · 50% WR
+
+WHAT IT DOES
++20 Attack Speed
+
+OTHER OPTION
++300 Dead Shot Cast Range (12% picked, 47% WR)"
+			"special_bonus_intelligence_15"		"TALENT · level 15 · 90% picked · 53% WR
+
+WHAT IT DOES
++15 Intelligence
+
+OTHER OPTION
++3% Max HP Regen while inside The Calling (10% picked, 45% WR)"
+			"special_bonus_unique_muerta_pierce_the_veil_duration"		"TALENT · level 20 · 99% picked · 58% WR
+
+WHAT IT DOES
++2s Pierce the Veil Duration
+
+OTHER OPTION
+The Calling summons 2 additional revenants (1% picked, 36% WR)"
+			"special_bonus_unique_muerta_gunslinger_double_shot_chance"		"TALENT · level 25 · 96% picked · 63% WR
+
+WHAT IT DOES
++20% Gunslinger chance
+
+OTHER OPTION
+2 Dead Shot Charges (4% picked, 56% WR)"
+		}
+	}
+}

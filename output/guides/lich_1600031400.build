@@ -1,0 +1,474 @@
+"guidedata"
+{
+	"Hero"		"lich"
+	"Title"		"Lich Soft Support · Pos 4 · 50% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Lich Soft Support · Pos 4 · 50% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 1269 matches · 50% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Frost Blast | 2. Sinister Gaze | 3. Frost Blast | 4. Frost Shield | 5. Frost Blast | 6. Chain Frost | 7. Frost Blast | 8. Frost Shield | 9. Frost Shield | 11. Frost Shield | 12. Chain Frost | 13. Sinister Gaze | 14. Sinister Gaze | 16. Sinister Gaze | 18. Chain Frost
+ALTERNATIVE ORDER (14% of games, 55% WR): Frost Blast | Sinister Gaze | Frost Blast | Frost Shield | Frost Blast | Chain Frost | Frost Blast | Sinister Gaze | Sinister Gaze | Sinister Gaze. It matches the main order until level 8, where it takes Sinister Gaze instead of Frost Shield. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +125 Frost Blast Radius and Area Damage — 70% picked, 53% WR. Other option: +10% Frost Shield Damage Reduction (30% picked, 43% WR)
+Level 15: +0.3s Sinister Gaze Duration — 71% picked, 55% WR. Other option: -3.5s Frost Blast Cooldown (29% picked, 57% WR)
+Level 20: Chain Frost on Death — 88% picked, 62% WR. Other option: 2 Frost Shield Charges (12% picked, 69% WR)
+Level 25: Chain Frost Unlimited Bounces — 82% picked, 69% WR. Other option: Frost Shield Provides +50 HP Regen (18% picked, 68% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB68E0"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_ward_sentry"
+				"item"		"item_tango"
+				"item"		"item_enchanted_mango"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_tranquil_boots"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_blink"
+				"item"		"item_aghanims_shard"
+				"item"		"item_ultimate_scepter"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_glimmer_cape"
+				"item"		"item_ghost"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_dormant_curio"
+				"item"		"item_kobold_cup"
+				"item"		"item_searing_signet"
+				"item"		"item_pogo_stick"
+				"item"		"item_searing_signet"
+				"item"		"item_partisans_brand"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_demonicon"
+				"item"		"item_conjurers_catalyst"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_sentry"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_magic_stick"		"STARTING · in 70% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_enchanted_mango"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +0.4 Health Regeneration
+USE - Eat Mango: Instantly restores 100 mana.
+
+USE IT FOR
+Instant mana to cast a key spell, and can be shared."
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_magic_wand"		"CORE · 61% picked · 49% WR · avg min 6
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_tranquil_boots"		"CORE · 95% picked · 50% WR · avg min 7
+
+WHAT IT DOES
+Stats: +65 Movement Speed, +14 Health Regeneration
+PASSIVE - Break: Whenever you attack a hero or are attacked by any unit, the bonus 14 HP regen is lost and the movement speed bonus is reduced to 40 for 13 seconds.
+
+USE IT FOR
+Move speed, regen and attack range for supports.
+
+PAIRS WITH
+- Wards/Smoke: regen while you move between fights.
+
+BUILDS INTO
+Boots of Bearing"
+			"item_blink"		"CORE · 88% picked · 53% WR · avg min 20
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_aghanims_shard"		"CORE · 82% picked · 49% WR · avg min 22
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON LICH
+- Adds Ice Spire: Creates an Ice Spire at the target spot, slowing enemies around it. Can take 4 hero hits or 8 creep hits and when destroyed it will create a Frost Blast around it. Chain Frost can be cast on the Spir…"
+			"item_ultimate_scepter"		"CORE · 56% picked · 63% WR · avg min 32
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+ON LICH
+- Sinister Gaze: Sinister Gaze becomes an Area of Effect ability, affecting units within a radius of 400 in the target area. Sinister Gaze allows Lich to cast other abilities while channeling it.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_glimmer_cape"		"SITUATIONAL · 35% picked · 49% WR · avg min 24
+
+WHAT IT DOES
+Stats: +20% Magic Resistance
+ACTIVE - Glimmer: After a 0. 5 second delay, grants invisibility, 20 movement speed and a magic damage barrier that absorbs up to 375 damage to you or a target allied unit for 5 seconds.
+
+USE IT FOR
+Makes allies invisible and adds magic resist.
+
+BUY IT WHEN
+Buy vs magic damage or to save a target.
+
+ON LICH
+Protect yourself or an ally while you cast.
+
+PAIRS WITH
+- Pipe / Mekansm: team defense items stack against magic burst."
+			"item_ghost"		"SITUATIONAL · 16% picked · 52% WR · avg min 30
+
+WHAT IT DOES
+Stats: +5 All Attributes
+ACTIVE - Ghost Form: You enter ghost form for 4 seconds, becoming immune to physical damage, but are unable to attack and -30% more vulnerable to magic damage.
+
+USE IT FOR
+Ethereal form that blocks physical damage.
+
+BUY IT WHEN
+Buy vs right-click carries (Sven, PA, Troll, Void).
+
+BUILDS INTO
+Crella's Crozier, Ethereal Blade"
+			"item_black_king_bar"		"STAPLE · 1% picked · 75% WR · avg min 45
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_arcane_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON LICH
+- Sinister Gaze: Sinister Gaze becomes an Area of Effect ability, affecting units within a radius of 400 in the target area. Sinister Gaze allows Lich to cast other abilities while channeling it.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 22% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_kobold_cup"		"NEUTRAL · Tier 1 · 16% picked · 46% WR
+
+WHAT IT DOES
+ACTIVE - One for the Road: Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 6 seconds.
+
+USE IT FOR
+T1. Team move speed burst."
+			"item_searing_signet"		"NEUTRAL · Tier 3 · 19% picked · 45% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_pogo_stick"		"NEUTRAL · Tier 2 · 19% picked · 47% WR
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 300 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T2. Short forward jump."
+			"item_partisans_brand"		"NEUTRAL · Tier 3 · 16% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Brand: Increases spell damage dealt to player controlled units by 9%.
+
+USE IT FOR
+T3. More spell damage to player heroes."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 5 · 19% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 16% picked · 53% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_demonicon"		"NEUTRAL · Tier 5 · 24% picked · 60% WR
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit, reveals invisible units, and deals magical damage to whoever kills it.
+
+USE IT FOR
+T5. Summons warriors and archers."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"lich_frost_nova"
+			"2"		"lich_sinister_gaze"
+			"3"		"lich_frost_nova"
+			"4"		"lich_frost_shield"
+			"5"		"lich_frost_nova"
+			"6"		"lich_chain_frost"
+			"7"		"lich_frost_nova"
+			"8"		"lich_frost_shield"
+			"9"		"lich_frost_shield"
+			"10"		"special_bonus_unique_lich_6"
+			"11"		"lich_frost_shield"
+			"12"		"lich_chain_frost"
+			"13"		"lich_sinister_gaze"
+			"14"		"lich_sinister_gaze"
+			"15"		"special_bonus_unique_lich_2"
+			"16"		"lich_sinister_gaze"
+			"18"		"lich_chain_frost"
+			"20"		"special_bonus_unique_lich_7"
+			"25"		"special_bonus_unique_lich_5"
+		}
+		"AbilityTooltips"
+		{
+			"lich_frost_nova"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Blasts the target enemy unit with damaging frost, dealing area damage and slowing movement and attack rates for %abilityduration% seconds.  The primary target receives both base and area damage.
+Cooldown: 7s
+Mana: 110 / 120 / 130 / 140
+Pierces BKB: No
+
+USE IT FOR
+Damaging frost on a target and the area around it, with a slow. Use it to harass and to last-hit."
+			"lich_sinister_gaze"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+CHANNELED - Hypnotizes an enemy unit, causing it to move towards a point between the two of you and drains a percentage of its current mana.
+Cooldown: 24 / 22 / 20 / 18s
+Mana: 25
+Pierces BKB: No
+
+USE IT FOR
+Channeled: pull an enemy toward you while draining its mana. Use it to hold a hero in place while your team kills it.
+
+GOOD TO KNOW
+- It can only be cancelled if your channel is interrupted.
+
+AGHANIM'S SCEPTER
+Sinister Gaze becomes an Area of Effect ability, affecting units within a radius of 400 in the target area. Sinister Gaze allows Lich to cast other abilities while channeling it."
+			"lich_frost_shield"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Applies a magical frost shield around the target, reducing damage from attacks against it.  While the shield is active, ice magic will affect nearby enemy units every 1 seconds, dealing minor damage and slowing them.
+Cooldown: 30 / 25 / 20 / 15s
+Mana: 100 / 110 / 120 / 130
+
+USE IT FOR
+A shield on an ally (or a building) that cuts attack damage and pulses damage and slow around them. Use it on a carry in a fight.
+
+GOOD TO KNOW
+- It can be cast on buildings.
+- Spell-immune enemies are not affected by the pulse."
+			"lich_chain_frost"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Releases an orb of frost that bounces between nearby enemy units up to 10 times, slowing and damaging each time it hits.  Each bounce increases the damage for the subsequent bounces.  Chain Frost lingers on its last target if it fails to bounce and can bounce again if new targets become available.
+Cooldown: 100 / 80 / 60s
+Mana: 180 / 300 / 420
+Pierces BKB: No
+
+USE IT FOR
+A bouncing orb of frost that gets stronger each bounce, slowing enemies. Use it in a cluster of enemies and creeps.
+
+GOOD TO KNOW
+- It cannot be disjointed.
+- It does not bounce onto invisible units."
+			"special_bonus_unique_lich_6"		"TALENT · level 10 · 70% picked · 53% WR
+
+WHAT IT DOES
++125 Frost Blast Radius and Area Damage
+
+OTHER OPTION
++10% Frost Shield Damage Reduction (30% picked, 43% WR)"
+			"special_bonus_unique_lich_2"		"TALENT · level 15 · 71% picked · 55% WR
+
+WHAT IT DOES
++0.3s Sinister Gaze Duration
+
+OTHER OPTION
+-3.5s Frost Blast Cooldown (29% picked, 57% WR)"
+			"special_bonus_unique_lich_7"		"TALENT · level 20 · 88% picked · 62% WR
+
+WHAT IT DOES
+Chain Frost on Death
+
+OTHER OPTION
+2 Frost Shield Charges (12% picked, 69% WR)"
+			"special_bonus_unique_lich_5"		"TALENT · level 25 · 82% picked · 69% WR
+
+WHAT IT DOES
+Chain Frost Unlimited Bounces
+
+OTHER OPTION
+Frost Shield Provides +50 HP Regen (18% picked, 68% WR)"
+		}
+	}
+}

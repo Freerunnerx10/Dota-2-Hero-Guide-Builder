@@ -1,0 +1,551 @@
+"guidedata"
+{
+	"Hero"		"razor"
+	"Title"		"Razor Offlane · Pos 3 · 49% WR"
+	"Role"		"#DOTA_HeroGuide_Role_OffLane"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Razor Offlane · Pos 3 · 49% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 2083 matches · 49% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Plasma Field | 2. Static Link | 3. Plasma Field | 4. Static Link | 5. Plasma Field | 6. Eye of the Storm | 7. Plasma Field | 8. Storm Surge | 9. Storm Surge | 11. Storm Surge | 12. Eye of the Storm | 13. Storm Surge | 14. Static Link | 16. Static Link | 18. Eye of the Storm
+ALTERNATIVE ORDER (7% of games, 48% WR): Plasma Field | Static Link | Static Link | Plasma Field | Plasma Field | Eye of the Storm | Plasma Field | Storm Surge | Storm Surge | Storm Surge. It matches the main order until level 3, where it takes Static Link instead of Plasma Field. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +4 Armor — 73% picked, 50% WR. Other option: +0.75s Plasma Field Slow Duration (27% picked, 48% WR)
+Level 15: +12 Strength — 72% picked, 51% WR. Other option: +6 Static Link Damage Steal (28% picked, 53% WR)
+Level 20: -0.1s Eye of the Storm Strike Interval — 82% picked, 59% WR. Other option: +35% Storm Surge Slow and Damage (18% picked, 57% WR)
+Level 25: Static Link Steals Attack Speed — 82% picked, 66% WR. Other option: Creates A Second Plasma Field Delayed By 0.8s (18% picked, 63% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_slippers"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_circlet"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_wraith_band"
+				"item"		"item_magic_wand"
+				"item"		"item_power_treads"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_yasha"
+				"item"		"item_black_king_bar"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_manta"
+				"item"		"item_aghanims_shard"
+				"item"		"item_sange_and_yasha"
+				"item"		"item_blink"
+				"item"		"item_cyclone"
+				"item"		"item_lifesteal"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_satanic"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_possessed_mask"
+				"item"		"item_chipped_vest"
+				"item"		"item_mana_draught"
+				"item"		"item_essence_ring"
+				"item"		"item_serrated_shiv"
+				"item"		"item_cloak_of_flames"
+				"item"		"item_giant_maul"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_desolator_2"
+				"item"		"item_spider_legs"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_circlet"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +2 All Attributes
+
+USE IT FOR
+All attributes.
+
+BUILDS INTO
+Bracer, Wraith Band, Null Talisman, Urn of Shadows"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_slippers"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +3 Agility
+
+USE IT FOR
+Agility.
+
+BUILDS INTO
+Wraith Band"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_wraith_band"		"CORE · 55% picked · 48% WR · avg min 2
+
+WHAT IT DOES
+Stats: +5 Agility, +2 Strength, +2 Intelligence, +6 Attack Speed, +1.75 Armor
+
+USE IT FOR
+Cheap agility and damage for early lane fights."
+			"item_magic_wand"		"CORE · 89% picked · 49% WR · avg min 4
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_power_treads"		"CORE · 83% picked · 49% WR · avg min 7
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_yasha"		"CORE · 67% picked · 52% WR · avg min 16
+
+WHAT IT DOES
+Stats: +16 Agility, +15 Attack Speed, +10% Movement Speed
+
+USE IT FOR
+Move speed and attack speed.
+
+BUILDS INTO
+Manta Style, Sange and Yasha, Yasha and Kaya"
+			"item_black_king_bar"		"CORE · 74% picked · 52% WR · avg min 25
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+ON RAZOR
+Keeps you linked and attacking without being disabled.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_manta"		"SITUATIONAL · 40% picked · 55% WR · avg min 21
+
+WHAT IT DOES
+Stats: +10 Strength, +26 Agility, +10 Intelligence, +15 Attack Speed, +10% Movement Speed
+ACTIVE - Mirror Image: Creates 2 images of your hero that last 18 seconds.  Melee images deal 33% damage, while Ranged images deal 28%.
+
+USE IT FOR
+Illusions that dodge disables.
+
+BUY IT WHEN
+Buy vs Silence/Dispel or to split-push.
+
+PAIRS WITH
+- Skadi: stat item plus slow lets you stay on a target."
+			"item_aghanims_shard"		"SITUATIONAL · 30% picked · 56% WR · avg min 29
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON RAZOR
+- Static Link: Increases Cast Range. Slows Razor's target by %move_speed_factor%x the amount of damage stolen while the link is active.
+- Storm Surge: While Eye of the Storm is active, strike chance is 2x as high, strike cooldown is reduced by 2s, and Lightning strikes all enemies within Eye of the Storm's radius. Does not apply to the same enemy twice from a single i…"
+			"item_sange_and_yasha"		"SITUATIONAL · 19% picked · 60% WR · avg min 23
+
+WHAT IT DOES
+Stats: +16 Strength, +16 Agility, +16% Status Resistance, +20 Attack Speed, +12% Movement Speed
+
+USE IT FOR
+Move speed and slow resist.
+
+BUY IT WHEN
+Buy on carries that need stats and chase."
+			"item_blink"		"SITUATIONAL · 19% picked · 62% WR · avg min 30
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+BUY IT WHEN
+Standard initiation tool for most heroes.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_cyclone"		"SITUATIONAL · 17% picked · 50% WR · avg min 17
+
+WHAT IT DOES
+Stats: +10 Intelligence, +2.5 Mana Regeneration, +20 Movement Speed
+ACTIVE - Cyclone: Sweeps a target unit up into a cyclone, making them invulnerable for 2. 5 seconds.
+
+USE IT FOR
+Makes a target invulnerable for a short time.
+
+BUY IT WHEN
+Buy to dodge a key disable or to protect an ally.
+
+BUILDS INTO
+Wind Waker"
+			"item_lifesteal"		"SITUATIONAL · 17% picked · 58% WR · avg min 29
+
+WHAT IT DOES
+Stats: +18% Lifesteal
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Lifesteal.
+
+BUY IT WHEN
+Used in Mask of Madness and Satanic.
+
+BUILDS INTO
+Vladmir's Offering, Satanic, Mask of Madness"
+			"item_satanic"		"SITUATIONAL · 19% picked · 64% WR · avg min 36
+
+WHAT IT DOES
+Stats: +25 Strength, +25 Damage, +30% Lifesteal
+ACTIVE - Unholy Rage: Increases Lifesteal percentage to 175% for 6 seconds.
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Lifesteal active and strength.
+
+BUY IT WHEN
+Buy when you are the primary damage and want survivability vs physical damage.
+
+PAIRS WITH
+- Butterfly / Greater Crit: Satanic sustain keeps you alive while you deal damage."
+			"item_overwhelming_blink"		"STAPLE · 1% picked · 67% WR · avg min 47
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · 2% picked · 78% WR · avg min 45
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON RAZOR
+- Eye of the Storm: Causes Eye of the Storm to strike two different units instead of one and can damage structures. When striking buildings, it will only target towers, barracks, and the Ancient.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_possessed_mask"		"NEUTRAL · Tier 1 · 18% picked · 50% WR
+
+WHAT IT DOES
+Stats: +0 Primary Attribute
+PASSIVE - Lifesteal: Heals the attacker for 5 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain."
+			"item_chipped_vest"		"NEUTRAL · Tier 1 · 16% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Chipper: Every time you are attacked, you return 30 damage to heroes and 15 damage to creeps.
+
+USE IT FOR
+T1. Returns damage to every attacker."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 16% picked · 53% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_essence_ring"		"NEUTRAL · Tier 2 · 15% picked · 48% WR
+
+WHAT IT DOES
+ACTIVE - Life Essence: Increases your current and max health by 240 for 10 seconds.
+
+USE IT FOR
+T2. Big temporary health boost."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 24% picked · 54% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_cloak_of_flames"		"NEUTRAL · Tier 3 · 19% picked · 45% WR
+
+WHAT IT DOES
+PASSIVE - Immolate: Burns enemy units in a 375 unit radius for 40 damage per second.  Illusions deal 25 damage per second.
+
+USE IT FOR
+T3. Aura that burns nearby enemies."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 18% picked · 57% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 17% picked · 44% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 25% picked · 57% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_spider_legs"		"NEUTRAL · Tier 5 · 25% picked · 100% WR
+
+WHAT IT DOES
+ACTIVE - Skitter: Grants you 20% bonus movement speed, 50% improved turn rate, and free pathing for 14 seconds.  Walking over trees causes them to be destroyed.
+
+USE IT FOR
+T5. Big move speed and free pathing."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"razor_plasma_field"
+			"2"		"razor_static_link"
+			"3"		"razor_plasma_field"
+			"4"		"razor_static_link"
+			"5"		"razor_plasma_field"
+			"6"		"razor_eye_of_the_storm"
+			"7"		"razor_plasma_field"
+			"8"		"razor_storm_surge"
+			"9"		"razor_storm_surge"
+			"10"		"special_bonus_armor_4"
+			"11"		"razor_storm_surge"
+			"12"		"razor_eye_of_the_storm"
+			"13"		"razor_storm_surge"
+			"14"		"razor_static_link"
+			"15"		"special_bonus_strength_12"
+			"16"		"razor_static_link"
+			"18"		"razor_eye_of_the_storm"
+			"20"		"special_bonus_unique_razor_2"
+			"25"		"special_bonus_unique_razor_static_link_aspd"
+		}
+		"AbilityTooltips"
+		{
+			"razor_plasma_field"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Releases a wave of energetic plasma that grows in power as it expands, but also zaps on contraction, slowing and dealing damage to enemy units caught in its path.  Damage and slow increases with distance from Razor.  The Plasma Field hits each unit twice, once each direction.
+Cooldown: 13 / 12 / 11 / 10s
+Mana: 125
+Pierces BKB: No
+
+USE IT FOR
+A wave that damages and slows on the way out and the way back. Use it in fights and to harass in lane.
+
+GOOD TO KNOW
+- Damage and slow are stronger the further from you."
+			"razor_static_link"		"ABILITY · skill it at levels 2, 4, 14, 16
+
+WHAT IT DOES
+Creates a charged link between Razor and an enemy Hero, stealing damage from the target and giving it to Razor.  Allows Razor to attack while moving with the link active.
+Cooldown: 44 / 36 / 28 / 20s
+Mana: 65
+Pierces BKB: Yes
+
+USE IT FOR
+Steal an enemy hero's damage and give it to you while linked. Use it on a carry before trading.
+
+GOOD TO KNOW
+- You can attack while moving with the link.
+- It breaks if the distance grows too far.
+
+AGHANIM'S SHARD
+Increases Cast Range. Slows Razor's target by %move_speed_factor%x the amount of damage stolen while the link is active."
+			"razor_eye_of_the_storm"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+A powerful lightning storm strikes out at the enemy unit with the lowest health, dealing damage and reducing armor.
+Cooldown: 80 / 70 / 60s
+Mana: 100 / 150 / 200
+Pierces BKB: Yes
+
+USE IT FOR
+A storm that strikes the lowest-health enemy repeatedly, cutting armor. Use it to push and to kill squishy targets.
+
+GOOD TO KNOW
+- It prioritizes heroes linked by Static Link.
+- Casts stack.
+
+AGHANIM'S SCEPTER
+Causes Eye of the Storm to strike two different units instead of one and can damage structures. When striking buildings, it will only target towers, barracks, and the Ancient."
+			"razor_storm_surge"		"ABILITY · skill it at levels 8, 9, 11, 13
+
+WHAT IT DOES
+There's a chance when attacked, and always when targeted with a spell, to release a forked lightning that strikes the target and other nearby enemies, prioritizing the unit type of the attacker, dealing damage and slowing movement speed.
+
+USE IT FOR
+Passive: when attacked (and always when targeted by a spell) forked lightning slows and damages nearby enemies.
+
+GOOD TO KNOW
+- The damage is reflected damage and does not give lifesteal.
+
+AGHANIM'S SHARD
+While Eye of the Storm is active, strike chance is 2x as high, strike cooldown is reduced by 2s, and Lightning strikes all enemies within Eye of the Storm's radius. Does not apply to the same enemy twice from a single instance."
+			"special_bonus_armor_4"		"TALENT · level 10 · 73% picked · 50% WR
+
+WHAT IT DOES
++4 Armor
+
+OTHER OPTION
++0.75s Plasma Field Slow Duration (27% picked, 48% WR)"
+			"special_bonus_strength_12"		"TALENT · level 15 · 72% picked · 51% WR
+
+WHAT IT DOES
++12 Strength
+
+OTHER OPTION
++6 Static Link Damage Steal (28% picked, 53% WR)"
+			"special_bonus_unique_razor_2"		"TALENT · level 20 · 82% picked · 59% WR
+
+WHAT IT DOES
+-0.1s Eye of the Storm Strike Interval
+
+OTHER OPTION
++35% Storm Surge Slow and Damage (18% picked, 57% WR)"
+			"special_bonus_unique_razor_static_link_aspd"		"TALENT · level 25 · 82% picked · 66% WR
+
+WHAT IT DOES
+Static Link Steals Attack Speed
+
+OTHER OPTION
+Creates A Second Plasma Field Delayed By 0.8s (18% picked, 63% WR)"
+		}
+	}
+}

@@ -1,0 +1,449 @@
+"guidedata"
+{
+	"Hero"		"morphling"
+	"Title"		"Morphling Carry · Pos 1 · 48% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Morphling Carry · Pos 1 · 48% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 4139 matches · 48% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Attribute Shift (Agility Gain) | 2. Waveform | 3. Waveform | 4. Attribute Shift (Agility Gain) | 5. Waveform | 6. Adaptive Strike | 7. Waveform | 8. Adaptive Strike | 9. Adaptive Strike | 11. Adaptive Strike | 12. Attribute Shift (Agility Gain) | 13. Attribute Shift (Agility Gain)
+ALTERNATIVE ORDER (2% of games, 51% WR): Attribute Shift (Agility Gain) | Waveform | Attribute Shift (Agility Gain) | Waveform | Waveform | Adaptive Strike | Waveform | Adaptive Strike | Adaptive Strike | Adaptive Strike. It matches the main order until level 3, where it takes Attribute Shift (Agility Gain) instead of Waveform. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +15% Magic Resistance — 60% picked, 49% WR. Other option: +12s Morph Duration (40% picked, 48% WR)
+Level 15: +250 Waveform Range — 80% picked, 50% WR. Other option: +75 Attack Range (20% picked, 53% WR)
+Level 20: +15 Agility — 97% picked, 58% WR. Other option: -3s Adaptive Strike Cooldown (3% picked, 46% WR)
+Level 25: -40% Waveform Cooldown — 65% picked, 64% WR. Other option: +35 Strength (35% picked, 65% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB68E0"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_wand"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_power_treads"
+				"item"		"item_lifesteal"
+				"item"		"item_vladmir"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_yasha"
+				"item"		"item_manta"
+				"item"		"item_butterfly"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_hydras_breath"
+				"item"		"item_black_king_bar"
+				"item"		"item_aghanims_shard"
+				"item"		"item_skadi"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_possessed_mask"
+				"item"		"item_weighted_dice"
+				"item"		"item_mana_draught"
+				"item"		"item_defiant_shell"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_flayers_bota"
+				"item"		"item_desolator_2"
+				"item"		"item_divine_regalia"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_magic_wand"		"CORE · 90% picked · 49% WR · avg min 1
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_power_treads"		"CORE · 100% picked · 48% WR · avg min 6
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_lifesteal"		"CORE · 82% picked · 49% WR · avg min 9
+
+WHAT IT DOES
+Stats: +18% Lifesteal
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Lifesteal.
+
+BUILDS INTO
+Vladmir's Offering, Satanic, Mask of Madness"
+			"item_vladmir"		"CORE · 76% picked · 50% WR · avg min 11
+
+WHAT IT DOES
+Stats: +1 Armor, +0.75 Mana Regeneration
+PASSIVE - Vladmir's Aura: Grants 20% lifesteal, 18% bonus damage, 1 mana regeneration, and 2 armor to nearby allies.
+
+USE IT FOR
+Offensive aura with lifesteal, damage and armor.
+
+PAIRS WITH
+- Right-click allies: lifesteal and damage for a team that fights as one."
+			"item_yasha"		"CORE · 97% picked · 49% WR · avg min 15
+
+WHAT IT DOES
+Stats: +16 Agility, +15 Attack Speed, +10% Movement Speed
+
+USE IT FOR
+Move speed and attack speed.
+
+BUILDS INTO
+Manta Style, Sange and Yasha, Yasha and Kaya"
+			"item_manta"		"CORE · 92% picked · 51% WR · avg min 20
+
+WHAT IT DOES
+Stats: +10 Strength, +26 Agility, +10 Intelligence, +15 Attack Speed, +10% Movement Speed
+ACTIVE - Mirror Image: Creates 2 images of your hero that last 18 seconds.  Melee images deal 33% damage, while Ranged images deal 28%.
+
+USE IT FOR
+Illusions that dodge disables.
+
+PAIRS WITH
+- Skadi: stat item plus slow lets you stay on a target."
+			"item_butterfly"		"CORE · 52% picked · 62% WR · avg min 28
+
+WHAT IT DOES
+Stats: +35 Agility, +35% Evasion, +20% Base Attack Speed Percentage, +25 Damage
+
+USE IT FOR
+Evasion and attack speed.
+
+PAIRS WITH
+- Moon Shard: more attack speed and evasion for a fast carry."
+			"item_hydras_breath"		"SITUATIONAL · 30% picked · 64% WR · avg min 30
+
+WHAT IT DOES
+Stats: +15 Strength, +30 Agility, +25 Damage, +150 Attack Range (Ranged Only)
+PASSIVE - Miasma: Attacks poison enemies, dealing 2. 5% of the target's Max HP as Magical Damage per second for 3 seconds.
+PASSIVE - Polycephaly: Ranged attacks have a 30% chance to fire additional projectiles at up to 3 nearby enemies with 150 extra range and within a 120 degree angle in front of the attacker.  The additional projec…
+
+USE IT FOR
+Poison with multishot at long range.
+
+BUY IT WHEN
+Buy on ranged carries to melt big targets and hit multiple heroes.
+
+PAIRS WITH
+- Moon Shard: more attack speed for more poison and shots."
+			"item_black_king_bar"		"SITUATIONAL · 30% picked · 50% WR · avg min 33
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+ON MORPHLING
+Keeps you from being disabled while you fight.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_aghanims_shard"		"SITUATIONAL · 22% picked · 61% WR · avg min 32
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON MORPHLING
+- Attribute Shift (Agility Gain): Morphling can shift attributes while stunned. Reduces mana cost.
+- Attribute Shift (Strength Gain): Morphling can shift attributes while stunned. Reduces mana cost."
+			"item_skadi"		"SITUATIONAL · 21% picked · 70% WR · avg min 31
+
+WHAT IT DOES
+Stats: +35 All Attributes, +0 Health, +0 Mana
+PASSIVE - Cold Attack: Attacks lower enemy movement by -25% if they are melee and -50% if they are ranged.  Attacks also lower enemy attack speed by -20% and Health Restoration by 50%.
+
+USE IT FOR
+Slow, stats and health.
+
+BUY IT WHEN
+Buy vs mobile heroes you can't catch.
+
+PAIRS WITH
+- Manta Style: Skadi slows while Manta gives speed and illusions."
+			"item_swift_blink"		"STAPLE · 4% picked · 70% WR · avg min 43
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON MORPHLING
+- Morph: Adds an alt-cast to Morph. When enabled, a strong illusion is created of the target hero that can cast all of the hero's basic abilities. If the illusion is alive when Morphling toggles the ability, he will take the pla…
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_possessed_mask"		"NEUTRAL · Tier 1 · 26% picked · 49% WR
+
+WHAT IT DOES
+Stats: +0 Primary Attribute
+PASSIVE - Lifesteal: Heals the attacker for 5 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain."
+			"item_weighted_dice"		"NEUTRAL · Tier 1 · 18% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Loaded: Increases your base damage maximum by 6.  When calculating your base damage or creep bounty from last hits, the value is computed 2 times and the highest value is taken.
+
+USE IT FOR
+T1. Better damage rolls and last-hit gold."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 26% picked · 49% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_defiant_shell"		"NEUTRAL · Tier 2 · 15% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Reciprocity: When attacked, the hero counter-attacks a target within their attack range for 80% of their regular attack damage.
+
+USE IT FOR
+T2. Counter-attacks when you are attacked."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 38% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 27% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 32% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_flayers_bota"		"NEUTRAL · Tier 4 · 23% picked · 53% WR
+
+WHAT IT DOES
+ACTIVE - Bloodthirst: Gain 15% base damage and 30 attack speed for 6 seconds.
+PASSIVE - Bloodrush: Enemy heroes dying within 1200 units reset the cooldown of Bloodthirst.
+
+USE IT FOR
+T4. Damage and attack speed; resets on kills."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 39% picked · 60% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_divine_regalia"		"NEUTRAL · Tier 5 · 13% picked · 20% WR
+
+WHAT IT DOES
+PASSIVE - Exalted: Increases outgoing damage by 20%.  Dying permanently disables this Neutral Item and the current Enchantment is lost.
+
+USE IT FOR
+T5. More outgoing damage; dying disables it."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"morphling_morph_agi"
+			"2"		"morphling_waveform"
+			"3"		"morphling_waveform"
+			"4"		"morphling_morph_agi"
+			"5"		"morphling_waveform"
+			"6"		"morphling_adaptive_strike_agi"
+			"7"		"morphling_waveform"
+			"8"		"morphling_adaptive_strike_agi"
+			"9"		"morphling_adaptive_strike_agi"
+			"10"		"special_bonus_magic_resistance_15"
+			"11"		"morphling_adaptive_strike_agi"
+			"12"		"morphling_morph_agi"
+			"13"		"morphling_morph_agi"
+			"15"		"special_bonus_unique_morphling_1"
+			"20"		"special_bonus_agility_15"
+			"25"		"special_bonus_unique_morphling_waveform_cooldown"
+		}
+		"AbilityTooltips"
+		{
+			"morphling_morph_agi"		"ABILITY · skill it at levels 1, 4, 12, 13
+
+WHAT IT DOES
+Morphling shifts its form, pulling points from Strength and pouring them into Agility at a rate of 4 / 8 / 12 / 16.  The process is reversible.
+Cooldown: 0s
+
+USE IT FOR
+Toggle to shift strength into agility. Shift to agility for damage, then back to strength when low on health.
+
+GOOD TO KNOW
+- It only converts base attributes, not item bonuses.
+- It continues to convert even if you are disabled.
+
+AGHANIM'S SHARD
+Morphling can shift attributes while stunned. Reduces mana cost."
+			"morphling_waveform"		"ABILITY · skill it at levels 2, 3, 5, 7
+
+WHAT IT DOES
+Morphling dissolves into liquid and surges forward, damaging enemy units in his path.  Morphling is invulnerable during Waveform.
+Cooldown: 21 / 18 / 15 / 12s
+Mana: 115
+Damage: 75/150/225/300 (Magical)
+Pierces BKB: No
+
+USE IT FOR
+Surge forward invulnerably, damaging enemies. Use it to escape, chase and dodge spells."
+			"morphling_adaptive_strike_agi"		"ABILITY · skill it at levels 6, 8, 9, 11
+
+WHAT IT DOES
+Launches a surge of water toward an enemy unit, stunning them, knocking them back, and dealing base damage plus additional damage based on Morphling's agility times a multiplier.  If Morphling's agility is 50% higher than strength, the maximum agility multiplier is used.  Knockback distance and stun duration are based on Morphling's strength.  If his strength is 50% higher than his agility, the maximum knockback dis…
+Cooldown: 17 / 14 / 11 / 8s
+Mana: 40 / 50 / 60 / 70
+Pierces BKB: No
+
+USE IT FOR
+Stun and knockback with damage based on your agility. Use it to start a kill.
+
+GOOD TO KNOW
+- Projectile moves at 1150 speed."
+			"special_bonus_magic_resistance_15"		"TALENT · level 10 · 60% picked · 49% WR
+
+WHAT IT DOES
++15% Magic Resistance
+
+OTHER OPTION
++12s Morph Duration (40% picked, 48% WR)"
+			"special_bonus_unique_morphling_1"		"TALENT · level 15 · 80% picked · 50% WR
+
+WHAT IT DOES
++250 Waveform Range
+
+OTHER OPTION
++75 Attack Range (20% picked, 53% WR)"
+			"special_bonus_agility_15"		"TALENT · level 20 · 97% picked · 58% WR
+
+WHAT IT DOES
++15 Agility
+
+OTHER OPTION
+-3s Adaptive Strike Cooldown (3% picked, 46% WR)"
+			"special_bonus_unique_morphling_waveform_cooldown"		"TALENT · level 25 · 65% picked · 64% WR
+
+WHAT IT DOES
+-40% Waveform Cooldown
+
+OTHER OPTION
++35 Strength (35% picked, 65% WR)"
+		}
+	}
+}

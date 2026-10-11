@@ -1,0 +1,547 @@
+"guidedata"
+{
+	"Hero"		"phantom_lancer"
+	"Title"		"Phantom Lancer Carry · Pos 1 · 52% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Phantom Lancer Carry · Pos 1 · 52% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 12367 matches · 52% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Spirit Lance | 2. Doppelganger | 3. Spirit Lance | 4. Phantom Rush | 5. Spirit Lance | 6. Juxtapose | 7. Spirit Lance | 8. Phantom Rush | 9. Phantom Rush | 11. Phantom Rush | 12. Juxtapose | 13. Doppelganger | 14. Doppelganger | 16. Doppelganger | 18. Juxtapose
+ALTERNATIVE ORDER (12% of games, 58% WR): Doppelganger | Spirit Lance | Spirit Lance | Phantom Rush | Spirit Lance | Juxtapose | Spirit Lance | Phantom Rush | Phantom Rush | Phantom Rush. It matches the main order until level 1, where it takes Doppelganger instead of Spirit Lance. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +3% Juxtapose Illusion Trigger Chance — 96% picked, 53% WR. Other option: +1s Spirit Lance Slow Duration (4% picked, 50% WR)
+Level 15: 50% Illusion Spirit Lance Damage — 83% picked, 55% WR. Other option: +125 Doppelganger Cast Range (17% picked, 52% WR)
+Level 20: +100 Spirit Lance Damage — 60% picked, 64% WR. Other option: -70% Juxtapose Illusion Damage Taken (40% picked, 61% WR)
+Level 25: -4s Doppelganger Cooldown — 96% picked, 72% WR. Other option: +2s Illusory Armaments Duration (4% picked, 77% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_quelling_blade"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_power_treads"
+				"item"		"item_yasha"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_manta"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_orchid"
+				"item"		"item_skadi"
+				"item"		"item_aghanims_shard"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_bloodthorn"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_heart"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_possessed_mask"
+				"item"		"item_weighted_dice"
+				"item"		"item_mana_draught"
+				"item"		"item_poor_mans_shield"
+				"item"		"item_serrated_shiv"
+				"item"		"item_cloak_of_flames"
+				"item"		"item_giant_maul"
+				"item"		"item_prophets_pendulum"
+				"item"		"item_desolator_2"
+				"item"		"item_divine_regalia"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_quelling_blade"		"STARTING · standard start
+
+WHAT IT DOES
+ACTIVE - Chop Tree: Destroy a target tree.
+PASSIVE - Quell: Increases attack damage against non-hero units by 8 for melee heroes, and 4 for ranged.
+
+USE IT FOR
+Last-hit creeps better and cut trees for pathing.
+
+PAIRS WITH
+- Trees: cut trees for pathing. DO NOT chop your own planted Iron Branch; keep it for upgrading a Magic Stick into a Magic Wand, or to eat with a Tango for longer health regen.
+
+BUILDS INTO
+Battle Fury"
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_magic_stick"		"STARTING · standard start
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_magic_wand"		"CORE · 80% picked · 53% WR · avg min 4
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_power_treads"		"CORE · 100% picked · 52% WR · avg min 6
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_yasha"		"CORE · 100% picked · 52% WR · avg min 11
+
+WHAT IT DOES
+Stats: +16 Agility, +15 Attack Speed, +10% Movement Speed
+
+USE IT FOR
+Move speed and attack speed.
+
+BUILDS INTO
+Manta Style, Sange and Yasha, Yasha and Kaya"
+			"item_manta"		"CORE · 95% picked · 54% WR · avg min 16
+
+WHAT IT DOES
+Stats: +10 Strength, +26 Agility, +10 Intelligence, +15 Attack Speed, +10% Movement Speed
+ACTIVE - Mirror Image: Creates 2 images of your hero that last 18 seconds.  Melee images deal 33% damage, while Ranged images deal 28%.
+
+USE IT FOR
+Illusions that dodge disables.
+
+ON PHANTOM LANCER
+More illusions and a way to dodge disables.
+
+PAIRS WITH
+- Skadi: stat item plus slow lets you stay on a target."
+			"item_ultimate_scepter"		"CORE · 93% picked · 55% WR · avg min 21
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+ON PHANTOM LANCER
+- Spirit Lance: Spirit Lance bounces once on enemies, prioritizing Heroes. Increases Spirit Lance illusion damage.
+- Phantom Rush: Increases Range. Whenever Phantom Lancer Rushes through enemies, he creates Juxtapose illusions that attack them. Additionally, every 600 units rushed creates a Juxtapose illusion that rushes to the target alongside Pha…
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_orchid"		"CORE · 56% picked · 62% WR · avg min 29
+
+WHAT IT DOES
+Stats: +35 Attack Speed, +20 Damage, +2.5 Mana Regeneration, +0.0 Health Regeneration, +12 Intelligence
+ACTIVE - Soul Burn: Silences the target unit for 5 seconds.  At the end of the silence, 30% of the damage received while silenced is inflicted as bonus magical damage.
+
+USE IT FOR
+Silence and burst damage.
+
+PAIRS WITH
+- Bloodthorn: Bloodthorn replaces Orchid; get one, not both.
+
+BUILDS INTO
+Bloodthorn"
+			"item_skadi"		"CORE · 58% picked · 67% WR · avg min 30
+
+WHAT IT DOES
+Stats: +35 All Attributes, +0 Health, +0 Mana
+PASSIVE - Cold Attack: Attacks lower enemy movement by -25% if they are melee and -50% if they are ranged.  Attacks also lower enemy attack speed by -20% and Health Restoration by 50%.
+
+USE IT FOR
+Slow, stats and health.
+
+PAIRS WITH
+- Manta Style: Skadi slows while Manta gives speed and illusions."
+			"item_aghanims_shard"		"CORE · 51% picked · 60% WR · avg min 32
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON PHANTOM LANCER
+- Juxtapose: Adds an active ability to Juxtapose. Renders Phantom Lancer invisible for up to 8 seconds while generating a duplicate image to confuse enemies. His movement speed is increased by 15% during this invisibility."
+			"item_bloodthorn"		"SITUATIONAL · 46% picked · 68% WR · avg min 33
+
+WHAT IT DOES
+Stats: +25 Intelligence, +70 Attack Speed, +4 Mana Regeneration, +0 Health Regeneration, +20 Damage
+ACTIVE - Soul Rend: Silences a target for 5 seconds.  At the end of the silence, an additional 60% of all damage taken during the silence will be dealt to the target as magical damage.
+PASSIVE - Pierce: Grants each attack a 40% chance to pierce through evasion and deal 60 bonus magical damage.
+
+USE IT FOR
+Silence with critical hits.
+
+BUY IT WHEN
+Buy vs evasion heroes and to guarantee crits on a silenced target.
+
+PAIRS WITH
+- Monkey King Bar / Greater Crit: Bloodthorn makes every hit crit and never miss."
+			"item_heart"		"SITUATIONAL · 32% picked · 73% WR · avg min 36
+
+WHAT IT DOES
+Stats: +40 Strength, +1% Max Health Regen
+PASSIVE - Behemoth's Blood: Your health regeneration is increased by 1. 5% of your missing health.
+
+USE IT FOR
+Massive health and regeneration.
+
+BUY IT WHEN
+Buy on frontline heroes for survivability.
+
+PAIRS WITH
+- Blade Mail / Crimson Guard: HP tank that deals damage when attacked."
+			"item_black_king_bar"		"STAPLE · 1% picked · 62% WR · avg min 48
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+ON PHANTOM LANCER
+Keeps you from being disabled while your illusions fight.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · 1% picked · 70% WR · avg min 50
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON PHANTOM LANCER
+- Spirit Lance: Spirit Lance bounces once on enemies, prioritizing Heroes. Increases Spirit Lance illusion damage.
+- Phantom Rush: Increases Range. Whenever Phantom Lancer Rushes through enemies, he creates Juxtapose illusions that attack them. Additionally, every 600 units rushed creates a Juxtapose illusion that rushes to the target alongside Pha…
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · 0% picked · 63% WR · avg min 50
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_possessed_mask"		"NEUTRAL · Tier 1 · 26% picked · 53% WR
+
+WHAT IT DOES
+Stats: +0 Primary Attribute
+PASSIVE - Lifesteal: Heals the attacker for 5 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain."
+			"item_weighted_dice"		"NEUTRAL · Tier 1 · 18% picked · 54% WR
+
+WHAT IT DOES
+PASSIVE - Loaded: Increases your base damage maximum by 6.  When calculating your base damage or creep bounty from last hits, the value is computed 2 times and the highest value is taken.
+
+USE IT FOR
+T1. Better damage rolls and last-hit gold."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 15% picked · 54% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_poor_mans_shield"		"NEUTRAL · Tier 2 · 14% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Damage Block: Gives a 100% chance to block 30 damage from incoming attacks on melee heroes, and 20 damage on ranged.  Has a 50% chance to block damage from creeps.
+
+USE IT FOR
+T2. Blocks damage from every attack."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 33% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_cloak_of_flames"		"NEUTRAL · Tier 3 · 26% picked · 57% WR
+
+WHAT IT DOES
+PASSIVE - Immolate: Burns enemy units in a 375 unit radius for 40 damage per second.  Illusions deal 25 damage per second.
+
+USE IT FOR
+T3. Aura that burns nearby enemies."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 28% picked · 63% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_prophets_pendulum"		"NEUTRAL · Tier 4 · 18% picked · 62% WR
+
+WHAT IT DOES
+PASSIVE - Linger: 30% of incoming damage is delayed over 5 seconds.
+
+USE IT FOR
+T4. Delays part of incoming damage."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 29% picked · 59% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_divine_regalia"		"NEUTRAL · Tier 5 · 18% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Exalted: Increases outgoing damage by 20%.  Dying permanently disables this Neutral Item and the current Enchantment is lost.
+
+USE IT FOR
+T5. More outgoing damage; dying disables it."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"phantom_lancer_spirit_lance"
+			"2"		"phantom_lancer_doppelwalk"
+			"3"		"phantom_lancer_spirit_lance"
+			"4"		"phantom_lancer_phantom_edge"
+			"5"		"phantom_lancer_spirit_lance"
+			"6"		"phantom_lancer_juxtapose"
+			"7"		"phantom_lancer_spirit_lance"
+			"8"		"phantom_lancer_phantom_edge"
+			"9"		"phantom_lancer_phantom_edge"
+			"10"		"special_bonus_unique_phantom_lancer_juxtapose_illusio_proc_chance"
+			"11"		"phantom_lancer_phantom_edge"
+			"12"		"phantom_lancer_juxtapose"
+			"13"		"phantom_lancer_doppelwalk"
+			"14"		"phantom_lancer_doppelwalk"
+			"15"		"special_bonus_unique_phantom_lancer_illusion_lances"
+			"16"		"phantom_lancer_doppelwalk"
+			"18"		"phantom_lancer_juxtapose"
+			"20"		"special_bonus_unique_phantom_lancer_lance_damage"
+			"25"		"special_bonus_unique_phantom_lancer_4"
+		}
+		"AbilityTooltips"
+		{
+			"phantom_lancer_spirit_lance"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Sends a magical spirit lance to a target enemy unit that damages and slows, while summoning an illusory phantom to attack the unit.
+Cooldown: 10 / 9 / 8 / 7s
+Mana: 120
+Pierces BKB: No
+
+USE IT FOR
+Damage and slow on a target, and creates an illusion that attacks it. Use it to chase and to build illusions.
+
+GOOD TO KNOW
+- The illusion only spawns when the lance hits.
+
+AGHANIM'S SCEPTER
+Spirit Lance bounces once on enemies, prioritizing Heroes. Increases Spirit Lance illusion damage."
+			"phantom_lancer_doppelwalk"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+Phantom Lancer briefly vanishes from the battlefield.  After 1 second, Phantom Lancer and any of his nearby illusions reappear at a random position within the targeted location, along with two additional doppelgangers.  Extends duration of all illusions.  The two added doppelgangers have different properties: one takes normal damage and deals none, while the other takes 500% bonus damage and deals -80% less damage.
+Cooldown: 22 / 18 / 14 / 10s
+Mana: 70
+
+USE IT FOR
+Vanish for a second, then reappear with two extra doppelgangers; it dodges projectiles and dispels debuffs. Use it to escape or to confuse enemies.
+
+GOOD TO KNOW
+- Only one illusion deals full damage; you and your allies can see which."
+			"phantom_lancer_phantom_edge"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+When targeting an enemy for an attack, Phantom Lancer quickly charges into range, gaining increased movement speed and evasion.
+Cooldown: 15 / 11 / 7 / 3s
+
+USE IT FOR
+Passive: you rush to targets you are attacking, gaining speed and evasion. Right-click targets to engage.
+
+GOOD TO KNOW
+- It needs a direct attack order; auto-attacks do not trigger it.
+
+AGHANIM'S SCEPTER
+Increases Range. Whenever Phantom Lancer Rushes through enemies, he creates Juxtapose illusions that attack them. Additionally, every 600 units rushed creates a Juxtapose illusion that rushes to the target alongside Phantom Lancer."
+			"phantom_lancer_juxtapose"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Phantom Lancer has a chance to fracture his presence on an attack, creating an illusion of himself.  Illusions also have a chance to fracture further.  Illusions created from Phantom Lancer last for 8 seconds, while illusions created from other illusions last 4 seconds.
+Cooldown: undefineds
+Mana: undefined
+
+USE IT FOR
+Passive: attacks can make illusions of you that also make more. Attack to snowball your illusions.
+
+GOOD TO KNOW
+- Illusions from illusions last half as long.
+
+AGHANIM'S SHARD
+Adds an active ability to Juxtapose. Renders Phantom Lancer invisible for up to 8 seconds while generating a duplicate image to confuse enemies. His movement speed is increased by 15% during this invisibility."
+			"special_bonus_unique_phantom_lancer_juxtapose_illusio_proc_chance"		"TALENT · level 10 · 96% picked · 53% WR
+
+WHAT IT DOES
++3% Juxtapose Illusion Trigger Chance
+
+OTHER OPTION
++1s Spirit Lance Slow Duration (4% picked, 50% WR)"
+			"special_bonus_unique_phantom_lancer_illusion_lances"		"TALENT · level 15 · 83% picked · 55% WR
+
+WHAT IT DOES
+50% Illusion Spirit Lance Damage
+
+OTHER OPTION
++125 Doppelganger Cast Range (17% picked, 52% WR)"
+			"special_bonus_unique_phantom_lancer_lance_damage"		"TALENT · level 20 · 60% picked · 64% WR
+
+WHAT IT DOES
++100 Spirit Lance Damage
+
+OTHER OPTION
+-70% Juxtapose Illusion Damage Taken (40% picked, 61% WR)"
+			"special_bonus_unique_phantom_lancer_4"		"TALENT · level 25 · 96% picked · 72% WR
+
+WHAT IT DOES
+-4s Doppelganger Cooldown
+
+OTHER OPTION
++2s Illusory Armaments Duration (4% picked, 77% WR)"
+		}
+	}
+}

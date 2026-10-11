@@ -1,0 +1,549 @@
+"guidedata"
+{
+	"Hero"		"phantom_assassin"
+	"Title"		"Phantom Assassin Carry · Pos 1 · 50% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Phantom Assassin Carry · Pos 1 · 50% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 2949 matches · 50% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Stifling Dagger | 2. Phantom Strike | 3. Stifling Dagger | 4. Phantom Strike | 5. Stifling Dagger | 6. Coup de Grace | 7. Stifling Dagger | 8. Phantom Strike | 9. Phantom Strike | 11. Immaterial | 12. Coup de Grace | 13. Immaterial | 14. Immaterial | 16. Immaterial | 18. Coup de Grace
+ALTERNATIVE ORDER (8% of games, 50% WR): Stifling Dagger | Phantom Strike | Stifling Dagger | Phantom Strike | Stifling Dagger | Coup de Grace | Phantom Strike | Phantom Strike | Stifling Dagger | Immaterial. It matches the main order until level 7, where it takes Phantom Strike instead of Stifling Dagger. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +0.8s Phantom Strike Duration — 72% picked, 50% WR. Other option: -2s Stifling Dagger Cooldown (28% picked, 49% WR)
+Level 15: +20% Immaterial Evasion — 67% picked, 52% WR. Other option: +15% Stifling Dagger Damage (33% picked, 52% WR)
+Level 20: +200 Phantom Strike Cast Range — 50% picked, 60% WR. Other option: +60 Phantom Strike Attack Speed (50% picked, 59% WR)
+Level 25: Triple Strike Stifling Dagger — 67% picked, 68% WR. Other option: +10% Coup de Grace chance (33% picked, 69% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_quelling_blade"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_power_treads"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_bfury"
+				"item"		"item_desolator"
+				"item"		"item_black_king_bar"
+				"item"		"item_basher"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_satanic"
+				"item"		"item_aghanims_shard"
+				"item"		"item_lifesteal"
+				"item"		"item_nullifier"
+				"item"		"item_monkey_king_bar"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_abyssal_blade"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_possessed_mask"
+				"item"		"item_weighted_dice"
+				"item"		"item_defiant_shell"
+				"item"		"item_medallion_of_courage"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_flayers_bota"
+				"item"		"item_desolator_2"
+				"item"		"item_divine_regalia"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_quelling_blade"		"STARTING · in 89% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Chop Tree: Destroy a target tree.
+PASSIVE - Quell: Increases attack damage against non-hero units by 8 for melee heroes, and 4 for ranged.
+
+USE IT FOR
+Last-hit creeps better and cut trees for pathing.
+
+PAIRS WITH
+- Trees: cut trees for pathing. DO NOT chop your own planted Iron Branch; keep it for upgrading a Magic Stick into a Magic Wand, or to eat with a Tango for longer health regen.
+
+BUILDS INTO
+Battle Fury"
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_magic_stick"		"STARTING · in 63% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_branches"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_magic_wand"		"CORE · 77% picked · 51% WR · avg min 4
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_power_treads"		"CORE · 99% picked · 50% WR · avg min 7
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_bfury"		"CORE · 100% picked · 50% WR · avg min 14
+
+WHAT IT DOES
+Stats: +50 Damage, +7.5 Health Regeneration, +2.75 Mana Regeneration
+ACTIVE - Chop Tree: Destroy a target tree.
+PASSIVE - Quell: Increases attack damage against non-hero units by 10 for melee heroes, and 5 for ranged.
+
+USE IT FOR
+Cleave, farming and regen.
+
+PAIRS WITH
+- Quelling Blade: it is an ingredient, and Battle Fury then cuts trees and cleaves waves for fast farming."
+			"item_desolator"		"CORE · 65% picked · 55% WR · avg min 21
+
+WHAT IT DOES
+Stats: +55 Damage
+PASSIVE - Corruption: Your attacks reduce the target's armor by -6 for 7 seconds.
+PASSIVE - Soul Stealer: Desolator gains +2 damage every time an enemy hero dies while affected by Corruption, to a maximum of 30.
+
+USE IT FOR
+Armor reduction and damage.
+
+ON PHANTOM ASSASSIN
+Armor reduction on top of Coup de Grace crits.
+
+PAIRS WITH
+- Greater Crit: armor reduction multiplies crit damage."
+			"item_black_king_bar"		"CORE · 81% picked · 54% WR · avg min 24
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+ON PHANTOM ASSASSIN
+Keeps you from being disabled before your crits land.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_basher"		"CORE · 59% picked · 65% WR · avg min 28
+
+WHAT IT DOES
+Stats: +30 Damage, +10 Strength
+PASSIVE - Bash: Grants melee heroes a 25% chance on hit to stun the target for 1. 2 seconds and deal 100 bonus physical damage.
+
+USE IT FOR
+Chance to bash on attack.
+
+BUILDS INTO
+Abyssal Blade"
+			"item_satanic"		"SITUATIONAL · 41% picked · 74% WR · avg min 34
+
+WHAT IT DOES
+Stats: +25 Strength, +25 Damage, +30% Lifesteal
+ACTIVE - Unholy Rage: Increases Lifesteal percentage to 175% for 6 seconds.
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Lifesteal active and strength.
+
+BUY IT WHEN
+Buy when you are the primary damage and want survivability vs physical damage.
+
+PAIRS WITH
+- Butterfly / Greater Crit: Satanic sustain keeps you alive while you deal damage."
+			"item_aghanims_shard"		"SITUATIONAL · 36% picked · 70% WR · avg min 33
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON PHANTOM ASSASSIN
+- Blur: Decreases Cooldown by %bonus_AbilityCooldown%s. Any time Phantom Assassin gets a hero kill, her ability cooldowns advance 60% of their max cooldown values."
+			"item_lifesteal"		"SITUATIONAL · 34% picked · 66% WR · avg min 29
+
+WHAT IT DOES
+Stats: +18% Lifesteal
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Lifesteal.
+
+BUY IT WHEN
+Used in Mask of Madness and Satanic.
+
+BUILDS INTO
+Vladmir's Offering, Satanic, Mask of Madness"
+			"item_nullifier"		"SITUATIONAL · 17% picked · 59% WR · avg min 34
+
+WHAT IT DOES
+Stats: +75 Damage, +10 Armor, +0 Health Regeneration, MOVEMENT SLOW: 10%
+ACTIVE - Nullify: Dispels the target and applies a debuff for 4 seconds.  Continuously dispels and slows the target.
+
+USE IT FOR
+Dispels buffs and stops many save items.
+
+BUY IT WHEN
+Buy vs Ghost Scepter, Glimmer, Aeon Disk, and targeted saves.
+
+PAIRS WITH
+- Disables: strip a save like Ghost or Glimmer, then stun the target."
+			"item_monkey_king_bar"		"SITUATIONAL · 17% picked · 64% WR · avg min 33
+
+WHAT IT DOES
+Stats: +50 Damage, +50 Attack Speed, +50 Attack Range (Melee Only)
+PASSIVE - Pierce: Grants each attack a 80% chance to pierce through evasion and deal 70 bonus magical damage.
+
+USE IT FOR
+True strike and bonus damage.
+
+BUY IT WHEN
+Buy vs evasion (Phantom Assassin, Windranger, Bloodseeker w/ Butterfly).
+
+PAIRS WITH
+- Disables: stun the target first so evasion heroes can't dodge your pierce hits."
+			"item_abyssal_blade"		"SITUATIONAL · 35% picked · 74% WR · avg min 35
+
+WHAT IT DOES
+Stats: +35 Damage, +26 Strength, +30% Slow Resistance, +20% Health Restoration
+ACTIVE - Overwhelm: Stuns a target enemy unit for 1. 6 seconds.
+PASSIVE - Bash: Grants melee heroes a 25% chance on hit to stun the target for 1. 2 seconds and deal 120 bonus physical damage.
+
+USE IT FOR
+Bash and a strong single-target stun.
+
+BUY IT WHEN
+Buy vs mobile or BKB-dependent targets.
+
+PAIRS WITH
+- Blink Dagger: Blink in, then bash through BKB."
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON PHANTOM ASSASSIN
+- Adds Fan of Knives: Phantom Assassin releases sharp blades around her, dealing a percentage of each victim's max health on impact and applying Break.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · 0% picked · 70% WR · avg min 48
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_possessed_mask"		"NEUTRAL · Tier 1 · 22% picked · 50% WR
+
+WHAT IT DOES
+Stats: +0 Primary Attribute
+PASSIVE - Lifesteal: Heals the attacker for 5 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain."
+			"item_weighted_dice"		"NEUTRAL · Tier 1 · 17% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Loaded: Increases your base damage maximum by 6.  When calculating your base damage or creep bounty from last hits, the value is computed 2 times and the highest value is taken.
+
+USE IT FOR
+T1. Better damage rolls and last-hit gold."
+			"item_defiant_shell"		"NEUTRAL · Tier 2 · 21% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Reciprocity: When attacked, the hero counter-attacks a target within their attack range for 80% of their regular attack damage.
+
+USE IT FOR
+T2. Counter-attacks when you are attacked."
+			"item_medallion_of_courage"		"NEUTRAL · Tier 2 · 17% picked · 51% WR
+
+WHAT IT DOES
+ACTIVE - Valor: Increases armor by 7 or decreases armor by -4 for 8s depending on if cast on an ally or enemy.  Cannot be cast on self.
+
+USE IT FOR
+T2. Lowers an enemy's armor or raises an ally's.
+
+PAIRS WITH
+- Solar Crest: it upgrades Medallion."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 36% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 28% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 27% picked · 57% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_flayers_bota"		"NEUTRAL · Tier 4 · 20% picked · 59% WR
+
+WHAT IT DOES
+ACTIVE - Bloodthirst: Gain 15% base damage and 30 attack speed for 6 seconds.
+PASSIVE - Bloodrush: Enemy heroes dying within 1200 units reset the cooldown of Bloodthirst.
+
+USE IT FOR
+T4. Damage and attack speed; resets on kills."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 41% picked · 56% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_divine_regalia"		"NEUTRAL · Tier 5 · 23% picked · 60% WR
+
+WHAT IT DOES
+PASSIVE - Exalted: Increases outgoing damage by 20%.  Dying permanently disables this Neutral Item and the current Enchantment is lost.
+
+USE IT FOR
+T5. More outgoing damage; dying disables it."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"phantom_assassin_stifling_dagger"
+			"2"		"phantom_assassin_phantom_strike"
+			"3"		"phantom_assassin_stifling_dagger"
+			"4"		"phantom_assassin_phantom_strike"
+			"5"		"phantom_assassin_stifling_dagger"
+			"6"		"phantom_assassin_coup_de_grace"
+			"7"		"phantom_assassin_stifling_dagger"
+			"8"		"phantom_assassin_phantom_strike"
+			"9"		"phantom_assassin_phantom_strike"
+			"10"		"special_bonus_unique_phantom_assassin_4"
+			"11"		"phantom_assassin_immaterial"
+			"12"		"phantom_assassin_coup_de_grace"
+			"13"		"phantom_assassin_immaterial"
+			"14"		"phantom_assassin_immaterial"
+			"15"		"special_bonus_unique_phantom_assassin_3"
+			"16"		"phantom_assassin_immaterial"
+			"18"		"phantom_assassin_coup_de_grace"
+			"20"		"special_bonus_unique_phantom_assassin_6"
+			"25"		"special_bonus_unique_phantom_assassin"
+		}
+		"AbilityTooltips"
+		{
+			"phantom_assassin_stifling_dagger"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Throws a dagger slowing the enemy unit's movement speed, dealing 65 / 70 / 75 / 80+30 / 45 / 60 / 75% of Phantom Assassin's attack damage as physical damage and applying attack effects from items and abilities.
+Cooldown: 6s
+Mana: 30
+
+USE IT FOR
+Throw a dagger that slows and deals attack damage with item effects. Use it to chase and to finish.
+
+GOOD TO KNOW
+- If an attack effect is chance-based, the chance of its application will be the same as its chance to occur.
+- Spell-immune enemies are not affected by Stifling Dagger's slow.
+- Stifling Dagger grants vision around its location while it travels and upon impact."
+			"phantom_assassin_phantom_strike"		"ABILITY · skill it at levels 2, 4, 8, 9
+
+WHAT IT DOES
+Teleports to a unit, friendly or enemy, and grants bonus attack speed while attacking if it's an enemy unit.
+Cooldown: 0.1s
+Mana: 35 / 40 / 45 / 50
+Pierces BKB: Yes
+
+USE IT FOR
+Teleport to a unit; if it is an enemy you gain attack speed. Use it to engage and to escape."
+			"phantom_assassin_coup_de_grace"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Phantom Assassin refines her combat abilities, acquiring a chance of gaining Deadly Focus with each attack.  When attacking with Deadly Focus, Phantom Assassin will consume the buff and guarantee a critical hit.  Stifling Dagger has a bonus chance to cause Deadly Focus.
+Pierces BKB: Yes
+
+USE IT FOR
+Passive: attacks can give you Deadly Focus, guaranteeing a critical hit. Stifling Dagger has a bonus chance to trigger it."
+			"phantom_assassin_immaterial"		"ABILITY · skill it at levels 11, 13, 14, 16
+
+WHAT IT DOES
+Phantom Assassin focuses inward, increasing her ability to evade enemy attacks.  Stacks diminishingly with other sources of Evasion.
+
+USE IT FOR
+Passive: gain evasion. Makes you hard to kill with right-click."
+			"special_bonus_unique_phantom_assassin_4"		"TALENT · level 10 · 72% picked · 50% WR
+
+WHAT IT DOES
++0.8s Phantom Strike Duration
+
+OTHER OPTION
+-2s Stifling Dagger Cooldown (28% picked, 49% WR)"
+			"special_bonus_unique_phantom_assassin_3"		"TALENT · level 15 · 67% picked · 52% WR
+
+WHAT IT DOES
++20% Immaterial Evasion
+
+OTHER OPTION
++15% Stifling Dagger Damage (33% picked, 52% WR)"
+			"special_bonus_unique_phantom_assassin_6"		"TALENT · level 20 · 50% picked · 60% WR
+
+WHAT IT DOES
++200 Phantom Strike Cast Range
+
+OTHER OPTION
++60 Phantom Strike Attack Speed (50% picked, 59% WR)"
+			"special_bonus_unique_phantom_assassin"		"TALENT · level 25 · 67% picked · 68% WR
+
+WHAT IT DOES
+Triple Strike Stifling Dagger
+
+OTHER OPTION
++10% Coup de Grace chance (33% picked, 69% WR)"
+		}
+	}
+}

@@ -1,0 +1,543 @@
+"guidedata"
+{
+	"Hero"		"terrorblade"
+	"Title"		"Terrorblade Carry · Pos 1 · 48% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Terrorblade Carry · Pos 1 · 48% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 7948 matches · 48% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Conjure Image | 2. Metamorphosis | 3. Conjure Image | 4. Metamorphosis | 5. Conjure Image | 6. Sunder | 7. Conjure Image | 8. Metamorphosis | 9. Metamorphosis | 11. Reflection | 12. Sunder | 13. Reflection | 14. Reflection | 16. Reflection | 18. Sunder
+ALTERNATIVE ORDER (11% of games, 46% WR): Conjure Image | Metamorphosis | Conjure Image | Metamorphosis | Conjure Image | Sunder | Conjure Image | Metamorphosis | Metamorphosis | -{s:bonus_AbilityCooldown}s Conjure Image Cooldown. It matches the main order until level 11, where it takes -{s:bonus_AbilityCooldown}s Conjure Image Cooldown instead of Reflection. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: -2s Conjure Image Cooldown — 98% picked, 48% WR. Other option: +1s Reflection Duration (2% picked, 41% WR)
+Level 15: -10s Metamorphosis Cooldown — 77% picked, 49% WR. Other option: -25% Sunder Minimum HP Swap (23% picked, 48% WR)
+Level 20: +8s Conjure Image Duration — 76% picked, 52% WR. Other option: +10 All Attributes (24% picked, 54% WR)
+Level 25: +30s Metamorphosis Duration — 58% picked, 59% WR. Other option: -30s Sunder Cooldown (42% picked, 57% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_quelling_blade"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_power_treads"
+				"item"		"item_falcon_blade"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_yasha"
+				"item"		"item_manta"
+				"item"		"item_aghanims_shard"
+				"item"		"item_dragon_lance"
+				"item"		"item_skadi"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_hurricane_pike"
+				"item"		"item_butterfly"
+				"item"		"item_black_king_bar"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_greater_crit"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_possessed_mask"
+				"item"		"item_weighted_dice"
+				"item"		"item_mana_draught"
+				"item"		"item_defiant_shell"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_flayers_bota"
+				"item"		"item_desolator_2"
+				"item"		"item_minotaur_horn"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_quelling_blade"		"STARTING · in 58% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Chop Tree: Destroy a target tree.
+PASSIVE - Quell: Increases attack damage against non-hero units by 8 for melee heroes, and 4 for ranged.
+
+USE IT FOR
+Last-hit creeps better and cut trees for pathing.
+
+PAIRS WITH
+- Trees: cut trees for pathing. DO NOT chop your own planted Iron Branch; keep it for upgrading a Magic Stick into a Magic Wand, or to eat with a Tango for longer health regen.
+
+BUILDS INTO
+Battle Fury"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_magic_stick"		"STARTING · in 46% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_magic_wand"		"CORE · 74% picked · 48% WR · avg min 3
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_power_treads"		"CORE · 100% picked · 48% WR · avg min 6
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_falcon_blade"		"CORE · 83% picked · 49% WR · avg min 8
+
+WHAT IT DOES
+Stats: +200 Health, +1.8 Mana Regeneration, +14 Damage
+
+USE IT FOR
+Damage and mana."
+			"item_yasha"		"CORE · 99% picked · 48% WR · avg min 12
+
+WHAT IT DOES
+Stats: +16 Agility, +15 Attack Speed, +10% Movement Speed
+
+USE IT FOR
+Move speed and attack speed.
+
+BUILDS INTO
+Manta Style, Sange and Yasha, Yasha and Kaya"
+			"item_manta"		"CORE · 95% picked · 49% WR · avg min 17
+
+WHAT IT DOES
+Stats: +10 Strength, +26 Agility, +10 Intelligence, +15 Attack Speed, +10% Movement Speed
+ACTIVE - Mirror Image: Creates 2 images of your hero that last 18 seconds.  Melee images deal 33% damage, while Ranged images deal 28%.
+
+USE IT FOR
+Illusions that dodge disables.
+
+ON TERRORBLADE
+Manta illusions within range also transform with Metamorphosis.
+
+PAIRS WITH
+- Skadi: stat item plus slow lets you stay on a target."
+			"item_aghanims_shard"		"CORE · 85% picked · 50% WR · avg min 18
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON TERRORBLADE
+- Adds Demon Zeal: Costs part of Terrorblade's current HP to cast, providing Terrorblade and nearby illusions bonus movement, HP Regen and attack speed. Does not affect Reflection illusions. Can't be cast while in Meta…"
+			"item_dragon_lance"		"CORE · 82% picked · 51% WR · avg min 20
+
+WHAT IT DOES
+Stats: +15 Agility, +10 Strength, +130 Attack Range (Ranged Only)
+
+USE IT FOR
+Attribute stats and bonus range.
+
+BUILDS INTO
+Hurricane Pike, Hydra's Breath"
+			"item_skadi"		"CORE · 62% picked · 56% WR · avg min 28
+
+WHAT IT DOES
+Stats: +35 All Attributes, +0 Health, +0 Mana
+PASSIVE - Cold Attack: Attacks lower enemy movement by -25% if they are melee and -50% if they are ranged.  Attacks also lower enemy attack speed by -20% and Health Restoration by 50%.
+
+USE IT FOR
+Slow, stats and health.
+
+PAIRS WITH
+- Manta Style: Skadi slows while Manta gives speed and illusions."
+			"item_hurricane_pike"		"SITUATIONAL · 36% picked · 56% WR · avg min 29
+
+WHAT IT DOES
+Stats: +15 Intelligence, +200 Health, +20 Agility, +15 Strength, +130 Attack Range (Ranged Only)
+ACTIVE - Hurricane Thrust: Pushes you and target enemy 425 units away from each other, and for 6 seconds, allows you to make 5 attacks against the target without range restrictions and with +100 attack speed.  Can be…
+
+USE IT FOR
+Self or enemy push that increases attack range.
+
+BUY IT WHEN
+Buy vs melee carries that jump on you.
+
+PAIRS WITH
+- Force Staff effect: Pike pushes you away from a melee carry and lets you right-click from range."
+			"item_butterfly"		"SITUATIONAL · 28% picked · 59% WR · avg min 30
+
+WHAT IT DOES
+Stats: +35 Agility, +35% Evasion, +20% Base Attack Speed Percentage, +25 Damage
+
+USE IT FOR
+Evasion and attack speed.
+
+BUY IT WHEN
+Buy vs heavy right-click when the enemy has no MKB.
+
+PAIRS WITH
+- Moon Shard: more attack speed and evasion for a fast carry."
+			"item_black_king_bar"		"SITUATIONAL · 27% picked · 46% WR · avg min 34
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+ON TERRORBLADE
+Keeps you from being disabled so your illusions can fight.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_greater_crit"		"SITUATIONAL · 15% picked · 55% WR · avg min 37
+
+WHAT IT DOES
+Stats: +88 Damage
+PASSIVE - Critical Strike: Grants each attack a 30% chance to deal 225% damage.
+
+USE IT FOR
+Large critical strike chance.
+
+BUY IT WHEN
+Buy on carries to burst targets, towers and Roshan.
+
+PAIRS WITH
+- Desolator / Blight Stone: armor reduction makes big crits hit harder.
+- Mask of Madness: more attacks means more crit chances."
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · 4% picked · 57% WR · avg min 45
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON TERRORBLADE
+- Adds Terror Wave: Causes a wave to travel outwards in all directions forcing enemy heroes to become Feared upon impact and dealing damage, and grants Terrorblade Metamorphosis for a short time.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · 0% picked · 50% WR · avg min 55
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_possessed_mask"		"NEUTRAL · Tier 1 · 26% picked · 48% WR
+
+WHAT IT DOES
+Stats: +0 Primary Attribute
+PASSIVE - Lifesteal: Heals the attacker for 5 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain."
+			"item_weighted_dice"		"NEUTRAL · Tier 1 · 17% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Loaded: Increases your base damage maximum by 6.  When calculating your base damage or creep bounty from last hits, the value is computed 2 times and the highest value is taken.
+
+USE IT FOR
+T1. Better damage rolls and last-hit gold."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 24% picked · 49% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_defiant_shell"		"NEUTRAL · Tier 2 · 13% picked · 45% WR
+
+WHAT IT DOES
+PASSIVE - Reciprocity: When attacked, the hero counter-attacks a target within their attack range for 80% of their regular attack damage.
+
+USE IT FOR
+T2. Counter-attacks when you are attacked."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 38% picked · 45% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 23% picked · 45% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 31% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_flayers_bota"		"NEUTRAL · Tier 4 · 19% picked · 44% WR
+
+WHAT IT DOES
+ACTIVE - Bloodthirst: Gain 15% base damage and 30 attack speed for 6 seconds.
+PASSIVE - Bloodrush: Enemy heroes dying within 1200 units reset the cooldown of Bloodthirst.
+
+USE IT FOR
+T4. Damage and attack speed; resets on kills."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 36% picked · 36% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_minotaur_horn"		"NEUTRAL · Tier 5 · 14% picked · 23% WR
+
+WHAT IT DOES
+ACTIVE - Lesser Avatar: Applies a basic dispel.  Grants 50% magic resistance and immunity to reflected and pure damage for 2s.
+
+USE IT FOR
+T5. Short BKB-like spell immunity."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"terrorblade_conjure_image"
+			"2"		"terrorblade_metamorphosis"
+			"3"		"terrorblade_conjure_image"
+			"4"		"terrorblade_metamorphosis"
+			"5"		"terrorblade_conjure_image"
+			"6"		"terrorblade_sunder"
+			"7"		"terrorblade_conjure_image"
+			"8"		"terrorblade_metamorphosis"
+			"9"		"terrorblade_metamorphosis"
+			"10"		"special_bonus_unique_terrorblade_4"
+			"11"		"terrorblade_reflection"
+			"12"		"terrorblade_sunder"
+			"13"		"terrorblade_reflection"
+			"14"		"terrorblade_reflection"
+			"15"		"special_bonus_unique_terrorblade_metamorphosis_cooldown"
+			"16"		"terrorblade_reflection"
+			"18"		"terrorblade_sunder"
+			"20"		"special_bonus_unique_terrorblade_5"
+			"25"		"special_bonus_unique_terrorblade_3"
+		}
+		"AbilityTooltips"
+		{
+			"terrorblade_conjure_image"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Creates an illusion of Terrorblade that deals damage.
+Cooldown: 16s
+Mana: 50 / 60 / 70 / 80
+
+USE IT FOR
+Create an illusion of you that deals damage. Use it to push and to fight.
+
+GOOD TO KNOW
+- Illusions created by Conjure Image are visually different for enemies."
+			"terrorblade_metamorphosis"		"ABILITY · skill it at levels 2, 4, 8, 9
+
+WHAT IT DOES
+Terrorblade transforms into a powerful demon with a ranged attack.  Any of Terrorblade's illusions that are within 1200 range will also be transformed by Metamorphosis.
+Cooldown: 145 / 140 / 135 / 130s
+Mana: 100
+
+USE IT FOR
+Turn into a demon with a ranged attack; nearby illusions transform too. Use it to fight and to push.
+
+GOOD TO KNOW
+- Cooldowns of items that are different for ranged and melee units will be based on which form Terrorblade was in when the item was used."
+			"terrorblade_sunder"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Severs the life from both Terrorblade and a target hero, exchanging a percentage of both units' current health.  Some health points must remain.
+Cooldown: 110 / 75 / 40s
+Mana: 100 / 75 / 50
+Pierces BKB: No
+
+USE IT FOR
+Swap a percentage of health with an enemy hero. Use it to save yourself or to kill a hero.
+
+GOOD TO KNOW
+- Debuff Immune enemies don't get their HP modified."
+			"terrorblade_reflection"		"ABILITY · skill it at levels 11, 13, 14, 16
+
+WHAT IT DOES
+Terrorblade brings forth an invulnerable dark reflection of all enemy heroes in a target area.  Affected enemy heroes have movement and attack speeds slowed and attacked by their reflection.
+Cooldown: 23 / 20 / 17 / 14s
+Mana: 60 / 65 / 70 / 75
+Pierces BKB: No
+
+USE IT FOR
+Creates reflections of enemy heroes that attack them and slow them. Use it to start a fight.
+
+GOOD TO KNOW
+- Reflections are untargetable, invulnerable illusions, that will be destroyed if the slow debuff is removed.
+- Reflections can only attack their source."
+			"special_bonus_unique_terrorblade_4"		"TALENT · level 10 · 98% picked · 48% WR
+
+WHAT IT DOES
+-2s Conjure Image Cooldown
+
+OTHER OPTION
++1s Reflection Duration (2% picked, 41% WR)"
+			"special_bonus_unique_terrorblade_metamorphosis_cooldown"		"TALENT · level 15 · 77% picked · 49% WR
+
+WHAT IT DOES
+-10s Metamorphosis Cooldown
+
+OTHER OPTION
+-25% Sunder Minimum HP Swap (23% picked, 48% WR)"
+			"special_bonus_unique_terrorblade_5"		"TALENT · level 20 · 76% picked · 52% WR
+
+WHAT IT DOES
++8s Conjure Image Duration
+
+OTHER OPTION
++10 All Attributes (24% picked, 54% WR)"
+			"special_bonus_unique_terrorblade_3"		"TALENT · level 25 · 58% picked · 59% WR
+
+WHAT IT DOES
++30s Metamorphosis Duration
+
+OTHER OPTION
+-30s Sunder Cooldown (42% picked, 57% WR)"
+		}
+	}
+}

@@ -1,0 +1,478 @@
+"guidedata"
+{
+	"Hero"		"pugna"
+	"Title"		"Pugna Hard Support · Pos 5 · 54% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Pugna Hard Support · Pos 5 · 54% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 1079 matches · 54% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Nether Blast | 2. Nether Ward | 3. Nether Blast | 4. Decrepify | 5. Nether Blast | 6. Life Drain | 7. Nether Blast | 8. Nether Ward | 9. Nether Ward | 11. Nether Ward | 12. Life Drain | 13. Decrepify | 14. Decrepify | 16. Decrepify | 18. Life Drain
+ALTERNATIVE ORDER (14% of games, 54% WR): Nether Blast | Decrepify | Nether Blast | Nether Ward | Nether Blast | Life Drain | Nether Blast | Nether Ward | Nether Ward | Nether Ward. It matches the main order until level 2, where it takes Decrepify instead of Nether Ward. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +2 Nether Ward Health — 87% picked, 54% WR. Other option: -1s Nether Blast Cooldown (13% picked, 51% WR)
+Level 15: +250 Health — 82% picked, 60% WR. Other option: +30% Decrepify Movement Speed To Allies (18% picked, 58% WR)
+Level 20: +15% Life Drain Heal — 53% picked, 65% WR. Other option: +1.5s Decrepify Duration (47% picked, 65% WR)
+Level 25: +1.9 Nether Ward Damage Per Mana — 64% picked, 73% WR. Other option: +200 Nether Blast Damage (36% picked, 62% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_ward_sentry"
+				"item"		"item_tango"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_arcane_boots"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_glimmer_cape"
+				"item"		"item_aether_lens"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_blink"
+				"item"		"item_force_staff"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_dormant_curio"
+				"item"		"item_ash_legion_shield"
+				"item"		"item_searing_signet"
+				"item"		"item_mana_draught"
+				"item"		"item_spellslinger"
+				"item"		"item_searing_signet"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_fallen_sky"
+				"item"		"item_enchanters_bauble"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_ward_sentry"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_magic_stick"		"STARTING · in 67% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_magic_wand"		"CORE · 80% picked · 55% WR · avg min 7
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_arcane_boots"		"CORE · 83% picked · 55% WR · avg min 11
+
+WHAT IT DOES
+Stats: +45 Movement Speed, +0.25 Mana Regeneration, +125 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_glimmer_cape"		"CORE · 75% picked · 53% WR · avg min 21
+
+WHAT IT DOES
+Stats: +20% Magic Resistance
+ACTIVE - Glimmer: After a 0. 5 second delay, grants invisibility, 20 movement speed and a magic damage barrier that absorbs up to 375 damage to you or a target allied unit for 5 seconds.
+
+USE IT FOR
+Makes allies invisible and adds magic resist.
+
+PAIRS WITH
+- Pipe / Mekansm: team defense items stack against magic burst."
+			"item_aether_lens"		"CORE · 72% picked · 59% WR · avg min 23
+
+WHAT IT DOES
+Stats: +300 Mana, +2.5 Mana Regeneration, +225 Cast Range
+
+USE IT FOR
+Extends spell range and mana.
+
+ON PUGNA
+More range for Life Drain and Decrepify.
+
+PAIRS WITH
+- Spells with long cast range: extend them for safer casts."
+			"item_aghanims_shard"		"SITUATIONAL · 29% picked · 50% WR · avg min 31
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON PUGNA
+- Nether Ward: Increases cast range to 375.
+- Life Drain: Life Drain can target your Nether Ward, causing life drain to refract to all enemy heroes within %abilitycastrange% units of the ward for 75% of its normal value. The effect is interrupted if the ward is destroyed."
+			"item_blink"		"SITUATIONAL · 17% picked · 63% WR · avg min 30
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+BUY IT WHEN
+Standard initiation tool for most heroes.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_force_staff"		"SITUATIONAL · 16% picked · 53% WR · avg min 27
+
+WHAT IT DOES
+Stats: +10 Intelligence, +175 Health
+ACTIVE - Force: Pushes any target unit 600 units in the direction it is facing.
+
+USE IT FOR
+Pushes a unit a short distance.
+
+BUY IT WHEN
+Buy to save allies or reposition, or to cancel enemy initiations.
+
+PAIRS WITH
+- Blink Dagger: Force Staff can reposition or save an ally while Blink is on cooldown.
+
+BUILDS INTO
+Hurricane Pike"
+			"item_black_king_bar"		"STAPLE · 2% picked · 62% WR · avg min 41
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+ON PUGNA
+Lets you keep channeling Life Drain.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_arcane_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON PUGNA
+- Life Drain: Reduces cooldown by %abilitycooldown%s. When targeting an enemy hero, Pugna reduces their outgoing spell damage by 8% per second up to a maximum of 75% and increases his own, up to a maximum of 100%. When draining throu…
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 21% picked · 57% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_ash_legion_shield"		"NEUTRAL · Tier 1 · 15% picked · 57% WR
+
+WHAT IT DOES
+ACTIVE - Shield Wall: Reduce your own movement speed by 20 to provide a 160 physical damage barrier to allied player controlled units in a 800 unit radius.  Lasts for 6 seconds.
+
+USE IT FOR
+T1. Physical damage barrier for nearby allies."
+			"item_searing_signet"		"NEUTRAL · Tier 3 · 13% picked · 55% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 23% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_spellslinger"		"NEUTRAL · Tier 3 · 15% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Salvo: 20% of the mana used to cast abilities is recovered over 10 seconds.
+
+USE IT FOR
+T3. Recovers part of the mana you use."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 30% picked · 58% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 5 · 27% picked · 100% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_fallen_sky"		"NEUTRAL · Tier 5 · 36% picked · 25% WR
+
+WHAT IT DOES
+ACTIVE - Fallen Sky: Transform into a meteor that strikes down at the target area after 1 seconds in a 315 AoE, stunning enemies for 1. 6 seconds and dealing impact damage.
+
+USE IT FOR
+T5. Meteor that stuns an area."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"pugna_nether_blast"
+			"2"		"pugna_nether_ward"
+			"3"		"pugna_nether_blast"
+			"4"		"pugna_decrepify"
+			"5"		"pugna_nether_blast"
+			"6"		"pugna_life_drain"
+			"7"		"pugna_nether_blast"
+			"8"		"pugna_nether_ward"
+			"9"		"pugna_nether_ward"
+			"10"		"special_bonus_unique_pugna_6"
+			"11"		"pugna_nether_ward"
+			"12"		"pugna_life_drain"
+			"13"		"pugna_decrepify"
+			"14"		"pugna_decrepify"
+			"15"		"special_bonus_hp_250"
+			"16"		"pugna_decrepify"
+			"18"		"pugna_life_drain"
+			"20"		"special_bonus_unique_pugna_1"
+			"25"		"special_bonus_unique_pugna_3"
+		}
+		"AbilityTooltips"
+		{
+			"pugna_nether_blast"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+An exploding pulse deals damage to enemies and structures in the area.  Deals 65% damage to structures.
+Cooldown: 5s
+Mana: 100 / 115 / 130 / 145
+Pierces BKB: No
+
+USE IT FOR
+Delayed blast that damages enemies and buildings. Use it to push and to harass.
+
+GOOD TO KNOW
+- The damage is delayed by 0.8s."
+			"pugna_nether_ward"		"ABILITY · skill it at levels 2, 8, 9, 11
+
+WHAT IT DOES
+Pugna places a Nether Ward at the target location.  The ward will fire at any enemy hero who casts a spell dealing base damage plus the damage multiplier of the mana spent by the enemy hero.
+Cooldown: 40s
+Mana: 80
+Pierces BKB: No
+
+USE IT FOR
+A ward that damages heroes for casting spells, more for expensive spells. Place it where enemy casters will fight.
+
+GOOD TO KNOW
+- It deals damage before the spell is cast, so a dead caster's spell fails.
+
+AGHANIM'S SHARD
+Increases cast range to 375."
+			"pugna_decrepify"		"ABILITY · skill it at levels 4, 13, 14, 16
+
+WHAT IT DOES
+A powerful banishing spell that slows a unit and renders it unable to attack or be attacked.  Healing on affected allies is increased, while afflicted enemies take extra magic damage instead.
+Cooldown: 16 / 13 / 10 / 7s
+Mana: 80
+Pierces BKB: No
+
+USE IT FOR
+Banish a unit so it cannot attack or be attacked; enemies take extra magic damage, allies get healed more. Use it to save an ally or to isolate an enemy.
+
+GOOD TO KNOW
+- It can be cast on your Nether Ward."
+			"pugna_life_drain"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+CHANNELED - When cast on an enemy, Pugna drains health from the target enemy unit to heal himself and granting vision over the target.  When cast on an ally, Pugna will drain his own health into his ally.
+Cooldown: 7s
+Mana: 115 / 160 / 205
+Pierces BKB: No
+
+USE IT FOR
+Channeled: drain an enemy's health to heal yourself, or give health to an ally. Use it to heal in a fight.
+
+AGHANIM'S SHARD
+Life Drain can target your Nether Ward, causing life drain to refract to all enemy heroes within %abilitycastrange% units of the ward for 75% of its normal value. The effect is interrupted if the ward is destroyed.
+
+AGHANIM'S SCEPTER
+Reduces cooldown by %abilitycooldown%s. When targeting an enemy hero, Pugna reduces their outgoing spell damage by 8% per second up to a maximum of 75% and increases his own, up to a maximum of 100%. When draining through a Nether Ward usi…"
+			"special_bonus_unique_pugna_6"		"TALENT · level 10 · 87% picked · 54% WR
+
+WHAT IT DOES
++2 Nether Ward Health
+
+OTHER OPTION
+-1s Nether Blast Cooldown (13% picked, 51% WR)"
+			"special_bonus_hp_250"		"TALENT · level 15 · 82% picked · 60% WR
+
+WHAT IT DOES
++250 Health
+
+OTHER OPTION
++30% Decrepify Movement Speed To Allies (18% picked, 58% WR)"
+			"special_bonus_unique_pugna_1"		"TALENT · level 20 · 53% picked · 65% WR
+
+WHAT IT DOES
++15% Life Drain Heal
+
+OTHER OPTION
++1.5s Decrepify Duration (47% picked, 65% WR)"
+			"special_bonus_unique_pugna_3"		"TALENT · level 25 · 64% picked · 73% WR
+
+WHAT IT DOES
++1.9 Nether Ward Damage Per Mana
+
+OTHER OPTION
++200 Nether Blast Damage (36% picked, 62% WR)"
+		}
+	}
+}

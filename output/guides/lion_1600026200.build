@@ -1,0 +1,523 @@
+"guidedata"
+{
+	"Hero"		"lion"
+	"Title"		"Lion Mid · Pos 2 · 49% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Lion Mid · Pos 2 · 49% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 1354 matches · 49% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Earth Spike | 2. Mana Drain | 3. Earth Spike | 4. Mana Drain | 5. Earth Spike | 6. Finger of Death | 7. Earth Spike | 8. Hex | 9. Mana Drain | 11. Mana Drain | 12. Finger of Death | 13. Hex | 14. Hex | 16. Hex | 18. Finger of Death
+ALTERNATIVE ORDER (9% of games, 48% WR): Earth Spike | Mana Drain | Earth Spike | Hex | Earth Spike | Finger of Death | Earth Spike | Mana Drain | Mana Drain | Mana Drain. It matches the main order until level 4, where it takes Hex instead of Mana Drain. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +20 Movement Speed — 97% picked, 50% WR. Other option: +10% Mana Drain Slow (3% picked, 49% WR)
+Level 15: +15% To Hell And Back Debuff/Spell Amp — 78% picked, 54% WR. Other option: -2s Hex Cooldown (22% picked, 50% WR)
+Level 20: +20 Finger of Death Damage Per Kill — 97% picked, 62% WR. Other option: Earth Spike affects a 30 degree cone (3% picked, 52% WR)
+Level 25: +250 AoE Hex — 79% picked, 71% WR. Other option: +600 Earth Spike cast range/travel distance (21% picked, 65% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB68E0"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_ward_observer"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_power_treads"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_blink"
+				"item"		"item_echo_sabre"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_hand_of_midas"
+				"item"		"item_harpoon"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_greater_crit"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_swift_blink"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_duelist_gloves"
+				"item"		"item_dormant_curio"
+				"item"		"item_defiant_shell"
+				"item"		"item_searing_signet"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_serrated_shiv"
+				"item"		"item_giant_maul"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_desolator_2"
+				"item"		"item_minotaur_horn"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_observer"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_branches"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_magic_wand"		"CORE · 70% picked · 50% WR · avg min 4
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_power_treads"		"CORE · 80% picked · 49% WR · avg min 8
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_blink"		"CORE · 92% picked · 50% WR · avg min 14
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+ON LION
+Blink in range, then Earth Spike or Hex.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_echo_sabre"		"CORE · 53% picked · 52% WR · avg min 21
+
+WHAT IT DOES
+Stats: +20 Damage, +15 Strength, +1.75 Mana Regeneration
+PASSIVE - Echo Strike: Causes melee attacks to attack twice in quick succession.  The double attacks apply a 100% movement slow for 0.
+
+USE IT FOR
+Double hit that slows the target: bursts targets, catches runners, and with cleave speeds up camp farming.
+
+PAIRS WITH
+- Mask of Madness: attack speed plus double hit melts camps and waves.
+
+BUILDS INTO
+Harpoon"
+			"item_black_king_bar"		"SITUATIONAL · 47% picked · 61% WR · avg min 31
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_ultimate_scepter"		"SITUATIONAL · 27% picked · 64% WR · avg min 27
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON LION
+- Finger of Death: Finger of Death gains area of effect damage on the initial cast, and increases duration and cleave damage on its subsequent melee attacks.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_hand_of_midas"		"SITUATIONAL · 23% picked · 41% WR · avg min 13
+
+WHAT IT DOES
+Stats: +35 Attack Speed
+ACTIVE - Transmute: Kills a non-hero target for 160 gold.  Killing a neutral creep additionally grants a madstone bundle.
+
+USE IT FOR
+Extra gold and XP from creeps.
+
+BUY IT WHEN
+Buy on cores with strong farming patterns.
+
+PAIRS WITH
+- Boots: Midas early for faster farm on a safe carry."
+			"item_harpoon"		"SITUATIONAL · 18% picked · 64% WR · avg min 32
+
+WHAT IT DOES
+Stats: +25 Damage, +25 Strength, +10 Agility, +10 Intelligence, +2.0 Mana Regeneration
+ACTIVE - Draw Forth: When targeting an enemy, fire a harpoon at them, that pulls you and the target closer together, up to 35% of the distance between you and your target.  If the caster is melee, the hero and…
+PASSIVE - Echo Strike: Causes melee attacks to attack twice in quick succession.  The double attacks apply a 100% movement slow for 1 seconds on the first strike.
+
+USE IT FOR
+Pulls you toward a target and gives stats.
+
+BUY IT WHEN
+Buy to stick to slippery targets.
+
+PAIRS WITH
+- Echo Sabre: Harpoon pulls you to the target, Echo slows it so it can't escape."
+			"item_greater_crit"		"SITUATIONAL · 19% picked · 59% WR · avg min 37
+
+WHAT IT DOES
+Stats: +88 Damage
+PASSIVE - Critical Strike: Grants each attack a 30% chance to deal 225% damage.
+
+USE IT FOR
+Large critical strike chance.
+
+BUY IT WHEN
+Buy on carries to burst targets, towers and Roshan.
+
+PAIRS WITH
+- Desolator / Blight Stone: armor reduction makes big crits hit harder.
+- Mask of Madness: more attacks means more crit chances."
+			"item_aghanims_shard"		"STAPLE · 7% picked · 72% WR · avg min 34
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON LION
+- Mana Drain: Causes Mana Drain to affect up to 2 additional enemies and increases break distance. Lion becomes Debuff Immune with 60% magic resistance while channeling."
+			"item_swift_blink"		"STAPLE · 2% picked · 76% WR · avg min 48
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_arcane_blink"		"STAPLE · 0% picked · 0% WR · avg min 70
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON LION
+- Finger of Death: Finger of Death gains area of effect damage on the initial cast, and increases duration and cleave damage on its subsequent melee attacks.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · 7% picked · 79% WR · avg min 32
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_duelist_gloves"		"NEUTRAL · Tier 1 · 28% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Boldness: Grants 20 attack speed as long as there are enemy heroes within 1200 units.
+
+USE IT FOR
+T1. Attack speed whenever enemy heroes are near."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 14% picked · 44% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_defiant_shell"		"NEUTRAL · Tier 2 · 19% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Reciprocity: When attacked, the hero counter-attacks a target within their attack range for 80% of their regular attack damage.
+
+USE IT FOR
+T2. Counter-attacks when you are attacked."
+			"item_searing_signet"		"NEUTRAL · Tier 2 · 16% picked · 45% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 33% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 24% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 34% picked · 61% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 15% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 43% picked · 67% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_minotaur_horn"		"NEUTRAL · Tier 5 · 21% picked · 33% WR
+
+WHAT IT DOES
+ACTIVE - Lesser Avatar: Applies a basic dispel.  Grants 50% magic resistance and immunity to reflected and pure damage for 2s.
+
+USE IT FOR
+T5. Short BKB-like spell immunity."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"lion_impale"
+			"2"		"lion_mana_drain"
+			"3"		"lion_impale"
+			"4"		"lion_mana_drain"
+			"5"		"lion_impale"
+			"6"		"lion_finger_of_death"
+			"7"		"lion_impale"
+			"8"		"lion_voodoo"
+			"9"		"lion_mana_drain"
+			"10"		"special_bonus_movement_speed_20"
+			"11"		"lion_mana_drain"
+			"12"		"lion_finger_of_death"
+			"13"		"lion_voodoo"
+			"14"		"lion_voodoo"
+			"15"		"special_bonus_unique_lion_11"
+			"16"		"lion_voodoo"
+			"18"		"lion_finger_of_death"
+			"20"		"special_bonus_unique_lion_8"
+			"25"		"special_bonus_unique_lion_4"
+		}
+		"AbilityTooltips"
+		{
+			"lion_impale"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Rock spikes burst from the earth along a straight path.  Enemy units are hurled into the air, then are stunned and take damage when they fall.
+Cooldown: 14 / 13 / 12 / 11s
+Mana: 90 / 110 / 130 / 150
+Pierces BKB: No
+
+USE IT FOR
+A line of spikes that tosses enemies up and stuns them. Use it to start a fight or stop a runner.
+
+GOOD TO KNOW
+- The spikes do not home, so a target can sidestep them."
+			"lion_mana_drain"		"ABILITY · skill it at levels 2, 4, 9, 11
+
+WHAT IT DOES
+CHANNELED - Channels magical energy, taking mana and slowing enemies over time.  If the enemy has no mana remaining, the slow is increased by 15%.  Can target allies to give them mana and movement speed at a 50% rate.
+Cooldown: 15 / 12 / 9 / 6s
+Pierces BKB: No
+
+USE IT FOR
+Channel to drain an enemy's mana and slow it, or send mana to an ally. Use it to restore your mana.
+
+GOOD TO KNOW
+- It stops heroes from going invisible.
+
+AGHANIM'S SHARD
+Causes Mana Drain to affect up to 2 additional enemies and increases break distance. Lion becomes Debuff Immune with 60% magic resistance while channeling."
+			"lion_finger_of_death"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Rips at an enemy unit, trying to turn it inside-out, dealing massive damage to the target.  After using Finger of Death, Lion's hand becomes empowered, allowing him to use a cleaving melee attack with 250 range with bonus movement speed.  Finger of Death gains permanent bonus damage for it and the fist for each enemy Hero it or the fist kills.  The melee attack may be disabled by setting the ability to Alt Cast.
+Cooldown: 110 / 70 / 30s
+Mana: 200 / 400 / 600
+Pierces BKB: No
+
+USE IT FOR
+Huge single-target damage. It grows if the target dies. Use it to finish a hero.
+
+GOOD TO KNOW
+- There is a 0.25s delay before the damage.
+- It only gains damage if the target dies within 3 seconds.
+
+AGHANIM'S SCEPTER
+Finger of Death gains area of effect damage on the initial cast, and increases duration and cleave damage on its subsequent melee attacks."
+			"lion_voodoo"		"ABILITY · skill it at levels 8, 13, 14, 16
+
+WHAT IT DOES
+Transforms an enemy unit into a harmless beast, with all special abilities disabled.
+Cooldown: 24 / 20 / 16 / 12s
+Mana: 110 / 140 / 170 / 200
+Pierces BKB: No
+
+USE IT FOR
+Hex: turns an enemy into a frog so it cannot attack or cast. Use it on the most dangerous hero.
+
+GOOD TO KNOW
+- It instantly destroys illusions."
+			"special_bonus_movement_speed_20"		"TALENT · level 10 · 97% picked · 50% WR
+
+WHAT IT DOES
++20 Movement Speed
+
+OTHER OPTION
++10% Mana Drain Slow (3% picked, 49% WR)"
+			"special_bonus_unique_lion_11"		"TALENT · level 15 · 78% picked · 54% WR
+
+WHAT IT DOES
++15% To Hell And Back Debuff/Spell Amp
+
+OTHER OPTION
+-2s Hex Cooldown (22% picked, 50% WR)"
+			"special_bonus_unique_lion_8"		"TALENT · level 20 · 97% picked · 62% WR
+
+WHAT IT DOES
++20 Finger of Death Damage Per Kill
+
+OTHER OPTION
+Earth Spike affects a 30 degree cone (3% picked, 52% WR)"
+			"special_bonus_unique_lion_4"		"TALENT · level 25 · 79% picked · 71% WR
+
+WHAT IT DOES
++250 AoE Hex
+
+OTHER OPTION
++600 Earth Spike cast range/travel distance (21% picked, 65% WR)"
+		}
+	}
+}

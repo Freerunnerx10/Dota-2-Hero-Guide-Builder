@@ -1,0 +1,114 @@
+import type { Constants, OdAbility } from "./constants.js";
+import { ABILITY_USE, CORE_WHY, NEUTRAL_USE } from "./knowledge.js";
+import { ABILITY_DETAILS } from "./ability-notes.js";
+import { ITEM_NOTES } from "./item-notes.js";
+import { HERO_ITEM_NOTES, PAIRS } from "./item-pairs.js";
+import { BUY_IF, generic } from "./situational.js";
+
+const clean = (s = "") => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const clip = (s: string, n = 260) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+const joinVals = (v?: string[] | string | number) => (Array.isArray(v) ? v.join("/") : String(v ?? ""));
+export const pct = (x = 0) => `${Math.round(x * 100)}%`;
+
+export interface Stats {
+  pr: number;
+  winRate: number;
+  avgMinute?: number;
+}
+
+export function statLine(s: Stats): string {
+  return `${pct(s.pr)} picked · ${pct(s.winRate)} WR${s.avgMinute != null ? ` · avg min ${Math.round(s.avgMinute)}` : ""}`;
+}
+
+// Layout: header, blank line, WHAT IT DOES (one fact per line), blank line, USE/BUY section.
+function tooltip(header: string, what: string[], useLabel: string, use: string): string {
+  return `${header}\n\nWHAT IT DOES\n${what.join("\n")}\n\n${useLabel}\n${use}`;
+}
+
+const sentences = (s: string, n = 2, max = 190) => clip((clean(s).match(/[^.!?]+[.!?]+/g) ?? [clean(s)]).slice(0, n).join(" ").trim(), max);
+
+function itemWhat(c: Constants, name: string): string[] {
+  const info = c.item(name);
+  if (!info) return ["No description available."];
+  const stats = (info.attrib ?? [])
+    .filter((a) => a.display)
+    .slice(0, 5)
+    .map((a) => a.display!.replace("{value}", a.value ?? "").replace(/^\+\s+/, "+").replace(/\s+/g, " "));
+  const lines = (info.abilities ?? [])
+    .slice(0, 2)
+    .map((a) => `${a.type.toUpperCase()} - ${a.title}: ${sentences(a.description)}`);
+  if (stats.length) lines.unshift(`Stats: ${stats.join(", ")}`);
+  return lines.length ? lines : ["Stat item."];
+}
+
+/** What the Shard or Scepter changes for this hero, from the official hero data. */
+function upgradeText(c: Constants, hero: string, key: string): string {
+  const isShard = key === "aghanims_shard";
+  const isScepter = key === "ultimate_scepter" || key === "ultimate_scepter_2";
+  if (!isShard && !isScepter) return "";
+  const lines: string[] = [];
+  for (const a of c.heroFeed(hero)?.abilities ?? []) {
+    const granted = isShard ? a.grantedByShard : a.grantedByScepter;
+    const text = isShard ? a.shard : a.scepter;
+    if (granted) lines.push(`- Adds ${a.title}: ${clip(a.desc, 200)}`);
+    else if (text) lines.push(`- ${a.title}: ${clip(text, 220)}`);
+  }
+  return lines.join("\n");
+}
+
+export type ItemKind = "STARTING" | "CORE" | "SITUATIONAL" | "STAPLE" | "BOOTS" | "NEUTRAL";
+
+export function itemTooltip(c: Constants, hero: string, name: string, kind: ItemKind, statText: string): string {
+  const key = name.replace(/^item_/, "");
+  const note = ITEM_NOTES[key];
+  const use = note?.[0] || CORE_WHY[name] || NEUTRAL_USE[name] || "";
+  const vs = note?.[1] || BUY_IF[name] || "";
+  const conditional = kind === "SITUATIONAL" || kind === "STAPLE" || kind === "BOOTS";
+  const sections = [`${kind} · ${statText}`, `WHAT IT DOES\n${itemWhat(c, name).join("\n")}`];
+  if (use) sections.push(`USE IT FOR\n${use}`);
+  if (conditional) sections.push(`BUY IT WHEN\n${vs || generic}`);
+  else if (kind === "CORE" && !use) sections.push("WHY\nCore on this hero. Buy it in the order shown.");
+  const upgrade = upgradeText(c, hero, key);
+  if (upgrade) sections.push(`ON ${hero.replace(/_/g, " ").toUpperCase()}\n${upgrade}`);
+  const onHero = HERO_ITEM_NOTES[hero]?.[key];
+  if (onHero) sections.push(`ON ${hero.replace(/_/g, " ").toUpperCase()}\n${onHero}`);
+  const pairs = PAIRS[key];
+  if (pairs?.length) sections.push(`PAIRS WITH\n${pairs.map((p) => `- ${p}`).join("\n")}`);
+  const into = c.buildsInto(name).slice(0, 4);
+  if (into.length && kind !== "NEUTRAL") sections.push(`BUILDS INTO\n${into.join(", ")}`);
+  return sections.join("\n\n");
+}
+function deriveUse(a: OdAbility): string {
+  const text = `${a.desc ?? ""}`.toLowerCase();
+  const behavior = joinVals(a.behavior).toLowerCase();
+  if (/stun|root|hex|silence|disarm|sleep|fear|taunt/.test(text)) return "Disable. Use it to start a fight, catch a target, or interrupt a cast.";
+  if (/slow/.test(text)) return "Slows enemies. Use it to chase, kite, or stop a runner.";
+  if (/heal|restore|regenerat/.test(text)) return "Sustain. Use it to heal in fights or recover while farming.";
+  if (behavior.includes("passive")) return "Always active. Build your attack and farming patterns around it.";
+  if (/armor|move speed|attack speed|bonus damage/.test(text)) return "Buff. Cast it before a fight or chase.";
+  if (a.dmg_type) return "Damage. Use it to burst targets, finish kills, or clear waves when mana allows.";
+  return "See the description for how to use it.";
+}
+
+export function abilityTooltip(c: Constants, name: string, header: string): string {
+  const a = c.ability(name);
+  const f = c.feedAbility(name);
+  if (!a && !f) return `${header}\n\nWHAT IT DOES\nNo description available.`;
+  const cooldown = f?.cooldown || (a?.cd ? joinVals(a.cd) : "");
+  const mana = f?.mana || (a?.mc && joinVals(a.mc) !== "0" ? joinVals(a.mc) : "");
+  const facts = [
+    cooldown ? `Cooldown: ${cooldown}s` : "",
+    mana ? `Mana: ${mana}` : "",
+    a?.dmg != null && a.dmg !== "" && joinVals(a.dmg) !== "0" ? `Damage: ${joinVals(a.dmg)}${a.dmg_type ? ` (${a.dmg_type})` : ""}` : "",
+    joinVals(a?.bkbpierce as unknown as string).trim() ? `Pierces BKB: ${joinVals(a?.bkbpierce as unknown as string).trim()}` : "",
+  ].filter(Boolean);
+  const detail = ABILITY_DETAILS[name];
+  const desc = f?.desc || a?.desc || "";
+  const fallbackUse = a ? deriveUse(a) : "See the description for how to use it.";
+  let out = tooltip(header, [sentences(desc, 4, 420), ...facts], "USE IT FOR", detail?.use ?? ABILITY_USE[name] ?? fallbackUse);
+  const notes = detail?.notes ?? (f?.notes ?? []).slice(0, 3);
+  if (notes.length) out += `\n\nGOOD TO KNOW\n${notes.map((n) => `- ${n}`).join("\n")}`;
+  if (f?.shard) out += `\n\nAGHANIM'S SHARD\n${clip(f.shard, 240)}`;
+  if (f?.scepter) out += `\n\nAGHANIM'S SCEPTER\n${clip(f.scepter, 240)}`;
+  return out;
+}

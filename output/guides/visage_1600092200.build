@@ -1,0 +1,520 @@
+"guidedata"
+{
+	"Hero"		"visage"
+	"Title"		"Visage Mid · Pos 2 · 59% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Visage Mid · Pos 2 · 59% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 820 matches · 59% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Soul Assumption | 2. Grave Chill | 3. Grave Chill | 4. Gravekeeper's Cloak | 5. Grave Chill | 6. Summon Familiars | 7. Grave Chill | 8. Gravekeeper's Cloak | 9. Gravekeeper's Cloak | 11. Gravekeeper's Cloak | 12. Summon Familiars | 13. Soul Assumption | 14. Soul Assumption | 16. Soul Assumption | 18. Summon Familiars
+ALTERNATIVE ORDER (6% of games, 63% WR): Soul Assumption | Gravekeeper's Cloak | Grave Chill | Grave Chill | Grave Chill | Summon Familiars | Grave Chill | Gravekeeper's Cloak | Gravekeeper's Cloak | Gravekeeper's Cloak. It matches the main order until level 2, where it takes Gravekeeper's Cloak instead of Grave Chill. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +6 Visage and Familiars Base Damage — 84% picked, 60% WR. Other option: -1s Soul Assumption Cooldown (16% picked, 55% WR)
+Level 15: Soul Assumption Hits 3 Targets — 77% picked, 60% WR. Other option: +2s Grave Chill Duration (23% picked, 68% WR)
+Level 20: +1 Armor Corruption to Visage and Familiars — 78% picked, 66% WR. Other option: +30 Soul Assumption Damage Per Charge (22% picked, 62% WR)
+Level 25: +1 Familiar — 96% picked, 68% WR. Other option: -2s Gravekeeper's Cloak Recovery Time (4% picked, 83% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6DFB"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_circlet"
+				"item"		"item_circlet"
+				"item"		"item_ward_observer"
+				"item"		"item_tango"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_tranquil_boots"
+				"item"		"item_vladmir"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_ancient_janggo"
+				"item"		"item_aghanims_shard"
+				"item"		"item_ultimate_scepter"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_assault"
+				"item"		"item_boots_of_bearing"
+				"item"		"item_bloodthorn"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_sheepstick"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_kobold_cup"
+				"item"		"item_dormant_curio"
+				"item"		"item_medallion_of_courage"
+				"item"		"item_crippling_crossbow"
+				"item"		"item_medallion_of_courage"
+				"item"		"item_serrated_shiv"
+				"item"		"item_giant_maul"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_desolator_2"
+				"item"		"item_spider_legs"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_ward_observer"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_branches"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_circlet"		"STARTING · in 8% of starting inventories
+
+WHAT IT DOES
+Stats: +2 All Attributes
+
+USE IT FOR
+All attributes.
+
+BUILDS INTO
+Bracer, Wraith Band, Null Talisman, Urn of Shadows"
+			"item_magic_wand"		"CORE · 71% picked · 60% WR · avg min 3
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_tranquil_boots"		"CORE · 72% picked · 64% WR · avg min 10
+
+WHAT IT DOES
+Stats: +65 Movement Speed, +14 Health Regeneration
+PASSIVE - Break: Whenever you attack a hero or are attacked by any unit, the bonus 14 HP regen is lost and the movement speed bonus is reduced to 40 for 13 seconds.
+
+USE IT FOR
+Move speed, regen and attack range for supports.
+
+PAIRS WITH
+- Wards/Smoke: regen while you move between fights.
+
+BUILDS INTO
+Boots of Bearing"
+			"item_vladmir"		"CORE · 67% picked · 60% WR · avg min 12
+
+WHAT IT DOES
+Stats: +1 Armor, +0.75 Mana Regeneration
+PASSIVE - Vladmir's Aura: Grants 20% lifesteal, 18% bonus damage, 1 mana regeneration, and 2 armor to nearby allies.
+
+USE IT FOR
+Offensive aura with lifesteal, damage and armor.
+
+PAIRS WITH
+- Right-click allies: lifesteal and damage for a team that fights as one."
+			"item_ancient_janggo"		"CORE · 77% picked · 63% WR · avg min 13
+
+WHAT IT DOES
+Stats: +8 Strength, +0 Intelligence
+ACTIVE - Endurance: Gives +35 attack speed and +13% movement speed to nearby allies for 6 seconds.
+PASSIVE - Swiftness Aura: Grants 15 movement speed and 2. 5 health regeneration to allies.
+
+USE IT FOR
+Team speed and attack boost with charges.
+
+PAIRS WITH
+- Mekansm: team buff plus heal for a push.
+
+BUILDS INTO
+Boots of Bearing"
+			"item_aghanims_shard"		"CORE · 68% picked · 62% WR · avg min 24
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON VISAGE
+- Gravekeeper's Cloak: Gains an active component, allowing Visage to use Stone Form, stunning enemies for 0.8 / 1.0 / 1.2 seconds in an 375 area around it, dealing 60 / 100 / 140 damage and becoming invulnerable for 6 seconds. Restores up to…"
+			"item_ultimate_scepter"		"CORE · 52% picked · 64% WR · avg min 25
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+ON VISAGE
+- Silent as the Grave: Increases movement speed, damage, and duration. Turns Visage and familiars invisible for the duration until the flying movement is lost.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_assault"		"SITUATIONAL · 45% picked · 72% WR · avg min 27
+
+WHAT IT DOES
+Stats: +30 Attack Speed, +10 Armor
+PASSIVE - Assault Aura: Grants 30 attack speed and 5 armor to nearby allied units and structures, and decreases nearby enemy unit and structure armor by -5.
+
+USE IT FOR
+Armor aura that reduces enemy armor.
+
+BUY IT WHEN
+Buy for pushing or vs a physical team.
+
+PAIRS WITH
+- Shiva's Guard: armor aura plus attack-speed slow."
+			"item_boots_of_bearing"		"SITUATIONAL · 43% picked · 73% WR · avg min 24
+
+WHAT IT DOES
+Stats: +8 Strength, +0 Intelligence, +65 Movement Speed, +18 Health Regeneration
+ACTIVE - Endurance: Gives +50 attack speed and +15% movement speed to nearby allies for 6 seconds.  For the first 1.
+PASSIVE - Swiftness Aura: Grants 20 movement speed and 2. 5 health regeneration to allies.
+
+USE IT FOR
+Aura boots that give attack and move speed to the team.
+
+BUY IT WHEN
+Buy on a support to push or chase."
+			"item_bloodthorn"		"SITUATIONAL · 15% picked · 59% WR · avg min 33
+
+WHAT IT DOES
+Stats: +25 Intelligence, +70 Attack Speed, +4 Mana Regeneration, +0 Health Regeneration, +20 Damage
+ACTIVE - Soul Rend: Silences a target for 5 seconds.  At the end of the silence, an additional 60% of all damage taken during the silence will be dealt to the target as magical damage.
+PASSIVE - Pierce: Grants each attack a 40% chance to pierce through evasion and deal 60 bonus magical damage.
+
+USE IT FOR
+Silence with critical hits.
+
+BUY IT WHEN
+Buy vs evasion heroes and to guarantee crits on a silenced target.
+
+PAIRS WITH
+- Monkey King Bar / Greater Crit: Bloodthorn makes every hit crit and never miss."
+			"item_sheepstick"		"SITUATIONAL · 17% picked · 62% WR · avg min 37
+
+WHAT IT DOES
+Stats: +30 Intelligence, +8.5 Mana Regeneration
+ACTIVE - Hex: Turns a target unit into a harmless critter for 2. 8 seconds.
+
+USE IT FOR
+Hex that disables and slows.
+
+BUY IT WHEN
+Buy to lock down the most dangerous carry.
+
+PAIRS WITH
+- Blink Dagger: Hex the target right after you arrive."
+			"item_black_king_bar"		"STAPLE · 3% picked · 63% WR · avg min 36
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON VISAGE
+- Silent as the Grave: Increases movement speed, damage, and duration. Turns Visage and familiars invisible for the duration until the flying movement is lost.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_kobold_cup"		"NEUTRAL · Tier 1 · 13% picked · 55% WR
+
+WHAT IT DOES
+ACTIVE - One for the Road: Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 6 seconds.
+
+USE IT FOR
+T1. Team move speed burst."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 12% picked · 44% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_medallion_of_courage"		"NEUTRAL · Tier 3 · 21% picked · 53% WR
+
+WHAT IT DOES
+ACTIVE - Valor: Increases armor by 7 or decreases armor by -4 for 8s depending on if cast on an ally or enemy.  Cannot be cast on self.
+
+USE IT FOR
+T2. Lowers an enemy's armor or raises an ally's.
+
+PAIRS WITH
+- Solar Crest: it upgrades Medallion."
+			"item_crippling_crossbow"		"NEUTRAL · Tier 2 · 17% picked · 61% WR
+
+WHAT IT DOES
+ACTIVE - Hobble: Hits an enemy for 25 damage, then slows them by 50% and reduces Health Restoration by 40% for 4 seconds.  The slow gradually fades over the duration of the spell.
+
+USE IT FOR
+T2. Slows and reduces enemy healing at range."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 19% picked · 59% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 26% picked · 65% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 20% picked · 46% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 38% picked · 67% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_spider_legs"		"NEUTRAL · Tier 5 · 13% picked · 0% WR
+
+WHAT IT DOES
+ACTIVE - Skitter: Grants you 20% bonus movement speed, 50% improved turn rate, and free pathing for 14 seconds.  Walking over trees causes them to be destroyed.
+
+USE IT FOR
+T5. Big move speed and free pathing."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"visage_soul_assumption"
+			"2"		"visage_grave_chill"
+			"3"		"visage_grave_chill"
+			"4"		"visage_gravekeepers_cloak"
+			"5"		"visage_grave_chill"
+			"6"		"visage_summon_familiars"
+			"7"		"visage_grave_chill"
+			"8"		"visage_gravekeepers_cloak"
+			"9"		"visage_gravekeepers_cloak"
+			"10"		"special_bonus_unique_visage_7"
+			"11"		"visage_gravekeepers_cloak"
+			"12"		"visage_summon_familiars"
+			"13"		"visage_soul_assumption"
+			"14"		"visage_soul_assumption"
+			"15"		"special_bonus_unique_visage_3"
+			"16"		"visage_soul_assumption"
+			"18"		"visage_summon_familiars"
+			"20"		"special_bonus_unique_visage_1"
+			"25"		"special_bonus_unique_visage_6"
+		}
+		"AbilityTooltips"
+		{
+			"visage_soul_assumption"		"ABILITY · skill it at levels 1, 13, 14, 16
+
+WHAT IT DOES
+Visage gathers charges of soul essence each time nearby heroes take more than 100 damage.  When the essence is released, it deals base damage as well as damage for each gathered soul charge.
+Cooldown: 4s
+Mana: 110
+Pierces BKB: No
+
+USE IT FOR
+Damage. Use it to burst targets, finish kills, or clear waves when mana allows.
+
+GOOD TO KNOW
+- Charges are only gained for damage greater than 2 and less than 3000 that is dealt by a player or Roshan. Self-damage or Soul Assumption damage isn't counted."
+			"visage_grave_chill"		"ABILITY · skill it at levels 2, 3, 5, 7
+
+WHAT IT DOES
+Visage drains the movement and attack speed of the targeted unit, gaining the drained speed for itself and nearby Familiars.
+Cooldown: 17 / 15 / 13 / 11s
+Mana: 75
+Pierces BKB: No
+
+USE IT FOR
+Buff. Cast it before a fight or chase.
+
+GOOD TO KNOW
+- The two buffs can be removed separately by dispels.
+- The speed gained is independent of the speed lost on the target.
+- Familiars within 900 range of Visage will also receive bonuses from Grave Chill."
+			"visage_gravekeepers_cloak"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Visage generates a layered barrier that protects him from damage.  If he receives damage from a player, one layer is removed, and takes time to recover.  Visage's Familiars are protected by his cloak when within 900 range of him, based on the number of layers Visage has.
+
+USE IT FOR
+Always active. Build your attack and farming patterns around it.
+
+GOOD TO KNOW
+- Each time Visage receives damage greater than the Minimum Damage that was not self-inflicted and was from a player owned source, a layer is removed.
+- Familiars within 900 range of Visage will receive the current damage reduction from Gravekeeper's Cloak.
+- Break disables the gaining of new stacks.
+
+AGHANIM'S SHARD
+Gains an active component, allowing Visage to use Stone Form, stunning enemies for 0.8 / 1.0 / 1.2 seconds in an 375 area around it, dealing 60 / 100 / 140 damage and becoming invulnerable for 6 seconds. Restores up to 25% of your health."
+			"visage_summon_familiars"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Conjures 2 blind Familiars to fight for Visage.  Familiars possess the Stone Form ability, that allows them to turn into stone, stunning enemies upon landing.  While in Stone Form, Familiars are invulnerable, and rapidly regenerate their health.  Familiars grant high bounty when killed.
+Cooldown: 120 / 110 / 100s
+Mana: 150 / 150 / 150
+
+USE IT FOR
+Disable. Use it to start a fight, catch a target, or interrupt a cast.
+
+GOOD TO KNOW
+- Casting Summon Familiars will replace any existing Familiars.
+- Familiars within range of Visage will receive bonuses from Gravekeeper's Cloak and Grave Chill."
+			"special_bonus_unique_visage_7"		"TALENT · level 10 · 84% picked · 60% WR
+
+WHAT IT DOES
++6 Visage and Familiars Base Damage
+
+OTHER OPTION
+-1s Soul Assumption Cooldown (16% picked, 55% WR)"
+			"special_bonus_unique_visage_3"		"TALENT · level 15 · 77% picked · 60% WR
+
+WHAT IT DOES
+Soul Assumption Hits 3 Targets
+
+OTHER OPTION
++2s Grave Chill Duration (23% picked, 68% WR)"
+			"special_bonus_unique_visage_1"		"TALENT · level 20 · 78% picked · 66% WR
+
+WHAT IT DOES
++1 Armor Corruption to Visage and Familiars
+
+OTHER OPTION
++30 Soul Assumption Damage Per Charge (22% picked, 62% WR)"
+			"special_bonus_unique_visage_6"		"TALENT · level 25 · 96% picked · 68% WR
+
+WHAT IT DOES
++1 Familiar
+
+OTHER OPTION
+-2s Gravekeeper's Cloak Recovery Time (4% picked, 83% WR)"
+		}
+	}
+}

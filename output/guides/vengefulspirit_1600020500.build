@@ -1,0 +1,507 @@
+"guidedata"
+{
+	"Hero"		"vengefulspirit"
+	"Title"		"Vengeful Spirit Hard Support · Pos 5 · 54% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Vengeful Spirit Hard Support · Pos 5 · 54% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 1105 matches · 54% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Magic Missile | 2. Wave of Terror | 3. Magic Missile | 4. Wave of Terror | 5. Magic Missile | 6. Nether Swap | 7. Magic Missile | 8. Wave of Terror | 9. Wave of Terror | 11. Vengeance Aura | 12. Nether Swap | 13. Vengeance Aura | 14. Vengeance Aura | 16. Vengeance Aura | 18. Nether Swap
+ALTERNATIVE ORDER (7% of games, 47% WR): Magic Missile | Wave of Terror | Magic Missile | Wave of Terror | Magic Missile | Nether Swap | Magic Missile | Wave of Terror | Wave of Terror | +{s:bonus_damage} Nether Swap Enemy Damage. It matches the main order until level 11, where it takes +{s:bonus_damage} Nether Swap Enemy Damage instead of Vengeance Aura. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +150 Nether Swap Enemy Damage — 59% picked, 56% WR. Other option: +100 Magic Missile Cast Range (41% picked, 54% WR)
+Level 15: -3 Wave of Terror Armor — 54% picked, 60% WR. Other option: +0.3s Magic Missile Stun Duration (46% picked, 62% WR)
+Level 20: -2s Magic Missile Cooldown — 69% picked, 63% WR. Other option: Wave Of Terror Steals 25% Of Reduced Damage And Armor (31% picked, 65% WR)
+Level 25: -18s Nether Swap Cooldown — 77% picked, 63% WR. Other option: +16% Vengeance Aura Base Damage Bonus (23% picked, 55% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6DB9"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_ward_sentry"
+				"item"		"item_tango"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_tranquil_boots"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_pavise"
+				"item"		"item_solar_crest"
+				"item"		"item_aether_lens"
+				"item"		"item_aghanims_shard"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_glimmer_cape"
+				"item"		"item_ancient_janggo"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_ash_legion_shield"
+				"item"		"item_kobold_cup"
+				"item"		"item_pogo_stick"
+				"item"		"item_searing_signet"
+				"item"		"item_psychic_headband"
+				"item"		"item_pogo_stick"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_dandelion_amulet"
+				"item"		"item_fallen_sky"
+				"item"		"item_spider_legs"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_sentry"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_magic_stick"		"STARTING · in 74% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_magic_wand"		"CORE · 84% picked · 54% WR · avg min 6
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_tranquil_boots"		"CORE · 71% picked · 51% WR · avg min 9
+
+WHAT IT DOES
+Stats: +65 Movement Speed, +14 Health Regeneration
+PASSIVE - Break: Whenever you attack a hero or are attacked by any unit, the bonus 14 HP regen is lost and the movement speed bonus is reduced to 40 for 13 seconds.
+
+USE IT FOR
+Move speed, regen and attack range for supports.
+
+PAIRS WITH
+- Wards/Smoke: regen while you move between fights.
+
+BUILDS INTO
+Boots of Bearing"
+			"item_pavise"		"SITUATIONAL · 42% picked · 55% WR · avg min 17
+
+WHAT IT DOES
+Stats: +3 Armor, +175 Mana, +175 Health
+ACTIVE - Protect: When cast on an ally, grants them a physical damage barrier that absorbs 250 damage.  Duration: 7s.
+
+USE IT FOR
+Physical damage shield for an ally.
+
+BUY IT WHEN
+Buy on supports to protect ranged carries.
+
+PAIRS WITH
+- Observer Ward: use Pavise on a carry while you ward.
+
+BUILDS INTO
+Solar Crest"
+			"item_solar_crest"		"SITUATIONAL · 41% picked · 58% WR · avg min 22
+
+WHAT IT DOES
+Stats: +7 Armor, +0 All Attributes, +25 Movement Speed, +200 Mana, +200 Health
+ACTIVE - Shine: When cast on an ally, grants them 5 armor, 60 attack speed, 15% movement speed and a 350 physical damage barrier.  Does not grant bonus armor, movement or attack speed if used on self.
+
+USE IT FOR
+Reduces target armor and speeds an ally.
+
+BUY IT WHEN
+Buy to speed up killing a high-armor hero or to save a carry.
+
+PAIRS WITH
+- Desolator / Medallion: armor reduction on a target for a quick kill."
+			"item_aether_lens"		"SITUATIONAL · 37% picked · 58% WR · avg min 26
+
+WHAT IT DOES
+Stats: +300 Mana, +2.5 Mana Regeneration, +225 Cast Range
+
+USE IT FOR
+Extends spell range and mana.
+
+BUY IT WHEN
+Buy on supports with long-range or targeted spells.
+
+PAIRS WITH
+- Spells with long cast range: extend them for safer casts."
+			"item_aghanims_shard"		"SITUATIONAL · 37% picked · 53% WR · avg min 30
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON VENGEFULSPIRIT
+- Magic Missile: Bounces once on an enemy, prioritizing heroes, within 75% of Magic Missile's current cast range from the first target."
+			"item_ultimate_scepter"		"SITUATIONAL · 33% picked · 65% WR · avg min 34
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON VENGEFULSPIRIT
+- Vengeance Aura: Increases self multiplier. Upon death, creates a strong illusion of Vengeful Spirit that deals full damage, and can cast all of her spells. If the illusion is alive when Vengeful Spirit respawn, she will take its place.…
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_glimmer_cape"		"SITUATIONAL · 24% picked · 56% WR · avg min 25
+
+WHAT IT DOES
+Stats: +20% Magic Resistance
+ACTIVE - Glimmer: After a 0. 5 second delay, grants invisibility, 20 movement speed and a magic damage barrier that absorbs up to 375 damage to you or a target allied unit for 5 seconds.
+
+USE IT FOR
+Makes allies invisible and adds magic resist.
+
+BUY IT WHEN
+Buy vs magic damage or to save a target.
+
+PAIRS WITH
+- Pipe / Mekansm: team defense items stack against magic burst."
+			"item_ancient_janggo"		"SITUATIONAL · 16% picked · 57% WR · avg min 22
+
+WHAT IT DOES
+Stats: +8 Strength, +0 Intelligence
+ACTIVE - Endurance: Gives +35 attack speed and +13% movement speed to nearby allies for 6 seconds.
+PASSIVE - Swiftness Aura: Grants 15 movement speed and 2. 5 health regeneration to allies.
+
+USE IT FOR
+Team speed and attack boost with charges.
+
+BUY IT WHEN
+Buy to push or chase as a team.
+
+PAIRS WITH
+- Mekansm: team buff plus heal for a push.
+
+BUILDS INTO
+Boots of Bearing"
+			"item_black_king_bar"		"STAPLE · 0% picked · 67% WR · avg min 57
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_swift_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON VENGEFULSPIRIT
+- Vengeance Aura: Increases self multiplier. Upon death, creates a strong illusion of Vengeful Spirit that deals full damage, and can cast all of her spells. If the illusion is alive when Vengeful Spirit respawn, she will take its place.…
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_ash_legion_shield"		"NEUTRAL · Tier 1 · 17% picked · 58% WR
+
+WHAT IT DOES
+ACTIVE - Shield Wall: Reduce your own movement speed by 20 to provide a 160 physical damage barrier to allied player controlled units in a 800 unit radius.  Lasts for 6 seconds.
+
+USE IT FOR
+T1. Physical damage barrier for nearby allies."
+			"item_kobold_cup"		"NEUTRAL · Tier 1 · 16% picked · 55% WR
+
+WHAT IT DOES
+ACTIVE - One for the Road: Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 6 seconds.
+
+USE IT FOR
+T1. Team move speed burst."
+			"item_pogo_stick"		"NEUTRAL · Tier 3 · 11% picked · 61% WR
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 300 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T2. Short forward jump."
+			"item_searing_signet"		"NEUTRAL · Tier 2 · 17% picked · 57% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_psychic_headband"		"NEUTRAL · Tier 3 · 14% picked · 45% WR
+
+WHAT IT DOES
+ACTIVE - Psychic Push: Pushes the target enemy unit away from you 400 distance.
+
+USE IT FOR
+T3. Pushes an enemy away."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 17% picked · 63% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_dandelion_amulet"		"NEUTRAL · Tier 4 · 16% picked · 43% WR
+
+WHAT IT DOES
+PASSIVE - Magical Damage Block: Every 12s, blocks up to 300 magic damage from damage instances over 75 damage.
+
+USE IT FOR
+T4. Blocks a large magic damage hit periodically."
+			"item_fallen_sky"		"NEUTRAL · Tier 5 · 44% picked · 29% WR
+
+WHAT IT DOES
+ACTIVE - Fallen Sky: Transform into a meteor that strikes down at the target area after 1 seconds in a 315 AoE, stunning enemies for 1. 6 seconds and dealing impact damage.
+
+USE IT FOR
+T5. Meteor that stuns an area."
+			"item_spider_legs"		"NEUTRAL · Tier 5 · 13% picked · 100% WR
+
+WHAT IT DOES
+ACTIVE - Skitter: Grants you 20% bonus movement speed, 50% improved turn rate, and free pathing for 14 seconds.  Walking over trees causes them to be destroyed.
+
+USE IT FOR
+T5. Big move speed and free pathing."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"vengefulspirit_magic_missile"
+			"2"		"vengefulspirit_wave_of_terror"
+			"3"		"vengefulspirit_magic_missile"
+			"4"		"vengefulspirit_wave_of_terror"
+			"5"		"vengefulspirit_magic_missile"
+			"6"		"vengefulspirit_nether_swap"
+			"7"		"vengefulspirit_magic_missile"
+			"8"		"vengefulspirit_wave_of_terror"
+			"9"		"vengefulspirit_wave_of_terror"
+			"10"		"special_bonus_unique_vengeful_spirit_swap_damage"
+			"11"		"vengefulspirit_command_aura"
+			"12"		"vengefulspirit_nether_swap"
+			"13"		"vengefulspirit_command_aura"
+			"14"		"vengefulspirit_command_aura"
+			"15"		"special_bonus_unique_vengeful_spirit_4"
+			"16"		"vengefulspirit_command_aura"
+			"18"		"vengefulspirit_nether_swap"
+			"20"		"special_bonus_unique_vengeful_spirit_5"
+			"25"		"special_bonus_unique_vengeful_spirit_9"
+		}
+		"AbilityTooltips"
+		{
+			"vengefulspirit_magic_missile"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Fires a magic missile at an enemy unit, stunning and dealing damage.
+Cooldown: 14 / 13 / 12 / 11s
+Mana: 90 / 95 / 100 / 105
+Pierces BKB: No
+
+USE IT FOR
+Disable. Use it to start a fight, catch a target, or interrupt a cast.
+
+AGHANIM'S SHARD
+Bounces once on an enemy, prioritizing heroes, within 75% of Magic Missile's current cast range from the first target."
+			"vengefulspirit_wave_of_terror"		"ABILITY · skill it at levels 2, 4, 8, 9
+
+WHAT IT DOES
+Vengeful Spirit lets loose a wicked cry, weakening the total attack damage and armor of enemies, and giving vision of the path ahead.
+Cooldown: 16 / 14 / 12 / 10s
+Mana: 40
+Pierces BKB: No
+
+USE IT FOR
+Buff. Cast it before a fight or chase."
+			"vengefulspirit_nether_swap"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Instantaneously swaps positions with a target Hero, friend or enemy.  Nether Swap interrupts channeling abilities on the target.  Enemy Swapped units take damage.  Vengeful Spirit and allied swapped units gain a barrier equal to the damage dealt.
+Cooldown: 46 / 38 / 30s
+Mana: 100 / 150 / 200
+Pierces BKB: Yes
+
+USE IT FOR
+Damage. Use it to burst targets, finish kills, or clear waves when mana allows.
+
+GOOD TO KNOW
+- Works on Spell Immune units.
+- Trees near Vengeful Spirit and the target will be destroyed when the spell is cast.
+- Channeling spells are interrupted by Nether Swap."
+			"vengefulspirit_command_aura"		"ABILITY · skill it at levels 11, 13, 14, 16
+
+WHAT IT DOES
+Vengeful Spirit's presence increases the damage of nearby friendly heroes.  Vengeful Spirit herself receives 25% extra bonus.
+Cooldown: 0s
+Pierces BKB: Yes
+
+USE IT FOR
+Always active. Build your attack and farming patterns around it.
+
+GOOD TO KNOW
+- Break disables the damage aura.
+
+AGHANIM'S SCEPTER
+Increases self multiplier. Upon death, creates a strong illusion of Vengeful Spirit that deals full damage, and can cast all of her spells. If the illusion is alive when Vengeful Spirit respawn, she will take its place. XP earned by her il…"
+			"special_bonus_unique_vengeful_spirit_swap_damage"		"TALENT · level 10 · 59% picked · 56% WR
+
+WHAT IT DOES
++150 Nether Swap Enemy Damage
+
+OTHER OPTION
++100 Magic Missile Cast Range (41% picked, 54% WR)"
+			"special_bonus_unique_vengeful_spirit_4"		"TALENT · level 15 · 54% picked · 60% WR
+
+WHAT IT DOES
+-3 Wave of Terror Armor
+
+OTHER OPTION
++0.3s Magic Missile Stun Duration (46% picked, 62% WR)"
+			"special_bonus_unique_vengeful_spirit_5"		"TALENT · level 20 · 69% picked · 63% WR
+
+WHAT IT DOES
+-2s Magic Missile Cooldown
+
+OTHER OPTION
+Wave Of Terror Steals 25% Of Reduced Damage And Armor (31% picked, 65% WR)"
+			"special_bonus_unique_vengeful_spirit_9"		"TALENT · level 25 · 77% picked · 63% WR
+
+WHAT IT DOES
+-18s Nether Swap Cooldown
+
+OTHER OPTION
++16% Vengeance Aura Base Damage Bonus (23% picked, 55% WR)"
+		}
+	}
+}

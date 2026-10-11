@@ -1,0 +1,564 @@
+"guidedata"
+{
+	"Hero"		"venomancer"
+	"Title"		"Venomancer Hard Support · Pos 5 · 52% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Venomancer Hard Support · Pos 5 · 52% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 1016 matches · 52% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Venomous Gale | 2. Snakebite | 3. Plague Ward | 4. Plague Ward | 5. Plague Ward | 6. Noxious Plague | 7. Plague Ward | 8. Snakebite | 9. Snakebite | 11. Snakebite | 12. Noxious Plague | 13. Venomous Gale | 14. Venomous Gale | 16. Venomous Gale | 18. Noxious Plague
+ALTERNATIVE ORDER (6% of games, 51% WR): Venomous Gale | Plague Ward | Plague Ward | Venomous Gale | Plague Ward | Noxious Plague | Plague Ward | Venomous Gale | Venomous Gale | Snakebite. It matches the main order until level 2, where it takes Plague Ward instead of Snakebite. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: 15% Poison Sting Health Regen Reduction — 67% picked, 52% WR. Other option: -5s Venomous Gale CD (33% picked, 52% WR)
+Level 15: +75 Noxious Plague Spread Radius — 52% picked, 53% WR. Other option: +10% Poison Sting Slow (48% picked, 59% WR)
+Level 20: -2s Plague Ward Cooldown — 66% picked, 63% WR. Other option: +100 Snakebite Initial Damage (34% picked, 59% WR)
+Level 25: 2.5x Plague Ward HP/Damage — 72% picked, 64% WR. Other option: Snakebite Undispellable (28% picked, 67% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6DD7"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_circlet"
+				"item"		"item_circlet"
+				"item"		"item_ward_sentry"
+				"item"		"item_faerie_fire"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_urn_of_shadows"
+				"item"		"item_magic_wand"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_arcane_boots"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_spirit_vessel"
+				"item"		"item_aghanims_shard"
+				"item"		"item_glimmer_cape"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_force_staff"
+				"item"		"item_guardian_greaves"
+				"item"		"item_mekansm"
+				"item"		"item_ghost"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_ash_legion_shield"
+				"item"		"item_dormant_curio"
+				"item"		"item_searing_signet"
+				"item"		"item_essence_ring"
+				"item"		"item_jidi_pollen_bag"
+				"item"		"item_partisans_brand"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_dandelion_amulet"
+				"item"		"item_demonicon"
+				"item"		"item_spider_legs"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_ward_sentry"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_circlet"		"STARTING · in 5% of starting inventories
+
+WHAT IT DOES
+Stats: +2 All Attributes
+
+USE IT FOR
+All attributes.
+
+BUILDS INTO
+Bracer, Wraith Band, Null Talisman, Urn of Shadows"
+			"item_branches"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_urn_of_shadows"		"CORE · 67% picked · 54% WR · avg min 7
+
+WHAT IT DOES
+Stats: +1.25 Mana Regeneration, +2 All Attributes, +2 Armor
+ACTIVE - Soul Release: Provides 30 health regeneration when cast on allies, and deals 25 damage per second when cast on enemies.  Lasts 8 seconds.
+
+USE IT FOR
+Heal or damage over time.
+
+PAIRS WITH
+- Spirit Vessel: Urn is its recipe, so you can upgrade later.
+
+BUILDS INTO
+Spirit Vessel, Essence Distiller"
+			"item_magic_wand"		"CORE · 68% picked · 52% WR · avg min 7
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_arcane_boots"		"CORE · 64% picked · 51% WR · avg min 12
+
+WHAT IT DOES
+Stats: +45 Movement Speed, +0.25 Mana Regeneration, +125 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_spirit_vessel"		"SITUATIONAL · 45% picked · 58% WR · avg min 17
+
+WHAT IT DOES
+Stats: +1.75 Mana Regeneration, +10 All Attributes, +2 Armor, +0 Health
+ACTIVE - Soul Release: When used against enemies, it reduces health by 4% of current health per second, and reduces Health Restoration by 70%.  Deals 25 damage per second.
+
+USE IT FOR
+Reduces enemy healing and burns health.
+
+BUY IT WHEN
+Buy vs heavy regen or high-HP heroes (Alchemist, Huskar, Timbersaw, Troll).
+
+PAIRS WITH
+- Orchid / Dagon: reduce healing and burn health on tanky targets."
+			"item_aghanims_shard"		"SITUATIONAL · 37% picked · 54% WR · avg min 27
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON VENOMANCER
+- Venomous Gale: Increases cast range and projectile speed by 25%. When Venomous Gale impacts enemy heroes, 2 Plague Wards are created around them.
+- Poison Sting: Whenever Poison Sting is applied, it deals extra damage equal to %debuff_dmg%% of the attacker's base damage for every debuff the enemy has from Venomancer or a unit he controls."
+			"item_glimmer_cape"		"SITUATIONAL · 30% picked · 50% WR · avg min 24
+
+WHAT IT DOES
+Stats: +20% Magic Resistance
+ACTIVE - Glimmer: After a 0. 5 second delay, grants invisibility, 20 movement speed and a magic damage barrier that absorbs up to 375 damage to you or a target allied unit for 5 seconds.
+
+USE IT FOR
+Makes allies invisible and adds magic resist.
+
+BUY IT WHEN
+Buy vs magic damage or to save a target.
+
+PAIRS WITH
+- Pipe / Mekansm: team defense items stack against magic burst."
+			"item_ultimate_scepter"		"SITUATIONAL · 29% picked · 57% WR · avg min 31
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON VENOMANCER
+- Noxious Plague: Decreases cooldown by %bonus_AbilityCooldown% seconds. Infected units have decreased magic resistance. Additional spreads from hero targets deal full impact damage.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_force_staff"		"SITUATIONAL · 28% picked · 56% WR · avg min 25
+
+WHAT IT DOES
+Stats: +10 Intelligence, +175 Health
+ACTIVE - Force: Pushes any target unit 600 units in the direction it is facing.
+
+USE IT FOR
+Pushes a unit a short distance.
+
+BUY IT WHEN
+Buy to save allies or reposition, or to cancel enemy initiations.
+
+PAIRS WITH
+- Blink Dagger: Force Staff can reposition or save an ally while Blink is on cooldown.
+
+BUILDS INTO
+Hurricane Pike"
+			"item_guardian_greaves"		"SITUATIONAL · 25% picked · 60% WR · avg min 26
+
+WHAT IT DOES
+Stats: +50 Movement Speed, +5 Armor, +150 Mana, +1.0 Mana Regeneration
+ACTIVE - Mend: Restores 325 health and 200 mana to nearby allies, and removes most negative effects from the caster.
+PASSIVE - Guardian Aura: Grants 2. 5 health regeneration and 1.
+
+USE IT FOR
+Team heal, armor and mana restore.
+
+BUY IT WHEN
+Buy to sustain teamfights and push high ground.
+
+PAIRS WITH
+- Boots of Bearing: do not buy both; pick Greaves for sustain or Bearing for speed."
+			"item_mekansm"		"SITUATIONAL · 25% picked · 56% WR · avg min 21
+
+WHAT IT DOES
+Stats: +5 Armor
+ACTIVE - Restore: Restores 250 health to allied units in a 1200 radius.
+PASSIVE - Mekansm Aura: Grants 2. 5 health regeneration to allied units in a 1200 radius.
+
+USE IT FOR
+Team heal and armor burst.
+
+BUY IT WHEN
+Buy vs low-damage sustained fights, or to keep the team alive.
+
+PAIRS WITH
+- Guardian Greaves: both heal, Greaves also gives armor and mana.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_ghost"		"SITUATIONAL · 22% picked · 50% WR · avg min 29
+
+WHAT IT DOES
+Stats: +5 All Attributes
+ACTIVE - Ghost Form: You enter ghost form for 4 seconds, becoming immune to physical damage, but are unable to attack and -30% more vulnerable to magic damage.
+
+USE IT FOR
+Ethereal form that blocks physical damage.
+
+BUY IT WHEN
+Buy vs right-click carries (Sven, PA, Troll, Void).
+
+BUILDS INTO
+Crella's Crozier, Ethereal Blade"
+			"item_black_king_bar"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON VENOMANCER
+- Noxious Plague: Decreases cooldown by %bonus_AbilityCooldown% seconds. Infected units have decreased magic resistance. Additional spreads from hero targets deal full impact damage.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_ash_legion_shield"		"NEUTRAL · Tier 1 · 17% picked · 49% WR
+
+WHAT IT DOES
+ACTIVE - Shield Wall: Reduce your own movement speed by 20 to provide a 160 physical damage barrier to allied player controlled units in a 800 unit radius.  Lasts for 6 seconds.
+
+USE IT FOR
+T1. Physical damage barrier for nearby allies."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 14% picked · 56% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_searing_signet"		"NEUTRAL · Tier 2 · 25% picked · 54% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_essence_ring"		"NEUTRAL · Tier 2 · 15% picked · 47% WR
+
+WHAT IT DOES
+ACTIVE - Life Essence: Increases your current and max health by 240 for 10 seconds.
+
+USE IT FOR
+T2. Big temporary health boost."
+			"item_jidi_pollen_bag"		"NEUTRAL · Tier 3 · 15% picked · 47% WR
+
+WHAT IT DOES
+ACTIVE - Pollinate: Spreads pollen on all enemy units in a 700 unit radius for 9 seconds, decreasing their health restoration by 50% and dealing damage equal to 9% of their maximum health per second.
+
+USE IT FOR
+T3. Reduces healing and deals health damage to nearby enemies."
+			"item_partisans_brand"		"NEUTRAL · Tier 3 · 14% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Brand: Increases spell damage dealt to player controlled units by 9%.
+
+USE IT FOR
+T3. More spell damage to player heroes."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 40% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_dandelion_amulet"		"NEUTRAL · Tier 4 · 15% picked · 54% WR
+
+WHAT IT DOES
+PASSIVE - Magical Damage Block: Every 12s, blocks up to 300 magic damage from damage instances over 75 damage.
+
+USE IT FOR
+T4. Blocks a large magic damage hit periodically."
+			"item_demonicon"		"NEUTRAL · Tier 5 · 43% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit, reveals invisible units, and deals magical damage to whoever kills it.
+
+USE IT FOR
+T5. Summons warriors and archers."
+			"item_spider_legs"		"NEUTRAL · Tier 5 · 36% picked · 80% WR
+
+WHAT IT DOES
+ACTIVE - Skitter: Grants you 20% bonus movement speed, 50% improved turn rate, and free pathing for 14 seconds.  Walking over trees causes them to be destroyed.
+
+USE IT FOR
+T5. Big move speed and free pathing."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"venomancer_venomous_gale"
+			"2"		"venomancer_snakebite"
+			"3"		"venomancer_plague_ward"
+			"4"		"venomancer_plague_ward"
+			"5"		"venomancer_plague_ward"
+			"6"		"venomancer_noxious_plague"
+			"7"		"venomancer_plague_ward"
+			"8"		"venomancer_snakebite"
+			"9"		"venomancer_snakebite"
+			"10"		"special_bonus_unique_venomancer_poisonsting_regen_reduction"
+			"11"		"venomancer_snakebite"
+			"12"		"venomancer_noxious_plague"
+			"13"		"venomancer_venomous_gale"
+			"14"		"venomancer_venomous_gale"
+			"15"		"special_bonus_unique_venomancer_plague_spread"
+			"16"		"venomancer_venomous_gale"
+			"18"		"venomancer_noxious_plague"
+			"20"		"special_bonus_unique_venomancer_8"
+			"25"		"special_bonus_unique_venomancer"
+		}
+		"AbilityTooltips"
+		{
+			"venomancer_venomous_gale"		"ABILITY · skill it at levels 1, 13, 14, 16
+
+WHAT IT DOES
+Launches a ball of venom in a line, poisoning enemy units so that they take both initial damage and damage over time, as well as suffering slowed movement.  Venomous Gale deals damage every 3 seconds over its duration.
+Cooldown: 21 / 20 / 19 / 18s
+Mana: 95 / 105 / 115 / 125
+Pierces BKB: No
+
+USE IT FOR
+Slows enemies. Use it to chase, kite, or stop a runner.
+
+GOOD TO KNOW
+- Venomous Gale can be lethal.
+- Duration damage is dealt every 3 seconds.
+- Slow starts at -35 / -40 / -45 / -50%, and decreases as time passes.
+
+AGHANIM'S SHARD
+Increases cast range and projectile speed by 25%. When Venomous Gale impacts enemy heroes, 2 Plague Wards are created around them."
+			"venomancer_snakebite"		"ABILITY · skill it at levels 2, 8, 9, 11
+
+WHAT IT DOES
+Venomancer summons a Spawn of Aktok to sink its fangs into a target, dealing magic damage and applying a toxin that does damage every second.  When the target attacks while infected, they take the initial damage again.
+Cooldown: 20 / 18 / 16 / 14s
+Mana: 70 / 80 / 90 / 100
+
+USE IT FOR
+Damage. Use it to burst targets, finish kills, or clear waves when mana allows."
+			"venomancer_plague_ward"		"ABILITY · skill it at levels 3, 4, 5, 7
+
+WHAT IT DOES
+Summons a plague ward to attack enemy units and structures.  The ward is immune to magic.  Wards gain the Poison Sting level from Venomancer, dealing 50% of the full damage.
+Cooldown: 5s
+Mana: 24 / 26 / 28 / 30
+Pierces BKB: Yes
+
+USE IT FOR
+Damage. Use it to burst targets, finish kills, or clear waves when mana allows."
+			"venomancer_noxious_plague"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Infects an enemy with a plague that does damage on application then slows the target and deals damage over time based on their maximum health.  When the debuff ends for any reason, all debuffs from Venomancer on the initial target and the plague are spread to nearby targets.  Additional spreads beyond the first do not deal impact damage.
+Cooldown: 100 / 90 / 80s
+Mana: 200 / 250 / 300
+Pierces BKB: No
+
+USE IT FOR
+Slows enemies. Use it to chase, kite, or stop a runner.
+
+GOOD TO KNOW
+- Spread debuffs have fixed duration and are not modified by status resistance or debuff amplification.
+
+AGHANIM'S SCEPTER
+Decreases cooldown by %bonus_AbilityCooldown% seconds. Infected units have decreased magic resistance. Additional spreads from hero targets deal full impact damage."
+			"special_bonus_unique_venomancer_poisonsting_regen_reduction"		"TALENT · level 10 · 67% picked · 52% WR
+
+WHAT IT DOES
+15% Poison Sting Health Regen Reduction
+
+OTHER OPTION
+-5s Venomous Gale CD (33% picked, 52% WR)"
+			"special_bonus_unique_venomancer_plague_spread"		"TALENT · level 15 · 52% picked · 53% WR
+
+WHAT IT DOES
++75 Noxious Plague Spread Radius
+
+OTHER OPTION
++10% Poison Sting Slow (48% picked, 59% WR)"
+			"special_bonus_unique_venomancer_8"		"TALENT · level 20 · 66% picked · 63% WR
+
+WHAT IT DOES
+-2s Plague Ward Cooldown
+
+OTHER OPTION
++100 Snakebite Initial Damage (34% picked, 59% WR)"
+			"special_bonus_unique_venomancer"		"TALENT · level 25 · 72% picked · 64% WR
+
+WHAT IT DOES
+2.5x Plague Ward HP/Damage
+
+OTHER OPTION
+Snakebite Undispellable (28% picked, 67% WR)"
+		}
+	}
+}

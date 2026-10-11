@@ -1,0 +1,480 @@
+"guidedata"
+{
+	"Hero"		"abyssal_underlord"
+	"Title"		"Underlord Offlane · Pos 3 · 46% WR"
+	"Role"		"#DOTA_HeroGuide_Role_OffLane"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Underlord Offlane · Pos 3 · 46% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 3160 matches · 46% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Firestorm | 2. Atrophy Aura | 3. Firestorm | 4. Pit of Malice | 5. Firestorm | 6. Fiend's Gate | 7. Firestorm | 8. Pit of Malice | 9. Pit of Malice | 11. Pit of Malice | 12. Fiend's Gate | 13. Atrophy Aura | 14. Atrophy Aura | 16. Atrophy Aura | 18. Fiend's Gate
+ALTERNATIVE ORDER (15% of games, 46% WR): Firestorm | Pit of Malice | Firestorm | Atrophy Aura | Firestorm | Fiend's Gate | Firestorm | Pit of Malice | Pit of Malice | Pit of Malice. It matches the main order until level 2, where it takes Pit of Malice instead of Atrophy Aura. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +5% Invading Force Movement Bonus/Damage Reduction — 71% picked, 47% WR. Other option: +15s Atrophy Aura Duration (29% picked, 46% WR)
+Level 15: -5s Firestorm Cooldown — 79% picked, 48% WR. Other option: Pit of Malice Slows by 20% (21% picked, 52% WR)
+Level 20: +0.6% Firestorm Burn Damage — 92% picked, 58% WR. Other option: +10% Atrophy Aura Attack Damage Reduction/Gain (8% picked, 59% WR)
+Level 25: +0.4s Pit of Malice Root — 80% picked, 64% WR. Other option: 160 DPS in 700 Radius Around Fiend's Gate (20% picked, 68% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6E01"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_gauntlets"
+				"item"		"item_gauntlets"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+			}
+			"Boots (usually skipped)"
+			{
+				"item"		"item_guardian_greaves"
+				"item"		"item_travel_boots"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_soul_ring"
+				"item"		"item_magic_wand"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_ultimate_scepter"
+				"item"		"item_aghanims_shard"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_shivas_guard"
+				"item"		"item_gungir"
+				"item"		"item_black_king_bar"
+				"item"		"item_lotus_orb"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_overwhelming_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_chipped_vest"
+				"item"		"item_polliwog_charm"
+				"item"		"item_searing_signet"
+				"item"		"item_mana_draught"
+				"item"		"item_cloak_of_flames"
+				"item"		"item_searing_signet"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_rattlecage"
+				"item"		"item_dezun_bloodrite"
+				"item"		"item_demonicon"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_gauntlets"		"STARTING · in 3% of starting inventories
+
+WHAT IT DOES
+Stats: +3 Strength
+
+USE IT FOR
+Cheap strength.
+
+BUILDS INTO
+Bracer, Soul Ring"
+			"item_magic_stick"		"STARTING · in 44% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_soul_ring"		"CORE · 91% picked · 46% WR · avg min 4
+
+WHAT IT DOES
+Stats: +6 Strength, +2 Armor
+ACTIVE - Sacrifice: Consume %abilityhealthcost% health to temporarily gain 170 mana.  Lasts 10 seconds.
+
+USE IT FOR
+Sacrifice health for mana.
+
+PAIRS WITH
+- Spell casters with cheap spells: convert health into mana for an extra cast."
+			"item_magic_wand"		"CORE · 71% picked · 47% WR · avg min 6
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_ultimate_scepter"		"CORE · 89% picked · 48% WR · avg min 20
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+ON ABYSSAL UNDERLORD
+- Fiend's Gate: Summons a Pit of Malice around each of the portals. Reduces cooldown.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_aghanims_shard"		"CORE · 86% picked · 48% WR · avg min 20
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON ABYSSAL UNDERLORD
+- Firestorm: Firestorm can be allied targeted. When used that way, the Firestorm follows the hero around. The wave count is increased, and tick rate / duration time occur more quickly."
+			"item_shivas_guard"		"SITUATIONAL · 42% picked · 60% WR · avg min 31
+
+WHAT IT DOES
+Stats: +0 Health Regeneration, +17 Armor, +75 Area of Effect
+ACTIVE - Arctic Blast: Emits a freezing wave that deals 260 magical damage to enemies and slows their movement by -40% for 4 seconds.
+PASSIVE - Freezing Aura: Reduces the attack speed of all enemies by -45.
+
+USE IT FOR
+Aura that slows attack speed and gives a nova.
+
+BUY IT WHEN
+Buy vs attack-speed carries and illusion or summon heroes.
+
+PAIRS WITH
+- Assault Cuirass: both armor items for a long teamfight."
+			"item_gungir"		"SITUATIONAL · 22% picked · 58% WR · avg min 31
+
+WHAT IT DOES
+Stats: +450 Health, +200 Mana, +12 Intelligence, +75 Area of Effect
+ACTIVE - Eternal Chains: Roots all enemies in a 350 radius for 2 seconds.
+
+USE IT FOR
+Roots targets and adds chain lightning.
+
+BUY IT WHEN
+Buy to catch slippery heroes or to stop channeling.
+
+PAIRS WITH
+- Blink Dagger: root the target as you arrive."
+			"item_black_king_bar"		"SITUATIONAL · 21% picked · 52% WR · avg min 34
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_lotus_orb"		"SITUATIONAL · 17% picked · 55% WR · avg min 31
+
+WHAT IT DOES
+Stats: +10 Armor, +6.5 Health Regeneration, +4.0 Mana Regeneration, +250 Mana
+ACTIVE - Echo Shell: Applies a shield to the target unit for 5 seconds which re-casts most targeted spells back to their caster.  The shielded unit will still take damage from the spell.
+
+USE IT FOR
+Reflects targeted spells and dispels.
+
+BUY IT WHEN
+Buy vs targeted disables and single-target nukes (Doom, Bane, Lion, Lina).
+
+PAIRS WITH
+- Pipe: Lotus reflects targeted spells and Pipe blocks magic burst."
+			"item_guardian_greaves"		"BOOTS · usually skipped · 8% picked · 60% WR · avg min 24
+
+WHAT IT DOES
+Stats: +50 Movement Speed, +5 Armor, +150 Mana, +1.0 Mana Regeneration
+ACTIVE - Mend: Restores 325 health and 200 mana to nearby allies, and removes most negative effects from the caster.
+PASSIVE - Guardian Aura: Grants 2. 5 health regeneration and 1.
+
+USE IT FOR
+Team heal, armor and mana restore.
+
+BUY IT WHEN
+Buy to sustain teamfights and push high ground.
+
+PAIRS WITH
+- Boots of Bearing: do not buy both; pick Greaves for sustain or Bearing for speed."
+			"item_travel_boots"		"BOOTS · usually skipped · 1% picked · 66% WR · avg min 45
+
+WHAT IT DOES
+Stats: +90 Movement Speed, TOWN PORTAL SCROLL COOLDOWN: 40
+UPGRADE - Town Portal Scroll: Upgrades your Town Portal Scroll, allowing it to target units, reduces cooldown and does not consume a charge on usage.
+
+USE IT FOR
+Teleport to any allied unit.
+
+BUY IT WHEN
+Buy to farm and defend across the map.
+
+PAIRS WITH
+- Black King Bar: teleport in, then BKB.
+
+BUILDS INTO
+Boots of Travel 2"
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON ABYSSAL UNDERLORD
+- Fiend's Gate: Summons a Pit of Malice around each of the portals. Reduces cooldown.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_chipped_vest"		"NEUTRAL · Tier 1 · 24% picked · 44% WR
+
+WHAT IT DOES
+PASSIVE - Chipper: Every time you are attacked, you return 30 damage to heroes and 15 damage to creeps.
+
+USE IT FOR
+T1. Returns damage to every attacker."
+			"item_polliwog_charm"		"NEUTRAL · Tier 1 · 12% picked · 49% WR
+
+WHAT IT DOES
+ACTIVE - Ribbit: Increases the health regeneration of a target ally by 8 for 14 seconds.  While standing in water, the blessed unit also moves 10% faster.
+
+USE IT FOR
+T1. Health regen for an ally; faster in water."
+			"item_searing_signet"		"NEUTRAL · Tier 3 · 14% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 20% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_cloak_of_flames"		"NEUTRAL · Tier 3 · 31% picked · 47% WR
+
+WHAT IT DOES
+PASSIVE - Immolate: Burns enemy units in a 375 unit radius for 40 damage per second.  Illusions deal 25 damage per second.
+
+USE IT FOR
+T3. Aura that burns nearby enemies."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 39% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_rattlecage"		"NEUTRAL · Tier 4 · 13% picked · 55% WR
+
+WHAT IT DOES
+PASSIVE - Reverberate: After taking 220 damage from any source, the wearer fires a projectile at up to 2 random enemies in a 600 radius, prioritizing heroes, that deal 110 physical damage and slow the targets mov…
+
+USE IT FOR
+T4. Fires projectiles when you take damage."
+			"item_dezun_bloodrite"		"NEUTRAL · Tier 5 · 34% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Blood Invocation: Spells have a 16% larger Area of Effect, but now additionally cost health equal to 35% of their mana cost.
+
+USE IT FOR
+T5. Larger spell area at a health cost."
+			"item_demonicon"		"NEUTRAL · Tier 5 · 15% picked · 88% WR
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit, reveals invisible units, and deals magical damage to whoever kills it.
+
+USE IT FOR
+T5. Summons warriors and archers."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"abyssal_underlord_firestorm"
+			"2"		"abyssal_underlord_atrophy_aura"
+			"3"		"abyssal_underlord_firestorm"
+			"4"		"abyssal_underlord_pit_of_malice"
+			"5"		"abyssal_underlord_firestorm"
+			"6"		"abyssal_underlord_dark_portal"
+			"7"		"abyssal_underlord_firestorm"
+			"8"		"abyssal_underlord_pit_of_malice"
+			"9"		"abyssal_underlord_pit_of_malice"
+			"10"		"special_bonus_unique_underlord_7"
+			"11"		"abyssal_underlord_pit_of_malice"
+			"12"		"abyssal_underlord_dark_portal"
+			"13"		"abyssal_underlord_atrophy_aura"
+			"14"		"abyssal_underlord_atrophy_aura"
+			"15"		"special_bonus_unique_underlord_5"
+			"16"		"abyssal_underlord_atrophy_aura"
+			"18"		"abyssal_underlord_dark_portal"
+			"20"		"special_bonus_unique_underlord_4"
+			"25"		"special_bonus_unique_underlord"
+		}
+		"AbilityTooltips"
+		{
+			"abyssal_underlord_firestorm"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Calls down waves of fire that damage enemy units in the target area, burning for additional damage over time.
+Cooldown: 16 / 15 / 14 / 13s
+Mana: 110 / 125 / 140 / 155
+Pierces BKB: No
+
+USE IT FOR
+Damage. Use it to burst targets, finish kills, or clear waves when mana allows.
+
+AGHANIM'S SHARD
+Firestorm can be allied targeted. When used that way, the Firestorm follows the hero around. The wave count is increased, and tick rate / duration time occur more quickly."
+			"abyssal_underlord_atrophy_aura"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+Nearby enemy units are weakened, losing a portion of their base damage.  If an enemy dies while under this effect, Underlord gains temporary bonus damage.
+
+USE IT FOR
+Always active. Build your attack and farming patterns around it.
+
+GOOD TO KNOW
+- Break disables the Attack Damage Reduction aura and prevents Underlord from gaining new bonus damage."
+			"abyssal_underlord_pit_of_malice"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+A deadly pit is conjured at the target location; any unit that enters will be damaged and rooted.  Each enemy unit within the pit are affected by the root only every 3. 6 seconds.
+Cooldown: 30 / 25 / 20 / 15s
+Mana: 110 / 120 / 130 / 140
+Pierces BKB: No
+
+USE IT FOR
+Disable. Use it to start a fight, catch a target, or interrupt a cast."
+			"abyssal_underlord_dark_portal"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Opens 2 portals, one next to Underlord and one in the target location.  Heroes can channel a portal for 3. 5 seconds to teleport to the other side.  Portals have to be at least 1500 away from each other.
+Cooldown: 110 / 105 / 100s
+Mana: 175
+
+USE IT FOR
+See the description for how to use it.
+
+GOOD TO KNOW
+- Double-click to teleport to your team's base, in front of your fountain
+
+AGHANIM'S SCEPTER
+Summons a Pit of Malice around each of the portals. Reduces cooldown."
+			"special_bonus_unique_underlord_7"		"TALENT · level 10 · 71% picked · 47% WR
+
+WHAT IT DOES
++5% Invading Force Movement Bonus/Damage Reduction
+
+OTHER OPTION
++15s Atrophy Aura Duration (29% picked, 46% WR)"
+			"special_bonus_unique_underlord_5"		"TALENT · level 15 · 79% picked · 48% WR
+
+WHAT IT DOES
+-5s Firestorm Cooldown
+
+OTHER OPTION
+Pit of Malice Slows by 20% (21% picked, 52% WR)"
+			"special_bonus_unique_underlord_4"		"TALENT · level 20 · 92% picked · 58% WR
+
+WHAT IT DOES
++0.6% Firestorm Burn Damage
+
+OTHER OPTION
++10% Atrophy Aura Attack Damage Reduction/Gain (8% picked, 59% WR)"
+			"special_bonus_unique_underlord"		"TALENT · level 25 · 80% picked · 64% WR
+
+WHAT IT DOES
++0.4s Pit of Malice Root
+
+OTHER OPTION
+160 DPS in 700 Radius Around Fiend's Gate (20% picked, 68% WR)"
+		}
+	}
+}

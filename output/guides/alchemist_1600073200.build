@@ -1,0 +1,523 @@
+"guidedata"
+{
+	"Hero"		"alchemist"
+	"Title"		"Alchemist Mid · Pos 2 · 36% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Alchemist Mid · Pos 2 · 36% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 166 matches · 36% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Acid Spray | 2. Unstable Concoction | 3. Acid Spray | 4. Unstable Concoction | 5. Acid Spray | 6. Chemical Rage | 7. Acid Spray | 8. Unstable Concoction | 9. Unstable Concoction | 11. Corrosive Weaponry | 12. Chemical Rage | 13. Corrosive Weaponry | 14. Corrosive Weaponry | 16. Corrosive Weaponry | 18. Chemical Rage
+ALTERNATIVE ORDER (11% of games, 39% WR): Unstable Concoction | Acid Spray | Acid Spray | Unstable Concoction | Acid Spray | Chemical Rage | Acid Spray | Unstable Concoction | Unstable Concoction | Corrosive Weaponry. It matches the main order until level 1, where it takes Unstable Concoction instead of Acid Spray. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +150 Unstable Concoction Radius — 58% picked, 32% WR. Other option: +1% Corrosive Weaponry Slow / Damage Reduction Per Stack (42% picked, 41% WR)
+Level 15: Greevil's Greed provides +3 Damage per stack — 85% picked, 37% WR. Other option: +1 Acid Spray Armor Reduction (15% picked, 42% WR)
+Level 20: -0.1s Chemical Rage Base Attack Time — 75% picked, 45% WR. Other option: +400 Unstable Concoction Max Damage (25% picked, 48% WR)
+Level 25: +50 Chemical Rage Movement Speed — 64% picked, 56% WR. Other option: +50 Chemical Rage Regeneration (36% picked, 55% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6934"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_quelling_blade"
+				"item"		"item_gauntlets"
+				"item"		"item_gauntlets"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_ward_observer"
+				"item"		"item_tango"
+			}
+			"Boots (usually skipped)"
+			{
+				"item"		"item_travel_boots"
+				"item"		"item_travel_boots_2"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_soul_ring"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_radiance"
+				"item"		"item_blink"
+				"item"		"item_black_king_bar"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_assault"
+				"item"		"item_bloodthorn"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_chipped_vest"
+				"item"		"item_weighted_dice"
+				"item"		"item_poor_mans_shield"
+				"item"		"item_medallion_of_courage"
+				"item"		"item_cloak_of_flames"
+				"item"		"item_serrated_shiv"
+				"item"		"item_giant_maul"
+				"item"		"item_cloak_of_flames"
+				"item"		"item_spider_legs"
+				"item"		"item_fallen_sky"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_quelling_blade"		"STARTING · in 88% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Chop Tree: Destroy a target tree.
+PASSIVE - Quell: Increases attack damage against non-hero units by 8 for melee heroes, and 4 for ranged.
+
+USE IT FOR
+Last-hit creeps better and cut trees for pathing.
+
+ON ALCHEMIST
+Alchemist is melee, so the Blade helps last-hit early.
+
+PAIRS WITH
+- Trees: cut trees for pathing. DO NOT chop your own planted Iron Branch; keep it for upgrading a Magic Stick into a Magic Wand, or to eat with a Tango for longer health regen.
+
+BUILDS INTO
+Battle Fury"
+			"item_tango"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_observer"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_gauntlets"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +3 Strength
+
+USE IT FOR
+Cheap strength.
+
+BUILDS INTO
+Bracer, Soul Ring"
+			"item_branches"		"STARTING · in 4% of starting inventories
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_soul_ring"		"CORE · 89% picked · 36% WR · avg min 3
+
+WHAT IT DOES
+Stats: +6 Strength, +2 Armor
+ACTIVE - Sacrifice: Consume %abilityhealthcost% health to temporarily gain 170 mana.  Lasts 10 seconds.
+
+USE IT FOR
+Sacrifice health for mana.
+
+ON ALCHEMIST
+Extra mana for Acid Spray and Unstable Concoction while you farm.
+
+PAIRS WITH
+- Spell casters with cheap spells: convert health into mana for an extra cast."
+			"item_radiance"		"CORE · 90% picked · 36% WR · avg min 14
+
+WHAT IT DOES
+Stats: +55 Damage, +25% Evasion
+TOGGLE - Burn: When active, scorches enemies for 60 magical damage per second.  Illusions deal 35 magical damage per second.
+
+USE IT FOR
+Burn damage aura.
+
+ON ALCHEMIST
+Radiance and Acid Spray together melt creep waves for very fast farming.
+
+PAIRS WITH
+- Boots/Treads: farm fast, then take it into fights."
+			"item_blink"		"CORE · 87% picked · 37% WR · avg min 20
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+ON ALCHEMIST
+Start brewing Unstable Concoction, then Blink in and throw it for the stun.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_black_king_bar"		"CORE · 58% picked · 40% WR · avg min 26
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+ON ALCHEMIST
+Lets you finish brewing Unstable Concoction without being stunned out of it.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_aghanims_shard"		"SITUATIONAL · 27% picked · 62% WR · avg min 31
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON ALCHEMIST
+- Adds Berserk Potion: Alchemist throws a potion at an ally, applying a basic dispel and giving them attack speed, movement speed and HP regen. DISPEL TYPE: Basic Dispel"
+			"item_assault"		"SITUATIONAL · 24% picked · 50% WR · avg min 30
+
+WHAT IT DOES
+Stats: +30 Attack Speed, +10 Armor
+PASSIVE - Assault Aura: Grants 30 attack speed and 5 armor to nearby allied units and structures, and decreases nearby enemy unit and structure armor by -5.
+
+USE IT FOR
+Armor aura that reduces enemy armor.
+
+BUY IT WHEN
+Buy for pushing or vs a physical team.
+
+ON ALCHEMIST
+Cuts armor on top of Acid Spray's armor reduction.
+
+PAIRS WITH
+- Shiva's Guard: armor aura plus attack-speed slow."
+			"item_bloodthorn"		"SITUATIONAL · 17% picked · 57% WR · avg min 30
+
+WHAT IT DOES
+Stats: +25 Intelligence, +70 Attack Speed, +4 Mana Regeneration, +0 Health Regeneration, +20 Damage
+ACTIVE - Soul Rend: Silences a target for 5 seconds.  At the end of the silence, an additional 60% of all damage taken during the silence will be dealt to the target as magical damage.
+PASSIVE - Pierce: Grants each attack a 40% chance to pierce through evasion and deal 60 bonus magical damage.
+
+USE IT FOR
+Silence with critical hits.
+
+BUY IT WHEN
+Buy vs evasion heroes and to guarantee crits on a silenced target.
+
+ON ALCHEMIST
+Silence and crits to kill a single target quickly.
+
+PAIRS WITH
+- Monkey King Bar / Greater Crit: Bloodthorn makes every hit crit and never miss."
+			"item_travel_boots"		"BOOTS · usually skipped · 11% picked · 37% WR · avg min 27
+
+WHAT IT DOES
+Stats: +90 Movement Speed, TOWN PORTAL SCROLL COOLDOWN: 40
+UPGRADE - Town Portal Scroll: Upgrades your Town Portal Scroll, allowing it to target units, reduces cooldown and does not consume a charge on usage.
+
+USE IT FOR
+Teleport to any allied unit.
+
+BUY IT WHEN
+Buy to farm and defend across the map.
+
+ON ALCHEMIST
+Alchemist farms very fast; Travel Boots let you rotate between camps and lanes.
+
+PAIRS WITH
+- Black King Bar: teleport in, then BKB.
+
+BUILDS INTO
+Boots of Travel 2"
+			"item_travel_boots_2"		"BOOTS · usually skipped · 1% picked · 50% WR · avg min 39
+
+WHAT IT DOES
+Stats: +110 Movement Speed, TOWN PORTAL SCROLL COOLDOWN: 40, TOWN PORTAL SCROLL CHANNEL TIME: 2
+UPGRADE - Town Portal Scroll: Upgrades your Town Portal Scroll, allowing it to target units and heroes, reduces cooldown, channel time and does not consume a charge on usage.
+
+USE IT FOR
+Upgraded Travel Boots with extra move speed and a long-range teleport.
+
+BUY IT WHEN
+Buy as a late-game luxury to split-push."
+			"item_overwhelming_blink"		"STAPLE · 4% picked · 57% WR · avg min 41
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · 6% picked · 50% WR · avg min 38
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON ALCHEMIST
+- Greevil's Greed: Alchemist melts down Aghanim's Scepter to grant an allied hero all Aghanim's Scepter upgrades. Alchemist will gain bonus 15 damage and 3 additional base and max Greevil's Greed Extra Gold for each melted Scepter.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_chipped_vest"		"NEUTRAL · Tier 1 · 22% picked · 38% WR
+
+WHAT IT DOES
+PASSIVE - Chipper: Every time you are attacked, you return 30 damage to heroes and 15 damage to creeps.
+
+USE IT FOR
+T1. Returns damage to every attacker."
+			"item_weighted_dice"		"NEUTRAL · Tier 1 · 13% picked · 33% WR
+
+WHAT IT DOES
+PASSIVE - Loaded: Increases your base damage maximum by 6.  When calculating your base damage or creep bounty from last hits, the value is computed 2 times and the highest value is taken.
+
+USE IT FOR
+T1. Better damage rolls and last-hit gold."
+			"item_poor_mans_shield"		"NEUTRAL · Tier 2 · 17% picked · 30% WR
+
+WHAT IT DOES
+PASSIVE - Damage Block: Gives a 100% chance to block 30 damage from incoming attacks on melee heroes, and 20 damage on ranged.  Has a 50% chance to block damage from creeps.
+
+USE IT FOR
+T2. Blocks damage from every attack."
+			"item_medallion_of_courage"		"NEUTRAL · Tier 2 · 13% picked · 32% WR
+
+WHAT IT DOES
+ACTIVE - Valor: Increases armor by 7 or decreases armor by -4 for 8s depending on if cast on an ally or enemy.  Cannot be cast on self.
+
+USE IT FOR
+T2. Lowers an enemy's armor or raises an ally's.
+
+PAIRS WITH
+- Solar Crest: it upgrades Medallion."
+			"item_cloak_of_flames"		"NEUTRAL · Tier 4 · 14% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Immolate: Burns enemy units in a 375 unit radius for 40 damage per second.  Illusions deal 25 damage per second.
+
+USE IT FOR
+T3. Aura that burns nearby enemies."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 25% picked · 28% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 27% picked · 40% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_spider_legs"		"NEUTRAL · Tier 5 · 50% picked · 100% WR
+
+WHAT IT DOES
+ACTIVE - Skitter: Grants you 20% bonus movement speed, 50% improved turn rate, and free pathing for 14 seconds.  Walking over trees causes them to be destroyed.
+
+USE IT FOR
+T5. Big move speed and free pathing."
+			"item_fallen_sky"		"NEUTRAL · Tier 5 · 50% picked · 0% WR
+
+WHAT IT DOES
+ACTIVE - Fallen Sky: Transform into a meteor that strikes down at the target area after 1 seconds in a 315 AoE, stunning enemies for 1. 6 seconds and dealing impact damage.
+
+USE IT FOR
+T5. Meteor that stuns an area."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"alchemist_acid_spray"
+			"2"		"alchemist_unstable_concoction"
+			"3"		"alchemist_acid_spray"
+			"4"		"alchemist_unstable_concoction"
+			"5"		"alchemist_acid_spray"
+			"6"		"alchemist_chemical_rage"
+			"7"		"alchemist_acid_spray"
+			"8"		"alchemist_unstable_concoction"
+			"9"		"alchemist_unstable_concoction"
+			"10"		"special_bonus_unique_alchemist"
+			"11"		"alchemist_corrosive_weaponry"
+			"12"		"alchemist_chemical_rage"
+			"13"		"alchemist_corrosive_weaponry"
+			"14"		"alchemist_corrosive_weaponry"
+			"15"		"special_bonus_unique_alchemist_7"
+			"16"		"alchemist_corrosive_weaponry"
+			"18"		"alchemist_chemical_rage"
+			"20"		"special_bonus_unique_alchemist_8"
+			"25"		"special_bonus_unique_alchemist_6"
+		}
+		"AbilityTooltips"
+		{
+			"alchemist_acid_spray"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Sprays high-pressure acid across a target area.  Enemy units who step across the contaminated terrain take damage per second and have their armor reduced.
+Cooldown: 21s
+Mana: 120
+Pierces BKB: No
+
+USE IT FOR
+Area of acid that damages and cuts armor. Your main farming and fighting tool: cast it on waves and camps, and on towers or Roshan to speed up kills.
+
+GOOD TO KNOW
+- Armor reduction only applies while enemies stand in the spray."
+			"alchemist_unstable_concoction"		"ABILITY · skill it at levels 2, 4, 8, 9
+
+WHAT IT DOES
+Alchemist brews up an unstable concoction that he can throw at an enemy hero, to stun and deal damage in an area around the explosion.  The longer the concoction brews, the more damage it deals and the longer the stun.  Alchemist is faster while charging the concoction.  After 5 seconds, the brew reaches its maximum damage and stun time.
+Cooldown: 17s
+Mana: 100
+Pierces BKB: No
+
+USE IT FOR
+Brew, then throw it to stun and damage. The longer you brew, the longer the stun and the bigger the damage. Use it to lock down a key target or to farm camps.
+
+GOOD TO KNOW
+- You move faster while brewing, and the brew timer above your head is visible to enemies.
+- Throw it before the timer ends or it blows up on you; you can deny yourself with it.
+- Each second of brewing also adds a Corrosive Weaponry stack on the target."
+			"alchemist_chemical_rage"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Alchemist causes his Ogre to enter a chemically induced rage, reducing base attack cooldown and increasing movement speed and health regeneration.
+Cooldown: 60s
+Mana: 50 / 75 / 100
+
+USE IT FOR
+Faster attacks, more speed and regeneration. Use it for fast farming and to start fights.
+
+GOOD TO KNOW
+- It has a 0.35s transformation time that can dodge projectiles and stuns.
+- It applies a basic dispel."
+			"alchemist_corrosive_weaponry"		"ABILITY · skill it at levels 11, 13, 14, 16
+
+WHAT IT DOES
+Alchemist coats his weapons and empowers his spells with an acid that applies a stacking slow and base attack damage reduction to enemies hit.  Attacks apply 2 stacks.  Unstable Concoction applies 1 stack per second of brew time.
+Pierces BKB: No
+
+USE IT FOR
+Passive that stacks a slow and a base attack damage reduction on enemies you hit. Makes your right-click fights safer.
+
+GOOD TO KNOW
+- Each attack adds 2 stacks.
+- It does not affect buildings or Roshan."
+			"special_bonus_unique_alchemist"		"TALENT · level 10 · 58% picked · 32% WR
+
+WHAT IT DOES
++150 Unstable Concoction Radius
+
+OTHER OPTION
++1% Corrosive Weaponry Slow / Damage Reduction Per Stack (42% picked, 41% WR)"
+			"special_bonus_unique_alchemist_7"		"TALENT · level 15 · 85% picked · 37% WR
+
+WHAT IT DOES
+Greevil's Greed provides +3 Damage per stack
+
+OTHER OPTION
++1 Acid Spray Armor Reduction (15% picked, 42% WR)"
+			"special_bonus_unique_alchemist_8"		"TALENT · level 20 · 75% picked · 45% WR
+
+WHAT IT DOES
+-0.1s Chemical Rage Base Attack Time
+
+OTHER OPTION
++400 Unstable Concoction Max Damage (25% picked, 48% WR)"
+			"special_bonus_unique_alchemist_6"		"TALENT · level 25 · 64% picked · 56% WR
+
+WHAT IT DOES
++50 Chemical Rage Movement Speed
+
+OTHER OPTION
++50 Chemical Rage Regeneration (36% picked, 55% WR)"
+		}
+	}
+}

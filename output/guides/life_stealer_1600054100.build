@@ -1,0 +1,537 @@
+"guidedata"
+{
+	"Hero"		"life_stealer"
+	"Title"		"Lifestealer Carry · Pos 1 · 51% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Lifestealer Carry · Pos 1 · 51% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 11748 matches · 51% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Feast | 2. Open Wounds | 3. Feast | 4. Rage | 5. Feast | 6. Infest | 7. Feast | 8. Rage | 9. Rage | 11. Rage | 12. Infest | 13. Open Wounds | 14. Open Wounds | 16. Open Wounds | 18. Infest
+ALTERNATIVE ORDER (12% of games, 49% WR): Feast | Open Wounds | Rage | Feast | Feast | Infest | Feast | Rage | Rage | Rage. It matches the main order until level 3, where it takes Rage instead of Feast. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +15 Movement Speed — 77% picked, 52% WR. Other option: +4 All Attributes (23% picked, 48% WR)
+Level 15: 50 Attack Speed on Open Wounds Target — 87% picked, 53% WR. Other option: +175 Infest Damage (13% picked, 51% WR)
+Level 20: +25% Open Wounds Lifesteal — 75% picked, 56% WR. Other option: +12% Infest Target Movespeed/Health (25% picked, 59% WR)
+Level 25: +1s Rage Duration — 82% picked, 61% WR. Other option: +1% Feast Heal and Damage (18% picked, 62% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6905"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_quelling_blade"
+				"item"		"item_gauntlets"
+				"item"		"item_gauntlets"
+				"item"		"item_gauntlets"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_phase_boots"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_radiance"
+				"item"		"item_armlet"
+				"item"		"item_yasha"
+				"item"		"item_ultimate_scepter"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_manta"
+				"item"		"item_sange_and_yasha"
+				"item"		"item_helm_of_iron_will"
+				"item"		"item_assault"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_abyssal_blade"
+				"item"		"item_monkey_king_bar"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_aghanims_shard"
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_chipped_vest"
+				"item"		"item_duelist_gloves"
+				"item"		"item_defiant_shell"
+				"item"		"item_poor_mans_shield"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_flayers_bota"
+				"item"		"item_desolator_2"
+				"item"		"item_divine_regalia"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_quelling_blade"		"STARTING · standard start
+
+WHAT IT DOES
+ACTIVE - Chop Tree: Destroy a target tree.
+PASSIVE - Quell: Increases attack damage against non-hero units by 8 for melee heroes, and 4 for ranged.
+
+USE IT FOR
+Last-hit creeps better and cut trees for pathing.
+
+PAIRS WITH
+- Trees: cut trees for pathing. DO NOT chop your own planted Iron Branch; keep it for upgrading a Magic Stick into a Magic Wand, or to eat with a Tango for longer health regen.
+
+BUILDS INTO
+Battle Fury"
+			"item_gauntlets"		"STARTING · in 6% of starting inventories
+
+WHAT IT DOES
+Stats: +3 Strength
+
+USE IT FOR
+Cheap strength.
+
+BUILDS INTO
+Bracer, Soul Ring"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_phase_boots"		"CORE · 99% picked · 51% WR · avg min 6
+
+WHAT IT DOES
+Stats: +50 Movement Speed, +18 Damage (MELEE), +12 Damage (RANGED), +4 Armor
+ACTIVE - Phase: Gives 20% increased movement speed on melee heroes, and 10% on ranged heroes, and lets you move through units and turn more quickly for 3 seconds.
+
+USE IT FOR
+Move speed, damage, and phase to chase or escape.
+
+PAIRS WITH
+- Blink Dagger: Phase to close in, then Blink on cooldown to start the fight."
+			"item_radiance"		"CORE · 100% picked · 51% WR · avg min 16
+
+WHAT IT DOES
+Stats: +55 Damage, +25% Evasion
+TOGGLE - Burn: When active, scorches enemies for 60 magical damage per second.  Illusions deal 35 magical damage per second.
+
+USE IT FOR
+Burn damage aura.
+
+PAIRS WITH
+- Boots/Treads: farm fast, then take it into fights."
+			"item_armlet"		"CORE · 57% picked · 53% WR · avg min 19
+
+WHAT IT DOES
+Stats: +15 Damage, +25 Attack Speed, +6 Armor, +5 Health Regeneration
+TOGGLE - Unholy Strength: When active, Unholy Strength grants +35 damage, +25 strength and +4 armor, but drains 45 health per second.  You cannot die from the health drain when Unholy Strength is activated, nor from…
+
+USE IT FOR
+Toggle for huge damage and attack speed at health cost.
+
+PAIRS WITH
+- Blade Mail / Heart: armlet toggles for damage while you tank."
+			"item_yasha"		"CORE · 71% picked · 53% WR · avg min 21
+
+WHAT IT DOES
+Stats: +16 Agility, +15 Attack Speed, +10% Movement Speed
+
+USE IT FOR
+Move speed and attack speed.
+
+BUILDS INTO
+Manta Style, Sange and Yasha, Yasha and Kaya"
+			"item_ultimate_scepter"		"CORE · 63% picked · 59% WR · avg min 29
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+ON LIFE STEALER
+- Infest: Increases cast range and reduces cooldown to %bonus_AbilityCooldown%s. Infest may target enemy heroes for a short duration, attacking them from the inside while increasing Lifestealer's regeneration rate.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_manta"		"SITUATIONAL · 47% picked · 54% WR · avg min 26
+
+WHAT IT DOES
+Stats: +10 Strength, +26 Agility, +10 Intelligence, +15 Attack Speed, +10% Movement Speed
+ACTIVE - Mirror Image: Creates 2 images of your hero that last 18 seconds.  Melee images deal 33% damage, while Ranged images deal 28%.
+
+USE IT FOR
+Illusions that dodge disables.
+
+BUY IT WHEN
+Buy vs Silence/Dispel or to split-push.
+
+PAIRS WITH
+- Skadi: stat item plus slow lets you stay on a target."
+			"item_sange_and_yasha"		"SITUATIONAL · 40% picked · 59% WR · avg min 24
+
+WHAT IT DOES
+Stats: +16 Strength, +16 Agility, +16% Status Resistance, +20 Attack Speed, +12% Movement Speed
+
+USE IT FOR
+Move speed and slow resist.
+
+BUY IT WHEN
+Buy on carries that need stats and chase."
+			"item_helm_of_iron_will"		"SITUATIONAL · 20% picked · 46% WR · avg min 18
+
+WHAT IT DOES
+Stats: +4 Armor, +4 Health Regeneration
+
+USE IT FOR
+Armor and regen.
+
+BUY IT WHEN
+Used in Veil of Discord.
+
+BUILDS INTO
+Crimson Guard, Armlet of Mordiggian, Helm of the Dominator"
+			"item_assault"		"SITUATIONAL · 20% picked · 68% WR · avg min 34
+
+WHAT IT DOES
+Stats: +30 Attack Speed, +10 Armor
+PASSIVE - Assault Aura: Grants 30 attack speed and 5 armor to nearby allied units and structures, and decreases nearby enemy unit and structure armor by -5.
+
+USE IT FOR
+Armor aura that reduces enemy armor.
+
+BUY IT WHEN
+Buy for pushing or vs a physical team.
+
+PAIRS WITH
+- Shiva's Guard: armor aura plus attack-speed slow."
+			"item_abyssal_blade"		"SITUATIONAL · 25% picked · 67% WR · avg min 38
+
+WHAT IT DOES
+Stats: +35 Damage, +26 Strength, +30% Slow Resistance, +20% Health Restoration
+ACTIVE - Overwhelm: Stuns a target enemy unit for 1. 6 seconds.
+PASSIVE - Bash: Grants melee heroes a 25% chance on hit to stun the target for 1. 2 seconds and deal 120 bonus physical damage.
+
+USE IT FOR
+Bash and a strong single-target stun.
+
+BUY IT WHEN
+Buy vs mobile or BKB-dependent targets.
+
+PAIRS WITH
+- Blink Dagger: Blink in, then bash through BKB."
+			"item_monkey_king_bar"		"SITUATIONAL · 16% picked · 57% WR · avg min 36
+
+WHAT IT DOES
+Stats: +50 Damage, +50 Attack Speed, +50 Attack Range (Melee Only)
+PASSIVE - Pierce: Grants each attack a 80% chance to pierce through evasion and deal 70 bonus magical damage.
+
+USE IT FOR
+True strike and bonus damage.
+
+BUY IT WHEN
+Buy vs evasion (Phantom Assassin, Windranger, Bloodseeker w/ Butterfly).
+
+PAIRS WITH
+- Disables: stun the target first so evasion heroes can't dodge your pierce hits."
+			"item_black_king_bar"		"STAPLE · 5% picked · 47% WR · avg min 36
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+ON LIFE STEALER
+Rage already gives debuff immunity, so BKB covers the times it is on cooldown.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_aghanims_shard"		"STAPLE · 3% picked · 59% WR · avg min 43
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON LIFE STEALER
+- Infest: Consuming a creep with Infest drenches enemies in blood which deals damage over time based on the host's remaining health."
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · 1% picked · 68% WR · avg min 50
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON LIFE STEALER
+- Infest: Increases cast range and reduces cooldown to %bonus_AbilityCooldown%s. Infest may target enemy heroes for a short duration, attacking them from the inside while increasing Lifestealer's regeneration rate.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_chipped_vest"		"NEUTRAL · Tier 1 · 21% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Chipper: Every time you are attacked, you return 30 damage to heroes and 15 damage to creeps.
+
+USE IT FOR
+T1. Returns damage to every attacker."
+			"item_duelist_gloves"		"NEUTRAL · Tier 1 · 20% picked · 54% WR
+
+WHAT IT DOES
+PASSIVE - Boldness: Grants 20 attack speed as long as there are enemy heroes within 1200 units.
+
+USE IT FOR
+T1. Attack speed whenever enemy heroes are near."
+			"item_defiant_shell"		"NEUTRAL · Tier 2 · 27% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Reciprocity: When attacked, the hero counter-attacks a target within their attack range for 80% of their regular attack damage.
+
+USE IT FOR
+T2. Counter-attacks when you are attacked."
+			"item_poor_mans_shield"		"NEUTRAL · Tier 2 · 12% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Damage Block: Gives a 100% chance to block 30 damage from incoming attacks on melee heroes, and 20 damage on ranged.  Has a 50% chance to block damage from creeps.
+
+USE IT FOR
+T2. Blocks damage from every attack."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 33% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 24% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 33% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_flayers_bota"		"NEUTRAL · Tier 4 · 17% picked · 51% WR
+
+WHAT IT DOES
+ACTIVE - Bloodthirst: Gain 15% base damage and 30 attack speed for 6 seconds.
+PASSIVE - Bloodrush: Enemy heroes dying within 1200 units reset the cooldown of Bloodthirst.
+
+USE IT FOR
+T4. Damage and attack speed; resets on kills."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 38% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_divine_regalia"		"NEUTRAL · Tier 5 · 14% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Exalted: Increases outgoing damage by 20%.  Dying permanently disables this Neutral Item and the current Enchantment is lost.
+
+USE IT FOR
+T5. More outgoing damage; dying disables it."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"life_stealer_feast"
+			"2"		"life_stealer_open_wounds"
+			"3"		"life_stealer_feast"
+			"4"		"life_stealer_rage"
+			"5"		"life_stealer_feast"
+			"6"		"life_stealer_infest"
+			"7"		"life_stealer_feast"
+			"8"		"life_stealer_rage"
+			"9"		"life_stealer_rage"
+			"10"		"special_bonus_movement_speed_15"
+			"11"		"life_stealer_rage"
+			"12"		"life_stealer_infest"
+			"13"		"life_stealer_open_wounds"
+			"14"		"life_stealer_open_wounds"
+			"15"		"special_bonus_unique_lifestealer_4"
+			"16"		"life_stealer_open_wounds"
+			"18"		"life_stealer_infest"
+			"20"		"special_bonus_unique_lifestealer_6"
+			"25"		"special_bonus_unique_lifestealer"
+		}
+		"AbilityTooltips"
+		{
+			"life_stealer_feast"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Lifestealer's attacks deal damage and provide heal for a percentage of his target's max health.  He gains permanent max HP whenever he kills a unit.
+Pierces BKB: Yes
+
+USE IT FOR
+Passive: attacks deal and heal based on target max health, and you gain permanent max health from kills. Great against tanks.
+
+GOOD TO KNOW
+- Break stops you gaining new stacks."
+			"life_stealer_open_wounds"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+Lifestealer rends an enemy unit, slowing the victim's movement speed and allowing all allies to regain health for a percentage of the damage they deal to that unit.  The victim recovers movement speed over the duration.
+Cooldown: 30 / 25 / 20 / 15s
+Mana: 90
+Pierces BKB: No
+
+USE IT FOR
+Slow an enemy so you and your team heal off the damage you deal to it. Use it on the target your team is hitting.
+
+GOOD TO KNOW
+- The slow fades in steps over its duration."
+			"life_stealer_rage"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Launch into a maddened rage, becoming Debuff Immune, increasing magic resistance and gaining movement speed.
+Cooldown: 21 / 20 / 19 / 18s
+Mana: 80 / 100 / 120 / 140
+
+USE IT FOR
+Debuff immunity, magic resistance and speed. Use it to break a disable, chase, or dodge a burst.
+
+GOOD TO KNOW
+- It applies a basic dispel on cast."
+			"life_stealer_infest"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Lifestealer infests the body of a target unit, becoming undetectable, and healing for a portion of his max hitpoints every second while inside.  He can then explode from the host body, dealing damage to nearby enemies.  If the infested unit is an enemy creep or a neutral creep, he can take control of the unit's ability to move and attack, and the creep loses a portion of their max hitpoints over time.  Does not work…
+Cooldown: 80 / 65 / 50s
+Mana: 100 / 125 / 150
+Pierces BKB: Yes
+
+USE IT FOR
+Hide inside a unit and heal, then burst out to damage enemies. Use it to escape, scout, or ambush from an enemy creep or hero.
+
+GOOD TO KNOW
+- While infested your other abilities are hidden.
+
+AGHANIM'S SHARD
+Consuming a creep with Infest drenches enemies in blood which deals damage over time based on the host's remaining health.
+
+AGHANIM'S SCEPTER
+Increases cast range and reduces cooldown to %bonus_AbilityCooldown%s. Infest may target enemy heroes for a short duration, attacking them from the inside while increasing Lifestealer's regeneration rate."
+			"special_bonus_movement_speed_15"		"TALENT · level 10 · 77% picked · 52% WR
+
+WHAT IT DOES
++15 Movement Speed
+
+OTHER OPTION
++4 All Attributes (23% picked, 48% WR)"
+			"special_bonus_unique_lifestealer_4"		"TALENT · level 15 · 87% picked · 53% WR
+
+WHAT IT DOES
+50 Attack Speed on Open Wounds Target
+
+OTHER OPTION
++175 Infest Damage (13% picked, 51% WR)"
+			"special_bonus_unique_lifestealer_6"		"TALENT · level 20 · 75% picked · 56% WR
+
+WHAT IT DOES
++25% Open Wounds Lifesteal
+
+OTHER OPTION
++12% Infest Target Movespeed/Health (25% picked, 59% WR)"
+			"special_bonus_unique_lifestealer"		"TALENT · level 25 · 82% picked · 61% WR
+
+WHAT IT DOES
++1s Rage Duration
+
+OTHER OPTION
++1% Feast Heal and Damage (18% picked, 62% WR)"
+		}
+	}
+}

@@ -1,0 +1,485 @@
+"guidedata"
+{
+	"Hero"		"lone_druid"
+	"Title"		"Lone Druid Carry · Pos 1 · 50% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Lone Druid Carry · Pos 1 · 50% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 2982 matches · 50% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Entangle | 2. Spirit Link | 3. Spirit Link | 4. Entangle | 5. Spirit Link | 6. True Form | 7. Spirit Link | 8. Entangle | 9. Entangle | 11. Savage Roar | 12. True Form | 13. Savage Roar | 14. Savage Roar | 16. Savage Roar | 18. True Form
+ALTERNATIVE ORDER (8% of games, 50% WR): Entangle | Spirit Link | Spirit Link | Savage Roar | Spirit Link | True Form | Spirit Link | Entangle | Entangle | Entangle. It matches the main order until level 4, where it takes Savage Roar instead of Entangle. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +20 Entangle Root Damage Per Second — 83% picked, 50% WR. Other option: +5s True Form Duration (17% picked, 50% WR)
+Level 15: -4s Savage Roar Cooldown — 90% picked, 52% WR. Other option: +12 Agility (10% picked, 52% WR)
+Level 20: +125 Savage Roar Radius — 86% picked, 63% WR. Other option: +55 Attack Speed (14% picked, 61% WR)
+Level 25: +0.6s Entangle Root Duration — 95% picked, 70% WR. Other option: True Form provides 70% Slow Resistance (5% picked, 84% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB693A"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_faerie_fire"
+				"item"		"item_blight_stone"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_power_treads"
+				"item"		"item_maelstrom"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_mjollnir"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_invis_sword"
+				"item"		"item_aghanims_shard"
+				"item"		"item_silver_edge"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_black_king_bar"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_butterfly"
+				"item"		"item_monkey_king_bar"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_duelist_gloves"
+				"item"		"item_weighted_dice"
+				"item"		"item_defiant_shell"
+				"item"		"item_crippling_crossbow"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_flayers_bota"
+				"item"		"item_desolator_2"
+				"item"		"item_heavy_blade"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blight_stone"		"STARTING · in 59% of starting inventories
+
+WHAT IT DOES
+PASSIVE - Lesser Corruption: Your attacks reduce the target's armor by -2 for 3 seconds.
+
+USE IT FOR
+Reduces armor on attack.
+
+BUILDS INTO
+Desolator, Orb of Corrosion"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_power_treads"		"CORE · 96% picked · 50% WR · avg min 5
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_maelstrom"		"CORE · 99% picked · 50% WR · avg min 11
+
+WHAT IT DOES
+Stats: +25 Damage, +25 Attack Speed
+PASSIVE - Chain Lightning: Grants a 25% chance on attack to release a bolt of electricity that leaps between 4 targets within a 650 radius, dealing 110 magical damage to each.  Lightning proc pierces evasion.
+
+USE IT FOR
+Chain lightning and attack speed.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed items stack with Maelstrom's lightning.
+
+BUILDS INTO
+Mjollnir"
+			"item_mjollnir"		"CORE · 96% picked · 52% WR · avg min 16
+
+WHAT IT DOES
+Stats: +25 Damage, +90 Attack Speed
+ACTIVE - Static Charge: Places a charged shield on a target unit for 15 seconds which has a 20% chance to release a 225 magical damage shocking bolt at a nearby attacker and 4 additional enemies.
+PASSIVE - Chain Lightning: Grants a 25% chance on attack to release a bolt of electricity that leaps between 12 targets within a 650 radius, dealing 180 magical damage to each.  Lightning proc pierces evasion.
+
+USE IT FOR
+Chain lightning and attack speed.
+
+PAIRS WITH
+- Maelstrom component: Mjollnir is the upgrade; farm with Maelstrom first."
+			"item_ultimate_scepter"		"CORE · 88% picked · 54% WR · avg min 21
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+ON LONE DRUID
+- Entangle: Entangle applies 5 stacks to enemy heroes in the area and has increased radius. Enemies no longer have protection from gaining stacks while Entangled.
+- Spirit Link: Lone Druid severs his link to his Spirit Bear, and connects to the target allied hero, sharing the Spirit Link bonuses with them for 20s. Armor sharing and attack speed are increased by 35%. Damage done by the ally heal…
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_invis_sword"		"CORE · 75% picked · 58% WR · avg min 26
+
+WHAT IT DOES
+Stats: +25 Damage, +35 Attack Speed
+ACTIVE - Shadow Walk: Makes you invisible for 17 seconds, or until you attack or cast a spell.  While Shadow Walk is active, you move 20% faster and can move through units.
+
+USE IT FOR
+Invisibility and bonus damage.
+
+BUILDS INTO
+Silver Edge"
+			"item_aghanims_shard"		"CORE · 71% picked · 59% WR · avg min 27
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON LONE DRUID
+- Savage Roar: Applies a basic dispel and grants allies in an area around the caster bonus movement and attack speed. Replicates between Lone Druid and Spirit Bear regardless of castability on the other. DISPEL TYPE: Basic Dispel"
+			"item_silver_edge"		"CORE · 67% picked · 63% WR · avg min 28
+
+WHAT IT DOES
+Stats: +70 Damage, +35 Attack Speed
+ACTIVE - Shadow Walk: Makes you invisible for 17 seconds, or until you attack or cast a spell.  While invisible, you move 25% faster and can move through units.
+
+USE IT FOR
+Invisibility and break.
+
+PAIRS WITH
+- Blink Dagger: Silver Edge breaks passives after a Blink initiation."
+			"item_black_king_bar"		"SITUATIONAL · 43% picked · 62% WR · avg min 34
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_butterfly"		"SITUATIONAL · 26% picked · 70% WR · avg min 36
+
+WHAT IT DOES
+Stats: +35 Agility, +35% Evasion, +20% Base Attack Speed Percentage, +25 Damage
+
+USE IT FOR
+Evasion and attack speed.
+
+BUY IT WHEN
+Buy vs heavy right-click when the enemy has no MKB.
+
+PAIRS WITH
+- Moon Shard: more attack speed and evasion for a fast carry."
+			"item_monkey_king_bar"		"SITUATIONAL · 18% picked · 66% WR · avg min 36
+
+WHAT IT DOES
+Stats: +50 Damage, +50 Attack Speed, +50 Attack Range (Melee Only)
+PASSIVE - Pierce: Grants each attack a 80% chance to pierce through evasion and deal 70 bonus magical damage.
+
+USE IT FOR
+True strike and bonus damage.
+
+BUY IT WHEN
+Buy vs evasion (Phantom Assassin, Windranger, Bloodseeker w/ Butterfly).
+
+PAIRS WITH
+- Disables: stun the target first so evasion heroes can't dodge your pierce hits."
+			"item_swift_blink"		"STAPLE · 8% picked · 74% WR · avg min 45
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON LONE DRUID
+- Entangle: Entangle applies 5 stacks to enemy heroes in the area and has increased radius. Enemies no longer have protection from gaining stacks while Entangled.
+- Spirit Link: Lone Druid severs his link to his Spirit Bear, and connects to the target allied hero, sharing the Spirit Link bonuses with them for 20s. Armor sharing and attack speed are increased by 35%. Damage done by the ally heal…
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_duelist_gloves"		"NEUTRAL · Tier 1 · 20% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Boldness: Grants 20 attack speed as long as there are enemy heroes within 1200 units.
+
+USE IT FOR
+T1. Attack speed whenever enemy heroes are near."
+			"item_weighted_dice"		"NEUTRAL · Tier 1 · 18% picked · 55% WR
+
+WHAT IT DOES
+PASSIVE - Loaded: Increases your base damage maximum by 6.  When calculating your base damage or creep bounty from last hits, the value is computed 2 times and the highest value is taken.
+
+USE IT FOR
+T1. Better damage rolls and last-hit gold."
+			"item_defiant_shell"		"NEUTRAL · Tier 2 · 23% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Reciprocity: When attacked, the hero counter-attacks a target within their attack range for 80% of their regular attack damage.
+
+USE IT FOR
+T2. Counter-attacks when you are attacked."
+			"item_crippling_crossbow"		"NEUTRAL · Tier 2 · 12% picked · 52% WR
+
+WHAT IT DOES
+ACTIVE - Hobble: Hits an enemy for 25 damage, then slows them by 50% and reduces Health Restoration by 40% for 4 seconds.  The slow gradually fades over the duration of the spell.
+
+USE IT FOR
+T2. Slows and reduces enemy healing at range."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 35% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 25% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 30% picked · 62% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_flayers_bota"		"NEUTRAL · Tier 4 · 24% picked · 65% WR
+
+WHAT IT DOES
+ACTIVE - Bloodthirst: Gain 15% base damage and 30 attack speed for 6 seconds.
+PASSIVE - Bloodrush: Enemy heroes dying within 1200 units reset the cooldown of Bloodthirst.
+
+USE IT FOR
+T4. Damage and attack speed; resets on kills."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 30% picked · 73% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_heavy_blade"		"NEUTRAL · Tier 5 · 19% picked · 43% WR
+
+WHAT IT DOES
+ACTIVE - Cleanse: Dispel all enemies and allies in a 300 unit radius.
+PASSIVE - Subjugate: Your attacks deal bonus magical damage equal to 4% of your target's Max Mana.
+
+USE IT FOR
+T5. Dispels in an area and burns mana."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"lone_druid_entangle"
+			"2"		"lone_druid_spirit_link"
+			"3"		"lone_druid_spirit_link"
+			"4"		"lone_druid_entangle"
+			"5"		"lone_druid_spirit_link"
+			"6"		"lone_druid_true_form"
+			"7"		"lone_druid_spirit_link"
+			"8"		"lone_druid_entangle"
+			"9"		"lone_druid_entangle"
+			"10"		"special_bonus_unique_lone_druid_1"
+			"11"		"lone_druid_savage_roar"
+			"12"		"lone_druid_true_form"
+			"13"		"lone_druid_savage_roar"
+			"14"		"lone_druid_savage_roar"
+			"15"		"special_bonus_unique_lone_druid_4"
+			"16"		"lone_druid_savage_roar"
+			"18"		"lone_druid_true_form"
+			"20"		"special_bonus_unique_lone_druid_savage_roar_aoe"
+			"25"		"special_bonus_unique_lone_druid_entangle_duration"
+		}
+		"AbilityTooltips"
+		{
+			"lone_druid_entangle"		"ABILITY · skill it at levels 1, 4, 8, 9
+
+WHAT IT DOES
+Allows Lone Druid to Entangle enemies once they gain 5 stacks.  Entangled enemies are rooted and take damage over time.  When cast, applies 2 stacks to each enemy hero in the area and 5 stacks to enemy creeps.  Also empowers Lone Druid for 10s, making him apply 1 stack with each attack on enemy heroes.
+Cooldown: 20 / 19 / 18 / 17s
+Mana: 60
+Pierces BKB: Yes
+
+USE IT FOR
+Stacks that root and damage an enemy once it reaches 5 stacks. Use it to hold a hero for you and your bear.
+
+GOOD TO KNOW
+- Rooted units cannot blink and are revealed.
+- The stack counter cannot be dispelled.
+
+AGHANIM'S SCEPTER
+Entangle applies 5 stacks to enemy heroes in the area and has increased radius. Enemies no longer have protection from gaining stacks while Entangled."
+			"lone_druid_spirit_link"		"ABILITY · skill it at levels 2, 3, 5, 7
+
+WHAT IT DOES
+Links Lone Druid and the Spirit Bear, increasing their movement speed as well as sharing a percentage of their lifesteal with each other.
+Cooldown: 0s
+
+USE IT FOR
+Links you and your Spirit Bear for speed and shared lifesteal. It makes both of you tougher to kill.
+
+GOOD TO KNOW
+- Break stops the shared lifesteal.
+
+AGHANIM'S SCEPTER
+Lone Druid severs his link to his Spirit Bear, and connects to the target allied hero, sharing the Spirit Link bonuses with them for 20s. Armor sharing and attack speed are increased by 35%. Damage done by the ally heals Lone Druid, as wel…"
+			"lone_druid_true_form"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Lone Druid morphs himself into a raging bear, losing his ranged advantage, but gaining bonus armor, bonus health, and bonus attack damage.
+Cooldown: 60 / 55 / 50s
+Mana: 80
+
+USE IT FOR
+Turn into a bear with armor, health and damage. Use it to fight in melee.
+
+GOOD TO KNOW
+- It persists through death."
+			"lone_druid_savage_roar"		"ABILITY · skill it at levels 11, 13, 14, 16
+
+WHAT IT DOES
+Lone Druid and the Spirit Bear roar fiercely causing nearby enemies to flee towards their base in terror.  Their movement speed is increased by 20%.
+Cooldown: 29 / 26 / 23 / 20s
+Mana: 50
+Pierces BKB: No
+
+USE IT FOR
+You and your bear scare nearby enemies into running to their base. Use it to break up a fight or escape.
+
+GOOD TO KNOW
+- It shares its cooldown with the bear.
+
+AGHANIM'S SHARD
+Applies a basic dispel and grants allies in an area around the caster bonus movement and attack speed. Replicates between Lone Druid and Spirit Bear regardless of castability on the other. DISPEL TYPE: Basic Dispel"
+			"special_bonus_unique_lone_druid_1"		"TALENT · level 10 · 83% picked · 50% WR
+
+WHAT IT DOES
++20 Entangle Root Damage Per Second
+
+OTHER OPTION
++5s True Form Duration (17% picked, 50% WR)"
+			"special_bonus_unique_lone_druid_4"		"TALENT · level 15 · 90% picked · 52% WR
+
+WHAT IT DOES
+-4s Savage Roar Cooldown
+
+OTHER OPTION
++12 Agility (10% picked, 52% WR)"
+			"special_bonus_unique_lone_druid_savage_roar_aoe"		"TALENT · level 20 · 86% picked · 63% WR
+
+WHAT IT DOES
++125 Savage Roar Radius
+
+OTHER OPTION
++55 Attack Speed (14% picked, 61% WR)"
+			"special_bonus_unique_lone_druid_entangle_duration"		"TALENT · level 25 · 95% picked · 70% WR
+
+WHAT IT DOES
++0.6s Entangle Root Duration
+
+OTHER OPTION
+True Form provides 70% Slow Resistance (5% picked, 84% WR)"
+		}
+	}
+}

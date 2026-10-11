@@ -1,0 +1,556 @@
+"guidedata"
+{
+	"Hero"		"abaddon"
+	"Title"		"Abaddon Soft Support · Pos 4 · 51% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Abaddon Soft Support · Pos 4 · 51% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 170 matches · 51% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Aphotic Shield | 2. Mist Coil | 3. Mist Coil | 4. Aphotic Shield | 5. Mist Coil | 6. Borrowed Time | 7. Mist Coil | 8. Aphotic Shield | 9. Aphotic Shield | 11. Curse of Avernus | 12. Borrowed Time | 13. Curse of Avernus | 14. Curse of Avernus | 16. Curse of Avernus | 18. Borrowed Time
+ALTERNATIVE ORDER (10% of games, 38% WR): Aphotic Shield | Mist Coil | Mist Coil | Aphotic Shield | Mist Coil | Borrowed Time | Mist Coil | Aphotic Shield | Aphotic Shield | Aphotic Shield provides +8 HP Regen. It matches the main order until level 11, where it takes Aphotic Shield provides +8 HP Regen instead of Curse of Avernus. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: Aphotic Shield provides +8 HP Regen — 92% picked, 54% WR. Other option: +30 Curse of Avernus DPS (8% picked, 23% WR)
+Level 15: +35 Mist Coil Damage / Heal — 71% picked, 67% WR. Other option: -10s Borrowed Time Cooldown (29% picked, 53% WR)
+Level 20: +80 Aphotic Shield Barrier Amount — 69% picked, 63% WR. Other option: 100 Borrowed Time Immolation DPS (31% picked, 59% WR)
+Level 25: 350 AoE Mist Coil — 100% picked, 75% WR. Other option: +65 Curse of Avernus Attack Speed Bonus (0% picked, 0% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6952"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_ward_sentry"
+				"item"		"item_tango"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_arcane_boots"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_holy_locket"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_ultimate_scepter"
+				"item"		"item_mekansm"
+				"item"		"item_solar_crest"
+				"item"		"item_pavise"
+				"item"		"item_guardian_greaves"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_aghanims_shard"
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_dormant_curio"
+				"item"		"item_ash_legion_shield"
+				"item"		"item_mana_draught"
+				"item"		"item_essence_ring"
+				"item"		"item_cloak_of_flames"
+				"item"		"item_spellslinger"
+				"item"		"item_dandelion_amulet"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_desolator_2"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_blood_grenade"		"STARTING · in 75% of starting inventories
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_ward_sentry"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_magic_stick"		"STARTING · in 67% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_branches"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_magic_wand"		"CORE · 82% picked · 54% WR · avg min 8
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_arcane_boots"		"CORE · 78% picked · 51% WR · avg min 12
+
+WHAT IT DOES
+Stats: +45 Movement Speed, +0.25 Mana Regeneration, +125 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+ON ABADDON
+Mist Coil and Aphotic Shield cost mana; Arcane Boots also refills your team's mana.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_holy_locket"		"CORE · 54% picked · 53% WR · avg min 20
+
+WHAT IT DOES
+Stats: +7 All Attributes, COOLDOWN: 13
+ACTIVE - Energy Charge: Target an allied unit to increase their incoming Heal Amplification by 10% for 4s and instantly restore 17 health and 15 mana per charge stored.  Automatically gains a charge every 10 secon…
+PASSIVE - Holy Blessing: Amplifies heals you provide by 15%.
+
+USE IT FOR
+Heals and gives mana regen.
+
+ON ABADDON
+Boosts the healing you give, including Mist Coil.
+
+PAIRS WITH
+- Mekansm / Guardian Greaves: more heals for a sustain support."
+			"item_ultimate_scepter"		"SITUATIONAL · 29% picked · 53% WR · avg min 32
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON ABADDON
+- Borrowed Time: Increases duration. While Borrowed Time is active, anytime an ally takes more than 550 damage while within Mist Coil's cast range of Abaddon, an individual Mist Coil will automatically fire towards that ally.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_mekansm"		"SITUATIONAL · 26% picked · 53% WR · avg min 25
+
+WHAT IT DOES
+Stats: +5 Armor
+ACTIVE - Restore: Restores 250 health to allied units in a 1200 radius.
+PASSIVE - Mekansm Aura: Grants 2. 5 health regeneration to allied units in a 1200 radius.
+
+USE IT FOR
+Team heal and armor burst.
+
+BUY IT WHEN
+Buy vs low-damage sustained fights, or to keep the team alive.
+
+ON ABADDON
+Its heal stacks with Mist Coil and Aphotic Shield to keep a team alive in long fights.
+
+PAIRS WITH
+- Guardian Greaves: both heal, Greaves also gives armor and mana.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_solar_crest"		"SITUATIONAL · 20% picked · 62% WR · avg min 25
+
+WHAT IT DOES
+Stats: +7 Armor, +0 All Attributes, +25 Movement Speed, +200 Mana, +200 Health
+ACTIVE - Shine: When cast on an ally, grants them 5 armor, 60 attack speed, 15% movement speed and a 350 physical damage barrier.  Does not grant bonus armor, movement or attack speed if used on self.
+
+USE IT FOR
+Reduces target armor and speeds an ally.
+
+BUY IT WHEN
+Buy to speed up killing a high-armor hero or to save a carry.
+
+ON ABADDON
+Cheap armor and speed buff for a carry; works well on a target also hit by Curse of Avernus.
+
+PAIRS WITH
+- Desolator / Medallion: armor reduction on a target for a quick kill."
+			"item_pavise"		"SITUATIONAL · 18% picked · 67% WR · avg min 21
+
+WHAT IT DOES
+Stats: +3 Armor, +175 Mana, +175 Health
+ACTIVE - Protect: When cast on an ally, grants them a physical damage barrier that absorbs 250 damage.  Duration: 7s.
+
+USE IT FOR
+Physical damage shield for an ally.
+
+BUY IT WHEN
+Buy on supports to protect ranged carries.
+
+ON ABADDON
+Put the Pavise barrier on the ally you are not covering with Aphotic Shield.
+
+PAIRS WITH
+- Observer Ward: use Pavise on a carry while you ward.
+
+BUILDS INTO
+Solar Crest"
+			"item_guardian_greaves"		"SITUATIONAL · 18% picked · 57% WR · avg min 31
+
+WHAT IT DOES
+Stats: +50 Movement Speed, +5 Armor, +150 Mana, +1.0 Mana Regeneration
+ACTIVE - Mend: Restores 325 health and 200 mana to nearby allies, and removes most negative effects from the caster.
+PASSIVE - Guardian Aura: Grants 2. 5 health regeneration and 1.
+
+USE IT FOR
+Team heal, armor and mana restore.
+
+BUY IT WHEN
+Buy to sustain teamfights and push high ground.
+
+ON ABADDON
+Team heal and armor on top of your shield and Mist Coil.
+
+PAIRS WITH
+- Boots of Bearing: do not buy both; pick Greaves for sustain or Bearing for speed."
+			"item_black_king_bar"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+ON ABADDON
+Lets you keep casting Aphotic Shield and Mist Coil without being disabled.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_aghanims_shard"		"STAPLE · 6% picked · 36% WR · avg min 34
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON ABADDON
+- Aphotic Shield: 75% of absorbed damage is dealt to nearby enemies."
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON ABADDON
+- Borrowed Time: Increases duration. While Borrowed Time is active, anytime an ally takes more than 550 damage while within Mist Coil's cast range of Abaddon, an individual Mist Coil will automatically fire towards that ally.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 18% picked · 61% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_ash_legion_shield"		"NEUTRAL · Tier 1 · 17% picked · 52% WR
+
+WHAT IT DOES
+ACTIVE - Shield Wall: Reduce your own movement speed by 20 to provide a 160 physical damage barrier to allied player controlled units in a 800 unit radius.  Lasts for 6 seconds.
+
+USE IT FOR
+T1. Physical damage barrier for nearby allies."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 23% picked · 55% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_essence_ring"		"NEUTRAL · Tier 2 · 12% picked · 40% WR
+
+WHAT IT DOES
+ACTIVE - Life Essence: Increases your current and max health by 240 for 10 seconds.
+
+USE IT FOR
+T2. Big temporary health boost."
+			"item_cloak_of_flames"		"NEUTRAL · Tier 3 · 22% picked · 56% WR
+
+WHAT IT DOES
+PASSIVE - Immolate: Burns enemy units in a 375 unit radius for 40 damage per second.  Illusions deal 25 damage per second.
+
+USE IT FOR
+T3. Aura that burns nearby enemies."
+			"item_spellslinger"		"NEUTRAL · Tier 3 · 12% picked · 71% WR
+
+WHAT IT DOES
+PASSIVE - Salvo: 20% of the mana used to cast abilities is recovered over 10 seconds.
+
+USE IT FOR
+T3. Recovers part of the mana you use."
+			"item_dandelion_amulet"		"NEUTRAL · Tier 4 · 23% picked · 60% WR
+
+WHAT IT DOES
+PASSIVE - Magical Damage Block: Every 12s, blocks up to 300 magic damage from damage instances over 75 damage.
+
+USE IT FOR
+T4. Blocks a large magic damage hit periodically."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 20% picked · 44% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 100% picked · 100% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"abaddon_aphotic_shield"
+			"2"		"abaddon_death_coil"
+			"3"		"abaddon_death_coil"
+			"4"		"abaddon_aphotic_shield"
+			"5"		"abaddon_death_coil"
+			"6"		"abaddon_borrowed_time"
+			"7"		"abaddon_death_coil"
+			"8"		"abaddon_aphotic_shield"
+			"9"		"abaddon_aphotic_shield"
+			"10"		"special_bonus_unique_abaddon_7"
+			"11"		"abaddon_frostmourne"
+			"12"		"abaddon_borrowed_time"
+			"13"		"abaddon_frostmourne"
+			"14"		"abaddon_frostmourne"
+			"15"		"special_bonus_unique_abaddon_2"
+			"16"		"abaddon_frostmourne"
+			"18"		"abaddon_borrowed_time"
+			"20"		"special_bonus_unique_abaddon"
+			"25"		"special_bonus_unique_abaddon_4"
+		}
+		"AbilityTooltips"
+		{
+			"abaddon_aphotic_shield"		"ABILITY · skill it at levels 1, 4, 8, 9
+
+WHAT IT DOES
+Summons dark energies around an ally unit, dispelling them and creating an all damage barrier that absorbs a set amount of damage before expiring.  When the barrier is destroyed it will burst and deal damage equal to the amount it could absorb to an area around it.
+Cooldown: 12 / 10 / 8 / 6s
+Mana: 110 / 120 / 130 / 140
+Pierces BKB: No
+
+USE IT FOR
+Put it on an ally (double-tap to self-cast) just before a stun or burst lands. It strips debuffs, absorbs damage, then explodes on nearby enemies.
+
+GOOD TO KNOW
+- Strong dispel on cast, so it removes most stuns and debuffs.
+- The barrier absorbs all damage types; the explosion always deals its full damage, whether the shield breaks or times out.
+- Recasting on the same unit breaks the old shield (it explodes) and applies a new one.
+- While Borrowed Time is active the shield does not absorb damage, so you can heal.
+
+AGHANIM'S SHARD
+75% of absorbed damage is dealt to nearby enemies."
+			"abaddon_death_coil"		"ABILITY · skill it at levels 2, 3, 5, 7
+
+WHAT IT DOES
+Abaddon releases a coil of deathly mist that can damage an enemy unit or heal a friendly unit at the cost of some of Abaddon's health.
+Cooldown: 8 / 7 / 6 / 5s
+Mana: 50 / 55 / 60 / 65
+
+USE IT FOR
+Damage an enemy or heal an ally, paid for with your own health. Poke in lane, top up a teammate in a fight, or finish a kill.
+
+GOOD TO KNOW
+- The health cost is Pure damage and can never kill you.
+- Aphotic Shield absorbs every damage type, so with your shield up the Mist Coil cost comes out of the shield before your health.
+- While Borrowed Time is active the shield absorbs nothing, so the cost is healed back instead.
+- Shard: Mist Coil also makes you attack an enemy target, which can proc Curse of Avernus."
+			"abaddon_borrowed_time"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+When activated, dispels you and all damage dealt to you will heal instead of harm.  If the ability is not on cooldown, it will automatically activate if your health falls below 400.
+Cooldown: 85 / 75 / 65s
+
+USE IT FOR
+Turns all damage into healing for a few seconds. It triggers on its own when you fall under the health threshold, so you can dive in and stay in the fight.
+
+GOOD TO KNOW
+- Strong dispel on cast. Manual cast works while stunned but not while silenced or hexed.
+- Break stops it from triggering on its own, and instant kills (Culling Blade, Ice Blast) still kill you.
+- Aphotic Shield absorbs nothing while it is active.
+
+AGHANIM'S SCEPTER
+Increases duration. While Borrowed Time is active, anytime an ally takes more than 550 damage while within Mist Coil's cast range of Abaddon, an individual Mist Coil will automatically fire towards that ally."
+			"abaddon_frostmourne"		"ABILITY · skill it at levels 11, 13, 14, 16
+
+WHAT IT DOES
+Abaddon strikes an enemy, affecting them by a chilling curse, slowing them, causing them to take damage over time, and all attacks against them gain an attack speed boost.  Damage over time component to buildings is reduced by 100%.
+Pierces BKB: No
+
+USE IT FOR
+Curse of Avernus: after several hits on the same target it slows it, damages it over time and gives allies attack speed against it. Great for teams that right-click.
+
+GOOD TO KNOW
+- Hits on the same target build the curse; the hit counter is refreshed by each hit.
+- Allies get the attack speed only when they hit the cursed target. You get it as soon as the curse lands."
+			"special_bonus_unique_abaddon_7"		"TALENT · level 10 · 92% picked · 54% WR
+
+WHAT IT DOES
+Aphotic Shield provides +8 HP Regen
+
+OTHER OPTION
++30 Curse of Avernus DPS (8% picked, 23% WR)"
+			"special_bonus_unique_abaddon_2"		"TALENT · level 15 · 71% picked · 67% WR
+
+WHAT IT DOES
++35 Mist Coil Damage / Heal
+
+OTHER OPTION
+-10s Borrowed Time Cooldown (29% picked, 53% WR)"
+			"special_bonus_unique_abaddon"		"TALENT · level 20 · 69% picked · 63% WR
+
+WHAT IT DOES
++80 Aphotic Shield Barrier Amount
+
+OTHER OPTION
+100 Borrowed Time Immolation DPS (31% picked, 59% WR)"
+			"special_bonus_unique_abaddon_4"		"TALENT · level 25 · 100% picked · 75% WR
+
+WHAT IT DOES
+350 AoE Mist Coil
+
+OTHER OPTION
++65 Curse of Avernus Attack Speed Bonus (0% picked, 0% WR)"
+		}
+	}
+}

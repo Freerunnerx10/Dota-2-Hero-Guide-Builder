@@ -1,0 +1,509 @@
+"guidedata"
+{
+	"Hero"		"tidehunter"
+	"Title"		"Tidehunter Offlane · Pos 3 · 48% WR"
+	"Role"		"#DOTA_HeroGuide_Role_OffLane"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Tidehunter Offlane · Pos 3 · 48% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 4943 matches · 48% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Gush | 2. Anchor Smash | 3. Anchor Smash | 4. Kraken Shell | 5. Anchor Smash | 6. Ravage | 7. Anchor Smash | 8. Kraken Shell | 9. Kraken Shell | 11. Kraken Shell | 12. Ravage | 13. Gush | 14. Gush | 16. Gush | 18. Ravage
+ALTERNATIVE ORDER (8% of games, 48% WR): Anchor Smash | Gush | Anchor Smash | Kraken Shell | Anchor Smash | Ravage | Anchor Smash | Kraken Shell | Kraken Shell | Kraken Shell. It matches the main order until level 1, where it takes Anchor Smash instead of Gush. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +20% Gush Slow — 86% picked, 49% WR. Other option: +10% Anchor Smash Damage Reduction (14% picked, 46% WR)
+Level 15: +90 Gush Damage — 84% picked, 51% WR. Other option: -15s Ravage Cooldown (16% picked, 46% WR)
+Level 20: -4 Gush Armor — 74% picked, 58% WR. Other option: Kraken Shell Cleanse triggers Anchor Smash (26% picked, 56% WR)
+Level 25: +1s Ravage Stun Duration — 90% picked, 60% WR. Other option: Anchor Smash affects buildings (10% picked, 80% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_gauntlets"
+				"item"		"item_gauntlets"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_bracer"
+				"item"		"item_magic_wand"
+				"item"		"item_soul_ring"
+				"item"		"item_phase_boots"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_blink"
+				"item"		"item_aghanims_shard"
+				"item"		"item_ultimate_scepter"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_vladmir"
+				"item"		"item_shivas_guard"
+				"item"		"item_mage_slayer"
+				"item"		"item_consecrated_wraps"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_overwhelming_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_chipped_vest"
+				"item"		"item_possessed_mask"
+				"item"		"item_mana_draught"
+				"item"		"item_searing_signet"
+				"item"		"item_cloak_of_flames"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_rattlecage"
+				"item"		"item_fallen_sky"
+				"item"		"item_desolator_2"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_gauntlets"		"STARTING · in 3% of starting inventories
+
+WHAT IT DOES
+Stats: +3 Strength
+
+USE IT FOR
+Cheap strength.
+
+BUILDS INTO
+Bracer, Soul Ring"
+			"item_magic_stick"		"STARTING · in 37% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_bracer"		"CORE · 54% picked · 48% WR · avg min 2
+
+WHAT IT DOES
+Stats: +5 Strength, +2 Agility, +2 Intelligence, +0.75 Health Regeneration, +50 Health
+
+USE IT FOR
+Cheap strength, agility and intelligence."
+			"item_magic_wand"		"CORE · 73% picked · 49% WR · avg min 6
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_soul_ring"		"CORE · 89% picked · 48% WR · avg min 7
+
+WHAT IT DOES
+Stats: +6 Strength, +2 Armor
+ACTIVE - Sacrifice: Consume %abilityhealthcost% health to temporarily gain 170 mana.  Lasts 10 seconds.
+
+USE IT FOR
+Sacrifice health for mana.
+
+PAIRS WITH
+- Spell casters with cheap spells: convert health into mana for an extra cast."
+			"item_phase_boots"		"CORE · 97% picked · 49% WR · avg min 8
+
+WHAT IT DOES
+Stats: +50 Movement Speed, +18 Damage (MELEE), +12 Damage (RANGED), +4 Armor
+ACTIVE - Phase: Gives 20% increased movement speed on melee heroes, and 10% on ranged heroes, and lets you move through units and turn more quickly for 3 seconds.
+
+USE IT FOR
+Move speed, damage, and phase to chase or escape.
+
+PAIRS WITH
+- Blink Dagger: Phase to close in, then Blink on cooldown to start the fight."
+			"item_blink"		"CORE · 91% picked · 49% WR · avg min 21
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+ON TIDEHUNTER
+Blink in, then Ravage.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_aghanims_shard"		"CORE · 86% picked · 51% WR · avg min 23
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON TIDEHUNTER
+- Adds Dead in the Water: Tidehunter attaches a heavy anchor to an enemy hero. The hero is leashed while attached to the anchor. Attempting to move more than 350 units away from the anchor forces the hero to 100 move speed, d…"
+			"item_ultimate_scepter"		"CORE · 69% picked · 53% WR · avg min 25
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+ON TIDEHUNTER
+- Gush: Gush becomes a ground targeted wave ability that affects enemy units in a line. Decreases cooldown.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_vladmir"		"SITUATIONAL · 41% picked · 50% WR · avg min 13
+
+WHAT IT DOES
+Stats: +1 Armor, +0.75 Mana Regeneration
+PASSIVE - Vladmir's Aura: Grants 20% lifesteal, 18% bonus damage, 1 mana regeneration, and 2 armor to nearby allies.
+
+USE IT FOR
+Offensive aura with lifesteal, damage and armor.
+
+BUY IT WHEN
+Buy to push or make a team of right-click heroes stronger.
+
+PAIRS WITH
+- Right-click allies: lifesteal and damage for a team that fights as one."
+			"item_shivas_guard"		"SITUATIONAL · 29% picked · 61% WR · avg min 33
+
+WHAT IT DOES
+Stats: +0 Health Regeneration, +17 Armor, +75 Area of Effect
+ACTIVE - Arctic Blast: Emits a freezing wave that deals 260 magical damage to enemies and slows their movement by -40% for 4 seconds.
+PASSIVE - Freezing Aura: Reduces the attack speed of all enemies by -45.
+
+USE IT FOR
+Aura that slows attack speed and gives a nova.
+
+BUY IT WHEN
+Buy vs attack-speed carries and illusion or summon heroes.
+
+PAIRS WITH
+- Assault Cuirass: both armor items for a long teamfight."
+			"item_mage_slayer"		"SITUATIONAL · 27% picked · 52% WR · avg min 16
+
+WHAT IT DOES
+Stats: +20% Magic Resistance, +6 Health Regeneration, +2.5 Mana Regeneration, +15 Damage
+PASSIVE - Mage Slayer: Places a debuff when you attack enemies, dealing 40 physical damage per second and causing them to do 40% less spell damage for 3 seconds.
+
+USE IT FOR
+Reduces enemy magic damage and slows spellcasters.
+
+BUY IT WHEN
+Buy vs spell casters with right-click."
+			"item_consecrated_wraps"		"SITUATIONAL · 18% picked · 52% WR · avg min 17
+
+WHAT IT DOES
+Stats: +15% Magic Resistance, +6 All Attributes, +250 Health
+PASSIVE - Hallowed: Gain a stack every 3s, up to a maximum of 3 stacks.  Upon gaining a stack, your movement speed is increased by 20% for 7s.
+
+USE IT FOR
+Magic resistance, speed and health with stacking speed boost.
+
+BUY IT WHEN
+Buy vs magic damage on tanky heroes that move a lot.
+
+PAIRS WITH
+- Pipe: magic resist items for a team fight."
+			"item_black_king_bar"		"STAPLE · 8% picked · 50% WR · avg min 36
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+ON TIDEHUNTER
+Lets you cast Ravage without being disabled.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_overwhelming_blink"		"STAPLE · 3% picked · 76% WR · avg min 46
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON TIDEHUNTER
+- Gush: Gush becomes a ground targeted wave ability that affects enemy units in a line. Decreases cooldown.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_chipped_vest"		"NEUTRAL · Tier 1 · 26% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Chipper: Every time you are attacked, you return 30 damage to heroes and 15 damage to creeps.
+
+USE IT FOR
+T1. Returns damage to every attacker."
+			"item_possessed_mask"		"NEUTRAL · Tier 1 · 19% picked · 48% WR
+
+WHAT IT DOES
+Stats: +0 Primary Attribute
+PASSIVE - Lifesteal: Heals the attacker for 5 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 20% picked · 51% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_searing_signet"		"NEUTRAL · Tier 2 · 10% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_cloak_of_flames"		"NEUTRAL · Tier 3 · 35% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Immolate: Burns enemy units in a 375 unit radius for 40 damage per second.  Illusions deal 25 damage per second.
+
+USE IT FOR
+T3. Aura that burns nearby enemies."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 19% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 26% picked · 47% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_rattlecage"		"NEUTRAL · Tier 4 · 17% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Reverberate: After taking 220 damage from any source, the wearer fires a projectile at up to 2 random enemies in a 600 radius, prioritizing heroes, that deal 110 physical damage and slow the targets mov…
+
+USE IT FOR
+T4. Fires projectiles when you take damage."
+			"item_fallen_sky"		"NEUTRAL · Tier 5 · 34% picked · 67% WR
+
+WHAT IT DOES
+ACTIVE - Fallen Sky: Transform into a meteor that strikes down at the target area after 1 seconds in a 315 AoE, stunning enemies for 1. 6 seconds and dealing impact damage.
+
+USE IT FOR
+T5. Meteor that stuns an area."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 17% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"tidehunter_gush"
+			"2"		"tidehunter_anchor_smash"
+			"3"		"tidehunter_anchor_smash"
+			"4"		"tidehunter_kraken_shell"
+			"5"		"tidehunter_anchor_smash"
+			"6"		"tidehunter_ravage"
+			"7"		"tidehunter_anchor_smash"
+			"8"		"tidehunter_kraken_shell"
+			"9"		"tidehunter_kraken_shell"
+			"10"		"special_bonus_unique_tidehunter_5"
+			"11"		"tidehunter_kraken_shell"
+			"12"		"tidehunter_ravage"
+			"13"		"tidehunter_gush"
+			"14"		"tidehunter_gush"
+			"15"		"special_bonus_unique_tidehunter_2"
+			"16"		"tidehunter_gush"
+			"18"		"tidehunter_ravage"
+			"20"		"special_bonus_unique_tidehunter"
+			"25"		"special_bonus_unique_tidehunter_7"
+		}
+		"AbilityTooltips"
+		{
+			"tidehunter_gush"		"ABILITY · skill it at levels 1, 13, 14, 16
+
+WHAT IT DOES
+Summons a gush of water to damage an enemy unit, reducing their movement speed and armor.
+Cooldown: 12s
+Mana: 100
+Pierces BKB: No
+
+USE IT FOR
+Damage and slow that reduces armor. Use it to harass and to start trades.
+
+AGHANIM'S SCEPTER
+Gush becomes a ground targeted wave ability that affects enemy units in a line. Decreases cooldown."
+			"tidehunter_anchor_smash"		"ABILITY · skill it at levels 2, 3, 5, 7
+
+WHAT IT DOES
+Tidehunter swings his mighty anchor to attack and deal bonus damage to nearby enemies and reduce their attack damage.  The radius of Anchor Smash is Tidehunter's attack range plus 225 units.
+Cooldown: 7 / 6 / 5 / 4s
+Mana: 40 / 45 / 50 / 55
+Pierces BKB: No
+
+USE IT FOR
+Hit everything around you, dealing bonus damage and reducing their attack damage. Use it in fights and to clear waves.
+
+GOOD TO KNOW
+- Anchor Smash works on all Ancient creeps except for Roshan.
+- Damage done by Anchor Smashes triggered by Kraken Shell Cleanse is considered reflected damage. Reflected damage does not provide any lifesteal and cannot be reflected."
+			"tidehunter_kraken_shell"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Thickens Tidehunter's hide to passively block a portion of any incoming physical attack damage.  Reduced block amount versus creeps.  The hide also removes negative status effects if the damage taken crosses a threshold.  Can be activated to double the block amount at the cost of 40% movement speed.
+Cooldown: 30s
+Mana: 45
+
+USE IT FOR
+Passive: block damage from attacks and remove debuffs when you take enough damage. Use it to be a tough front line.
+
+GOOD TO KNOW
+- It only blocks physical attacks."
+			"tidehunter_ravage"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Slams the ground, causing tentacles to erupt in all directions, damaging and stunning all nearby enemy units.
+Cooldown: 150 / 145 / 140s
+Mana: 125 / 225 / 325
+Damage: 275/375/475 (Magical)
+Pierces BKB: No
+
+USE IT FOR
+Ultimate: tentacles stun and damage every nearby enemy. Use it when your team is ready to follow up.
+
+GOOD TO KNOW
+- It hits invisible units."
+			"special_bonus_unique_tidehunter_5"		"TALENT · level 10 · 86% picked · 49% WR
+
+WHAT IT DOES
++20% Gush Slow
+
+OTHER OPTION
++10% Anchor Smash Damage Reduction (14% picked, 46% WR)"
+			"special_bonus_unique_tidehunter_2"		"TALENT · level 15 · 84% picked · 51% WR
+
+WHAT IT DOES
++90 Gush Damage
+
+OTHER OPTION
+-15s Ravage Cooldown (16% picked, 46% WR)"
+			"special_bonus_unique_tidehunter"		"TALENT · level 20 · 74% picked · 58% WR
+
+WHAT IT DOES
+-4 Gush Armor
+
+OTHER OPTION
+Kraken Shell Cleanse triggers Anchor Smash (26% picked, 56% WR)"
+			"special_bonus_unique_tidehunter_7"		"TALENT · level 25 · 90% picked · 60% WR
+
+WHAT IT DOES
++1s Ravage Stun Duration
+
+OTHER OPTION
+Anchor Smash affects buildings (10% picked, 80% WR)"
+		}
+	}
+}

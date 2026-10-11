@@ -1,0 +1,444 @@
+"guidedata"
+{
+	"Hero"		"shadow_shaman"
+	"Title"		"Shadow Shaman Soft Support · Pos 4 · 51% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Shadow Shaman Soft Support · Pos 4 · 51% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 1864 matches · 51% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Shackles | 2. Ether Shock | 3. Shackles | 4. Hex | 5. Shackles | 6. Mass Serpent Ward | 7. Shackles | 8. Hex | 9. Hex | 11. Hex | 12. Mass Serpent Ward | 13. Ether Shock | 14. Ether Shock | 16. Ether Shock | 18. Mass Serpent Ward
+ALTERNATIVE ORDER (4% of games, 63% WR): Shackles | Ether Shock | Ether Shock | Hex | Ether Shock | Mass Serpent Ward | Ether Shock | Shackles | Shackles | Shackles. It matches the main order until level 3, where it takes Ether Shock instead of Shackles. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +170 Shackles Total Damage — 75% picked, 53% WR. Other option: +1.75 Mana Regen (25% picked, 53% WR)
+Level 15: Hex Breaks — 74% picked, 59% WR. Other option: +160 Serpent Wards Attack Range (26% picked, 62% WR)
+Level 20: +1.5s Shackles Duration — 77% picked, 63% WR. Other option: +50% Serpent Wards Max HP (23% picked, 61% WR)
+Level 25: +1 Ward Attack Targets — 64% picked, 68% WR. Other option: +250 Ether Shock Damage (36% picked, 71% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_boots"
+				"item"		"item_ward_observer"
+				"item"		"item_ward_sentry"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_arcane_boots"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_blink"
+				"item"		"item_aether_lens"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_glimmer_cape"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_dormant_curio"
+				"item"		"item_kobold_cup"
+				"item"		"item_pogo_stick"
+				"item"		"item_mana_draught"
+				"item"		"item_pogo_stick"
+				"item"		"item_psychic_headband"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_fallen_sky"
+				"item"		"item_spider_legs"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_ward_sentry"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_ward_observer"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_boots"		"STARTING · in 28% of starting inventories
+
+WHAT IT DOES
+Stats: +45 Movement Speed
+
+USE IT FOR
+Basic move speed.
+
+BUILDS INTO
+Boots of Travel, Phase Boots, Power Treads, Arcane Boots"
+			"item_magic_wand"		"CORE · 57% picked · 54% WR · avg min 8
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_arcane_boots"		"CORE · 71% picked · 53% WR · avg min 11
+
+WHAT IT DOES
+Stats: +45 Movement Speed, +0.25 Mana Regeneration, +125 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_blink"		"CORE · 92% picked · 54% WR · avg min 19
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_aether_lens"		"CORE · 56% picked · 62% WR · avg min 25
+
+WHAT IT DOES
+Stats: +300 Mana, +2.5 Mana Regeneration, +225 Cast Range
+
+USE IT FOR
+Extends spell range and mana.
+
+ON SHADOW SHAMAN
+More range for Hex and Shackles.
+
+PAIRS WITH
+- Spells with long cast range: extend them for safer casts."
+			"item_aghanims_shard"		"SITUATIONAL · 35% picked · 62% WR · avg min 29
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON SHADOW SHAMAN
+- Fowl Play: Increases the amount of time incoming damage is reduced to 1 seconds. When Fowl Play is triggered, Shadow Shaman becomes invulnerable for 0.1 seconds. %chicken_illusions% additional uncontrollable chickens are created t…
+- Adds Urnaconda: Throw a snake jar at the target location, damaging all enemies in the AoE and creating a Massive Serpent Ward that has 4x the base Serpent Ward damage and health there that lasts 15s.
+- Mass Serpent Ward: Allows to create a Mega Ward using the Urnaconda ability."
+			"item_glimmer_cape"		"SITUATIONAL · 33% picked · 56% WR · avg min 28
+
+WHAT IT DOES
+Stats: +20% Magic Resistance
+ACTIVE - Glimmer: After a 0. 5 second delay, grants invisibility, 20 movement speed and a magic damage barrier that absorbs up to 375 damage to you or a target allied unit for 5 seconds.
+
+USE IT FOR
+Makes allies invisible and adds magic resist.
+
+BUY IT WHEN
+Buy vs magic damage or to save a target.
+
+ON SHADOW SHAMAN
+Protect yourself while you channel Shackles.
+
+PAIRS WITH
+- Pipe / Mekansm: team defense items stack against magic burst."
+			"item_black_king_bar"		"STAPLE · 11% picked · 64% WR · avg min 36
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_arcane_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON SHADOW SHAMAN
+- Shackles: Increase cast range. Every 0.9 seconds, shackled units emit a radial Ether Shock hitting all other units within 600 of the target for 100% of Ether Shock's normal damage. Shackles can now also be cast on allies and Mass…
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 20% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_kobold_cup"		"NEUTRAL · Tier 1 · 15% picked · 52% WR
+
+WHAT IT DOES
+ACTIVE - One for the Road: Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 6 seconds.
+
+USE IT FOR
+T1. Team move speed burst."
+			"item_pogo_stick"		"NEUTRAL · Tier 3 · 16% picked · 52% WR
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 300 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T2. Short forward jump."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 21% picked · 60% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_psychic_headband"		"NEUTRAL · Tier 3 · 15% picked · 41% WR
+
+WHAT IT DOES
+ACTIVE - Psychic Push: Pushes the target enemy unit away from you 400 distance.
+
+USE IT FOR
+T3. Pushes an enemy away."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 22% picked · 47% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 18% picked · 64% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_fallen_sky"		"NEUTRAL · Tier 5 · 25% picked · 67% WR
+
+WHAT IT DOES
+ACTIVE - Fallen Sky: Transform into a meteor that strikes down at the target area after 1 seconds in a 315 AoE, stunning enemies for 1. 6 seconds and dealing impact damage.
+
+USE IT FOR
+T5. Meteor that stuns an area."
+			"item_spider_legs"		"NEUTRAL · Tier 5 · 17% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Skitter: Grants you 20% bonus movement speed, 50% improved turn rate, and free pathing for 14 seconds.  Walking over trees causes them to be destroyed.
+
+USE IT FOR
+T5. Big move speed and free pathing."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"shadow_shaman_shackles"
+			"2"		"shadow_shaman_ether_shock"
+			"3"		"shadow_shaman_shackles"
+			"4"		"shadow_shaman_voodoo"
+			"5"		"shadow_shaman_shackles"
+			"6"		"shadow_shaman_mass_serpent_ward"
+			"7"		"shadow_shaman_shackles"
+			"8"		"shadow_shaman_voodoo"
+			"9"		"shadow_shaman_voodoo"
+			"10"		"special_bonus_unique_shadow_shaman_6"
+			"11"		"shadow_shaman_voodoo"
+			"12"		"shadow_shaman_mass_serpent_ward"
+			"13"		"shadow_shaman_ether_shock"
+			"14"		"shadow_shaman_ether_shock"
+			"15"		"special_bonus_unique_shadow_shaman_7"
+			"16"		"shadow_shaman_ether_shock"
+			"18"		"shadow_shaman_mass_serpent_ward"
+			"20"		"special_bonus_unique_shadow_shaman_2"
+			"25"		"special_bonus_unique_shadow_shaman_4"
+		}
+		"AbilityTooltips"
+		{
+			"shadow_shaman_shackles"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+CHANNELED - Magically binds an enemy unit so that it cannot move or attack, absorbing their life energy over time.
+Cooldown: 14 / 13 / 12 / 11s
+Mana: 125 / 140 / 155 / 170
+Pierces BKB: No
+
+USE IT FOR
+Channeled disable that binds a hero and drains its life. Use it on a lone target with your team nearby to finish it.
+
+GOOD TO KNOW
+- You can be interrupted, so you must be safe.
+
+AGHANIM'S SCEPTER
+Increase cast range. Every 0.9 seconds, shackled units emit a radial Ether Shock hitting all other units within 600 of the target for 100% of Ether Shock's normal damage. Shackles can now also be cast on allies and Mass Serpent Wards that…"
+			"shadow_shaman_ether_shock"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+Creates a cone of ethereal energy that strikes multiple enemy units.
+Cooldown: 14 / 12 / 10 / 8s
+Mana: 90 / 105 / 120 / 135
+Pierces BKB: No
+
+USE IT FOR
+Cone of damage on multiple enemies. Use it to harass and to add damage.
+
+GOOD TO KNOW
+- Can hit secondary targets up to 1000 distance away."
+			"shadow_shaman_voodoo"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Transforms an enemy unit into a harmless creature, disabling their attacks and abilities.
+Cooldown: 24 / 20 / 16 / 12s
+Mana: 130 / 150 / 170 / 190
+Pierces BKB: No
+
+USE IT FOR
+Hex: turns an enemy into a chicken so it cannot attack or cast. Use it on the most dangerous hero.
+
+GOOD TO KNOW
+- It instantly destroys illusions."
+			"shadow_shaman_mass_serpent_ward"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Summons 10 Serpent Wards to attack enemy units and structures.  The Wards are immune to magic.  Creeps deal half damage to the Serpent Ward.
+Cooldown: 110 / 105 / 100s
+Mana: 200 / 350 / 550
+Pierces BKB: Yes
+
+USE IT FOR
+Summon 10 Serpent Wards that attack enemies and buildings. Use it to push towers and to deal damage in a fight.
+
+GOOD TO KNOW
+- The wards are immune to magic.
+
+AGHANIM'S SHARD
+Allows to create a Mega Ward using the Urnaconda ability."
+			"special_bonus_unique_shadow_shaman_6"		"TALENT · level 10 · 75% picked · 53% WR
+
+WHAT IT DOES
++170 Shackles Total Damage
+
+OTHER OPTION
++1.75 Mana Regen (25% picked, 53% WR)"
+			"special_bonus_unique_shadow_shaman_7"		"TALENT · level 15 · 74% picked · 59% WR
+
+WHAT IT DOES
+Hex Breaks
+
+OTHER OPTION
++160 Serpent Wards Attack Range (26% picked, 62% WR)"
+			"special_bonus_unique_shadow_shaman_2"		"TALENT · level 20 · 77% picked · 63% WR
+
+WHAT IT DOES
++1.5s Shackles Duration
+
+OTHER OPTION
++50% Serpent Wards Max HP (23% picked, 61% WR)"
+			"special_bonus_unique_shadow_shaman_4"		"TALENT · level 25 · 64% picked · 68% WR
+
+WHAT IT DOES
++1 Ward Attack Targets
+
+OTHER OPTION
++250 Ether Shock Damage (36% picked, 71% WR)"
+		}
+	}
+}

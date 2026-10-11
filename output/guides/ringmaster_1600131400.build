@@ -1,0 +1,505 @@
+"guidedata"
+{
+	"Hero"		"ringmaster"
+	"Title"		"Ring Master Soft Support · Pos 4 · 50% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Ring Master Soft Support · Pos 4 · 50% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 3389 matches · 50% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Impalement Arts | 2. Tame the Beasts | 3. Tame the Beasts | 4. Escape Act | 5. Tame the Beasts | 6. Wheel of Wonder | 7. Tame the Beasts | 8. Impalement Arts | 9. Impalement Arts | 11. Impalement Arts | 12. Wheel of Wonder | 13. Escape Act | 14. Escape Act | 16. Escape Act | 18. Wheel of Wonder
+ALTERNATIVE ORDER (7% of games, 52% WR): Impalement Arts | Tame the Beasts | Tame the Beasts | Impalement Arts | Tame the Beasts | Wheel of Wonder | Tame the Beasts | Escape Act | Impalement Arts | Impalement Arts. It matches the main order until level 4, where it takes Impalement Arts instead of Escape Act. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +75 Tame the Beasts Radius — 90% picked, 52% WR. Other option: +1 Impalement Arts Charge (10% picked, 53% WR)
+Level 15: Debuff Immunity While Channeling Tame the Beasts — 56% picked, 57% WR. Other option: Impalement Arts Penetrates One Target (44% picked, 59% WR)
+Level 20: +75/+300 Tame the Beasts Min/Max Damage — 82% picked, 63% WR. Other option: +1s Impalement Arts Bleed and Slow Duration (18% picked, 64% WR)
+Level 25: Escape Act Grants Strong Dispel and Flying — 62% picked, 64% WR. Other option: +150 Wheel of Wonder Radius and Range (38% picked, 68% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_ward_observer"
+				"item"		"item_ward_sentry"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_arcane_boots"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_wind_lace"
+				"item"		"item_blink"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_cyclone"
+				"item"		"item_aether_lens"
+				"item"		"item_glimmer_cape"
+				"item"		"item_essence_distiller"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_aghanims_shard"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_dormant_curio"
+				"item"		"item_kobold_cup"
+				"item"		"item_searing_signet"
+				"item"		"item_pogo_stick"
+				"item"		"item_psychic_headband"
+				"item"		"item_searing_signet"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_demonicon"
+				"item"		"item_dezun_bloodrite"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_sentry"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_magic_stick"		"STARTING · standard start
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_ward_observer"		"STARTING · in 2% of starting inventories
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_magic_wand"		"CORE · 74% picked · 51% WR · avg min 7
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_arcane_boots"		"CORE · 73% picked · 51% WR · avg min 11
+
+WHAT IT DOES
+Stats: +45 Movement Speed, +0.25 Mana Regeneration, +125 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_wind_lace"		"CORE · 53% picked · 51% WR · avg min 12
+
+WHAT IT DOES
+Stats: +15 Movement Speed
+
+USE IT FOR
+Move speed.
+
+BUILDS INTO
+Eul's Scepter of Divinity, Drum of Endurance, Solar Crest, Tranquil Boots"
+			"item_blink"		"CORE · 61% picked · 58% WR · avg min 26
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_cyclone"		"SITUATIONAL · 36% picked · 55% WR · avg min 24
+
+WHAT IT DOES
+Stats: +10 Intelligence, +2.5 Mana Regeneration, +20 Movement Speed
+ACTIVE - Cyclone: Sweeps a target unit up into a cyclone, making them invulnerable for 2. 5 seconds.
+
+USE IT FOR
+Makes a target invulnerable for a short time.
+
+BUY IT WHEN
+Buy to dodge a key disable or to protect an ally.
+
+BUILDS INTO
+Wind Waker"
+			"item_aether_lens"		"SITUATIONAL · 29% picked · 61% WR · avg min 27
+
+WHAT IT DOES
+Stats: +300 Mana, +2.5 Mana Regeneration, +225 Cast Range
+
+USE IT FOR
+Extends spell range and mana.
+
+BUY IT WHEN
+Buy on supports with long-range or targeted spells.
+
+PAIRS WITH
+- Spells with long cast range: extend them for safer casts."
+			"item_glimmer_cape"		"SITUATIONAL · 22% picked · 51% WR · avg min 25
+
+WHAT IT DOES
+Stats: +20% Magic Resistance
+ACTIVE - Glimmer: After a 0. 5 second delay, grants invisibility, 20 movement speed and a magic damage barrier that absorbs up to 375 damage to you or a target allied unit for 5 seconds.
+
+USE IT FOR
+Makes allies invisible and adds magic resist.
+
+BUY IT WHEN
+Buy vs magic damage or to save a target.
+
+PAIRS WITH
+- Pipe / Mekansm: team defense items stack against magic burst."
+			"item_essence_distiller"		"SITUATIONAL · 21% picked · 51% WR · avg min 15
+
+WHAT IT DOES
+Stats: +1.75 Mana Regeneration, +3 All Attributes, +6 Armor, +150 Mana
+ACTIVE - Soul Release: Provides 40 health regeneration when cast on allies.  Can be ground targeted to lie dormant for up to 15s and attach to the first enemy that comes within 400 radius.
+
+USE IT FOR
+Mana, armor and regeneration for allies.
+
+BUY IT WHEN
+Buy on supports to sustain a team."
+			"item_black_king_bar"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_aghanims_shard"		"STAPLE · 11% picked · 46% WR · avg min 34
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON RINGMASTER
+- Adds Spotlight: Ringmaster shines 3 spotlights that sweep over an area. Enemies in the light have a chance to miss their attacks and are revealed if invisible. Illusions hit by the beam fade away, losing a percentag…"
+			"item_arcane_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON RINGMASTER
+- Escape Act: Escape Act has 2 charges. When the box pops open, Impalement Art daggers are thrown in all directions, and all enemies around it take damage.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 18% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_kobold_cup"		"NEUTRAL · Tier 1 · 17% picked · 48% WR
+
+WHAT IT DOES
+ACTIVE - One for the Road: Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 6 seconds.
+
+USE IT FOR
+T1. Team move speed burst."
+			"item_searing_signet"		"NEUTRAL · Tier 3 · 16% picked · 54% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_pogo_stick"		"NEUTRAL · Tier 2 · 22% picked · 51% WR
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 300 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T2. Short forward jump."
+			"item_psychic_headband"		"NEUTRAL · Tier 3 · 17% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Psychic Push: Pushes the target enemy unit away from you 400 distance.
+
+USE IT FOR
+T3. Pushes an enemy away."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 39% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 15% picked · 51% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_demonicon"		"NEUTRAL · Tier 5 · 24% picked · 40% WR
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit, reveals invisible units, and deals magical damage to whoever kills it.
+
+USE IT FOR
+T5. Summons warriors and archers."
+			"item_dezun_bloodrite"		"NEUTRAL · Tier 5 · 15% picked · 17% WR
+
+WHAT IT DOES
+PASSIVE - Blood Invocation: Spells have a 16% larger Area of Effect, but now additionally cost health equal to 35% of their mana cost.
+
+USE IT FOR
+T5. Larger spell area at a health cost."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"ringmaster_impalement"
+			"2"		"ringmaster_tame_the_beasts"
+			"3"		"ringmaster_tame_the_beasts"
+			"4"		"ringmaster_the_box"
+			"5"		"ringmaster_tame_the_beasts"
+			"6"		"ringmaster_wheel"
+			"7"		"ringmaster_tame_the_beasts"
+			"8"		"ringmaster_impalement"
+			"9"		"ringmaster_impalement"
+			"10"		"special_bonus_unique_ringmaster_whip_radius"
+			"11"		"ringmaster_impalement"
+			"12"		"ringmaster_wheel"
+			"13"		"ringmaster_the_box"
+			"14"		"ringmaster_the_box"
+			"15"		"special_bonus_unique_ringmaster_whip_debuff_immunity"
+			"16"		"ringmaster_the_box"
+			"18"		"ringmaster_wheel"
+			"20"		"special_bonus_unique_ringmaster_whip_damage"
+			"25"		"special_bonus_unique_ringmaster_the_box_strong_dispel_and_flying"
+		}
+		"AbilityTooltips"
+		{
+			"ringmaster_impalement"		"ABILITY · skill it at levels 1, 8, 9, 11
+
+WHAT IT DOES
+Ringmaster throws one of his daggers to a precise point of his choosing.  If he strikes an enemy, the dagger deals impact damage, briefly slows the unit hit, and causes them to bleed.  The bleeding deals a percentage of the victim's maximum health in damage every second to heroes and flat damage per second to creeps.
+Cooldown: 1s
+Mana: 50
+Pierces BKB: No
+
+USE IT FOR
+Throw a dagger that damages, slows and makes the target bleed. Use it to poke and to finish."
+			"ringmaster_tame_the_beasts"		"ABILITY · skill it at levels 2, 3, 5, 7
+
+WHAT IT DOES
+CHANNELED - Ringmaster twirls his whip for up to %abilitychanneltime% second then cracks it.  Whipped enemies are damaged and flee in fear from Ringmaster.  Channel time exponentially increases damage and extends the fear duration, but reduces the radius.
+Cooldown: 16 / 14 / 12 / 10s
+Mana: 90 / 105 / 120 / 135
+Pierces BKB: No
+
+USE IT FOR
+Channeled whip: damages and scares enemies; longer channel means more damage and fear but less radius. Use it to clear a crowd."
+			"ringmaster_the_box"		"ABILITY · skill it at levels 4, 13, 14, 16
+
+WHAT IT DOES
+Ringmaster packs himself or an allied hero into a mobile, extradimensional box.  Boxed units gain phased movement, slow resistance, bonus magic resistance, and bonus movement speed.  They are also untargetable, muted, silenced, and disarmed.  The box will pop open after the effect expires or it moves out of the initial area.
+Cooldown: 38 / 32 / 26 / 20s
+Mana: 120
+Pierces BKB: No
+
+USE IT FOR
+Pack yourself or an ally into a box that is untargetable but cannot act. Use it to save an ally.
+
+AGHANIM'S SCEPTER
+Escape Act has 2 charges. When the box pops open, Impalement Art daggers are thrown in all directions, and all enemies around it take damage."
+			"ringmaster_wheel"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Ringmaster rolls the Wheel of Wonder to the targeted location, knocking aside enemies along the way.  After it reaches its target, enemies in range of the wheel take damage over time and are slowed by -50%.  Enemy heroes who face the wheel for more than 0. 5 seconds are mesmerized and drawn towards it.
+Cooldown: 90 / 80 / 70s
+Mana: 150 / 225 / 300
+Pierces BKB: No
+
+USE IT FOR
+Ultimate: roll a wheel that knocks enemies aside and damages and slows. Use it to control an area."
+			"special_bonus_unique_ringmaster_whip_radius"		"TALENT · level 10 · 90% picked · 52% WR
+
+WHAT IT DOES
++75 Tame the Beasts Radius
+
+OTHER OPTION
++1 Impalement Arts Charge (10% picked, 53% WR)"
+			"special_bonus_unique_ringmaster_whip_debuff_immunity"		"TALENT · level 15 · 56% picked · 57% WR
+
+WHAT IT DOES
+Debuff Immunity While Channeling Tame the Beasts
+
+OTHER OPTION
+Impalement Arts Penetrates One Target (44% picked, 59% WR)"
+			"special_bonus_unique_ringmaster_whip_damage"		"TALENT · level 20 · 82% picked · 63% WR
+
+WHAT IT DOES
++75/+300 Tame the Beasts Min/Max Damage
+
+OTHER OPTION
++1s Impalement Arts Bleed and Slow Duration (18% picked, 64% WR)"
+			"special_bonus_unique_ringmaster_the_box_strong_dispel_and_flying"		"TALENT · level 25 · 62% picked · 64% WR
+
+WHAT IT DOES
+Escape Act Grants Strong Dispel and Flying
+
+OTHER OPTION
++150 Wheel of Wonder Radius and Range (38% picked, 68% WR)"
+		}
+	}
+}

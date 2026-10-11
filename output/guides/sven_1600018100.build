@@ -1,0 +1,599 @@
+"guidedata"
+{
+	"Hero"		"sven"
+	"Title"		"Sven Carry · Pos 1 · 52% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Sven Carry · Pos 1 · 52% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 14381 matches · 52% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Storm Hammer | 2. Warcry | 3. Great Cleave | 4. Great Cleave | 5. Great Cleave | 6. God's Strength | 7. Great Cleave | 8. Storm Hammer | 9. Storm Hammer | 11. Storm Hammer | 12. God's Strength | 13. Warcry | 14. Warcry | 16. Warcry | 18. God's Strength
+ALTERNATIVE ORDER (11% of games, 54% WR): Storm Hammer | Warcry | Great Cleave | Great Cleave | Great Cleave | God's Strength | Great Cleave | Warcry | Warcry | Warcry. It matches the main order until level 8, where it takes Warcry instead of Storm Hammer. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +5s Warcry Duration — 82% picked, 54% WR. Other option: +20% God's Strength Slow Resistance (18% picked, 49% WR)
+Level 15: -12s God's Strength Cooldown — 76% picked, 53% WR. Other option: +25% Great Cleave Damage (24% picked, 54% WR)
+Level 20: +8 Warcry Armor — 80% picked, 56% WR. Other option: -25% Storm Hammer Cooldown and Mana Cost (20% picked, 58% WR)
+Level 25: +50% God's Strength Damage — 82% picked, 60% WR. Other option: +1s Storm Hammer Stun Duration (18% picked, 64% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_quelling_blade"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_power_treads"
+				"item"		"item_lifesteal"
+				"item"		"item_mask_of_madness"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_echo_sabre"
+				"item"		"item_blink"
+				"item"		"item_black_king_bar"
+				"item"		"item_lesser_crit"
+				"item"		"item_greater_crit"
+				"item"		"item_harpoon"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_monkey_king_bar"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_swift_blink"
+				"item"		"item_satanic"
+				"item"		"item_aghanims_shard"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_overwhelming_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_possessed_mask"
+				"item"		"item_weighted_dice"
+				"item"		"item_defiant_shell"
+				"item"		"item_pogo_stick"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_flayers_bota"
+				"item"		"item_desolator_2"
+				"item"		"item_divine_regalia"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_quelling_blade"		"STARTING · standard start
+
+WHAT IT DOES
+ACTIVE - Chop Tree: Destroy a target tree.
+PASSIVE - Quell: Increases attack damage against non-hero units by 8 for melee heroes, and 4 for ranged.
+
+USE IT FOR
+Last-hit creeps better and cut trees for pathing.
+
+ON SVEN
+Sven is melee, so Quelling Blade is the standard last-hit tool in lane.
+
+PAIRS WITH
+- Trees: cut trees for pathing. DO NOT chop your own planted Iron Branch; keep it for upgrading a Magic Stick into a Magic Wand, or to eat with a Tango for longer health regen.
+
+BUILDS INTO
+Battle Fury"
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+ON SVEN
+Eat trees as you farm so Sven stays in lane without going back.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_magic_stick"		"STARTING · in 48% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+ON SVEN
+Hold it as a heal for Storm Hammer trades; it becomes a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+ON SVEN
+Plant an Iron Branch and eat the tree with a Tango for longer regen; otherwise save Iron Branches to upgrade your Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_power_treads"		"CORE · 99% picked · 53% WR · avg min 5
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+ON SVEN
+Stay on Strength for Sven so you tank; switch to Agility only to farm.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_lifesteal"		"CORE · 91% picked · 53% WR · avg min 8
+
+WHAT IT DOES
+Stats: +18% Lifesteal
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Lifesteal.
+
+ON SVEN
+Lifesteals only on the target you hit, not on Great Cleave splash.
+
+BUILDS INTO
+Vladmir's Offering, Satanic, Mask of Madness"
+			"item_mask_of_madness"		"CORE · 99% picked · 53% WR · avg min 10
+
+WHAT IT DOES
+Stats: +20 Damage, +24% Lifesteal
+ACTIVE - Berserk: Gives 100 attack speed, 8% / 12% movement speed (ranged/melee), and 30% slow resistance, but reduces your armor by 7 and silences you.  Lasts 6 seconds.
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Short burst of attack speed and move speed for early fights and chasing. Also great for farming fast: activate it on a camp or wave for extra speed and damage.
+
+ON SVEN
+Cast Storm Hammer and Warcry first, then use Mask of Madness: it silences you, so you can't cast during it.
+
+PAIRS WITH
+- Echo Sabre: both speed up farming; cast your spells first, since Berserk silences you."
+			"item_echo_sabre"		"CORE · 98% picked · 53% WR · avg min 14
+
+WHAT IT DOES
+Stats: +20 Damage, +15 Strength, +1.75 Mana Regeneration
+PASSIVE - Echo Strike: Causes melee attacks to attack twice in quick succession.  The double attacks apply a 100% movement slow for 0.
+
+USE IT FOR
+Double hit that slows the target: bursts targets, catches runners, and with cleave speeds up camp farming.
+
+ON SVEN
+Double hit means two Great Cleave swings per attack, and the slow keeps targets in range after Storm Hammer.
+
+PAIRS WITH
+- Mask of Madness: attack speed plus double hit melts camps and waves.
+
+BUILDS INTO
+Harpoon"
+			"item_blink"		"CORE · 94% picked · 54% WR · avg min 17
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+ON SVEN
+Blink in, Storm Hammer the key target, then Warcry and God's Strength. You can't Blink for a few seconds after taking hero damage, so use it first.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_black_king_bar"		"CORE · 85% picked · 55% WR · avg min 23
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+ON SVEN
+Use BKB just before you jump in so enemy disables can't stop you from hitting.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_lesser_crit"		"CORE · 79% picked · 57% WR · avg min 24
+
+WHAT IT DOES
+Stats: +32 Damage
+PASSIVE - Critical Strike: Grants each attack a 30% chance to deal 160% damage.
+
+USE IT FOR
+Critical strike and damage.
+
+ON SVEN
+Crits with God's Strength let Sven kill towers and Roshan quickly.
+
+PAIRS WITH
+- Mask of Madness: more attacks means more crit chances.
+
+BUILDS INTO
+Daedalus, Revenant's Brooch"
+			"item_greater_crit"		"CORE · 72% picked · 61% WR · avg min 27
+
+WHAT IT DOES
+Stats: +88 Damage
+PASSIVE - Critical Strike: Grants each attack a 30% chance to deal 225% damage.
+
+USE IT FOR
+Large critical strike chance.
+
+ON SVEN
+Pair with Echo Sabre attack speed: more attacks means more crits.
+
+PAIRS WITH
+- Desolator / Blight Stone: armor reduction makes big crits hit harder.
+- Mask of Madness: more attacks means more crit chances."
+			"item_harpoon"		"CORE · 63% picked · 64% WR · avg min 28
+
+WHAT IT DOES
+Stats: +25 Damage, +25 Strength, +10 Agility, +10 Intelligence, +2.0 Mana Regeneration
+ACTIVE - Draw Forth: When targeting an enemy, fire a harpoon at them, that pulls you and the target closer together, up to 35% of the distance between you and your target.  If the caster is melee, the hero and…
+PASSIVE - Echo Strike: Causes melee attacks to attack twice in quick succession.  The double attacks apply a 100% movement slow for 1 seconds on the first strike.
+
+USE IT FOR
+Pulls you toward a target and gives stats.
+
+ON SVEN
+Use Draw Forth after Storm Hammer to stay on a target who tries to run.
+
+PAIRS WITH
+- Echo Sabre: Harpoon pulls you to the target, Echo slows it so it can't escape."
+			"item_monkey_king_bar"		"SITUATIONAL · 23% picked · 54% WR · avg min 34
+
+WHAT IT DOES
+Stats: +50 Damage, +50 Attack Speed, +50 Attack Range (Melee Only)
+PASSIVE - Pierce: Grants each attack a 80% chance to pierce through evasion and deal 70 bonus magical damage.
+
+USE IT FOR
+True strike and bonus damage.
+
+BUY IT WHEN
+Buy vs evasion (Phantom Assassin, Windranger, Bloodseeker w/ Butterfly).
+
+ON SVEN
+Stun evasive heroes with Storm Hammer, then Pierce makes your right-clicks hit.
+
+PAIRS WITH
+- Disables: stun the target first so evasion heroes can't dodge your pierce hits."
+			"item_swift_blink"		"SITUATIONAL · 37% picked · 69% WR · avg min 35
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+ON SVEN
+Gives agility and phased move speed to chase after Blink in.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_satanic"		"SITUATIONAL · 31% picked · 69% WR · avg min 36
+
+WHAT IT DOES
+Stats: +25 Strength, +25 Damage, +30% Lifesteal
+ACTIVE - Unholy Rage: Increases Lifesteal percentage to 175% for 6 seconds.
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Lifesteal active and strength.
+
+BUY IT WHEN
+Buy when you are the primary damage and want survivability vs physical damage.
+
+ON SVEN
+Use the Unholy Rage active during God's Strength for lifesteal while you deal damage.
+
+PAIRS WITH
+- Butterfly / Greater Crit: Satanic sustain keeps you alive while you deal damage."
+			"item_aghanims_shard"		"SITUATIONAL · 17% picked · 66% WR · avg min 38
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON SVEN
+- Warcry: Increases radius and bonus movement speed. Warcry is now undispellable and provides a 300 physical damage barrier."
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+ON SVEN
+Tankier, slowing blink for front-line fights.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON SVEN
+- Storm Hammer: Increases cast range and applies a basic dispel on the target. Affects invulnerable units. If alt-cast, it deals an additional 180 damage and Sven travels with the Storm Hammer.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+ON SVEN
+Consume when slots are full for attack speed on top of God's Strength.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_possessed_mask"		"NEUTRAL · Tier 1 · 19% picked · 51% WR
+
+WHAT IT DOES
+Stats: +0 Primary Attribute
+PASSIVE - Lifesteal: Heals the attacker for 5 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain."
+			"item_weighted_dice"		"NEUTRAL · Tier 1 · 17% picked · 55% WR
+
+WHAT IT DOES
+PASSIVE - Loaded: Increases your base damage maximum by 6.  When calculating your base damage or creep bounty from last hits, the value is computed 2 times and the highest value is taken.
+
+USE IT FOR
+T1. Better damage rolls and last-hit gold."
+			"item_defiant_shell"		"NEUTRAL · Tier 2 · 31% picked · 54% WR
+
+WHAT IT DOES
+PASSIVE - Reciprocity: When attacked, the hero counter-attacks a target within their attack range for 80% of their regular attack damage.
+
+USE IT FOR
+T2. Counter-attacks when you are attacked."
+			"item_pogo_stick"		"NEUTRAL · Tier 2 · 12% picked · 51% WR
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 300 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T2. Short forward jump."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 33% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 31% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 35% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_flayers_bota"		"NEUTRAL · Tier 4 · 20% picked · 51% WR
+
+WHAT IT DOES
+ACTIVE - Bloodthirst: Gain 15% base damage and 30 attack speed for 6 seconds.
+PASSIVE - Bloodrush: Enemy heroes dying within 1200 units reset the cooldown of Bloodthirst.
+
+USE IT FOR
+T4. Damage and attack speed; resets on kills."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 33% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_divine_regalia"		"NEUTRAL · Tier 5 · 23% picked · 33% WR
+
+WHAT IT DOES
+PASSIVE - Exalted: Increases outgoing damage by 20%.  Dying permanently disables this Neutral Item and the current Enchantment is lost.
+
+USE IT FOR
+T5. More outgoing damage; dying disables it."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"sven_storm_bolt"
+			"2"		"sven_warcry"
+			"3"		"sven_great_cleave"
+			"4"		"sven_great_cleave"
+			"5"		"sven_great_cleave"
+			"6"		"sven_gods_strength"
+			"7"		"sven_great_cleave"
+			"8"		"sven_storm_bolt"
+			"9"		"sven_storm_bolt"
+			"10"		"special_bonus_unique_sven_5"
+			"11"		"sven_storm_bolt"
+			"12"		"sven_gods_strength"
+			"13"		"sven_warcry"
+			"14"		"sven_warcry"
+			"15"		"special_bonus_unique_sven_3"
+			"16"		"sven_warcry"
+			"18"		"sven_gods_strength"
+			"20"		"special_bonus_unique_sven_7"
+			"25"		"special_bonus_unique_sven_2"
+		}
+		"AbilityTooltips"
+		{
+			"sven_storm_bolt"		"ABILITY · skill it at levels 1, 8, 9, 11
+
+WHAT IT DOES
+Sven unleashes his magical gauntlet that deals damage and stuns enemy units in a small area around the target.
+Cooldown: 21 / 18 / 15 / 12s
+Mana: 110
+Damage: 80/160/240/320 (Magical)
+Pierces BKB: No
+
+USE IT FOR
+Your only reliable disable. Stun the key target to start a fight, catch someone running, or finish a kill. Strong for ganks; too mana-hungry to farm with early.
+
+AGHANIM'S SCEPTER
+Increases cast range and applies a basic dispel on the target. Affects invulnerable units. If alt-cast, it deals an additional 180 damage and Sven travels with the Storm Hammer."
+			"sven_warcry"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+Sven's Warcry heartens his allied heroes for battle, increasing their armor and movement speed.  Lasts 8 seconds.
+Cooldown: 36 / 32 / 28 / 24s
+Mana: 30 / 35 / 40 / 45
+Pierces BKB: Yes
+
+USE IT FOR
+Armor and move speed for you and nearby allies. Cast it before you jump in to survive burst, to chase someone down, or to escape and run away.
+
+AGHANIM'S SHARD
+Increases radius and bonus movement speed. Warcry is now undispellable and provides a 300 physical damage barrier."
+			"sven_great_cleave"		"ABILITY · skill it at levels 3, 4, 5, 7
+
+WHAT IT DOES
+Sven strikes with great force, cleaving all nearby enemy units with his attack.
+Pierces BKB: Yes
+
+USE IT FOR
+Passive splash damage. Your main farming tool: hit the middle creep of a wave or camp to damage all of them. In fights it hits every hero around your target."
+			"sven_gods_strength"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Sven channels his rogue strength, granting bonus damage and slow resistance for %abilityduration% seconds.
+Cooldown: 110 / 105 / 100s
+Mana: 100 / 125 / 150
+
+USE IT FOR
+Big damage boost. Pop it when a fight starts, to take Roshan, or to take down towers quickly. Pair it with Black King Bar so you can attack without being disabled.
+
+GOOD TO KNOW
+- The bonus damage is based on base damage and the primary attribute of Sven."
+			"special_bonus_unique_sven_5"		"TALENT · level 10 · 82% picked · 54% WR
+
+WHAT IT DOES
++5s Warcry Duration
+
+OTHER OPTION
++20% God's Strength Slow Resistance (18% picked, 49% WR)"
+			"special_bonus_unique_sven_3"		"TALENT · level 15 · 76% picked · 53% WR
+
+WHAT IT DOES
+-12s God's Strength Cooldown
+
+OTHER OPTION
++25% Great Cleave Damage (24% picked, 54% WR)"
+			"special_bonus_unique_sven_7"		"TALENT · level 20 · 80% picked · 56% WR
+
+WHAT IT DOES
++8 Warcry Armor
+
+OTHER OPTION
+-25% Storm Hammer Cooldown and Mana Cost (20% picked, 58% WR)"
+			"special_bonus_unique_sven_2"		"TALENT · level 25 · 82% picked · 60% WR
+
+WHAT IT DOES
++50% God's Strength Damage
+
+OTHER OPTION
++1s Storm Hammer Stun Duration (18% picked, 64% WR)"
+		}
+	}
+}

@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^node -e \"const t=require\\(process\\.env\\.TEMP\\+'/tree\\.json'\\);console\\.log\\(t\\.tree\\.filter\\(x=>/scripts\\\\/npc\\\\//\\.test\\(x\\.path\\)\\)\\.map\\(x=>x\\.path\\+' '\\+x\\.size\\)\\.join\\('\\\\n'\\)\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

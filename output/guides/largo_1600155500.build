@@ -1,0 +1,478 @@
+"guidedata"
+{
+	"Hero"		"largo"
+	"Title"		"Largo Hard Support · Pos 5 · 49% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Largo Hard Support · Pos 5 · 49% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 612 matches · 49% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Catchy Lick | 2. Frogstomp | 3. Catchy Lick | 4. Frogstomp | 5. Catchy Lick | 6. Amphibian Rhapsody | 7. Catchy Lick | 8. Frogstomp | 9. Frogstomp | 11. Croak of Genius | 12. Amphibian Rhapsody | 13. Croak of Genius | 14. Croak of Genius | 16. Croak of Genius | 18. Amphibian Rhapsody
+ALTERNATIVE ORDER (7% of games, 39% WR): Catchy Lick | Frogstomp | Catchy Lick | Frogstomp | Catchy Lick | Amphibian Rhapsody | Catchy Lick | Croak of Genius | Croak of Genius | Croak of Genius. It matches the main order until level 8, where it takes Croak of Genius instead of Frogstomp. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+Amphibian Rhapsody swaps your ability bar to three songs (Bullbelly Blitz, Hotfeet Hustle, Island Elixir). Songs only work if you strum on the beat, and every good strum builds Groovin' stacks.
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +15 Frogstomp Damage — 61% picked, 49% WR. Other option: 2.5x Catchy Lick Health Regen (39% picked, 51% WR)
+Level 15: +100 Catchy Lick Cast Range / +50 Pull Distance — 50% picked, 53% WR. Other option: 1% Croak of Genius Max Health DPS (50% picked, 58% WR)
+Level 20: 2 Catchy Lick Charges — 76% picked, 60% WR. Other option: 50% Groovin' Armor Aura (24% picked, 65% WR)
+Level 25: +30% Amphibian Rhapsody Song Effects — 58% picked, 53% WR. Other option: 2x Frogstomp Stomps/Interval (42% picked, 61% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6971"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_ward_sentry"
+				"item"		"item_tango"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_arcane_boots"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_glimmer_cape"
+				"item"		"item_holy_locket"
+				"item"		"item_lotus_orb"
+				"item"		"item_soul_ring"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_overwhelming_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_ash_legion_shield"
+				"item"		"item_polliwog_charm"
+				"item"		"item_mana_draught"
+				"item"		"item_searing_signet"
+				"item"		"item_spellslinger"
+				"item"		"item_cloak_of_flames"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_prophets_pendulum"
+				"item"		"item_fallen_sky"
+				"item"		"item_demonicon"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_magic_stick"		"STARTING · standard start
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_ward_sentry"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_branches"		"STARTING · in 2% of starting inventories
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_magic_wand"		"CORE · 82% picked · 50% WR · avg min 8
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_arcane_boots"		"CORE · 95% picked · 50% WR · avg min 11
+
+WHAT IT DOES
+Stats: +45 Movement Speed, +0.25 Mana Regeneration, +125 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_aghanims_shard"		"SITUATIONAL · 47% picked · 55% WR · avg min 27
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON LARGO
+- Encore: Whenever Largo applies a Unit Target buff to a friendly hero, he also gets the buff. If Largo targets himself, the buff is also applied to the nearest allied hero within the cast range of the targeted ability."
+			"item_glimmer_cape"		"SITUATIONAL · 44% picked · 53% WR · avg min 25
+
+WHAT IT DOES
+Stats: +20% Magic Resistance
+ACTIVE - Glimmer: After a 0. 5 second delay, grants invisibility, 20 movement speed and a magic damage barrier that absorbs up to 375 damage to you or a target allied unit for 5 seconds.
+
+USE IT FOR
+Makes allies invisible and adds magic resist.
+
+BUY IT WHEN
+Buy vs magic damage or to save a target.
+
+PAIRS WITH
+- Pipe / Mekansm: team defense items stack against magic burst."
+			"item_holy_locket"		"SITUATIONAL · 34% picked · 52% WR · avg min 21
+
+WHAT IT DOES
+Stats: +7 All Attributes, COOLDOWN: 13
+ACTIVE - Energy Charge: Target an allied unit to increase their incoming Heal Amplification by 10% for 4s and instantly restore 17 health and 15 mana per charge stored.  Automatically gains a charge every 10 secon…
+PASSIVE - Holy Blessing: Amplifies heals you provide by 15%.
+
+USE IT FOR
+Heals and gives mana regen.
+
+BUY IT WHEN
+Support buy to heal allies and sustain in fights.
+
+PAIRS WITH
+- Mekansm / Guardian Greaves: more heals for a sustain support."
+			"item_lotus_orb"		"SITUATIONAL · 24% picked · 56% WR · avg min 33
+
+WHAT IT DOES
+Stats: +10 Armor, +6.5 Health Regeneration, +4.0 Mana Regeneration, +250 Mana
+ACTIVE - Echo Shell: Applies a shield to the target unit for 5 seconds which re-casts most targeted spells back to their caster.  The shielded unit will still take damage from the spell.
+
+USE IT FOR
+Reflects targeted spells and dispels.
+
+BUY IT WHEN
+Buy vs targeted disables and single-target nukes (Doom, Bane, Lion, Lina).
+
+PAIRS WITH
+- Pipe: Lotus reflects targeted spells and Pipe blocks magic burst."
+			"item_soul_ring"		"SITUATIONAL · 23% picked · 52% WR · avg min 12
+
+WHAT IT DOES
+Stats: +6 Strength, +2 Armor
+ACTIVE - Sacrifice: Consume %abilityhealthcost% health to temporarily gain 170 mana.  Lasts 10 seconds.
+
+USE IT FOR
+Sacrifice health for mana.
+
+BUY IT WHEN
+Buy on spell casters that cast frequently in lane.
+
+PAIRS WITH
+- Spell casters with cheap spells: convert health into mana for an extra cast."
+			"item_black_king_bar"		"STAPLE · 1% picked · 11% WR · avg min 41
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON LARGO
+- Amphibian Rhapsody: Largo can play two songs per beat by strumming both at the same time.
+- Bullbelly Blitz: Deals additional 6 / 10 / 14 magic damage per Groovin' stack when this song is used in double-strumming.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_ash_legion_shield"		"NEUTRAL · Tier 1 · 19% picked · 54% WR
+
+WHAT IT DOES
+ACTIVE - Shield Wall: Reduce your own movement speed by 20 to provide a 160 physical damage barrier to allied player controlled units in a 800 unit radius.  Lasts for 6 seconds.
+
+USE IT FOR
+T1. Physical damage barrier for nearby allies."
+			"item_polliwog_charm"		"NEUTRAL · Tier 1 · 15% picked · 52% WR
+
+WHAT IT DOES
+ACTIVE - Ribbit: Increases the health regeneration of a target ally by 8 for 14 seconds.  While standing in water, the blessed unit also moves 10% faster.
+
+USE IT FOR
+T1. Health regen for an ally; faster in water."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 32% picked · 47% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_searing_signet"		"NEUTRAL · Tier 2 · 24% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_spellslinger"		"NEUTRAL · Tier 3 · 27% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Salvo: 20% of the mana used to cast abilities is recovered over 10 seconds.
+
+USE IT FOR
+T3. Recovers part of the mana you use."
+			"item_cloak_of_flames"		"NEUTRAL · Tier 3 · 16% picked · 47% WR
+
+WHAT IT DOES
+PASSIVE - Immolate: Burns enemy units in a 375 unit radius for 40 damage per second.  Illusions deal 25 damage per second.
+
+USE IT FOR
+T3. Aura that burns nearby enemies."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 27% picked · 46% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_prophets_pendulum"		"NEUTRAL · Tier 4 · 21% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Linger: 30% of incoming damage is delayed over 5 seconds.
+
+USE IT FOR
+T4. Delays part of incoming damage."
+			"item_fallen_sky"		"NEUTRAL · Tier 5 · 43% picked · 0% WR
+
+WHAT IT DOES
+ACTIVE - Fallen Sky: Transform into a meteor that strikes down at the target area after 1 seconds in a 315 AoE, stunning enemies for 1. 6 seconds and dealing impact damage.
+
+USE IT FOR
+T5. Meteor that stuns an area."
+			"item_demonicon"		"NEUTRAL · Tier 5 · 14% picked · 0% WR
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit, reveals invisible units, and deals magical damage to whoever kills it.
+
+USE IT FOR
+T5. Summons warriors and archers."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"largo_catchy_lick"
+			"2"		"largo_frogstomp"
+			"3"		"largo_catchy_lick"
+			"4"		"largo_frogstomp"
+			"5"		"largo_catchy_lick"
+			"6"		"largo_amphibian_rhapsody"
+			"7"		"largo_catchy_lick"
+			"8"		"largo_frogstomp"
+			"9"		"largo_frogstomp"
+			"10"		"special_bonus_unique_largo_1"
+			"11"		"largo_croak_of_genius"
+			"12"		"largo_amphibian_rhapsody"
+			"13"		"largo_croak_of_genius"
+			"14"		"largo_croak_of_genius"
+			"15"		"special_bonus_unique_largo_4"
+			"16"		"largo_croak_of_genius"
+			"18"		"largo_amphibian_rhapsody"
+			"20"		"special_bonus_unique_largo_8"
+			"25"		"special_bonus_unique_largo_7"
+		}
+		"AbilityTooltips"
+		{
+			"largo_catchy_lick"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Largo licks the targeted unit with his tongue, pulling it back a short distance, applying a basic dispel, and dealing damage if it's an enemy.  Killing or dispelling an effect from a target grants Largo temporary health regeneration.
+Cooldown: 13 / 11 / 9 / 7s
+Mana: 80 / 85 / 90 / 95
+Pierces BKB: No
+
+USE IT FOR
+Pull a unit back a short distance with a basic dispel and damage. Use it to catch runners, pull a rune, or dispel a buff.
+
+GOOD TO KNOW
+- Killing or dispelling a target gives you regeneration.
+- You can lick runes."
+			"largo_frogstomp"		"ABILITY · skill it at levels 2, 4, 8, 9
+
+WHAT IT DOES
+Largo tosses froglings to an area.  They stomp the ground every 1 second, dealing damage and ministuns, and enemies in the area have reduced movement speed.
+Cooldown: 20 / 18 / 16 / 14s
+Mana: 85 / 95 / 105 / 115
+Pierces BKB: No
+
+USE IT FOR
+Froglings stomp an area every second, dealing damage and ministuns and slowing. Use it to hold ground and zone."
+			"largo_amphibian_rhapsody"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Largo gets ready to groove.  He is disarmed and his ability bar switches to 3 song abilities, each with different effects.  Songs are only effective if strummed on the beat.  Every time he strums successfully, he gains a stack of Groovin'.
+Cooldown: 2s
+
+USE IT FOR
+Ultimate: switch your bar to three songs. You are disarmed, but strumming on the beat gives Groovin' stacks for armor and cheaper songs.
+
+GOOD TO KNOW
+- You can use items in this mode.
+- Missing a beat loses a stack.
+
+AGHANIM'S SCEPTER
+Largo can play two songs per beat by strumming both at the same time."
+			"largo_croak_of_genius"		"ABILITY · skill it at levels 11, 13, 14, 16
+
+WHAT IT DOES
+Largo strums a tune to a friendly hero.  The hero's items and abilities have reduced mana cost and a percentage of their damage reverberates over the following 5 seconds.  When an affected hero spends mana, the remaining buff duration is reduced by 0. 5s.
+Cooldown: 25s
+Mana: 40
+
+USE IT FOR
+A tune for an ally: their items and abilities cost less mana and part of their damage reverberates over 5 seconds. Use it on a core who casts a lot.
+
+GOOD TO KNOW
+- It only echoes damage that spell amplification affects, within 2000 units.
+- Each time the ally spends mana the buff shortens by 0.5s (not for you)."
+			"special_bonus_unique_largo_1"		"TALENT · level 10 · 61% picked · 49% WR
+
+WHAT IT DOES
++15 Frogstomp Damage
+
+OTHER OPTION
+2.5x Catchy Lick Health Regen (39% picked, 51% WR)"
+			"special_bonus_unique_largo_4"		"TALENT · level 15 · 50% picked · 53% WR
+
+WHAT IT DOES
++100 Catchy Lick Cast Range / +50 Pull Distance
+
+OTHER OPTION
+1% Croak of Genius Max Health DPS (50% picked, 58% WR)"
+			"special_bonus_unique_largo_8"		"TALENT · level 20 · 76% picked · 60% WR
+
+WHAT IT DOES
+2 Catchy Lick Charges
+
+OTHER OPTION
+50% Groovin' Armor Aura (24% picked, 65% WR)"
+			"special_bonus_unique_largo_7"		"TALENT · level 25 · 58% picked · 53% WR
+
+WHAT IT DOES
++30% Amphibian Rhapsody Song Effects
+
+OTHER OPTION
+2x Frogstomp Stomps/Interval (42% picked, 61% WR)"
+		}
+	}
+}

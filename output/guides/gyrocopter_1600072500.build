@@ -1,0 +1,512 @@
+"guidedata"
+{
+	"Hero"		"gyrocopter"
+	"Title"		"Gyrocopter Hard Support · Pos 5 · 50% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Gyrocopter Hard Support · Pos 5 · 50% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 794 matches · 50% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Rocket Barrage | 2. Homing Missile | 3. Rocket Barrage | 4. Homing Missile | 5. Rocket Barrage | 6. Call Down | 7. Rocket Barrage | 8. Homing Missile | 9. Homing Missile | 11. +{s:bonus_hit_damage}% Homing Missile Damage | 12. Call Down | 13. +{s:bonus_hit_damage}% Homing Missile Damage | 14. +{s:bonus_hit_damage}% Homing Missile Damage | 16. +{s:bonus_hit_damage}% Homing Missile Damage | 18. Call Down
+ALTERNATIVE ORDER (20% of games, 51% WR): Rocket Barrage | Homing Missile | Rocket Barrage | Homing Missile | Rocket Barrage | Call Down | Rocket Barrage | Homing Missile | Homing Missile | Flak Cannon. It matches the main order until level 11, where it takes Flak Cannon instead of +{s:bonus_hit_damage}% Homing Missile Damage. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +25% Homing Missile Damage — 76% picked, 52% WR. Other option: +150 Health (24% picked, 45% WR)
+Level 15: +0.3s Homing Missile Stun Duration — 80% picked, 56% WR. Other option: +25 Flak Cannon Damage (20% picked, 50% WR)
+Level 20: +14 Rocket Barrage Damage — 91% picked, 59% WR. Other option: +3 Flak Cannon Attacks (9% picked, 59% WR)
+Level 25: -40s Call Down Cooldown — 90% picked, 56% WR. Other option: -6s Flak Cannon Cooldown (10% picked, 75% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6934"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_ward_observer"
+				"item"		"item_ward_sentry"
+				"item"		"item_ward_sentry"
+				"item"		"item_tango"
+				"item"		"item_smoke_of_deceit"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_aghanims_shard"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_essence_distiller"
+				"item"		"item_glimmer_cape"
+				"item"		"item_cyclone"
+				"item"		"item_arcane_boots"
+				"item"		"item_force_staff"
+				"item"		"item_blink"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_ash_legion_shield"
+				"item"		"item_kobold_cup"
+				"item"		"item_searing_signet"
+				"item"		"item_pogo_stick"
+				"item"		"item_partisans_brand"
+				"item"		"item_stormcrafter"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_prophets_pendulum"
+				"item"		"item_demonicon"
+				"item"		"item_fallen_sky"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_sentry"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_magic_stick"		"STARTING · in 42% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_ward_observer"		"STARTING · in 3% of starting inventories
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_smoke_of_deceit"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Disguise: Turns the caster and all allied player-controlled units in a 1200 radius invisible, and grants 15% bonus movement speed for 45 seconds.  While the caster is still disguised, any allies that…
+
+USE IT FOR
+Hide your team from enemy vision to gank or sneak to Roshan.
+
+PAIRS WITH
+- Blink Dagger: smoke, then blink onto a target no one has seen."
+			"item_magic_wand"		"CORE · 79% picked · 50% WR · avg min 9
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_aghanims_shard"		"CORE · 99% picked · 50% WR · avg min 16
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON GYROCOPTER
+- Homing Missile: Homing Missiles now constantly fires the current level of Rocket Barrage in a 700 area of effect after 1 second of being cast. This Rocket Barrage prioritizes the Homing Missile target."
+			"item_essence_distiller"		"SITUATIONAL · 33% picked · 59% WR · avg min 17
+
+WHAT IT DOES
+Stats: +1.75 Mana Regeneration, +3 All Attributes, +6 Armor, +150 Mana
+ACTIVE - Soul Release: Provides 40 health regeneration when cast on allies.  Can be ground targeted to lie dormant for up to 15s and attach to the first enemy that comes within 400 radius.
+
+USE IT FOR
+Mana, armor and regeneration for allies.
+
+BUY IT WHEN
+Buy on supports to sustain a team."
+			"item_glimmer_cape"		"SITUATIONAL · 31% picked · 47% WR · avg min 26
+
+WHAT IT DOES
+Stats: +20% Magic Resistance
+ACTIVE - Glimmer: After a 0. 5 second delay, grants invisibility, 20 movement speed and a magic damage barrier that absorbs up to 375 damage to you or a target allied unit for 5 seconds.
+
+USE IT FOR
+Makes allies invisible and adds magic resist.
+
+BUY IT WHEN
+Buy vs magic damage or to save a target.
+
+PAIRS WITH
+- Pipe / Mekansm: team defense items stack against magic burst."
+			"item_cyclone"		"SITUATIONAL · 27% picked · 58% WR · avg min 27
+
+WHAT IT DOES
+Stats: +10 Intelligence, +2.5 Mana Regeneration, +20 Movement Speed
+ACTIVE - Cyclone: Sweeps a target unit up into a cyclone, making them invulnerable for 2. 5 seconds.
+
+USE IT FOR
+Makes a target invulnerable for a short time.
+
+BUY IT WHEN
+Buy to dodge a key disable or to protect an ally.
+
+BUILDS INTO
+Wind Waker"
+			"item_arcane_boots"		"SITUATIONAL · 26% picked · 50% WR · avg min 14
+
+WHAT IT DOES
+Stats: +45 Movement Speed, +0.25 Mana Regeneration, +125 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+BUY IT WHEN
+Buy for mana-hungry cores or to support your team's spell use.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_force_staff"		"SITUATIONAL · 21% picked · 55% WR · avg min 28
+
+WHAT IT DOES
+Stats: +10 Intelligence, +175 Health
+ACTIVE - Force: Pushes any target unit 600 units in the direction it is facing.
+
+USE IT FOR
+Pushes a unit a short distance.
+
+BUY IT WHEN
+Buy to save allies or reposition, or to cancel enemy initiations.
+
+PAIRS WITH
+- Blink Dagger: Force Staff can reposition or save an ally while Blink is on cooldown.
+
+BUILDS INTO
+Hurricane Pike"
+			"item_blink"		"SITUATIONAL · 21% picked · 57% WR · avg min 28
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+BUY IT WHEN
+Standard initiation tool for most heroes.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_black_king_bar"		"STAPLE · 3% picked · 42% WR · avg min 41
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+ON GYROCOPTER
+Keeps you from being disabled while Rocket Barrage and Flak Cannon are up.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_swift_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON GYROCOPTER
+- Adds Side Gunner: Gyrocopter gains a Side Gunner that attacks enemy units in a 700 unit radius every 1.3s with his attack. Prioritizes furthest unit away within its range.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_ash_legion_shield"		"NEUTRAL · Tier 1 · 18% picked · 48% WR
+
+WHAT IT DOES
+ACTIVE - Shield Wall: Reduce your own movement speed by 20 to provide a 160 physical damage barrier to allied player controlled units in a 800 unit radius.  Lasts for 6 seconds.
+
+USE IT FOR
+T1. Physical damage barrier for nearby allies."
+			"item_kobold_cup"		"NEUTRAL · Tier 1 · 16% picked · 49% WR
+
+WHAT IT DOES
+ACTIVE - One for the Road: Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 6 seconds.
+
+USE IT FOR
+T1. Team move speed burst."
+			"item_searing_signet"		"NEUTRAL · Tier 2 · 24% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_pogo_stick"		"NEUTRAL · Tier 2 · 17% picked · 51% WR
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 300 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T2. Short forward jump."
+			"item_partisans_brand"		"NEUTRAL · Tier 3 · 20% picked · 45% WR
+
+WHAT IT DOES
+PASSIVE - Brand: Increases spell damage dealt to player controlled units by 9%.
+
+USE IT FOR
+T3. More spell damage to player heroes."
+			"item_stormcrafter"		"NEUTRAL · Tier 3 · 11% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Bottled Lightning: Zaps 2 enemy targets within 700 range, dealing 70 damage and a 40% slow for 0. 4 seconds.
+
+USE IT FOR
+T3. Zaps nearby enemies and slows them."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 41% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_prophets_pendulum"		"NEUTRAL · Tier 4 · 13% picked · 63% WR
+
+WHAT IT DOES
+PASSIVE - Linger: 30% of incoming damage is delayed over 5 seconds.
+
+USE IT FOR
+T4. Delays part of incoming damage."
+			"item_demonicon"		"NEUTRAL · Tier 5 · 25% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit, reveals invisible units, and deals magical damage to whoever kills it.
+
+USE IT FOR
+T5. Summons warriors and archers."
+			"item_fallen_sky"		"NEUTRAL · Tier 5 · 25% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Fallen Sky: Transform into a meteor that strikes down at the target area after 1 seconds in a 315 AoE, stunning enemies for 1. 6 seconds and dealing impact damage.
+
+USE IT FOR
+T5. Meteor that stuns an area."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"gyrocopter_rocket_barrage"
+			"2"		"gyrocopter_homing_missile"
+			"3"		"gyrocopter_rocket_barrage"
+			"4"		"gyrocopter_homing_missile"
+			"5"		"gyrocopter_rocket_barrage"
+			"6"		"gyrocopter_call_down"
+			"7"		"gyrocopter_rocket_barrage"
+			"8"		"gyrocopter_homing_missile"
+			"9"		"gyrocopter_homing_missile"
+			"10"		"special_bonus_unique_gyrocopter_homing_missile_damage"
+			"11"		"special_bonus_unique_gyrocopter_homing_missile_damage"
+			"12"		"gyrocopter_call_down"
+			"13"		"special_bonus_unique_gyrocopter_homing_missile_damage"
+			"14"		"special_bonus_unique_gyrocopter_homing_missile_damage"
+			"15"		"special_bonus_unique_gyrocopter_6"
+			"16"		"special_bonus_unique_gyrocopter_homing_missile_damage"
+			"18"		"gyrocopter_call_down"
+			"20"		"special_bonus_unique_gyrocopter_3"
+			"25"		"special_bonus_unique_gyrocopter_5"
+		}
+		"AbilityTooltips"
+		{
+			"gyrocopter_rocket_barrage"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Launches a salvo of rockets at nearby enemy units in a radius around the Gyrocopter.  Lasts 3 seconds.
+Cooldown: 7 / 6.5 / 6 / 5.5s
+Mana: 75
+Pierces BKB: No
+
+USE IT FOR
+Rockets at nearby enemies. Use it to harass in lane, to clear waves and to add damage in fights.
+
+GOOD TO KNOW
+- It cannot hit units you have no vision of.
+- Targets are chosen randomly."
+			"gyrocopter_homing_missile"		"ABILITY · skill it at levels 2, 4, 8, 9
+
+WHAT IT DOES
+Fires a homing missile to seek the targeted enemy unit.  The missile gains speed over time, dealing damage and stunning when it impacts the target.  Enemy units can destroy the missile before it reaches its target.
+Cooldown: 26 / 21 / 16 / 11s
+Mana: 120
+Pierces BKB: No
+
+USE IT FOR
+A missile that locks on, then stuns. Enemies can destroy it before it lands, so use it from out of reach. Great to start a fight or finish a target.
+
+GOOD TO KNOW
+- Only heroes, illusions, towers and the fountain can damage the missile.
+- It follows and hits invisible units.
+
+AGHANIM'S SHARD
+Homing Missiles now constantly fires the current level of Rocket Barrage in a 700 area of effect after 1 second of being cast. This Rocket Barrage prioritizes the Homing Missile target."
+			"gyrocopter_call_down"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Call down 3 aerial missile strikes that slow and damage enemy units in a target area.  Each strike is 500 distance from the previous one.
+Cooldown: 75 / 65 / 55s
+Mana: 150 / 200 / 250
+Pierces BKB: No
+
+USE IT FOR
+Three missile strikes that slow and damage an area. Use it in team fights and to zone enemies.
+
+GOOD TO KNOW
+- It cannot be stopped once cast, even if you die.
+- Each strike lands 500 from the last."
+			"special_bonus_unique_gyrocopter_homing_missile_damage"		"TALENT · level 10 · 76% picked · 52% WR
+
+WHAT IT DOES
++25% Homing Missile Damage
+
+OTHER OPTION
++150 Health (24% picked, 45% WR)"
+			"special_bonus_unique_gyrocopter_6"		"TALENT · level 15 · 80% picked · 56% WR
+
+WHAT IT DOES
++0.3s Homing Missile Stun Duration
+
+OTHER OPTION
++25 Flak Cannon Damage (20% picked, 50% WR)"
+			"special_bonus_unique_gyrocopter_3"		"TALENT · level 20 · 91% picked · 59% WR
+
+WHAT IT DOES
++14 Rocket Barrage Damage
+
+OTHER OPTION
++3 Flak Cannon Attacks (9% picked, 59% WR)"
+			"special_bonus_unique_gyrocopter_5"		"TALENT · level 25 · 90% picked · 56% WR
+
+WHAT IT DOES
+-40s Call Down Cooldown
+
+OTHER OPTION
+-6s Flak Cannon Cooldown (10% picked, 75% WR)"
+		}
+	}
+}

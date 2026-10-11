@@ -1,0 +1,508 @@
+"guidedata"
+{
+	"Hero"		"queenofpain"
+	"Title"		"Queen of Pain Mid · Pos 2 · 53% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Queen of Pain Mid · Pos 2 · 53% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 3820 matches · 53% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Scream Of Pain | 2. Blink | 3. Scream Of Pain | 4. Blink | 5. Scream Of Pain | 6. Sonic Wave | 7. Scream Of Pain | 8. Blink | 9. Blink | 11. Shadow Strike | 12. Sonic Wave | 13. Shadow Strike | 14. Shadow Strike | 16. Shadow Strike | 18. Sonic Wave
+ALTERNATIVE ORDER (10% of games, 51% WR): Scream Of Pain | Blink | Scream Of Pain | Blink | Scream Of Pain | Sonic Wave | Scream Of Pain | Blink | Blink | +7 Strength. It matches the main order until level 11, where it takes +7 Strength instead of Shadow Strike. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +7 Strength — 93% picked, 53% WR. Other option: +35 Attack Speed against Shadow Striked units (7% picked, 58% WR)
+Level 15: -1s Shadow Strike Damage Interval — 86% picked, 54% WR. Other option: +30 Damage (14% picked, 52% WR)
+Level 20: +115 Scream of Pain Damage — 65% picked, 59% WR. Other option: -45s Sonic Wave Cooldown (35% picked, 52% WR)
+Level 25: -2s Blink Cooldown — 51% picked, 64% WR. Other option: +250 Sonic Wave Damage (49% picked, 59% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_ward_observer"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_bottle"
+				"item"		"item_null_talisman"
+				"item"		"item_magic_wand"
+				"item"		"item_power_treads"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_kaya"
+				"item"		"item_kaya_and_sange"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_aghanims_shard"
+				"item"		"item_black_king_bar"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_shivas_guard"
+				"item"		"item_sphere"
+				"item"		"item_cyclone"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_octarine_core"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_dormant_curio"
+				"item"		"item_duelist_gloves"
+				"item"		"item_searing_signet"
+				"item"		"item_mana_draught"
+				"item"		"item_partisans_brand"
+				"item"		"item_searing_signet"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_harmonizer"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_ward_observer"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_branches"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_bottle"		"CORE · 100% picked · 53% WR · avg min 1
+
+WHAT IT DOES
+ACTIVE - Regenerate: Consumes a charge to restore 110 health and 60 mana over 2. 7 seconds.
+PASSIVE - Store Rune: Runes can be stored in the Bottle for later use by right-clicking them.  Unused runes will automatically activate after 90 seconds.
+
+USE IT FOR
+Restores health and mana and stores runes."
+			"item_null_talisman"		"CORE · 55% picked · 55% WR · avg min 4
+
+WHAT IT DOES
+Stats: +5 Intelligence, +2 Strength, +2 Agility, +3% Max Mana, +1.0 Mana Regeneration
+
+USE IT FOR
+Cheap intelligence and damage for mana users."
+			"item_magic_wand"		"CORE · 92% picked · 53% WR · avg min 5
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_power_treads"		"CORE · 90% picked · 54% WR · avg min 8
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_kaya"		"CORE · 96% picked · 54% WR · avg min 14
+
+WHAT IT DOES
+Stats: +16 Intelligence, +10% Spell Amplification, +30% Mana Regen Amplification
+
+USE IT FOR
+Spell amplification and mana.
+
+ON QUEENOFPAIN
+Spell amplification for Scream of Pain and Sonic Wave.
+
+BUILDS INTO
+Meteor Hammer, Kaya and Sange, Yasha and Kaya"
+			"item_kaya_and_sange"		"CORE · 82% picked · 56% WR · avg min 21
+
+WHAT IT DOES
+Stats: +16 Strength, +16 Intelligence, +25% Slow Resistance, +40% Mana Regen Amplification, +12% Spell Amplification
+
+USE IT FOR
+Spell amp and status resistance."
+			"item_ultimate_scepter"		"CORE · 80% picked · 55% WR · avg min 25
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+ON QUEENOFPAIN
+- Shadow Strike: Causes Shadow Strike to become a 300 AoE Spell. When Shadow Strike ends or is re-applied to an enemy Hero, the target emits a Scream of Pain, hitting any nearby enemies.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_aghanims_shard"		"CORE · 78% picked · 57% WR · avg min 26
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON QUEENOFPAIN
+- Blink: Releases a sonic boom when Queen of Pain blinks, at both her starting and ending locations. Deals 125 damage in a 300 AoE and silences the target for 1.75 seconds."
+			"item_black_king_bar"		"CORE · 50% picked · 52% WR · avg min 29
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+ON QUEENOFPAIN
+Keeps you casting without being disabled.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_shivas_guard"		"SITUATIONAL · 36% picked · 63% WR · avg min 34
+
+WHAT IT DOES
+Stats: +0 Health Regeneration, +17 Armor, +75 Area of Effect
+ACTIVE - Arctic Blast: Emits a freezing wave that deals 260 magical damage to enemies and slows their movement by -40% for 4 seconds.
+PASSIVE - Freezing Aura: Reduces the attack speed of all enemies by -45.
+
+USE IT FOR
+Aura that slows attack speed and gives a nova.
+
+BUY IT WHEN
+Buy vs attack-speed carries and illusion or summon heroes.
+
+PAIRS WITH
+- Assault Cuirass: both armor items for a long teamfight."
+			"item_sphere"		"SITUATIONAL · 19% picked · 60% WR · avg min 32
+
+WHAT IT DOES
+Stats: +16 All Attributes, +6.5 Health Regeneration, +4.25 Mana Regeneration
+PASSIVE - Spellblock: Blocks most targeted spells once every 14 seconds.
+ACTIVE - Transfer Spellblock: Temporarily removes Spellblock from the item's owner and transfers it to an allied unit for 14 seconds.
+
+USE IT FOR
+Blocks a targeted spell.
+
+BUY IT WHEN
+Buy vs Duel, Hex, Assassinate and other single-target disables."
+			"item_cyclone"		"SITUATIONAL · 19% picked · 54% WR · avg min 25
+
+WHAT IT DOES
+Stats: +10 Intelligence, +2.5 Mana Regeneration, +20 Movement Speed
+ACTIVE - Cyclone: Sweeps a target unit up into a cyclone, making them invulnerable for 2. 5 seconds.
+
+USE IT FOR
+Makes a target invulnerable for a short time.
+
+BUY IT WHEN
+Buy to dodge a key disable or to protect an ally.
+
+BUILDS INTO
+Wind Waker"
+			"item_octarine_core"		"SITUATIONAL · 23% picked · 66% WR · avg min 37
+
+WHAT IT DOES
+Stats: +25% Cooldown Reduction, +450 Health, +450 Mana, +6 Mana Regeneration
+
+USE IT FOR
+Cooldown reduction and spell lifesteal.
+
+BUY IT WHEN
+Buy on spell casters that rely on cooldowns.
+
+PAIRS WITH
+- Refresher: both reduce cooldowns on ultimate-focused casters."
+			"item_arcane_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON QUEENOFPAIN
+- Shadow Strike: Causes Shadow Strike to become a 300 AoE Spell. When Shadow Strike ends or is re-applied to an enemy Hero, the target emits a Scream of Pain, hitting any nearby enemies.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 20% picked · 54% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_duelist_gloves"		"NEUTRAL · Tier 1 · 14% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Boldness: Grants 20 attack speed as long as there are enemy heroes within 1200 units.
+
+USE IT FOR
+T1. Attack speed whenever enemy heroes are near."
+			"item_searing_signet"		"NEUTRAL · Tier 3 · 18% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 21% picked · 53% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_partisans_brand"		"NEUTRAL · Tier 3 · 20% picked · 55% WR
+
+WHAT IT DOES
+PASSIVE - Brand: Increases spell damage dealt to player controlled units by 9%.
+
+USE IT FOR
+T3. More spell damage to player heroes."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 5 · 23% picked · 57% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 14% picked · 47% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_harmonizer"		"NEUTRAL · Tier 5 · 15% picked · 44% WR
+
+WHAT IT DOES
+PASSIVE - Balance: Gain 5% spell manacost reduction for every spell off cooldown and 6% spell amplification for every spell on cooldown.
+
+USE IT FOR
+T5. Spell mana and amp boost by cooldown state."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"queenofpain_scream_of_pain"
+			"2"		"queenofpain_blink"
+			"3"		"queenofpain_scream_of_pain"
+			"4"		"queenofpain_blink"
+			"5"		"queenofpain_scream_of_pain"
+			"6"		"queenofpain_sonic_wave"
+			"7"		"queenofpain_scream_of_pain"
+			"8"		"queenofpain_blink"
+			"9"		"queenofpain_blink"
+			"10"		"special_bonus_strength_7"
+			"11"		"queenofpain_shadow_strike"
+			"12"		"queenofpain_sonic_wave"
+			"13"		"queenofpain_shadow_strike"
+			"14"		"queenofpain_shadow_strike"
+			"15"		"special_bonus_unique_queen_of_pain_4"
+			"16"		"queenofpain_shadow_strike"
+			"18"		"queenofpain_sonic_wave"
+			"20"		"special_bonus_unique_queen_of_pain_2"
+			"25"		"special_bonus_unique_queen_of_pain_6"
+		}
+		"AbilityTooltips"
+		{
+			"queenofpain_scream_of_pain"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+The Queen of Pain lets loose a piercing scream around her, damaging nearby enemies.  25% of the damage dealt to heroes is reflected back to her.
+Cooldown: 7.5 / 7 / 6.5 / 6s
+Mana: 120
+Pierces BKB: No
+
+USE IT FOR
+A scream that damages nearby enemies; 25% of the hero damage is reflected to you. Use it to harass and to clear waves.
+
+GOOD TO KNOW
+- Scream Of Pain will hit invisible units.
+- Scream Of Pain cannot be disjointed.
+- Damage to illusions is not reflected. Damage reflected is before reduction and non-lethal."
+			"queenofpain_blink"		"ABILITY · skill it at levels 2, 4, 8, 9
+
+WHAT IT DOES
+Short distance teleportation that allows Queen of Pain to move in and out of combat.
+Cooldown: 12 / 10 / 8 / 6s
+Mana: 65
+
+USE IT FOR
+Short teleport. Use it to engage, escape and dodge projectiles.
+
+GOOD TO KNOW
+- You can use Blink to dodge incoming projectiles.
+
+AGHANIM'S SHARD
+Releases a sonic boom when Queen of Pain blinks, at both her starting and ending locations. Deals 125 damage in a 300 AoE and silences the target for 1.75 seconds."
+			"queenofpain_sonic_wave"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Creates a gigantic wave of sound in front of Queen of Pain, dealing heavy damage to all enemy units in its wake and pushing them back.
+Cooldown: 110 / 95 / 80s
+Mana: 250 / 400 / 550
+Pierces BKB: Yes
+
+USE IT FOR
+A huge wave of sound that damages and knocks enemies back. Use it to finish a hero or to push enemies away.
+
+GOOD TO KNOW
+- Sonic Wave can hit units up to 1150 units away."
+			"queenofpain_shadow_strike"		"ABILITY · skill it at levels 11, 13, 14, 16
+
+WHAT IT DOES
+Hurls a poisoned dagger which deals large initial damage, and then deals damage over time.  The poisoned unit has its movement speed slowed for 16 seconds.  An instance of damage is dealt every 3 seconds.
+Cooldown: 11 / 9 / 7 / 5s
+Mana: 100 / 105 / 110 / 115
+Pierces BKB: No
+
+USE IT FOR
+A poisoned dagger that damages over time and slows. Use it to harass and to chase.
+
+GOOD TO KNOW
+- Targets below 25% health can be denied by allies.
+
+AGHANIM'S SCEPTER
+Causes Shadow Strike to become a 300 AoE Spell. When Shadow Strike ends or is re-applied to an enemy Hero, the target emits a Scream of Pain, hitting any nearby enemies."
+			"special_bonus_strength_7"		"TALENT · level 10 · 93% picked · 53% WR
+
+WHAT IT DOES
++7 Strength
+
+OTHER OPTION
++35 Attack Speed against Shadow Striked units (7% picked, 58% WR)"
+			"special_bonus_unique_queen_of_pain_4"		"TALENT · level 15 · 86% picked · 54% WR
+
+WHAT IT DOES
+-1s Shadow Strike Damage Interval
+
+OTHER OPTION
++30 Damage (14% picked, 52% WR)"
+			"special_bonus_unique_queen_of_pain_2"		"TALENT · level 20 · 65% picked · 59% WR
+
+WHAT IT DOES
++115 Scream of Pain Damage
+
+OTHER OPTION
+-45s Sonic Wave Cooldown (35% picked, 52% WR)"
+			"special_bonus_unique_queen_of_pain_6"		"TALENT · level 25 · 51% picked · 64% WR
+
+WHAT IT DOES
+-2s Blink Cooldown
+
+OTHER OPTION
++250 Sonic Wave Damage (49% picked, 59% WR)"
+		}
+	}
+}

@@ -1,0 +1,499 @@
+"guidedata"
+{
+	"Hero"		"jakiro"
+	"Title"		"Jakiro Hard Support · Pos 5 · 47% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Jakiro Hard Support · Pos 5 · 47% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 2324 matches · 47% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Liquid Fire | 2. Dual Breath | 3. Liquid Fire | 4. Ice Path | 5. Liquid Fire | 6. Macropyre | 7. Liquid Fire | 8. Ice Path | 9. Ice Path | 11. Ice Path | 12. Macropyre | 13. Dual Breath | 14. Dual Breath | 16. Dual Breath | 18. Macropyre
+ALTERNATIVE ORDER (6% of games, 50% WR): Liquid Fire | Dual Breath | Liquid Fire | Ice Path | Liquid Fire | Macropyre | Liquid Fire | Dual Breath | Dual Breath | Dual Breath. It matches the main order until level 8, where it takes Dual Breath instead of Ice Path. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +30 Liquid Fire Attack Speed Slow — 65% picked, 50% WR. Other option: +100 Ice Path Damage (35% picked, 45% WR)
+Level 15: +175 Attack Range — 73% picked, 57% WR. Other option: -3.5s Dual Breath Cooldown (27% picked, 50% WR)
+Level 20: +25 Macropyre Damage — 61% picked, 62% WR. Other option: +0.4s Ice Path Stun Duration (39% picked, 61% WR)
+Level 25: +100% Dual Breath Damage and Range — 61% picked, 69% WR. Other option: +3.5% Liquid Frost and Fire Max Health Damage (39% picked, 68% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6922"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_ward_sentry"
+				"item"		"item_tango"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_arcane_boots"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_cyclone"
+				"item"		"item_glimmer_cape"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_force_staff"
+				"item"		"item_blink"
+				"item"		"item_aghanims_shard"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_dormant_curio"
+				"item"		"item_kobold_cup"
+				"item"		"item_searing_signet"
+				"item"		"item_pogo_stick"
+				"item"		"item_searing_signet"
+				"item"		"item_partisans_brand"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_demonicon"
+				"item"		"item_conjurers_catalyst"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_sentry"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_magic_stick"		"STARTING · in 61% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_magic_wand"		"CORE · 73% picked · 49% WR · avg min 8
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_arcane_boots"		"CORE · 80% picked · 49% WR · avg min 11
+
+WHAT IT DOES
+Stats: +45 Movement Speed, +0.25 Mana Regeneration, +125 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_cyclone"		"SITUATIONAL · 43% picked · 51% WR · avg min 23
+
+WHAT IT DOES
+Stats: +10 Intelligence, +2.5 Mana Regeneration, +20 Movement Speed
+ACTIVE - Cyclone: Sweeps a target unit up into a cyclone, making them invulnerable for 2. 5 seconds.
+
+USE IT FOR
+Makes a target invulnerable for a short time.
+
+BUY IT WHEN
+Buy to dodge a key disable or to protect an ally.
+
+BUILDS INTO
+Wind Waker"
+			"item_glimmer_cape"		"SITUATIONAL · 36% picked · 50% WR · avg min 23
+
+WHAT IT DOES
+Stats: +20% Magic Resistance
+ACTIVE - Glimmer: After a 0. 5 second delay, grants invisibility, 20 movement speed and a magic damage barrier that absorbs up to 375 damage to you or a target allied unit for 5 seconds.
+
+USE IT FOR
+Makes allies invisible and adds magic resist.
+
+BUY IT WHEN
+Buy vs magic damage or to save a target.
+
+ON JAKIRO
+Protect yourself while you channel Macropyre.
+
+PAIRS WITH
+- Pipe / Mekansm: team defense items stack against magic burst."
+			"item_ultimate_scepter"		"SITUATIONAL · 33% picked · 57% WR · avg min 34
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON JAKIRO
+- Macropyre: Increases Macropyre duration and causes it to deal Pure damage. Jakiro emits two walls of ice along the edges of the Macropyre that slow any enemies trying to cross them by 60%.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_force_staff"		"SITUATIONAL · 30% picked · 50% WR · avg min 25
+
+WHAT IT DOES
+Stats: +10 Intelligence, +175 Health
+ACTIVE - Force: Pushes any target unit 600 units in the direction it is facing.
+
+USE IT FOR
+Pushes a unit a short distance.
+
+BUY IT WHEN
+Buy to save allies or reposition, or to cancel enemy initiations.
+
+ON JAKIRO
+Save an ally or reposition yourself.
+
+PAIRS WITH
+- Blink Dagger: Force Staff can reposition or save an ally while Blink is on cooldown.
+
+BUILDS INTO
+Hurricane Pike"
+			"item_blink"		"SITUATIONAL · 18% picked · 62% WR · avg min 30
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+BUY IT WHEN
+Standard initiation tool for most heroes.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_aghanims_shard"		"SITUATIONAL · 17% picked · 57% WR · avg min 27
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON JAKIRO
+- Liquid Fire: Jakiro's Liquid Fire has no mana cost and no longer shares a cooldown with Liquid Frost.
+- Liquid Frost: Jakiro's Liquid Frost has no mana cost and no longer shares a cooldown with Liquid Fire."
+			"item_black_king_bar"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_arcane_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON JAKIRO
+- Macropyre: Increases Macropyre duration and causes it to deal Pure damage. Jakiro emits two walls of ice along the edges of the Macropyre that slow any enemies trying to cross them by 60%.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 17% picked · 47% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_kobold_cup"		"NEUTRAL · Tier 1 · 16% picked · 48% WR
+
+WHAT IT DOES
+ACTIVE - One for the Road: Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 6 seconds.
+
+USE IT FOR
+T1. Team move speed burst."
+			"item_searing_signet"		"NEUTRAL · Tier 3 · 16% picked · 47% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_pogo_stick"		"NEUTRAL · Tier 2 · 19% picked · 49% WR
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 300 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T2. Short forward jump."
+			"item_partisans_brand"		"NEUTRAL · Tier 3 · 14% picked · 46% WR
+
+WHAT IT DOES
+PASSIVE - Brand: Increases spell damage dealt to player controlled units by 9%.
+
+USE IT FOR
+T3. More spell damage to player heroes."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 5 · 18% picked · 67% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 15% picked · 55% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_demonicon"		"NEUTRAL · Tier 5 · 30% picked · 60% WR
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit, reveals invisible units, and deals magical damage to whoever kills it.
+
+USE IT FOR
+T5. Summons warriors and archers."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"jakiro_liquid_fire"
+			"2"		"jakiro_dual_breath"
+			"3"		"jakiro_liquid_fire"
+			"4"		"jakiro_ice_path"
+			"5"		"jakiro_liquid_fire"
+			"6"		"jakiro_macropyre"
+			"7"		"jakiro_liquid_fire"
+			"8"		"jakiro_ice_path"
+			"9"		"jakiro_ice_path"
+			"10"		"special_bonus_unique_jakiro_4"
+			"11"		"jakiro_ice_path"
+			"12"		"jakiro_macropyre"
+			"13"		"jakiro_dual_breath"
+			"14"		"jakiro_dual_breath"
+			"15"		"special_bonus_attack_range_175"
+			"16"		"jakiro_dual_breath"
+			"18"		"jakiro_macropyre"
+			"20"		"special_bonus_unique_jakiro_7"
+			"25"		"special_bonus_unique_jakiro_2"
+		}
+		"AbilityTooltips"
+		{
+			"jakiro_liquid_fire"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Jakiro burns his enemies in an area of effect with fire added to his attack, while slowing their attacks.  Shares a cooldown with Liquid Frost.
+Cooldown: 13 / 10 / 7 / 4s
+Mana: 20
+Pierces BKB: No
+
+USE IT FOR
+Autocast: your attacks burn an area and slow attack speed, and it works on buildings. Great for pushing.
+
+GOOD TO KNOW
+- It shares its cooldown with Liquid Frost.
+
+AGHANIM'S SHARD
+Jakiro's Liquid Fire has no mana cost and no longer shares a cooldown with Liquid Frost."
+			"jakiro_dual_breath"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+An icy blast followed by a wave of fire launches out in a path in front of Jakiro.  The ice slows enemies, while the fire delivers damage over time.
+Cooldown: 12 / 11 / 10 / 9s
+Mana: 135 / 150 / 165 / 180
+Pierces BKB: No
+
+USE IT FOR
+Ice that slows, then fire that burns, in a line. Use it to harass in lane and to slow a group.
+
+GOOD TO KNOW
+- It does not trigger spell block or reflect."
+			"jakiro_ice_path"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Creates a path of ice that stuns and damages enemies that touch it.
+Cooldown: 20 / 17 / 14 / 11s
+Mana: 100
+Pierces BKB: No
+
+USE IT FOR
+Line of ice that stuns after a short delay. Place it ahead of retreating targets or on top of a group.
+
+GOOD TO KNOW
+- The stun is removed if the path is destroyed."
+			"jakiro_macropyre"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Jakiro exhales a wide line of lasting flames, which deals damage per second to any enemy units caught in the fire.
+Cooldown: 90 / 80 / 70s
+Mana: 225 / 325 / 425
+Pierces BKB: No
+
+USE IT FOR
+A long line of fire that burns everything in it. Place it in a choke or on stunned enemies.
+
+GOOD TO KNOW
+- Units keep burning for 1 second after leaving.
+
+AGHANIM'S SCEPTER
+Increases Macropyre duration and causes it to deal Pure damage. Jakiro emits two walls of ice along the edges of the Macropyre that slow any enemies trying to cross them by 60%."
+			"special_bonus_unique_jakiro_4"		"TALENT · level 10 · 65% picked · 50% WR
+
+WHAT IT DOES
++30 Liquid Fire Attack Speed Slow
+
+OTHER OPTION
++100 Ice Path Damage (35% picked, 45% WR)"
+			"special_bonus_attack_range_175"		"TALENT · level 15 · 73% picked · 57% WR
+
+WHAT IT DOES
++175 Attack Range
+
+OTHER OPTION
+-3.5s Dual Breath Cooldown (27% picked, 50% WR)"
+			"special_bonus_unique_jakiro_7"		"TALENT · level 20 · 61% picked · 62% WR
+
+WHAT IT DOES
++25 Macropyre Damage
+
+OTHER OPTION
++0.4s Ice Path Stun Duration (39% picked, 61% WR)"
+			"special_bonus_unique_jakiro_2"		"TALENT · level 25 · 61% picked · 69% WR
+
+WHAT IT DOES
++100% Dual Breath Damage and Range
+
+OTHER OPTION
++3.5% Liquid Frost and Fire Max Health Damage (39% picked, 68% WR)"
+		}
+	}
+}

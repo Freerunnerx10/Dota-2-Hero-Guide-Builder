@@ -1,0 +1,27 @@
+{
+  "name": "dota-meta-guides",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Generate Dota 2 in-game hero guides (.build) from Dota2ProTracker meta data",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsx src/cli.ts",
+    "test": "tsx --test test/*.test.ts",
+    "items-report": "tsx scripts/items-report.ts",
+    "sync-game-data": "tsx scripts/sync-game-data.ts",
+    "sync-wiki": "tsx scripts/sync-wiki.ts",
+    "sync-abilities": "tsx scripts/sync-abilities.ts",
+    "sync-wiki-heroes": "tsx scripts/sync-wiki-heroes.ts",
+    "ability-report": "tsx scripts/ability-report.ts",
+    "sync-hero-feed": "tsx scripts/sync-hero-feed.ts"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "tsx": "^4.16.0",
+    "typescript": "^5.5.0"
+  }
+}

@@ -1,0 +1,533 @@
+"guidedata"
+{
+	"Hero"		"dazzle"
+	"Title"		"Dazzle Hard Support · Pos 5 · 56% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Dazzle Hard Support · Pos 5 · 56% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 4600 matches · 56% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Poison Touch | 2. Shadow Wave | 3. Poison Touch | 4. Shallow Grave | 5. Poison Touch | 6. Nothl Projection | 7. Poison Touch | 8. Shadow Wave | 9. Shadow Wave | 11. Shadow Wave | 12. Nothl Projection | 13. Shallow Grave | 14. Shallow Grave | 16. Shallow Grave | 18. Nothl Projection
+ALTERNATIVE ORDER (8% of games, 50% WR): Poison Touch | Shadow Wave | Shadow Wave | Shallow Grave | Shadow Wave | Nothl Projection | Shadow Wave | Shallow Grave | Shallow Grave | Shallow Grave. It matches the main order until level 3, where it takes Shadow Wave instead of Poison Touch. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +200 Poison Touch Attack Range — 74% picked, 57% WR. Other option: +1.75 Mana Regen (26% picked, 55% WR)
+Level 15: +45 Shadow Wave Heal / Damage — 85% picked, 62% WR. Other option: +5s Nothl Projection Duration (15% picked, 56% WR)
+Level 20: -3s Shallow Grave Cooldown — 88% picked, 65% WR. Other option: +75 Poison Touch DPS (12% picked, 69% WR)
+Level 25: +1 Weave Armor Reduction/Increase — 62% picked, 67% WR. Other option: +40% Poison Touch Slow (38% picked, 68% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB68FE"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_ward_sentry"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_arcane_boots"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_holy_locket"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_mekansm"
+				"item"		"item_glimmer_cape"
+				"item"		"item_guardian_greaves"
+				"item"		"item_blink"
+				"item"		"item_aghanims_shard"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_ash_legion_shield"
+				"item"		"item_kobold_cup"
+				"item"		"item_pogo_stick"
+				"item"		"item_essence_ring"
+				"item"		"item_psychic_headband"
+				"item"		"item_pogo_stick"
+				"item"		"item_prophets_pendulum"
+				"item"		"item_dandelion_amulet"
+				"item"		"item_fallen_sky"
+				"item"		"item_demonicon"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_sentry"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_magic_stick"		"STARTING · standard start
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_magic_wand"		"CORE · 95% picked · 56% WR · avg min 7
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_arcane_boots"		"CORE · 80% picked · 58% WR · avg min 12
+
+WHAT IT DOES
+Stats: +45 Movement Speed, +0.25 Mana Regeneration, +125 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_holy_locket"		"CORE · 75% picked · 57% WR · avg min 20
+
+WHAT IT DOES
+Stats: +7 All Attributes, COOLDOWN: 13
+ACTIVE - Energy Charge: Target an allied unit to increase their incoming Heal Amplification by 10% for 4s and instantly restore 17 health and 15 mana per charge stored.  Automatically gains a charge every 10 secon…
+PASSIVE - Holy Blessing: Amplifies heals you provide by 15%.
+
+USE IT FOR
+Heals and gives mana regen.
+
+PAIRS WITH
+- Mekansm / Guardian Greaves: more heals for a sustain support."
+			"item_mekansm"		"SITUATIONAL · 39% picked · 63% WR · avg min 24
+
+WHAT IT DOES
+Stats: +5 Armor
+ACTIVE - Restore: Restores 250 health to allied units in a 1200 radius.
+PASSIVE - Mekansm Aura: Grants 2. 5 health regeneration to allied units in a 1200 radius.
+
+USE IT FOR
+Team heal and armor burst.
+
+BUY IT WHEN
+Buy vs low-damage sustained fights, or to keep the team alive.
+
+ON DAZZLE
+More healing alongside Shadow Wave.
+
+PAIRS WITH
+- Guardian Greaves: both heal, Greaves also gives armor and mana.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_glimmer_cape"		"SITUATIONAL · 32% picked · 57% WR · avg min 26
+
+WHAT IT DOES
+Stats: +20% Magic Resistance
+ACTIVE - Glimmer: After a 0. 5 second delay, grants invisibility, 20 movement speed and a magic damage barrier that absorbs up to 375 damage to you or a target allied unit for 5 seconds.
+
+USE IT FOR
+Makes allies invisible and adds magic resist.
+
+BUY IT WHEN
+Buy vs magic damage or to save a target.
+
+ON DAZZLE
+Protects an ally on top of Shallow Grave and Shadow Wave.
+
+PAIRS WITH
+- Pipe / Mekansm: team defense items stack against magic burst."
+			"item_guardian_greaves"		"SITUATIONAL · 29% picked · 67% WR · avg min 29
+
+WHAT IT DOES
+Stats: +50 Movement Speed, +5 Armor, +150 Mana, +1.0 Mana Regeneration
+ACTIVE - Mend: Restores 325 health and 200 mana to nearby allies, and removes most negative effects from the caster.
+PASSIVE - Guardian Aura: Grants 2. 5 health regeneration and 1.
+
+USE IT FOR
+Team heal, armor and mana restore.
+
+BUY IT WHEN
+Buy to sustain teamfights and push high ground.
+
+PAIRS WITH
+- Boots of Bearing: do not buy both; pick Greaves for sustain or Bearing for speed."
+			"item_blink"		"SITUATIONAL · 28% picked · 63% WR · avg min 30
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+BUY IT WHEN
+Standard initiation tool for most heroes.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_aghanims_shard"		"SITUATIONAL · 19% picked · 67% WR · avg min 31
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON DAZZLE
+- Weave: Applying Weave to an ally heals them for 60 per stack of Weave.
+- Nothl Projection: Nothl Projection can be cast while Dazzle is disabled. Increases healing done while in the Nothl Realm."
+			"item_black_king_bar"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON DAZZLE
+- Shadow Wave: Shadow Wave can now target and bounce between enemies in addition to allies. When bouncing to an enemy, they will take damage and heal nearby allies equal to 100% of the normal healing and damage values. Dazzle will als…
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_ash_legion_shield"		"NEUTRAL · Tier 1 · 19% picked · 57% WR
+
+WHAT IT DOES
+ACTIVE - Shield Wall: Reduce your own movement speed by 20 to provide a 160 physical damage barrier to allied player controlled units in a 800 unit radius.  Lasts for 6 seconds.
+
+USE IT FOR
+T1. Physical damage barrier for nearby allies."
+			"item_kobold_cup"		"NEUTRAL · Tier 1 · 16% picked · 57% WR
+
+WHAT IT DOES
+ACTIVE - One for the Road: Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 6 seconds.
+
+USE IT FOR
+T1. Team move speed burst."
+			"item_pogo_stick"		"NEUTRAL · Tier 3 · 14% picked · 48% WR
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 300 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T2. Short forward jump."
+			"item_essence_ring"		"NEUTRAL · Tier 2 · 18% picked · 57% WR
+
+WHAT IT DOES
+ACTIVE - Life Essence: Increases your current and max health by 240 for 10 seconds.
+
+USE IT FOR
+T2. Big temporary health boost."
+			"item_psychic_headband"		"NEUTRAL · Tier 3 · 19% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Psychic Push: Pushes the target enemy unit away from you 400 distance.
+
+USE IT FOR
+T3. Pushes an enemy away."
+			"item_prophets_pendulum"		"NEUTRAL · Tier 4 · 21% picked · 56% WR
+
+WHAT IT DOES
+PASSIVE - Linger: 30% of incoming damage is delayed over 5 seconds.
+
+USE IT FOR
+T4. Delays part of incoming damage."
+			"item_dandelion_amulet"		"NEUTRAL · Tier 4 · 19% picked · 65% WR
+
+WHAT IT DOES
+PASSIVE - Magical Damage Block: Every 12s, blocks up to 300 magic damage from damage instances over 75 damage.
+
+USE IT FOR
+T4. Blocks a large magic damage hit periodically."
+			"item_fallen_sky"		"NEUTRAL · Tier 5 · 33% picked · 47% WR
+
+WHAT IT DOES
+ACTIVE - Fallen Sky: Transform into a meteor that strikes down at the target area after 1 seconds in a 315 AoE, stunning enemies for 1. 6 seconds and dealing impact damage.
+
+USE IT FOR
+T5. Meteor that stuns an area."
+			"item_demonicon"		"NEUTRAL · Tier 5 · 24% picked · 64% WR
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit, reveals invisible units, and deals magical damage to whoever kills it.
+
+USE IT FOR
+T5. Summons warriors and archers."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"dazzle_poison_touch"
+			"2"		"dazzle_shadow_wave"
+			"3"		"dazzle_poison_touch"
+			"4"		"dazzle_shallow_grave"
+			"5"		"dazzle_poison_touch"
+			"6"		"dazzle_nothl_projection"
+			"7"		"dazzle_poison_touch"
+			"8"		"dazzle_shadow_wave"
+			"9"		"dazzle_shadow_wave"
+			"10"		"special_bonus_unique_dazzle_poison_touch_attack_range_bonus"
+			"11"		"dazzle_shadow_wave"
+			"12"		"dazzle_nothl_projection"
+			"13"		"dazzle_shallow_grave"
+			"14"		"dazzle_shallow_grave"
+			"15"		"special_bonus_unique_dazzle_2"
+			"16"		"dazzle_shallow_grave"
+			"18"		"dazzle_nothl_projection"
+			"20"		"special_bonus_unique_dazzle_shallow_grave_cooldown"
+			"25"		"special_bonus_unique_dazzle_4"
+		}
+		"AbilityTooltips"
+		{
+			"dazzle_poison_touch"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Releases a cone of poison that strikes multiple enemy units.  Deals damage over time and slows the targets.  Anytime the targets get attacked by Dazzle, the debuff duration is refreshed and slow is increased.
+Cooldown: 24 / 21 / 18 / 15s
+Mana: 125 / 130 / 135 / 140
+Pierces BKB: No
+
+USE IT FOR
+Cone of poison that slows. It strengthens each time you attack the target. Use it to harass and to chase.
+
+GOOD TO KNOW
+- The damage is not reduced by damage block abilities."
+			"dazzle_shadow_wave"		"ABILITY · skill it at levels 2, 8, 9, 11
+
+WHAT IT DOES
+Sends out a bolt of power that arcs between allies, healing them while damaging any enemy units standing nearby.  Dazzle is always healed by Shadow Wave.
+Cooldown: 10 / 9 / 8 / 7s
+Mana: 90
+Pierces BKB: Yes
+
+USE IT FOR
+Heals allies and damages enemies near them. Spam it in fights.
+
+GOOD TO KNOW
+- It prioritizes heroes.
+- Enemies near many allies take multiple instances of damage.
+
+AGHANIM'S SCEPTER
+Shadow Wave can now target and bounce between enemies in addition to allies. When bouncing to an enemy, they will take damage and heal nearby allies equal to 100% of the normal healing and damage values. Dazzle will also perform an attack…"
+			"dazzle_shallow_grave"		"ABILITY · skill it at levels 4, 13, 14, 16
+
+WHAT IT DOES
+An ally blessed with Shallow Grave, no matter how close to death, cannot die while under its protection.  Healing on that ally is also amplified for the duration based on the hero's HP.
+Cooldown: 30 / 26 / 22 / 18s
+Mana: 90 / 100 / 110 / 120
+Pierces BKB: Yes
+
+USE IT FOR
+An ally cannot die while it lasts. Use it on your carry or a key hero.
+
+GOOD TO KNOW
+- Culling Blade still kills a hero under Shallow Grave.
+- It also boosts healing on that ally."
+			"dazzle_nothl_projection"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Dazzle departs his body, traveling through the Nothl Realm as an invulnerable spirit that can cast spells, attack, and use items, leaving his body behind in the world with a visible tether.  While active, Dazzle's basic abilities are empowered: Poison Touch hexes enemies, Shallow Grave heals upon expiration, and Shadow Wave has a shorter cooldown.  The effect can be ended early, and Dazzle returns to the body at the…
+Cooldown: 70 / 60 / 50s
+Mana: 100 / 150 / 200
+
+USE IT FOR
+Leave your body as an invulnerable spirit that can cast and attack, with empowered basic abilities.
+
+GOOD TO KNOW
+- The Soul cannot attack buildings.
+
+AGHANIM'S SHARD
+Nothl Projection can be cast while Dazzle is disabled. Increases healing done while in the Nothl Realm."
+			"special_bonus_unique_dazzle_poison_touch_attack_range_bonus"		"TALENT · level 10 · 74% picked · 57% WR
+
+WHAT IT DOES
++200 Poison Touch Attack Range
+
+OTHER OPTION
++1.75 Mana Regen (26% picked, 55% WR)"
+			"special_bonus_unique_dazzle_2"		"TALENT · level 15 · 85% picked · 62% WR
+
+WHAT IT DOES
++45 Shadow Wave Heal / Damage
+
+OTHER OPTION
++5s Nothl Projection Duration (15% picked, 56% WR)"
+			"special_bonus_unique_dazzle_shallow_grave_cooldown"		"TALENT · level 20 · 88% picked · 65% WR
+
+WHAT IT DOES
+-3s Shallow Grave Cooldown
+
+OTHER OPTION
++75 Poison Touch DPS (12% picked, 69% WR)"
+			"special_bonus_unique_dazzle_4"		"TALENT · level 25 · 62% picked · 67% WR
+
+WHAT IT DOES
++1 Weave Armor Reduction/Increase
+
+OTHER OPTION
++40% Poison Touch Slow (38% picked, 68% WR)"
+		}
+	}
+}

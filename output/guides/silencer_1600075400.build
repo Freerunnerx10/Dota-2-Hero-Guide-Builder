@@ -1,0 +1,522 @@
+"guidedata"
+{
+	"Hero"		"silencer"
+	"Title"		"Silencer Soft Support · Pos 4 · 54% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Silencer Soft Support · Pos 4 · 54% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 848 matches · 54% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Glaives of Wisdom | 2. Arcane Curse | 3. Arcane Curse | 4. Last Word | 5. Arcane Curse | 6. Global Silence | 7. Arcane Curse | 8. Last Word | 9. Last Word | 11. Last Word | 12. Global Silence | 13. Glaives of Wisdom | 14. Glaives of Wisdom | 16. Glaives of Wisdom | 18. Global Silence
+ALTERNATIVE ORDER (8% of games, 53% WR): Arcane Curse | Last Word | Arcane Curse | Last Word | Arcane Curse | Global Silence | Arcane Curse | Last Word | Last Word | Glaives of Wisdom. It matches the main order until level 1, where it takes Arcane Curse instead of Glaives of Wisdom. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +7% Suffer In Silence Silenced Target Damage — 65% picked, 54% WR. Other option: +25 Attack Speed (35% picked, 56% WR)
+Level 15: -15s Global Silence Cooldown — 84% picked, 58% WR. Other option: +2s/+1s Arcane Curse Base/Penalty Duration (16% picked, 57% WR)
+Level 20: 250 AoE Last Word — 74% picked, 60% WR. Other option: +40s Glaives of Wisdom Int Steal Duration (26% picked, 71% WR)
+Level 25: +2s Global Silence Duration — 71% picked, 58% WR. Other option: +30% Glaives of Wisdom Damage (29% picked, 71% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_circlet"
+				"item"		"item_circlet"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_force_staff"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_power_treads"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_hurricane_pike"
+				"item"		"item_aghanims_shard"
+				"item"		"item_ghost"
+				"item"		"item_hand_of_midas"
+				"item"		"item_glimmer_cape"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_refresher"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_duelist_gloves"
+				"item"		"item_dormant_curio"
+				"item"		"item_searing_signet"
+				"item"		"item_mana_draught"
+				"item"		"item_searing_signet"
+				"item"		"item_spellslinger"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_demonicon"
+				"item"		"item_desolator_2"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_circlet"		"STARTING · in 20% of starting inventories
+
+WHAT IT DOES
+Stats: +2 All Attributes
+
+USE IT FOR
+All attributes.
+
+BUILDS INTO
+Bracer, Wraith Band, Null Talisman, Urn of Shadows"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_magic_wand"		"CORE · 66% picked · 55% WR · avg min 6
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_force_staff"		"CORE · 67% picked · 51% WR · avg min 22
+
+WHAT IT DOES
+Stats: +10 Intelligence, +175 Health
+ACTIVE - Force: Pushes any target unit 600 units in the direction it is facing.
+
+USE IT FOR
+Pushes a unit a short distance.
+
+PAIRS WITH
+- Blink Dagger: Force Staff can reposition or save an ally while Blink is on cooldown.
+
+BUILDS INTO
+Hurricane Pike"
+			"item_power_treads"		"SITUATIONAL · 35% picked · 53% WR · avg min 13
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+BUY IT WHEN
+Standard boots for right-click carries and many initiators.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_ultimate_scepter"		"SITUATIONAL · 34% picked · 62% WR · avg min 31
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON SILENCER
+- Global Silence: Global Silence applies Arcane Curse to heroes for the duration of Global Silence.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_hurricane_pike"		"SITUATIONAL · 26% picked · 58% WR · avg min 30
+
+WHAT IT DOES
+Stats: +15 Intelligence, +200 Health, +20 Agility, +15 Strength, +130 Attack Range (Ranged Only)
+ACTIVE - Hurricane Thrust: Pushes you and target enemy 425 units away from each other, and for 6 seconds, allows you to make 5 attacks against the target without range restrictions and with +100 attack speed.  Can be…
+
+USE IT FOR
+Self or enemy push that increases attack range.
+
+BUY IT WHEN
+Buy vs melee carries that jump on you.
+
+PAIRS WITH
+- Force Staff effect: Pike pushes you away from a melee carry and lets you right-click from range."
+			"item_aghanims_shard"		"SITUATIONAL · 22% picked · 59% WR · avg min 32
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON SILENCER
+- Glaives of Wisdom: Causes Glaives of Wisdom to bounce 1 time to a random enemy within 450 range and increases intelligence steal.
+- Suffer In Silence: Increases the Intelligence stolen per kill."
+			"item_ghost"		"SITUATIONAL · 17% picked · 49% WR · avg min 29
+
+WHAT IT DOES
+Stats: +5 All Attributes
+ACTIVE - Ghost Form: You enter ghost form for 4 seconds, becoming immune to physical damage, but are unable to attack and -30% more vulnerable to magic damage.
+
+USE IT FOR
+Ethereal form that blocks physical damage.
+
+BUY IT WHEN
+Buy vs right-click carries (Sven, PA, Troll, Void).
+
+BUILDS INTO
+Crella's Crozier, Ethereal Blade"
+			"item_hand_of_midas"		"SITUATIONAL · 17% picked · 52% WR · avg min 18
+
+WHAT IT DOES
+Stats: +35 Attack Speed
+ACTIVE - Transmute: Kills a non-hero target for 160 gold.  Killing a neutral creep additionally grants a madstone bundle.
+
+USE IT FOR
+Extra gold and XP from creeps.
+
+BUY IT WHEN
+Buy on cores with strong farming patterns.
+
+PAIRS WITH
+- Boots: Midas early for faster farm on a safe carry."
+			"item_glimmer_cape"		"SITUATIONAL · 15% picked · 60% WR · avg min 25
+
+WHAT IT DOES
+Stats: +20% Magic Resistance
+ACTIVE - Glimmer: After a 0. 5 second delay, grants invisibility, 20 movement speed and a magic damage barrier that absorbs up to 375 damage to you or a target allied unit for 5 seconds.
+
+USE IT FOR
+Makes allies invisible and adds magic resist.
+
+BUY IT WHEN
+Buy vs magic damage or to save a target.
+
+ON SILENCER
+Protect yourself or an ally while you cast.
+
+PAIRS WITH
+- Pipe / Mekansm: team defense items stack against magic burst."
+			"item_refresher"		"SITUATIONAL · 35% picked · 62% WR · avg min 36
+
+WHAT IT DOES
+Stats: +14 Health Regeneration, +7.0 Mana Regeneration, +0 Damage
+ACTIVE - Reset Cooldowns: Resets the cooldowns of all your abilities.  Shares a cooldown with Refresher Shard.
+
+USE IT FOR
+Resets your abilities and items.
+
+BUY IT WHEN
+Buy in long games to double a game-winning ultimate.
+
+ON SILENCER
+A second Global Silence.
+
+PAIRS WITH
+- Ultimate-focused heroes: double cast a game-winning spell."
+			"item_black_king_bar"		"STAPLE · 2% picked · 67% WR · avg min 42
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_arcane_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON SILENCER
+- Global Silence: Global Silence applies Arcane Curse to heroes for the duration of Global Silence.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_duelist_gloves"		"NEUTRAL · Tier 1 · 16% picked · 59% WR
+
+WHAT IT DOES
+PASSIVE - Boldness: Grants 20 attack speed as long as there are enemy heroes within 1200 units.
+
+USE IT FOR
+T1. Attack speed whenever enemy heroes are near."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 15% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_searing_signet"		"NEUTRAL · Tier 3 · 16% picked · 44% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 17% picked · 63% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_spellslinger"		"NEUTRAL · Tier 3 · 11% picked · 60% WR
+
+WHAT IT DOES
+PASSIVE - Salvo: 20% of the mana used to cast abilities is recovered over 10 seconds.
+
+USE IT FOR
+T3. Recovers part of the mana you use."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 33% picked · 60% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 15% picked · 56% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_demonicon"		"NEUTRAL · Tier 5 · 24% picked · 60% WR
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit, reveals invisible units, and deals magical damage to whoever kills it.
+
+USE IT FOR
+T5. Summons warriors and archers."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 14% picked · 33% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"silencer_glaives_of_wisdom"
+			"2"		"silencer_curse_of_the_silent"
+			"3"		"silencer_curse_of_the_silent"
+			"4"		"silencer_last_word"
+			"5"		"silencer_curse_of_the_silent"
+			"6"		"silencer_global_silence"
+			"7"		"silencer_curse_of_the_silent"
+			"8"		"silencer_last_word"
+			"9"		"silencer_last_word"
+			"10"		"special_bonus_unique_silencer_brain_drain_damage"
+			"11"		"silencer_last_word"
+			"12"		"silencer_global_silence"
+			"13"		"silencer_glaives_of_wisdom"
+			"14"		"silencer_glaives_of_wisdom"
+			"15"		"special_bonus_unique_silencer_7"
+			"16"		"silencer_glaives_of_wisdom"
+			"18"		"silencer_global_silence"
+			"20"		"special_bonus_unique_silencer_4"
+			"25"		"special_bonus_unique_silencer_global_duration"
+		}
+		"AbilityTooltips"
+		{
+			"silencer_glaives_of_wisdom"		"ABILITY · skill it at levels 1, 13, 14, 16
+
+WHAT IT DOES
+Silencer enchants his glaives with his wisdom, stealing his target's Intelligence with each hit and dealing additional damage based on his Intelligence.
+Cooldown: 0s
+Mana: 12 / 14 / 16 / 18
+Pierces BKB: No
+
+USE IT FOR
+Your attacks steal intelligence and deal bonus damage based on yours. Use it to harass and to farm.
+
+AGHANIM'S SHARD
+Causes Glaives of Wisdom to bounce 1 time to a random enemy within 450 range and increases intelligence steal."
+			"silencer_curse_of_the_silent"		"ABILITY · skill it at levels 2, 3, 5, 7
+
+WHAT IT DOES
+Curses the target area, dealing damage and causing enemies to take damage over time and slowing their movement speed.  Anytime affected enemies cast a spell, the duration is increased.  The duration is paused as long as the target is silenced.
+Cooldown: 22 / 20 / 18 / 16s
+Mana: 120 / 130 / 140 / 150
+Pierces BKB: No
+
+USE IT FOR
+Area curse that damages and slows; the duration extends when enemies cast. Use it to punish casters.
+
+GOOD TO KNOW
+- Affects creeps."
+			"silencer_last_word"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Enchants a target, providing vision of them and causing them to be damaged and silenced if they cast a spell or if the enchantment timer expires.  Deals extra damage based on the difference in intelligence between Silencer and the target.
+Cooldown: 22 / 18 / 14 / 10s
+Mana: 100 / 105 / 110 / 115
+Pierces BKB: No
+
+USE IT FOR
+Enchant a target; if it casts a spell or the timer ends it takes damage and is silenced. Use it on casters.
+
+GOOD TO KNOW
+- Channeling abilities will trigger this effect once the caster finishes its channel."
+			"silencer_global_silence"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Silencer stops all sound, preventing enemy heroes and units on the map from casting spells.
+Cooldown: 120s
+Mana: 300 / 450 / 600
+Pierces BKB: Yes
+
+USE IT FOR
+Silences every enemy hero on the map. Use it to start a fight or to stop a team from casting.
+
+GOOD TO KNOW
+- It works on invisible and debuff-immune units, but gaining debuff immunity removes it.
+
+AGHANIM'S SCEPTER
+Global Silence applies Arcane Curse to heroes for the duration of Global Silence."
+			"special_bonus_unique_silencer_brain_drain_damage"		"TALENT · level 10 · 65% picked · 54% WR
+
+WHAT IT DOES
++7% Suffer In Silence Silenced Target Damage
+
+OTHER OPTION
++25 Attack Speed (35% picked, 56% WR)"
+			"special_bonus_unique_silencer_7"		"TALENT · level 15 · 84% picked · 58% WR
+
+WHAT IT DOES
+-15s Global Silence Cooldown
+
+OTHER OPTION
++2s/+1s Arcane Curse Base/Penalty Duration (16% picked, 57% WR)"
+			"special_bonus_unique_silencer_4"		"TALENT · level 20 · 74% picked · 60% WR
+
+WHAT IT DOES
+250 AoE Last Word
+
+OTHER OPTION
++40s Glaives of Wisdom Int Steal Duration (26% picked, 71% WR)"
+			"special_bonus_unique_silencer_global_duration"		"TALENT · level 25 · 71% picked · 58% WR
+
+WHAT IT DOES
++2s Global Silence Duration
+
+OTHER OPTION
++30% Glaives of Wisdom Damage (29% picked, 71% WR)"
+		}
+	}
+}

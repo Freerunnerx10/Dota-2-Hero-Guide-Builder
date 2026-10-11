@@ -1,0 +1,508 @@
+"guidedata"
+{
+	"Hero"		"witch_doctor"
+	"Title"		"Witch Doctor Hard Support · Pos 5 · 51% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Witch Doctor Hard Support · Pos 5 · 51% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 6533 matches · 51% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Maledict | 2. Paralyzing Cask | 3. Maledict | 4. Paralyzing Cask | 5. Maledict | 6. Death Ward | 7. Maledict | 8. Paralyzing Cask | 9. Paralyzing Cask | 11. Voodoo Restoration | 12. Death Ward | 13. Voodoo Restoration | 14. Voodoo Restoration | 16. Voodoo Restoration | 18. Death Ward
+ALTERNATIVE ORDER (11% of games, 51% WR): Maledict | Paralyzing Cask | Maledict | Voodoo Restoration | Maledict | Death Ward | Maledict | Paralyzing Cask | Paralyzing Cask | Paralyzing Cask. It matches the main order until level 4, where it takes Voodoo Restoration instead of Paralyzing Cask. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +200 Health — 74% picked, 50% WR. Other option: -25% Voodoo Restoration Mana Per Second (26% picked, 54% WR)
+Level 15: +4s Maledict Duration — 92% picked, 58% WR. Other option: -3s Paralyzing Cask Cooldown (8% picked, 60% WR)
+Level 20: Maledict bursts deal 75% damage in a 800 AoE  — 77% picked, 62% WR. Other option: +1% Target Max Health Voodoo Restoration Heal (23% picked, 72% WR)
+Level 25: +40 Death Ward Damage — 63% picked, 66% WR. Other option: +6 Paralyzing Cask Bounces (37% picked, 65% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6DCB"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_ward_sentry"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_arcane_boots"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_blink"
+				"item"		"item_aghanims_shard"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_glimmer_cape"
+				"item"		"item_ghost"
+				"item"		"item_spirit_vessel"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_ultimate_scepter"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_dormant_curio"
+				"item"		"item_ash_legion_shield"
+				"item"		"item_searing_signet"
+				"item"		"item_pogo_stick"
+				"item"		"item_psychic_headband"
+				"item"		"item_searing_signet"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_prophets_pendulum"
+				"item"		"item_demonicon"
+				"item"		"item_fallen_sky"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_sentry"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_magic_stick"		"STARTING · standard start
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_magic_wand"		"CORE · 73% picked · 52% WR · avg min 8
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_arcane_boots"		"CORE · 79% picked · 53% WR · avg min 12
+
+WHAT IT DOES
+Stats: +45 Movement Speed, +0.25 Mana Regeneration, +125 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_blink"		"CORE · 65% picked · 54% WR · avg min 25
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_aghanims_shard"		"CORE · 75% picked · 51% WR · avg min 25
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON WITCH DOCTOR
+- Adds Voodoo Switcheroo: Turns Witch Doctor into a Death Ward briefly with reduced attack speed. He is hidden during this time."
+			"item_glimmer_cape"		"SITUATIONAL · 43% picked · 53% WR · avg min 24
+
+WHAT IT DOES
+Stats: +20% Magic Resistance
+ACTIVE - Glimmer: After a 0. 5 second delay, grants invisibility, 20 movement speed and a magic damage barrier that absorbs up to 375 damage to you or a target allied unit for 5 seconds.
+
+USE IT FOR
+Makes allies invisible and adds magic resist.
+
+BUY IT WHEN
+Buy vs magic damage or to save a target.
+
+PAIRS WITH
+- Pipe / Mekansm: team defense items stack against magic burst."
+			"item_ghost"		"SITUATIONAL · 18% picked · 53% WR · avg min 29
+
+WHAT IT DOES
+Stats: +5 All Attributes
+ACTIVE - Ghost Form: You enter ghost form for 4 seconds, becoming immune to physical damage, but are unable to attack and -30% more vulnerable to magic damage.
+
+USE IT FOR
+Ethereal form that blocks physical damage.
+
+BUY IT WHEN
+Buy vs right-click carries (Sven, PA, Troll, Void).
+
+BUILDS INTO
+Crella's Crozier, Ethereal Blade"
+			"item_spirit_vessel"		"SITUATIONAL · 16% picked · 51% WR · avg min 18
+
+WHAT IT DOES
+Stats: +1.75 Mana Regeneration, +10 All Attributes, +2 Armor, +0 Health
+ACTIVE - Soul Release: When used against enemies, it reduces health by 4% of current health per second, and reduces Health Restoration by 70%.  Deals 25 damage per second.
+
+USE IT FOR
+Reduces enemy healing and burns health.
+
+BUY IT WHEN
+Buy vs heavy regen or high-HP heroes (Alchemist, Huskar, Timbersaw, Troll).
+
+PAIRS WITH
+- Orchid / Dagon: reduce healing and burn health on tanky targets."
+			"item_ultimate_scepter"		"SITUATIONAL · 26% picked · 57% WR · avg min 35
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON WITCH DOCTOR
+- Death Ward: Death Ward attacks bounce between nearby enemies.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_black_king_bar"		"STAPLE · 5% picked · 58% WR · avg min 41
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_arcane_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON WITCH DOCTOR
+- Death Ward: Death Ward attacks bounce between nearby enemies.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 18% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_ash_legion_shield"		"NEUTRAL · Tier 1 · 18% picked · 52% WR
+
+WHAT IT DOES
+ACTIVE - Shield Wall: Reduce your own movement speed by 20 to provide a 160 physical damage barrier to allied player controlled units in a 800 unit radius.  Lasts for 6 seconds.
+
+USE IT FOR
+T1. Physical damage barrier for nearby allies."
+			"item_searing_signet"		"NEUTRAL · Tier 3 · 12% picked · 45% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_pogo_stick"		"NEUTRAL · Tier 2 · 20% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 300 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T2. Short forward jump."
+			"item_psychic_headband"		"NEUTRAL · Tier 3 · 12% picked · 47% WR
+
+WHAT IT DOES
+ACTIVE - Psychic Push: Pushes the target enemy unit away from you 400 distance.
+
+USE IT FOR
+T3. Pushes an enemy away."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 34% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_prophets_pendulum"		"NEUTRAL · Tier 4 · 16% picked · 58% WR
+
+WHAT IT DOES
+PASSIVE - Linger: 30% of incoming damage is delayed over 5 seconds.
+
+USE IT FOR
+T4. Delays part of incoming damage."
+			"item_demonicon"		"NEUTRAL · Tier 5 · 30% picked · 55% WR
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit, reveals invisible units, and deals magical damage to whoever kills it.
+
+USE IT FOR
+T5. Summons warriors and archers."
+			"item_fallen_sky"		"NEUTRAL · Tier 5 · 19% picked · 29% WR
+
+WHAT IT DOES
+ACTIVE - Fallen Sky: Transform into a meteor that strikes down at the target area after 1 seconds in a 315 AoE, stunning enemies for 1. 6 seconds and dealing impact damage.
+
+USE IT FOR
+T5. Meteor that stuns an area."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"witch_doctor_maledict"
+			"2"		"witch_doctor_paralyzing_cask"
+			"3"		"witch_doctor_maledict"
+			"4"		"witch_doctor_paralyzing_cask"
+			"5"		"witch_doctor_maledict"
+			"6"		"witch_doctor_death_ward"
+			"7"		"witch_doctor_maledict"
+			"8"		"witch_doctor_paralyzing_cask"
+			"9"		"witch_doctor_paralyzing_cask"
+			"10"		"special_bonus_hp_200"
+			"11"		"witch_doctor_voodoo_restoration"
+			"12"		"witch_doctor_death_ward"
+			"13"		"witch_doctor_voodoo_restoration"
+			"14"		"witch_doctor_voodoo_restoration"
+			"15"		"special_bonus_unique_witch_doctor_7"
+			"16"		"witch_doctor_voodoo_restoration"
+			"18"		"witch_doctor_death_ward"
+			"20"		"special_bonus_unique_witch_doctor_maledict_spread"
+			"25"		"special_bonus_unique_witch_doctor_5"
+		}
+		"AbilityTooltips"
+		{
+			"witch_doctor_maledict"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Curses all enemy Heroes and player-controlled targets in a small area, causing them to take a set amount of damage each second, as well as bursts of damage every 4 seconds based on how much health they have lost since the curse began.
+Cooldown: 30 / 26 / 22 / 18s
+Mana: 105 / 110 / 115 / 120
+Damage: 18/22/26/30 (Magical)
+Pierces BKB: No
+
+USE IT FOR
+Sustain. Use it to heal in fights or recover while farming.
+
+GOOD TO KNOW
+- If an affected hero's health has increased above the amount they had when Maledict was cast, the burst damage will be 0."
+			"witch_doctor_paralyzing_cask"		"ABILITY · skill it at levels 2, 4, 8, 9
+
+WHAT IT DOES
+Launches a cask of paralyzing powder that ricochets between enemy units, stunning and damaging those it hits.  Damage increases each bounce.
+Cooldown: 20 / 18 / 16 / 14s
+Mana: 80 / 100 / 120 / 140
+Pierces BKB: No
+
+USE IT FOR
+Disable. Use it to start a fight, catch a target, or interrupt a cast.
+
+GOOD TO KNOW
+- Targets can be hit multiple times, as long as another unit is struck in between the bounces."
+			"witch_doctor_death_ward"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+CHANNELED - Summons a deadly ward to attack enemy heroes within its attack range.  Lasts a maximum of %abilitychanneltime% seconds.  Death Ward has 50% bonus accuracy.
+Cooldown: 100 / 90 / 80s
+Mana: 200 / 200 / 200
+Pierces BKB: Yes
+
+USE IT FOR
+Damage. Use it to burst targets, finish kills, or clear waves when mana allows.
+
+GOOD TO KNOW
+- The Death Ward is invulnerable, and is only destroyed if Witch Doctor is interrupted or its duration expires.
+- The Death Ward can be controlled, and made to attack a specific target.
+- Death Ward attacks once every 0.22 seconds.
+
+AGHANIM'S SCEPTER
+Death Ward attacks bounce between nearby enemies."
+			"witch_doctor_voodoo_restoration"		"ABILITY · skill it at levels 11, 13, 14, 16
+
+WHAT IT DOES
+Witch Doctor focuses his magic to heal nearby allied units, costing Witch Doctor mana every second Voodoo Restoration is active.
+Cooldown: 0s
+Mana: 25
+Pierces BKB: Yes
+
+USE IT FOR
+Sustain. Use it to heal in fights or recover while farming.
+
+GOOD TO KNOW
+- Healing is done in 0.33 second intervals.
+- Can heal Spell Immune units."
+			"special_bonus_hp_200"		"TALENT · level 10 · 74% picked · 50% WR
+
+WHAT IT DOES
++200 Health
+
+OTHER OPTION
+-25% Voodoo Restoration Mana Per Second (26% picked, 54% WR)"
+			"special_bonus_unique_witch_doctor_7"		"TALENT · level 15 · 92% picked · 58% WR
+
+WHAT IT DOES
++4s Maledict Duration
+
+OTHER OPTION
+-3s Paralyzing Cask Cooldown (8% picked, 60% WR)"
+			"special_bonus_unique_witch_doctor_maledict_spread"		"TALENT · level 20 · 77% picked · 62% WR
+
+WHAT IT DOES
+Maledict bursts deal 75% damage in a 800 AoE 
+
+OTHER OPTION
++1% Target Max Health Voodoo Restoration Heal (23% picked, 72% WR)"
+			"special_bonus_unique_witch_doctor_5"		"TALENT · level 25 · 63% picked · 66% WR
+
+WHAT IT DOES
++40 Death Ward Damage
+
+OTHER OPTION
++6 Paralyzing Cask Bounces (37% picked, 65% WR)"
+		}
+	}
+}

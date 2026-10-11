@@ -1,0 +1,529 @@
+"guidedata"
+{
+	"Hero"		"sniper"
+	"Title"		"Sniper Mid · Pos 2 · 45% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Sniper Mid · Pos 2 · 45% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 1533 matches · 45% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Shrapnel | 2. Headshot | 3. Shrapnel | 4. Take Aim | 5. Shrapnel | 6. Assassinate | 7. Shrapnel | 8. Headshot | 9. Headshot | 11. Headshot | 12. Assassinate | 13. Take Aim | 14. Take Aim | 16. Take Aim | 18. Assassinate
+ALTERNATIVE ORDER (4% of games, 34% WR): Shrapnel | Take Aim | Shrapnel | Headshot | Shrapnel | Assassinate | Shrapnel | Headshot | Headshot | Headshot. It matches the main order until level 2, where it takes Take Aim instead of Headshot. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +30 Headshot Damage — 82% picked, 45% WR. Other option: +50 Take Aim Passive Attack Range (18% picked, 43% WR)
+Level 15: +45 Attack Speed During Take Aim — 80% picked, 46% WR. Other option: +150 Assassinate Damage (20% picked, 49% WR)
+Level 20: +2s Take Aim Duration — 81% picked, 53% WR. Other option: +30% Shrapnel Damage (19% picked, 52% WR)
+Level 25: +50 Max Headshot Knockback Distance — 59% picked, 56% WR. Other option: -30s Shrapnel Charge Restore Time (41% picked, 56% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_slippers"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_circlet"
+				"item"		"item_ward_observer"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_power_treads"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_maelstrom"
+				"item"		"item_dragon_lance"
+				"item"		"item_mjollnir"
+				"item"		"item_hurricane_pike"
+				"item"		"item_aghanims_shard"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_mask_of_madness"
+				"item"		"item_hydras_breath"
+				"item"		"item_blink"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_monkey_king_bar"
+				"item"		"item_greater_crit"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_possessed_mask"
+				"item"		"item_duelist_gloves"
+				"item"		"item_pogo_stick"
+				"item"		"item_possessed_mask"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_serrated_shiv"
+				"item"		"item_desolator_2"
+				"item"		"item_divine_regalia"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_ward_observer"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_circlet"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 All Attributes
+
+USE IT FOR
+All attributes.
+
+BUILDS INTO
+Bracer, Wraith Band, Null Talisman, Urn of Shadows"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_slippers"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +3 Agility
+
+USE IT FOR
+Agility.
+
+BUILDS INTO
+Wraith Band"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_power_treads"		"CORE · 99% picked · 45% WR · avg min 6
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_maelstrom"		"CORE · 100% picked · 45% WR · avg min 15
+
+WHAT IT DOES
+Stats: +25 Damage, +25 Attack Speed
+PASSIVE - Chain Lightning: Grants a 25% chance on attack to release a bolt of electricity that leaps between 4 targets within a 650 radius, dealing 110 magical damage to each.  Lightning proc pierces evasion.
+
+USE IT FOR
+Chain lightning and attack speed.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed items stack with Maelstrom's lightning.
+
+BUILDS INTO
+Mjollnir"
+			"item_dragon_lance"		"CORE · 86% picked · 46% WR · avg min 18
+
+WHAT IT DOES
+Stats: +15 Agility, +10 Strength, +130 Attack Range (Ranged Only)
+
+USE IT FOR
+Attribute stats and bonus range.
+
+ON SNIPER
+More attack range stacks with Take Aim.
+
+BUILDS INTO
+Hurricane Pike, Hydra's Breath"
+			"item_mjollnir"		"CORE · 74% picked · 53% WR · avg min 24
+
+WHAT IT DOES
+Stats: +25 Damage, +90 Attack Speed
+ACTIVE - Static Charge: Places a charged shield on a target unit for 15 seconds which has a 20% chance to release a 225 magical damage shocking bolt at a nearby attacker and 4 additional enemies.
+PASSIVE - Chain Lightning: Grants a 25% chance on attack to release a bolt of electricity that leaps between 12 targets within a 650 radius, dealing 180 magical damage to each.  Lightning proc pierces evasion.
+
+USE IT FOR
+Chain lightning and attack speed.
+
+PAIRS WITH
+- Maelstrom component: Mjollnir is the upgrade; farm with Maelstrom first."
+			"item_hurricane_pike"		"CORE · 54% picked · 51% WR · avg min 25
+
+WHAT IT DOES
+Stats: +15 Intelligence, +200 Health, +20 Agility, +15 Strength, +130 Attack Range (Ranged Only)
+ACTIVE - Hurricane Thrust: Pushes you and target enemy 425 units away from each other, and for 6 seconds, allows you to make 5 attacks against the target without range restrictions and with +100 attack speed.  Can be…
+
+USE IT FOR
+Self or enemy push that increases attack range.
+
+ON SNIPER
+Push melee heroes off you and gain range.
+
+PAIRS WITH
+- Force Staff effect: Pike pushes you away from a melee carry and lets you right-click from range."
+			"item_aghanims_shard"		"CORE · 65% picked · 47% WR · avg min 26
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON SNIPER
+- Adds Concussive Grenade: Launches a grenade at the target area, dealing damage to enemies and knocking them and Sniper back. Enemies affected are disarmed and have their movement slowed after the knockback."
+			"item_black_king_bar"		"SITUATIONAL · 27% picked · 51% WR · avg min 32
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+ON SNIPER
+Keeps you from being disabled so you can keep shooting.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_mask_of_madness"		"SITUATIONAL · 23% picked · 46% WR · avg min 14
+
+WHAT IT DOES
+Stats: +20 Damage, +24% Lifesteal
+ACTIVE - Berserk: Gives 100 attack speed, 8% / 12% movement speed (ranged/melee), and 30% slow resistance, but reduces your armor by 7 and silences you.  Lasts 6 seconds.
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Short burst of attack speed and move speed for early fights and chasing. Also great for farming fast: activate it on a camp or wave for extra speed and damage.
+
+BUY IT WHEN
+Buy on melee carries that want to snowball early; avoid when you need armor to survive.
+
+PAIRS WITH
+- Echo Sabre: both speed up farming; cast your spells first, since Berserk silences you."
+			"item_hydras_breath"		"SITUATIONAL · 17% picked · 53% WR · avg min 30
+
+WHAT IT DOES
+Stats: +15 Strength, +30 Agility, +25 Damage, +150 Attack Range (Ranged Only)
+PASSIVE - Miasma: Attacks poison enemies, dealing 2. 5% of the target's Max HP as Magical Damage per second for 3 seconds.
+PASSIVE - Polycephaly: Ranged attacks have a 30% chance to fire additional projectiles at up to 3 nearby enemies with 150 extra range and within a 120 degree angle in front of the attacker.  The additional projec…
+
+USE IT FOR
+Poison with multishot at long range.
+
+BUY IT WHEN
+Buy on ranged carries to melt big targets and hit multiple heroes.
+
+PAIRS WITH
+- Moon Shard: more attack speed for more poison and shots."
+			"item_blink"		"SITUATIONAL · 17% picked · 52% WR · avg min 30
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+BUY IT WHEN
+Standard initiation tool for most heroes.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_monkey_king_bar"		"SITUATIONAL · 19% picked · 49% WR · avg min 35
+
+WHAT IT DOES
+Stats: +50 Damage, +50 Attack Speed, +50 Attack Range (Melee Only)
+PASSIVE - Pierce: Grants each attack a 80% chance to pierce through evasion and deal 70 bonus magical damage.
+
+USE IT FOR
+True strike and bonus damage.
+
+BUY IT WHEN
+Buy vs evasion (Phantom Assassin, Windranger, Bloodseeker w/ Butterfly).
+
+PAIRS WITH
+- Disables: stun the target first so evasion heroes can't dodge your pierce hits."
+			"item_greater_crit"		"SITUATIONAL · 16% picked · 55% WR · avg min 38
+
+WHAT IT DOES
+Stats: +88 Damage
+PASSIVE - Critical Strike: Grants each attack a 30% chance to deal 225% damage.
+
+USE IT FOR
+Large critical strike chance.
+
+BUY IT WHEN
+Buy on carries to burst targets, towers and Roshan.
+
+PAIRS WITH
+- Desolator / Blight Stone: armor reduction makes big crits hit harder.
+- Mask of Madness: more attacks means more crit chances."
+			"item_swift_blink"		"STAPLE · 4% picked · 53% WR · avg min 47
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON SNIPER
+- Assassinate: Causes Assassinate to fire quicker and stun the enemy target.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · 1% picked · 72% WR · avg min 40
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_possessed_mask"		"NEUTRAL · Tier 2 · 11% picked · 38% WR
+
+WHAT IT DOES
+Stats: +0 Primary Attribute
+PASSIVE - Lifesteal: Heals the attacker for 5 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain."
+			"item_duelist_gloves"		"NEUTRAL · Tier 1 · 22% picked · 45% WR
+
+WHAT IT DOES
+PASSIVE - Boldness: Grants 20 attack speed as long as there are enemy heroes within 1200 units.
+
+USE IT FOR
+T1. Attack speed whenever enemy heroes are near."
+			"item_pogo_stick"		"NEUTRAL · Tier 2 · 15% picked · 45% WR
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 300 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T2. Short forward jump."
+			"item_serrated_shiv"		"NEUTRAL · Tier 4 · 15% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 27% picked · 47% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 34% picked · 45% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 29% picked · 30% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_divine_regalia"		"NEUTRAL · Tier 5 · 17% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Exalted: Increases outgoing damage by 20%.  Dying permanently disables this Neutral Item and the current Enchantment is lost.
+
+USE IT FOR
+T5. More outgoing damage; dying disables it."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"sniper_shrapnel"
+			"2"		"sniper_headshot"
+			"3"		"sniper_shrapnel"
+			"4"		"sniper_take_aim"
+			"5"		"sniper_shrapnel"
+			"6"		"sniper_assassinate"
+			"7"		"sniper_shrapnel"
+			"8"		"sniper_headshot"
+			"9"		"sniper_headshot"
+			"10"		"special_bonus_unique_sniper_headshot_damage"
+			"11"		"sniper_headshot"
+			"12"		"sniper_assassinate"
+			"13"		"sniper_take_aim"
+			"14"		"sniper_take_aim"
+			"15"		"special_bonus_unique_sniper_6"
+			"16"		"sniper_take_aim"
+			"18"		"sniper_assassinate"
+			"20"		"special_bonus_unique_sniper_4"
+			"25"		"special_bonus_unique_sniper_3"
+		}
+		"AbilityTooltips"
+		{
+			"sniper_shrapnel"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Consumes a charge to launch a ball of shrapnel that showers the target area in explosive pellets.  Enemies are subject to damage and slowed movement.  Reveals the targeted area.  Shrapnel charges restore every %abilitychargerestoretime% seconds.
+Cooldown: 0s
+Mana: 75
+Pierces BKB: No
+
+USE IT FOR
+Rain shrapnel on an area; damages and slows. Use it to hold ground and to farm.
+
+GOOD TO KNOW
+- It gives vision of the area and does not damage buildings."
+			"sniper_headshot"		"ABILITY · skill it at levels 2, 8, 9, 11
+
+WHAT IT DOES
+Sniper increases his accuracy, giving him a chance to deal 20 / 50 / 80 / 110 extra damage and knock back his enemies.  Knockback distance increases based on how close the enemy is to Sniper.  Headshots briefly slow enemy movement and attack speed by -100%.
+Pierces BKB: No
+
+USE IT FOR
+Passive: attacks can deal bonus damage and knock back, slowing the target. Stay at max range."
+			"sniper_take_aim"		"ABILITY · skill it at levels 4, 13, 14, 16
+
+WHAT IT DOES
+Passively increases Sniper's attack range by 160 / 240 / 320 / 400.  On cast, Sniper gains increased vision, Headshot chance, and attack range.  Slows you by 65% for the duration and restricts your vision to a frontal cone.
+Cooldown: 20 / 18 / 16 / 14s
+Mana: 50
+
+USE IT FOR
+Passive range, and an active that raises your range and Headshot chance at the cost of speed and vision. Use it to win long-range fights."
+			"sniper_assassinate"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Sniper locks onto a target enemy unit and, after a short aiming duration, fires a devastating shot that deals Sniper's attack damage plus bonus damage at long range and mini-stuns the target.  Whenever Sniper kills an enemy hero, Assassinate is refreshed.
+Cooldown: 20 / 15 / 10s
+Mana: 175
+Pierces BKB: No
+
+USE IT FOR
+Lock on to a target and fire after a short delay for big damage and a mini-stun. Use it to finish heroes.
+
+GOOD TO KNOW
+- The crosshair is visible to allies only.
+- It refreshes when you kill a hero.
+
+AGHANIM'S SCEPTER
+Causes Assassinate to fire quicker and stun the enemy target."
+			"special_bonus_unique_sniper_headshot_damage"		"TALENT · level 10 · 82% picked · 45% WR
+
+WHAT IT DOES
++30 Headshot Damage
+
+OTHER OPTION
++50 Take Aim Passive Attack Range (18% picked, 43% WR)"
+			"special_bonus_unique_sniper_6"		"TALENT · level 15 · 80% picked · 46% WR
+
+WHAT IT DOES
++45 Attack Speed During Take Aim
+
+OTHER OPTION
++150 Assassinate Damage (20% picked, 49% WR)"
+			"special_bonus_unique_sniper_4"		"TALENT · level 20 · 81% picked · 53% WR
+
+WHAT IT DOES
++2s Take Aim Duration
+
+OTHER OPTION
++30% Shrapnel Damage (19% picked, 52% WR)"
+			"special_bonus_unique_sniper_3"		"TALENT · level 25 · 59% picked · 56% WR
+
+WHAT IT DOES
++50 Max Headshot Knockback Distance
+
+OTHER OPTION
+-30s Shrapnel Charge Restore Time (41% picked, 56% WR)"
+		}
+	}
+}

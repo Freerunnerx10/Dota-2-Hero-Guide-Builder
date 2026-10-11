@@ -1,0 +1,504 @@
+"guidedata"
+{
+	"Hero"		"keeper_of_the_light"
+	"Title"		"Keeper of the Light Soft Support · Pos 4 · 50% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Keeper of the Light Soft Support · Pos 4 · 50% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 1735 matches · 50% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Illuminate | 2. Chakra Magic | 3. Illuminate | 4. Chakra Magic | 5. Illuminate | 6. Spirit Form | 7. Illuminate | 8. Chakra Magic | 9. Chakra Magic | 11. Blinding Light | 12. Spirit Form | 13. Blinding Light | 14. Blinding Light | 16. Blinding Light | 18. Spirit Form
+ALTERNATIVE ORDER (6% of games, 53% WR): Blinding Light | Chakra Magic | Chakra Magic | Illuminate | Chakra Magic | Spirit Form | Chakra Magic | Illuminate | Illuminate | Illuminate. It matches the main order until level 1, where it takes Blinding Light instead of Illuminate. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: -2s Illuminate Cooldown — 80% picked, 52% WR. Other option: +40% Blinding Light Miss (20% picked, 49% WR)
+Level 15: +25% Spirit Form Bright Speed Bonus — 56% picked, 57% WR. Other option: +90 Blinding Light Damage (44% picked, 58% WR)
+Level 20: +15s Spirit Form Duration — 92% picked, 60% WR. Other option: +10% Solar Bind Magic Resistance Reduction (8% picked, 72% WR)
+Level 25: +200 Illuminate Damage — 63% picked, 64% WR. Other option: Chakra Magic Strong Dispels (37% picked, 62% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6946"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_boots"
+				"item"		"item_ward_observer"
+				"item"		"item_ward_sentry"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_tranquil_boots"
+				"item"		"item_magic_wand"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_holy_locket"
+				"item"		"item_force_staff"
+				"item"		"item_aghanims_shard"
+				"item"		"item_glimmer_cape"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_ghost"
+				"item"		"item_spirit_vessel"
+				"item"		"item_cyclone"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_kobold_cup"
+				"item"		"item_dormant_curio"
+				"item"		"item_searing_signet"
+				"item"		"item_pogo_stick"
+				"item"		"item_psychic_headband"
+				"item"		"item_pogo_stick"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_fallen_sky"
+				"item"		"item_heavy_blade"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_ward_sentry"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_ward_observer"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_boots"		"STARTING · in 37% of starting inventories
+
+WHAT IT DOES
+Stats: +45 Movement Speed
+
+USE IT FOR
+Basic move speed.
+
+BUILDS INTO
+Boots of Travel, Phase Boots, Power Treads, Arcane Boots"
+			"item_tranquil_boots"		"CORE · 72% picked · 50% WR · avg min 6
+
+WHAT IT DOES
+Stats: +65 Movement Speed, +14 Health Regeneration
+PASSIVE - Break: Whenever you attack a hero or are attacked by any unit, the bonus 14 HP regen is lost and the movement speed bonus is reduced to 40 for 13 seconds.
+
+USE IT FOR
+Move speed, regen and attack range for supports.
+
+PAIRS WITH
+- Wards/Smoke: regen while you move between fights.
+
+BUILDS INTO
+Boots of Bearing"
+			"item_magic_wand"		"CORE · 71% picked · 52% WR · avg min 9
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_holy_locket"		"SITUATIONAL · 47% picked · 55% WR · avg min 17
+
+WHAT IT DOES
+Stats: +7 All Attributes, COOLDOWN: 13
+ACTIVE - Energy Charge: Target an allied unit to increase their incoming Heal Amplification by 10% for 4s and instantly restore 17 health and 15 mana per charge stored.  Automatically gains a charge every 10 secon…
+PASSIVE - Holy Blessing: Amplifies heals you provide by 15%.
+
+USE IT FOR
+Heals and gives mana regen.
+
+BUY IT WHEN
+Support buy to heal allies and sustain in fights.
+
+PAIRS WITH
+- Mekansm / Guardian Greaves: more heals for a sustain support."
+			"item_force_staff"		"SITUATIONAL · 39% picked · 53% WR · avg min 23
+
+WHAT IT DOES
+Stats: +10 Intelligence, +175 Health
+ACTIVE - Force: Pushes any target unit 600 units in the direction it is facing.
+
+USE IT FOR
+Pushes a unit a short distance.
+
+BUY IT WHEN
+Buy to save allies or reposition, or to cancel enemy initiations.
+
+ON KEEPER OF THE LIGHT
+Save an ally or reposition yourself.
+
+PAIRS WITH
+- Blink Dagger: Force Staff can reposition or save an ally while Blink is on cooldown.
+
+BUILDS INTO
+Hurricane Pike"
+			"item_aghanims_shard"		"SITUATIONAL · 38% picked · 60% WR · avg min 26
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON KEEPER OF THE LIGHT
+- Solar Bind: Grants 2 charges.
+- Spirit Form: Increases illuminate heal."
+			"item_glimmer_cape"		"SITUATIONAL · 31% picked · 53% WR · avg min 22
+
+WHAT IT DOES
+Stats: +20% Magic Resistance
+ACTIVE - Glimmer: After a 0. 5 second delay, grants invisibility, 20 movement speed and a magic damage barrier that absorbs up to 375 damage to you or a target allied unit for 5 seconds.
+
+USE IT FOR
+Makes allies invisible and adds magic resist.
+
+BUY IT WHEN
+Buy vs magic damage or to save a target.
+
+PAIRS WITH
+- Pipe / Mekansm: team defense items stack against magic burst."
+			"item_ultimate_scepter"		"SITUATIONAL · 27% picked · 55% WR · avg min 30
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON KEEPER OF THE LIGHT
+- Adds Will-O-Wisp: Summons Ignis Fatuus at the targeted area. Alternates on and off, drawing enemies closer with its mesmerising flicker.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_ghost"		"SITUATIONAL · 24% picked · 50% WR · avg min 26
+
+WHAT IT DOES
+Stats: +5 All Attributes
+ACTIVE - Ghost Form: You enter ghost form for 4 seconds, becoming immune to physical damage, but are unable to attack and -30% more vulnerable to magic damage.
+
+USE IT FOR
+Ethereal form that blocks physical damage.
+
+BUY IT WHEN
+Buy vs right-click carries (Sven, PA, Troll, Void).
+
+BUILDS INTO
+Crella's Crozier, Ethereal Blade"
+			"item_spirit_vessel"		"SITUATIONAL · 21% picked · 53% WR · avg min 16
+
+WHAT IT DOES
+Stats: +1.75 Mana Regeneration, +10 All Attributes, +2 Armor, +0 Health
+ACTIVE - Soul Release: When used against enemies, it reduces health by 4% of current health per second, and reduces Health Restoration by 70%.  Deals 25 damage per second.
+
+USE IT FOR
+Reduces enemy healing and burns health.
+
+BUY IT WHEN
+Buy vs heavy regen or high-HP heroes (Alchemist, Huskar, Timbersaw, Troll).
+
+PAIRS WITH
+- Orchid / Dagon: reduce healing and burn health on tanky targets."
+			"item_cyclone"		"SITUATIONAL · 17% picked · 55% WR · avg min 25
+
+WHAT IT DOES
+Stats: +10 Intelligence, +2.5 Mana Regeneration, +20 Movement Speed
+ACTIVE - Cyclone: Sweeps a target unit up into a cyclone, making them invulnerable for 2. 5 seconds.
+
+USE IT FOR
+Makes a target invulnerable for a short time.
+
+BUY IT WHEN
+Buy to dodge a key disable or to protect an ally.
+
+BUILDS INTO
+Wind Waker"
+			"item_black_king_bar"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_arcane_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON KEEPER OF THE LIGHT
+- Adds Will-O-Wisp: Summons Ignis Fatuus at the targeted area. Alternates on and off, drawing enemies closer with its mesmerising flicker.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_kobold_cup"		"NEUTRAL · Tier 1 · 19% picked · 47% WR
+
+WHAT IT DOES
+ACTIVE - One for the Road: Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 6 seconds.
+
+USE IT FOR
+T1. Team move speed burst."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 19% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_searing_signet"		"NEUTRAL · Tier 2 · 25% picked · 47% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_pogo_stick"		"NEUTRAL · Tier 3 · 14% picked · 52% WR
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 300 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T2. Short forward jump."
+			"item_psychic_headband"		"NEUTRAL · Tier 3 · 18% picked · 51% WR
+
+WHAT IT DOES
+ACTIVE - Psychic Push: Pushes the target enemy unit away from you 400 distance.
+
+USE IT FOR
+T3. Pushes an enemy away."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 35% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 17% picked · 48% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_fallen_sky"		"NEUTRAL · Tier 5 · 15% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Fallen Sky: Transform into a meteor that strikes down at the target area after 1 seconds in a 315 AoE, stunning enemies for 1. 6 seconds and dealing impact damage.
+
+USE IT FOR
+T5. Meteor that stuns an area."
+			"item_heavy_blade"		"NEUTRAL · Tier 5 · 15% picked · 0% WR
+
+WHAT IT DOES
+ACTIVE - Cleanse: Dispel all enemies and allies in a 300 unit radius.
+PASSIVE - Subjugate: Your attacks deal bonus magical damage equal to 4% of your target's Max Mana.
+
+USE IT FOR
+T5. Dispels in an area and burns mana."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"keeper_of_the_light_illuminate"
+			"2"		"keeper_of_the_light_chakra_magic"
+			"3"		"keeper_of_the_light_illuminate"
+			"4"		"keeper_of_the_light_chakra_magic"
+			"5"		"keeper_of_the_light_illuminate"
+			"6"		"keeper_of_the_light_spirit_form"
+			"7"		"keeper_of_the_light_illuminate"
+			"8"		"keeper_of_the_light_chakra_magic"
+			"9"		"keeper_of_the_light_chakra_magic"
+			"10"		"special_bonus_unique_keeper_of_the_light_illuminate_cooldown"
+			"11"		"keeper_of_the_light_blinding_light"
+			"12"		"keeper_of_the_light_spirit_form"
+			"13"		"keeper_of_the_light_blinding_light"
+			"14"		"keeper_of_the_light_blinding_light"
+			"15"		"special_bonus_unique_keeper_of_the_light_11"
+			"16"		"keeper_of_the_light_blinding_light"
+			"18"		"keeper_of_the_light_spirit_form"
+			"20"		"special_bonus_unique_keeper_of_the_light_2"
+			"25"		"special_bonus_unique_keeper_of_the_light"
+		}
+		"AbilityTooltips"
+		{
+			"keeper_of_the_light_illuminate"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+CHANNELED - Channels light energy, building power the longer it's channeled.  Once released, a wave is sent forth that deals damage and gives vision in its path.  The longer it is channeled, the more damage is dealt.
+Cooldown: 13s
+Mana: 100 / 125 / 150 / 175
+Pierces BKB: No
+
+USE IT FOR
+Channel to build a wave of light, then release it. The longer you channel, the more damage and vision. Use it to harass, to push, and to scout.
+
+GOOD TO KNOW
+- In Spirit Form a separate spirit channels it and heals allies."
+			"keeper_of_the_light_chakra_magic"		"ABILITY · skill it at levels 2, 4, 8, 9
+
+WHAT IT DOES
+Restores mana to the target unit and reduces cooldowns of all basic abilities currently on cooldown by a fixed amount.  Is 30% more effective when used on himself.
+Cooldown: 20 / 17 / 14 / 11s
+Pierces BKB: Yes
+
+USE IT FOR
+Restores mana to an ally and cuts the cooldown of their basic abilities. Use it on your core or yourself between fights.
+
+GOOD TO KNOW
+- It does not reduce ultimate cooldowns.
+- It is 30% stronger on yourself."
+			"keeper_of_the_light_spirit_form"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Ezalor temporarily turns his body luminescent, gaining cast range, increasing the speed bonus from Bright Speed, and allows Illuminate to be channeled by a separate spirit and heal allies.
+Cooldown: 85 / 80 / 75s
+Mana: 75 / 125 / 175
+
+USE IT FOR
+Gain cast range and speed, and let a spirit channel Illuminate to heal allies. Use it in fights.
+
+GOOD TO KNOW
+- It grants Blinding Light on cast.
+
+AGHANIM'S SHARD
+Increases illuminate heal."
+			"keeper_of_the_light_blinding_light"		"ABILITY · skill it at levels 11, 13, 14, 16
+
+WHAT IT DOES
+A blinding light flashes over the targeted area, knocking back units to the edge of the area and blinding them, causing them to miss some attacks.  Minimum knockback distance is 175 range over 0. 6 seconds.
+Cooldown: 24 / 21 / 18 / 15s
+Mana: 120 / 130 / 140 / 150
+Pierces BKB: No
+
+USE IT FOR
+Knocks enemies out of an area and blinds them. Use it to peel for your team or push enemies off a high ground.
+
+GOOD TO KNOW
+- Knocked-back units can still act.
+- Landing units destroy trees nearby."
+			"special_bonus_unique_keeper_of_the_light_illuminate_cooldown"		"TALENT · level 10 · 80% picked · 52% WR
+
+WHAT IT DOES
+-2s Illuminate Cooldown
+
+OTHER OPTION
++40% Blinding Light Miss (20% picked, 49% WR)"
+			"special_bonus_unique_keeper_of_the_light_11"		"TALENT · level 15 · 56% picked · 57% WR
+
+WHAT IT DOES
++25% Spirit Form Bright Speed Bonus
+
+OTHER OPTION
++90 Blinding Light Damage (44% picked, 58% WR)"
+			"special_bonus_unique_keeper_of_the_light_2"		"TALENT · level 20 · 92% picked · 60% WR
+
+WHAT IT DOES
++15s Spirit Form Duration
+
+OTHER OPTION
++10% Solar Bind Magic Resistance Reduction (8% picked, 72% WR)"
+			"special_bonus_unique_keeper_of_the_light"		"TALENT · level 25 · 63% picked · 64% WR
+
+WHAT IT DOES
++200 Illuminate Damage
+
+OTHER OPTION
+Chakra Magic Strong Dispels (37% picked, 62% WR)"
+		}
+	}
+}

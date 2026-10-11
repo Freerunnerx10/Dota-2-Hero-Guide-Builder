@@ -1,0 +1,467 @@
+"guidedata"
+{
+	"Hero"		"zuus"
+	"Title"		"Zeus Soft Support · Pos 4 · 51% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Zeus Soft Support · Pos 4 · 51% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 3906 matches · 51% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Lightning Bolt | 2. Heavenly Jump | 3. Lightning Bolt | 4. Arc Lightning | 5. Lightning Bolt | 6. Thundergod's Wrath | 7. Lightning Bolt | 8. Arc Lightning | 9. Arc Lightning | 11. Arc Lightning | 12. Thundergod's Wrath | 13. Heavenly Jump | 14. Heavenly Jump | 16. Heavenly Jump | 18. Thundergod's Wrath
+ALTERNATIVE ORDER (6% of games, 59% WR): Lightning Bolt | Heavenly Jump | Lightning Bolt | Arc Lightning | Lightning Bolt | Thundergod's Wrath | Lightning Bolt | Arc Lightning | Arc Lightning | +200 Health. It matches the main order until level 11, where it takes +200 Health instead of Arc Lightning. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +200 Health — 91% picked, 51% WR. Other option: +1 Heavenly Jump Target (9% picked, 53% WR)
+Level 15: +75 Thundergod's Wrath Damage — 92% picked, 58% WR. Other option: -20% Arc Lightning Mana Cost / Cooldown (8% picked, 51% WR)
+Level 20: +0.5s Lightning Bolt Ministun — 80% picked, 66% WR. Other option: +60 Arc Lightning Damage (20% picked, 59% WR)
+Level 25: 3 Heavenly Jump Charges — 56% picked, 72% WR. Other option: 325 AoE Lightning Bolt (44% picked, 65% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6DC5"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_ward_observer"
+				"item"		"item_ward_sentry"
+				"item"		"item_tango"
+				"item"		"item_enchanted_mango"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_arcane_boots"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_kaya"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_refresher"
+				"item"		"item_wind_lace"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_octarine_core"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_dormant_curio"
+				"item"		"item_polliwog_charm"
+				"item"		"item_searing_signet"
+				"item"		"item_mana_draught"
+				"item"		"item_searing_signet"
+				"item"		"item_spellslinger"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_divine_regalia"
+				"item"		"item_conjurers_catalyst"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_sentry"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_ward_observer"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_magic_stick"		"STARTING · standard start
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_enchanted_mango"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +0.4 Health Regeneration
+USE - Eat Mango: Instantly restores 100 mana.
+
+USE IT FOR
+Instant mana to cast a key spell, and can be shared."
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_arcane_boots"		"CORE · 94% picked · 51% WR · avg min 10
+
+WHAT IT DOES
+Stats: +45 Movement Speed, +0.25 Mana Regeneration, +125 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_aghanims_shard"		"CORE · 72% picked · 51% WR · avg min 18
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON ZUUS
+- Adds Lightning Hands: Zeus gains bonus attack speed and his attacks create Arc Lightnings that deal a percentage of its damage. Can be toggled off to stop this effect."
+			"item_ultimate_scepter"		"CORE · 85% picked · 56% WR · avg min 24
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+ON ZUUS
+- Adds Nimbus: Creates a storm cloud anywhere on the map that automatically casts Lightning Bolt on nearby enemies.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_kaya"		"CORE · 53% picked · 62% WR · avg min 28
+
+WHAT IT DOES
+Stats: +16 Intelligence, +10% Spell Amplification, +30% Mana Regen Amplification
+
+USE IT FOR
+Spell amplification and mana.
+
+BUILDS INTO
+Meteor Hammer, Kaya and Sange, Yasha and Kaya"
+			"item_refresher"		"SITUATIONAL · 48% picked · 65% WR · avg min 34
+
+WHAT IT DOES
+Stats: +14 Health Regeneration, +7.0 Mana Regeneration, +0 Damage
+ACTIVE - Reset Cooldowns: Resets the cooldowns of all your abilities.  Shares a cooldown with Refresher Shard.
+
+USE IT FOR
+Resets your abilities and items.
+
+BUY IT WHEN
+Buy in long games to double a game-winning ultimate.
+
+PAIRS WITH
+- Ultimate-focused heroes: double cast a game-winning spell."
+			"item_wind_lace"		"SITUATIONAL · 23% picked · 51% WR · avg min 13
+
+WHAT IT DOES
+Stats: +15 Movement Speed
+
+USE IT FOR
+Move speed.
+
+BUY IT WHEN
+Used in Tranquil Boots.
+
+BUILDS INTO
+Eul's Scepter of Divinity, Drum of Endurance, Solar Crest, Tranquil Boots"
+			"item_octarine_core"		"SITUATIONAL · 15% picked · 72% WR · avg min 41
+
+WHAT IT DOES
+Stats: +25% Cooldown Reduction, +450 Health, +450 Mana, +6 Mana Regeneration
+
+USE IT FOR
+Cooldown reduction and spell lifesteal.
+
+BUY IT WHEN
+Buy on spell casters that rely on cooldowns.
+
+PAIRS WITH
+- Refresher: both reduce cooldowns on ultimate-focused casters."
+			"item_black_king_bar"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_arcane_blink"		"STAPLE · 0% picked · 100% WR · avg min 70
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON ZUUS
+- Adds Nimbus: Creates a storm cloud anywhere on the map that automatically casts Lightning Bolt on nearby enemies.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · 0% picked · 80% WR · avg min 58
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 23% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_polliwog_charm"		"NEUTRAL · Tier 1 · 12% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Ribbit: Increases the health regeneration of a target ally by 8 for 14 seconds.  While standing in water, the blessed unit also moves 10% faster.
+
+USE IT FOR
+T1. Health regen for an ally; faster in water."
+			"item_searing_signet"		"NEUTRAL · Tier 3 · 21% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 27% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_spellslinger"		"NEUTRAL · Tier 3 · 20% picked · 55% WR
+
+WHAT IT DOES
+PASSIVE - Salvo: 20% of the mana used to cast abilities is recovered over 10 seconds.
+
+USE IT FOR
+T3. Recovers part of the mana you use."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 5 · 23% picked · 89% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 21% picked · 55% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_divine_regalia"		"NEUTRAL · Tier 5 · 30% picked · 46% WR
+
+WHAT IT DOES
+PASSIVE - Exalted: Increases outgoing damage by 20%.  Dying permanently disables this Neutral Item and the current Enchantment is lost.
+
+USE IT FOR
+T5. More outgoing damage; dying disables it."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"zuus_lightning_bolt"
+			"2"		"zuus_heavenly_jump"
+			"3"		"zuus_lightning_bolt"
+			"4"		"zuus_arc_lightning"
+			"5"		"zuus_lightning_bolt"
+			"6"		"zuus_thundergods_wrath"
+			"7"		"zuus_lightning_bolt"
+			"8"		"zuus_arc_lightning"
+			"9"		"zuus_arc_lightning"
+			"10"		"special_bonus_hp_200"
+			"11"		"zuus_arc_lightning"
+			"12"		"zuus_thundergods_wrath"
+			"13"		"zuus_heavenly_jump"
+			"14"		"zuus_heavenly_jump"
+			"15"		"special_bonus_unique_zeus_4"
+			"16"		"zuus_heavenly_jump"
+			"18"		"zuus_thundergods_wrath"
+			"20"		"special_bonus_unique_zeus_3"
+			"25"		"special_bonus_unique_zeus_jump_charges"
+		}
+		"AbilityTooltips"
+		{
+			"zuus_lightning_bolt"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Calls down a bolt of lightning to strike an enemy unit, causing damage and a mini-stun.  When cast, Lightning Bolt briefly provides unobstructed vision and True Sight around the target in a 600 radius.  Can be cast on the ground, affecting the closest enemy hero in 325 range.
+Cooldown: 6 / 6 / 6 / 6s
+Mana: 120 / 125 / 130 / 135
+Pierces BKB: No
+
+USE IT FOR
+Disable. Use it to start a fight, catch a target, or interrupt a cast.
+
+GOOD TO KNOW
+- You can interrupt channeling spells and items with this ability."
+			"zuus_heavenly_jump"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+Zeus performs a Heavenly Jump, leaping forward and shocking the closest visible nearby enemy (prioritizing heroes), dealing damage as well as reducing their movement and attack speed.  Zeus gets 900 unobstructed vision around him for 3 seconds.
+Cooldown: 26 / 22 / 18 / 14s
+Mana: 50 / 60 / 70 / 80
+Pierces BKB: No
+
+USE IT FOR
+Buff. Cast it before a fight or chase."
+			"zuus_arc_lightning"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Hurls a bolt of lightning that leaps through nearby enemy units that deal damage.
+Cooldown: 1.6s
+Mana: 85 / 90 / 95 / 100
+Pierces BKB: No
+
+USE IT FOR
+Damage. Use it to burst targets, finish kills, or clear waves when mana allows."
+			"zuus_thundergods_wrath"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Strikes all enemy heroes with a bolt of lightning, dealing damage no matter where they may be.  Provides True Sight around each hero before they are struck.
+Cooldown: 130s
+Mana: 250 / 375 / 500
+Pierces BKB: No
+
+USE IT FOR
+Damage. Use it to burst targets, finish kills, or clear waves when mana allows."
+			"special_bonus_hp_200"		"TALENT · level 10 · 91% picked · 51% WR
+
+WHAT IT DOES
++200 Health
+
+OTHER OPTION
++1 Heavenly Jump Target (9% picked, 53% WR)"
+			"special_bonus_unique_zeus_4"		"TALENT · level 15 · 92% picked · 58% WR
+
+WHAT IT DOES
++75 Thundergod's Wrath Damage
+
+OTHER OPTION
+-20% Arc Lightning Mana Cost / Cooldown (8% picked, 51% WR)"
+			"special_bonus_unique_zeus_3"		"TALENT · level 20 · 80% picked · 66% WR
+
+WHAT IT DOES
++0.5s Lightning Bolt Ministun
+
+OTHER OPTION
++60 Arc Lightning Damage (20% picked, 59% WR)"
+			"special_bonus_unique_zeus_jump_charges"		"TALENT · level 25 · 56% picked · 72% WR
+
+WHAT IT DOES
+3 Heavenly Jump Charges
+
+OTHER OPTION
+325 AoE Lightning Bolt (44% picked, 65% WR)"
+		}
+	}
+}

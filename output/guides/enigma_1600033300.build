@@ -1,0 +1,515 @@
+"guidedata"
+{
+	"Hero"		"enigma"
+	"Title"		"Enigma Offlane · Pos 3 · 57% WR"
+	"Role"		"#DOTA_HeroGuide_Role_OffLane"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Enigma Offlane · Pos 3 · 57% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 6650 matches · 57% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Demonic Summoning | 2. Malefice | 3. Demonic Summoning | 4. Malefice | 5. Demonic Summoning | 6. Black Hole | 7. Demonic Summoning | 8. Malefice | 9. Malefice | 11. Midnight Pulse | 12. Black Hole | 13. Midnight Pulse | 14. Midnight Pulse | 16. Midnight Pulse | 18. Black Hole
+ALTERNATIVE ORDER (14% of games, 60% WR): Demonic Summoning | Malefice | Demonic Summoning | Malefice | Demonic Summoning | Black Hole | Demonic Summoning | Malefice | Malefice | +10 Eidolon Attack Speed. It matches the main order until level 11, where it takes +10 Eidolon Attack Speed instead of Midnight Pulse. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +10 Eidolon Attack Speed — 71% picked, 57% WR. Other option: +50 Black Hole Damage Per Second (29% picked, 57% WR)
+Level 15: +250 Health — 92% picked, 59% WR. Other option: +100 Event Horizon Radius (8% picked, 53% WR)
+Level 20: +30 Eidolon Damage — 84% picked, 65% WR. Other option: +200 Midnight Pulse Radius (16% picked, 55% WR)
+Level 25: +4 Demonic Summoning Eidolons — 72% picked, 68% WR. Other option: +4 Malefice Instances (28% picked, 63% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB68E6"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_ring_of_regen"
+				"item"		"item_magic_stick"
+				"item"		"item_tango"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_ancient_janggo"
+				"item"		"item_tranquil_boots"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_blink"
+				"item"		"item_aghanims_shard"
+				"item"		"item_black_king_bar"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_ultimate_scepter"
+				"item"		"item_octarine_core"
+				"item"		"item_boots_of_bearing"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_ash_legion_shield"
+				"item"		"item_kobold_cup"
+				"item"		"item_mana_draught"
+				"item"		"item_searing_signet"
+				"item"		"item_partisans_brand"
+				"item"		"item_cloak_of_flames"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_dezun_bloodrite"
+				"item"		"item_demonicon"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_magic_stick"		"STARTING · in 58% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_ring_of_regen"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1.25 Health Regeneration
+
+USE IT FOR
+Health regeneration component.
+
+BUILDS INTO
+Headdress, Tranquil Boots"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_magic_wand"		"CORE · 74% picked · 58% WR · avg min 6
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_ancient_janggo"		"CORE · 94% picked · 57% WR · avg min 6
+
+WHAT IT DOES
+Stats: +8 Strength, +0 Intelligence
+ACTIVE - Endurance: Gives +35 attack speed and +13% movement speed to nearby allies for 6 seconds.
+PASSIVE - Swiftness Aura: Grants 15 movement speed and 2. 5 health regeneration to allies.
+
+USE IT FOR
+Team speed and attack boost with charges.
+
+PAIRS WITH
+- Mekansm: team buff plus heal for a push.
+
+BUILDS INTO
+Boots of Bearing"
+			"item_tranquil_boots"		"CORE · 82% picked · 58% WR · avg min 8
+
+WHAT IT DOES
+Stats: +65 Movement Speed, +14 Health Regeneration
+PASSIVE - Break: Whenever you attack a hero or are attacked by any unit, the bonus 14 HP regen is lost and the movement speed bonus is reduced to 40 for 13 seconds.
+
+USE IT FOR
+Move speed, regen and attack range for supports.
+
+PAIRS WITH
+- Wards/Smoke: regen while you move between fights.
+
+BUILDS INTO
+Boots of Bearing"
+			"item_blink"		"CORE · 98% picked · 57% WR · avg min 15
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+ON ENIGMA
+Blink into the enemy, then Black Hole.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_aghanims_shard"		"CORE · 87% picked · 59% WR · avg min 17
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON ENIGMA
+- Malefice: Increases Malefice stun duration by 0.3s and creates an Eidolon next to the target every instance of Malefice stun. These Eidolons will not multiply further."
+			"item_black_king_bar"		"CORE · 78% picked · 57% WR · avg min 25
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+ON ENIGMA
+Keeps you from being interrupted while you channel Black Hole.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_ultimate_scepter"		"SITUATIONAL · 41% picked · 59% WR · avg min 33
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON ENIGMA
+- Black Hole: Black Hole deals additional damage equivalent to 4% of the unit's Max Health per second and does a non-interrupting pull towards it in a 1000 AoE. Pulls at a rate of 150.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_octarine_core"		"SITUATIONAL · 27% picked · 66% WR · avg min 31
+
+WHAT IT DOES
+Stats: +25% Cooldown Reduction, +450 Health, +450 Mana, +6 Mana Regeneration
+
+USE IT FOR
+Cooldown reduction and spell lifesteal.
+
+BUY IT WHEN
+Buy on spell casters that rely on cooldowns.
+
+PAIRS WITH
+- Refresher: both reduce cooldowns on ultimate-focused casters."
+			"item_boots_of_bearing"		"SITUATIONAL · 23% picked · 70% WR · avg min 26
+
+WHAT IT DOES
+Stats: +8 Strength, +0 Intelligence, +65 Movement Speed, +18 Health Regeneration
+ACTIVE - Endurance: Gives +50 attack speed and +15% movement speed to nearby allies for 6 seconds.  For the first 1.
+PASSIVE - Swiftness Aura: Grants 20 movement speed and 2. 5 health regeneration to allies.
+
+USE IT FOR
+Aura boots that give attack and move speed to the team.
+
+BUY IT WHEN
+Buy on a support to push or chase."
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_arcane_blink"		"STAPLE · 0% picked · 83% WR · avg min 57
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON ENIGMA
+- Black Hole: Black Hole deals additional damage equivalent to 4% of the unit's Max Health per second and does a non-interrupting pull towards it in a 1000 AoE. Pulls at a rate of 150.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_ash_legion_shield"		"NEUTRAL · Tier 1 · 22% picked · 57% WR
+
+WHAT IT DOES
+ACTIVE - Shield Wall: Reduce your own movement speed by 20 to provide a 160 physical damage barrier to allied player controlled units in a 800 unit radius.  Lasts for 6 seconds.
+
+USE IT FOR
+T1. Physical damage barrier for nearby allies."
+			"item_kobold_cup"		"NEUTRAL · Tier 1 · 17% picked · 58% WR
+
+WHAT IT DOES
+ACTIVE - One for the Road: Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 6 seconds.
+
+USE IT FOR
+T1. Team move speed burst."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 23% picked · 58% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_searing_signet"		"NEUTRAL · Tier 2 · 22% picked · 54% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_partisans_brand"		"NEUTRAL · Tier 3 · 19% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Brand: Increases spell damage dealt to player controlled units by 9%.
+
+USE IT FOR
+T3. More spell damage to player heroes."
+			"item_cloak_of_flames"		"NEUTRAL · Tier 3 · 19% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Immolate: Burns enemy units in a 375 unit radius for 40 damage per second.  Illusions deal 25 damage per second.
+
+USE IT FOR
+T3. Aura that burns nearby enemies."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 44% picked · 56% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 16% picked · 55% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_dezun_bloodrite"		"NEUTRAL · Tier 5 · 30% picked · 57% WR
+
+WHAT IT DOES
+PASSIVE - Blood Invocation: Spells have a 16% larger Area of Effect, but now additionally cost health equal to 35% of their mana cost.
+
+USE IT FOR
+T5. Larger spell area at a health cost."
+			"item_demonicon"		"NEUTRAL · Tier 5 · 17% picked · 69% WR
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit, reveals invisible units, and deals magical damage to whoever kills it.
+
+USE IT FOR
+T5. Summons warriors and archers."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"enigma_demonic_conversion"
+			"2"		"enigma_malefice"
+			"3"		"enigma_demonic_conversion"
+			"4"		"enigma_malefice"
+			"5"		"enigma_demonic_conversion"
+			"6"		"enigma_black_hole"
+			"7"		"enigma_demonic_conversion"
+			"8"		"enigma_malefice"
+			"9"		"enigma_malefice"
+			"10"		"special_bonus_unique_enigma_4"
+			"11"		"enigma_midnight_pulse"
+			"12"		"enigma_black_hole"
+			"13"		"enigma_midnight_pulse"
+			"14"		"enigma_midnight_pulse"
+			"15"		"special_bonus_hp_250"
+			"16"		"enigma_midnight_pulse"
+			"18"		"enigma_black_hole"
+			"20"		"special_bonus_unique_enigma_3"
+			"25"		"special_bonus_unique_enigma"
+		}
+		"AbilityTooltips"
+		{
+			"enigma_demonic_conversion"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Summons three fragments of Enigma himself at the cost of health.  The eidolons health is increased by 3% of Enigma's current health.  These eidolons are all under Enigma's control, and repeated successful attacks cause them to multiply.  When this happens, the eidolons have their health restored.
+Cooldown: 45 / 40 / 35 / 30s
+Mana: 70 / 80 / 90 / 100
+
+USE IT FOR
+Summons Eidolons that multiply as they attack. Use it to push towers and to farm.
+
+GOOD TO KNOW
+- Attacks on buildings do not count toward multiplying."
+			"enigma_malefice"		"ABILITY · skill it at levels 2, 4, 8, 9
+
+WHAT IT DOES
+Focuses Enigma's power on a target, causing it to take damage and become repeatedly stunned for multiple instances.  An instance strikes every 2 seconds.
+Cooldown: 20 / 18 / 16 / 14s
+Mana: 100 / 110 / 120 / 130
+Pierces BKB: No
+
+USE IT FOR
+Damage with repeated stuns. Use it on a target to lock it down or to hold a carry.
+
+AGHANIM'S SHARD
+Increases Malefice stun duration by 0.3s and creates an Eidolon next to the target every instance of Malefice stun. These Eidolons will not multiply further."
+			"enigma_black_hole"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+CHANNELED - Summons a vortex that sucks in nearby enemy units.  Enemies affected by Black Hole cannot move, attack, or cast spells.
+Cooldown: 180 / 170 / 160s
+Mana: 300 / 400 / 500
+Pierces BKB: Yes
+
+USE IT FOR
+Channeled ultimate that pulls and damages enemies. Cast it on a grouped team, protected by BKB, and have allies follow up.
+
+AGHANIM'S SCEPTER
+Black Hole deals additional damage equivalent to 4% of the unit's Max Health per second and does a non-interrupting pull towards it in a 1000 AoE. Pulls at a rate of 150."
+			"enigma_midnight_pulse"		"ABILITY · skill it at levels 11, 13, 14, 16
+
+WHAT IT DOES
+Steeps an area in dark resonance, dealing 5 / 10 / 15 / 20 + a percentage of the enemies current HP as damage.
+Cooldown: 40 / 35 / 30 / 25s
+Mana: 65 / 90 / 115 / 140
+Pierces BKB: Yes
+
+USE IT FOR
+Area that damages by percentage of current health. Use it on groups and on tanky targets.
+
+GOOD TO KNOW
+- It destroys trees and does not stack."
+			"special_bonus_unique_enigma_4"		"TALENT · level 10 · 71% picked · 57% WR
+
+WHAT IT DOES
++10 Eidolon Attack Speed
+
+OTHER OPTION
++50 Black Hole Damage Per Second (29% picked, 57% WR)"
+			"special_bonus_hp_250"		"TALENT · level 15 · 92% picked · 59% WR
+
+WHAT IT DOES
++250 Health
+
+OTHER OPTION
++100 Event Horizon Radius (8% picked, 53% WR)"
+			"special_bonus_unique_enigma_3"		"TALENT · level 20 · 84% picked · 65% WR
+
+WHAT IT DOES
++30 Eidolon Damage
+
+OTHER OPTION
++200 Midnight Pulse Radius (16% picked, 55% WR)"
+			"special_bonus_unique_enigma"		"TALENT · level 25 · 72% picked · 68% WR
+
+WHAT IT DOES
++4 Demonic Summoning Eidolons
+
+OTHER OPTION
++4 Malefice Instances (28% picked, 63% WR)"
+		}
+	}
+}

@@ -1,0 +1,565 @@
+"guidedata"
+{
+	"Hero"		"furion"
+	"Title"		"Nature's Prophet Carry · Pos 1 · 48% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Nature's Prophet Carry · Pos 1 · 48% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 3954 matches · 48% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Nature's Call | 2. Sprout | 3. Nature's Call | 4. Teleportation | 5. Nature's Call | 6. Wrath of Nature | 7. Nature's Call | 8. Teleportation | 9. Teleportation | 11. Teleportation | 12. Wrath of Nature | 13. Sprout | 14. Sprout | 16. Sprout | 18. Wrath of Nature
+ALTERNATIVE ORDER (5% of games, 45% WR): Nature's Call | Teleportation | Nature's Call | Sprout | Nature's Call | Wrath of Nature | Nature's Call | Teleportation | Teleportation | Teleportation. It matches the main order until level 2, where it takes Teleportation instead of Sprout. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: -10s Nature's Call Cooldown — 56% picked, 48% WR. Other option: +25 Wrath of Nature Base Damage (44% picked, 48% WR)
+Level 15: +50 Treant Movement Speed — 65% picked, 48% WR. Other option: +100 Teleportation Barrier (35% picked, 47% WR)
+Level 20: -20s Wrath of Nature Cooldown — 71% picked, 49% WR. Other option: +240 Sprout Damage (29% picked, 55% WR)
+Level 25: Removed Teleportation Cooldown — 66% picked, 55% WR. Other option: 3x Treant HP/Damage (34% picked, 67% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6905"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_circlet"
+				"item"		"item_circlet"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_power_treads"
+				"item"		"item_maelstrom"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_mjollnir"
+				"item"		"item_dragon_lance"
+				"item"		"item_hurricane_pike"
+				"item"		"item_black_king_bar"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_greater_crit"
+				"item"		"item_satanic"
+				"item"		"item_butterfly"
+				"item"		"item_lifesteal"
+				"item"		"item_hydras_breath"
+				"item"		"item_monkey_king_bar"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_aghanims_shard"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_possessed_mask"
+				"item"		"item_duelist_gloves"
+				"item"		"item_searing_signet"
+				"item"		"item_defiant_shell"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_flayers_bota"
+				"item"		"item_desolator_2"
+				"item"		"item_minotaur_horn"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_circlet"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +2 All Attributes
+
+USE IT FOR
+All attributes.
+
+BUILDS INTO
+Bracer, Wraith Band, Null Talisman, Urn of Shadows"
+			"item_magic_wand"		"CORE · 82% picked · 48% WR · avg min 1
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_power_treads"		"CORE · 100% picked · 48% WR · avg min 5
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_maelstrom"		"CORE · 99% picked · 48% WR · avg min 11
+
+WHAT IT DOES
+Stats: +25 Damage, +25 Attack Speed
+PASSIVE - Chain Lightning: Grants a 25% chance on attack to release a bolt of electricity that leaps between 4 targets within a 650 radius, dealing 110 magical damage to each.  Lightning proc pierces evasion.
+
+USE IT FOR
+Chain lightning and attack speed.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed items stack with Maelstrom's lightning.
+
+BUILDS INTO
+Mjollnir"
+			"item_mjollnir"		"CORE · 98% picked · 49% WR · avg min 15
+
+WHAT IT DOES
+Stats: +25 Damage, +90 Attack Speed
+ACTIVE - Static Charge: Places a charged shield on a target unit for 15 seconds which has a 20% chance to release a 225 magical damage shocking bolt at a nearby attacker and 4 additional enemies.
+PASSIVE - Chain Lightning: Grants a 25% chance on attack to release a bolt of electricity that leaps between 12 targets within a 650 radius, dealing 180 magical damage to each.  Lightning proc pierces evasion.
+
+USE IT FOR
+Chain lightning and attack speed.
+
+PAIRS WITH
+- Maelstrom component: Mjollnir is the upgrade; farm with Maelstrom first."
+			"item_dragon_lance"		"CORE · 92% picked · 49% WR · avg min 18
+
+WHAT IT DOES
+Stats: +15 Agility, +10 Strength, +130 Attack Range (Ranged Only)
+
+USE IT FOR
+Attribute stats and bonus range.
+
+BUILDS INTO
+Hurricane Pike, Hydra's Breath"
+			"item_hurricane_pike"		"CORE · 54% picked · 52% WR · avg min 23
+
+WHAT IT DOES
+Stats: +15 Intelligence, +200 Health, +20 Agility, +15 Strength, +130 Attack Range (Ranged Only)
+ACTIVE - Hurricane Thrust: Pushes you and target enemy 425 units away from each other, and for 6 seconds, allows you to make 5 attacks against the target without range restrictions and with +100 attack speed.  Can be…
+
+USE IT FOR
+Self or enemy push that increases attack range.
+
+PAIRS WITH
+- Force Staff effect: Pike pushes you away from a melee carry and lets you right-click from range."
+			"item_black_king_bar"		"CORE · 74% picked · 48% WR · avg min 25
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_greater_crit"		"SITUATIONAL · 39% picked · 55% WR · avg min 31
+
+WHAT IT DOES
+Stats: +88 Damage
+PASSIVE - Critical Strike: Grants each attack a 30% chance to deal 225% damage.
+
+USE IT FOR
+Large critical strike chance.
+
+BUY IT WHEN
+Buy on carries to burst targets, towers and Roshan.
+
+PAIRS WITH
+- Desolator / Blight Stone: armor reduction makes big crits hit harder.
+- Mask of Madness: more attacks means more crit chances."
+			"item_satanic"		"SITUATIONAL · 32% picked · 63% WR · avg min 35
+
+WHAT IT DOES
+Stats: +25 Strength, +25 Damage, +30% Lifesteal
+ACTIVE - Unholy Rage: Increases Lifesteal percentage to 175% for 6 seconds.
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Lifesteal active and strength.
+
+BUY IT WHEN
+Buy when you are the primary damage and want survivability vs physical damage.
+
+PAIRS WITH
+- Butterfly / Greater Crit: Satanic sustain keeps you alive while you deal damage."
+			"item_butterfly"		"SITUATIONAL · 31% picked · 58% WR · avg min 31
+
+WHAT IT DOES
+Stats: +35 Agility, +35% Evasion, +20% Base Attack Speed Percentage, +25 Damage
+
+USE IT FOR
+Evasion and attack speed.
+
+BUY IT WHEN
+Buy vs heavy right-click when the enemy has no MKB.
+
+PAIRS WITH
+- Moon Shard: more attack speed and evasion for a fast carry."
+			"item_lifesteal"		"SITUATIONAL · 21% picked · 58% WR · avg min 31
+
+WHAT IT DOES
+Stats: +18% Lifesteal
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Lifesteal.
+
+BUY IT WHEN
+Used in Mask of Madness and Satanic.
+
+BUILDS INTO
+Vladmir's Offering, Satanic, Mask of Madness"
+			"item_hydras_breath"		"SITUATIONAL · 20% picked · 56% WR · avg min 29
+
+WHAT IT DOES
+Stats: +15 Strength, +30 Agility, +25 Damage, +150 Attack Range (Ranged Only)
+PASSIVE - Miasma: Attacks poison enemies, dealing 2. 5% of the target's Max HP as Magical Damage per second for 3 seconds.
+PASSIVE - Polycephaly: Ranged attacks have a 30% chance to fire additional projectiles at up to 3 nearby enemies with 150 extra range and within a 120 degree angle in front of the attacker.  The additional projec…
+
+USE IT FOR
+Poison with multishot at long range.
+
+BUY IT WHEN
+Buy on ranged carries to melt big targets and hit multiple heroes.
+
+PAIRS WITH
+- Moon Shard: more attack speed for more poison and shots."
+			"item_monkey_king_bar"		"SITUATIONAL · 17% picked · 44% WR · avg min 32
+
+WHAT IT DOES
+Stats: +50 Damage, +50 Attack Speed, +50 Attack Range (Melee Only)
+PASSIVE - Pierce: Grants each attack a 80% chance to pierce through evasion and deal 70 bonus magical damage.
+
+USE IT FOR
+True strike and bonus damage.
+
+BUY IT WHEN
+Buy vs evasion (Phantom Assassin, Windranger, Bloodseeker w/ Butterfly).
+
+PAIRS WITH
+- Disables: stun the target first so evasion heroes can't dodge your pierce hits."
+			"item_aghanims_shard"		"SITUATIONAL · 20% picked · 59% WR · avg min 37
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON FURION
+- Adds Curse of the Oldgrowth: Applies a curse on all enemy heroes within 900 range, displaying them in fog, slowing them, and dealing damage over time based on the number of trees within 250 radius. Treants count as trees for thi…"
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · 1% picked · 54% WR · avg min 42
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON FURION
+- Wrath of Nature: Entangles all enemies it hits. Duration scales from 1.5s up to 3s seconds at max bounce.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · 1% picked · 54% WR · avg min 47
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_possessed_mask"		"NEUTRAL · Tier 1 · 22% picked · 48% WR
+
+WHAT IT DOES
+Stats: +0 Primary Attribute
+PASSIVE - Lifesteal: Heals the attacker for 5 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain."
+			"item_duelist_gloves"		"NEUTRAL · Tier 1 · 21% picked · 47% WR
+
+WHAT IT DOES
+PASSIVE - Boldness: Grants 20 attack speed as long as there are enemy heroes within 1200 units.
+
+USE IT FOR
+T1. Attack speed whenever enemy heroes are near."
+			"item_searing_signet"		"NEUTRAL · Tier 2 · 14% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_defiant_shell"		"NEUTRAL · Tier 2 · 13% picked · 45% WR
+
+WHAT IT DOES
+PASSIVE - Reciprocity: When attacked, the hero counter-attacks a target within their attack range for 80% of their regular attack damage.
+
+USE IT FOR
+T2. Counter-attacks when you are attacked."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 40% picked · 45% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 29% picked · 44% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 31% picked · 42% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_flayers_bota"		"NEUTRAL · Tier 4 · 19% picked · 47% WR
+
+WHAT IT DOES
+ACTIVE - Bloodthirst: Gain 15% base damage and 30 attack speed for 6 seconds.
+PASSIVE - Bloodrush: Enemy heroes dying within 1200 units reset the cooldown of Bloodthirst.
+
+USE IT FOR
+T4. Damage and attack speed; resets on kills."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 50% picked · 59% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_minotaur_horn"		"NEUTRAL · Tier 5 · 16% picked · 33% WR
+
+WHAT IT DOES
+ACTIVE - Lesser Avatar: Applies a basic dispel.  Grants 50% magic resistance and immunity to reflected and pure damage for 2s.
+
+USE IT FOR
+T5. Short BKB-like spell immunity."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"furion_force_of_nature"
+			"2"		"furion_sprout"
+			"3"		"furion_force_of_nature"
+			"4"		"furion_teleportation"
+			"5"		"furion_force_of_nature"
+			"6"		"furion_wrath_of_nature"
+			"7"		"furion_force_of_nature"
+			"8"		"furion_teleportation"
+			"9"		"furion_teleportation"
+			"10"		"special_bonus_unique_furion_6"
+			"11"		"furion_teleportation"
+			"12"		"furion_wrath_of_nature"
+			"13"		"furion_sprout"
+			"14"		"furion_sprout"
+			"15"		"special_bonus_unique_furion_2"
+			"16"		"furion_sprout"
+			"18"		"furion_wrath_of_nature"
+			"20"		"special_bonus_unique_furion_7"
+			"25"		"special_bonus_unique_furion_3"
+		}
+		"AbilityTooltips"
+		{
+			"furion_force_of_nature"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Converts an area of trees into Treants under the command of Nature's Prophet.
+Cooldown: 45 / 40 / 35 / 30s
+Mana: 85 / 90 / 95 / 100
+
+USE IT FOR
+Turns trees in an area into treants. Use it to push, and to farm.
+
+GOOD TO KNOW
+- You need at least one tree in the area."
+			"furion_sprout"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+Sprouts a ring of trees around a unit, damaging and trapping it in place and providing vision in a 400 radius.
+Cooldown: 14 / 12 / 10 / 8s
+Mana: 70 / 80 / 90 / 100
+
+USE IT FOR
+Traps a unit in a ring of trees. Use it to hold a target or to block an escape route.
+
+GOOD TO KNOW
+- Destroying one tree lets units walk out."
+			"furion_teleportation"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Teleports to any point on the map.  Gains a barrier after arriving to its destination.
+Cooldown: 65 / 50 / 35 / 20s
+Mana: 50 / 60 / 70 / 80
+Pierces BKB: No
+
+USE IT FOR
+Teleport to any point on the map. Use it to farm or defend anywhere, and get a barrier on arrival.
+
+GOOD TO KNOW
+- Mana and cooldown are only spent when the cast completes."
+			"furion_wrath_of_nature"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Damaging energy bounces around the map, striking enemies that are in vision starting with those closest to the cast point.  Each enemy hit beyond the first adds damage, up to the maximum after 16 are hit.
+Cooldown: 85s
+Mana: 130 / 160 / 190
+Pierces BKB: No
+
+USE IT FOR
+Global damage that bounces to every enemy you can see; each hit adds damage. Use it to finish heroes anywhere on the map.
+
+GOOD TO KNOW
+- It will not hit units out of vision.
+- You can cast it through the minimap.
+
+AGHANIM'S SCEPTER
+Entangles all enemies it hits. Duration scales from 1.5s up to 3s seconds at max bounce."
+			"special_bonus_unique_furion_6"		"TALENT · level 10 · 56% picked · 48% WR
+
+WHAT IT DOES
+-10s Nature's Call Cooldown
+
+OTHER OPTION
++25 Wrath of Nature Base Damage (44% picked, 48% WR)"
+			"special_bonus_unique_furion_2"		"TALENT · level 15 · 65% picked · 48% WR
+
+WHAT IT DOES
++50 Treant Movement Speed
+
+OTHER OPTION
++100 Teleportation Barrier (35% picked, 47% WR)"
+			"special_bonus_unique_furion_7"		"TALENT · level 20 · 71% picked · 49% WR
+
+WHAT IT DOES
+-20s Wrath of Nature Cooldown
+
+OTHER OPTION
++240 Sprout Damage (29% picked, 55% WR)"
+			"special_bonus_unique_furion_3"		"TALENT · level 25 · 66% picked · 55% WR
+
+WHAT IT DOES
+Removed Teleportation Cooldown
+
+OTHER OPTION
+3x Treant HP/Damage (34% picked, 67% WR)"
+		}
+	}
+}

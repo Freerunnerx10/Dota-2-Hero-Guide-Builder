@@ -1,0 +1,497 @@
+"guidedata"
+{
+	"Hero"		"luna"
+	"Title"		"Luna Carry · Pos 1 · 50% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Luna Carry · Pos 1 · 50% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 15091 matches · 50% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Lucent Beam | 2. Moon Glaives | 3. Lucent Beam | 4. Moon Glaives | 5. Lucent Beam | 6. Eclipse | 7. Lucent Beam | 8. Moon Glaives | 9. Moon Glaives | 11. Lunar Orbit | 12. Eclipse | 13. Lunar Orbit | 14. Lunar Orbit | 16. Lunar Orbit | 18. Eclipse
+ALTERNATIVE ORDER (7% of games, 48% WR): Lucent Beam | Moon Glaives | Lucent Beam | Moon Glaives | Moon Glaives | Eclipse | Moon Glaives | Lucent Beam | Lucent Beam | Lunar Orbit. It matches the main order until level 5, where it takes Moon Glaives instead of Lucent Beam. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: -5% Moon Glaives Damage Reduction — 91% picked, 50% WR. Other option: +0.5s Lucent Beam Ministun (9% picked, 54% WR)
+Level 15: +1 Lunar Orbit Glaive — 94% picked, 52% WR. Other option: +80 Lucent Beam Damage (6% picked, 45% WR)
+Level 20: 1.5x Lunar Orbit Damage / Speed — 95% picked, 56% WR. Other option: -40s Eclipse Cooldown (5% picked, 46% WR)
+Level 25: +25/50 Lunar Blessing Allied/Self Damage — 98% picked, 62% WR. Other option: Lucent Beam Hits An Additional Target (2% picked, 59% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB68F2"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_magic_wand"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_power_treads"
+				"item"		"item_lifesteal"
+				"item"		"item_mask_of_madness"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_yasha"
+				"item"		"item_manta"
+				"item"		"item_blink"
+				"item"		"item_butterfly"
+				"item"		"item_black_king_bar"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_swift_blink"
+				"item"		"item_greater_crit"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_satanic"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_possessed_mask"
+				"item"		"item_weighted_dice"
+				"item"		"item_defiant_shell"
+				"item"		"item_pogo_stick"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_flayers_bota"
+				"item"		"item_desolator_2"
+				"item"		"item_divine_regalia"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_magic_wand"		"CORE · 81% picked · 51% WR · avg min 0
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_power_treads"		"CORE · 100% picked · 50% WR · avg min 5
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_lifesteal"		"CORE · 88% picked · 50% WR · avg min 8
+
+WHAT IT DOES
+Stats: +18% Lifesteal
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Lifesteal.
+
+BUILDS INTO
+Vladmir's Offering, Satanic, Mask of Madness"
+			"item_mask_of_madness"		"CORE · 95% picked · 50% WR · avg min 10
+
+WHAT IT DOES
+Stats: +20 Damage, +24% Lifesteal
+ACTIVE - Berserk: Gives 100 attack speed, 8% / 12% movement speed (ranged/melee), and 30% slow resistance, but reduces your armor by 7 and silences you.  Lasts 6 seconds.
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Short burst of attack speed and move speed for early fights and chasing. Also great for farming fast: activate it on a camp or wave for extra speed and damage.
+
+PAIRS WITH
+- Echo Sabre: both speed up farming; cast your spells first, since Berserk silences you."
+			"item_yasha"		"CORE · 99% picked · 51% WR · avg min 13
+
+WHAT IT DOES
+Stats: +16 Agility, +15 Attack Speed, +10% Movement Speed
+
+USE IT FOR
+Move speed and attack speed.
+
+BUILDS INTO
+Manta Style, Sange and Yasha, Yasha and Kaya"
+			"item_manta"		"CORE · 96% picked · 52% WR · avg min 17
+
+WHAT IT DOES
+Stats: +10 Strength, +26 Agility, +10 Intelligence, +15 Attack Speed, +10% Movement Speed
+ACTIVE - Mirror Image: Creates 2 images of your hero that last 18 seconds.  Melee images deal 33% damage, while Ranged images deal 28%.
+
+USE IT FOR
+Illusions that dodge disables.
+
+PAIRS WITH
+- Skadi: stat item plus slow lets you stay on a target."
+			"item_blink"		"CORE · 68% picked · 56% WR · avg min 23
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_butterfly"		"CORE · 57% picked · 60% WR · avg min 26
+
+WHAT IT DOES
+Stats: +35 Agility, +35% Evasion, +20% Base Attack Speed Percentage, +25 Damage
+
+USE IT FOR
+Evasion and attack speed.
+
+PAIRS WITH
+- Moon Shard: more attack speed and evasion for a fast carry."
+			"item_black_king_bar"		"CORE · 62% picked · 53% WR · avg min 27
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+ON LUNA
+Lets you finish Eclipse without being disabled.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_aghanims_shard"		"SITUATIONAL · 43% picked · 59% WR · avg min 32
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON LUNA
+- Lucent Beam: Grants Luna an attack damage bonus buff every time an enemy hero is hit by Lucent Beam. Lucent Beams created by Eclipse grant 0% of the damage amount.
+- Lunar Orbit: Increases damage reduction. While active, Luna gains 20% bonus movement speed."
+			"item_swift_blink"		"SITUATIONAL · 35% picked · 69% WR · avg min 34
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_greater_crit"		"SITUATIONAL · 23% picked · 62% WR · avg min 34
+
+WHAT IT DOES
+Stats: +88 Damage
+PASSIVE - Critical Strike: Grants each attack a 30% chance to deal 225% damage.
+
+USE IT FOR
+Large critical strike chance.
+
+BUY IT WHEN
+Buy on carries to burst targets, towers and Roshan.
+
+ON LUNA
+Moon Glaive bounces only get critical strikes, so crits are your best damage item.
+
+PAIRS WITH
+- Desolator / Blight Stone: armor reduction makes big crits hit harder.
+- Mask of Madness: more attacks means more crit chances."
+			"item_satanic"		"SITUATIONAL · 28% picked · 68% WR · avg min 36
+
+WHAT IT DOES
+Stats: +25 Strength, +25 Damage, +30% Lifesteal
+ACTIVE - Unholy Rage: Increases Lifesteal percentage to 175% for 6 seconds.
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Lifesteal active and strength.
+
+BUY IT WHEN
+Buy when you are the primary damage and want survivability vs physical damage.
+
+PAIRS WITH
+- Butterfly / Greater Crit: Satanic sustain keeps you alive while you deal damage."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON LUNA
+- Eclipse: Allows Luna to cast Eclipse on an allied unit or herself and have its effects follow them, or cast it on an area. Increases total beams, reduces duration, removes the limit on beams per unit, and makes the beams appear…
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · 0% picked · 65% WR · avg min 50
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_possessed_mask"		"NEUTRAL · Tier 1 · 26% picked · 49% WR
+
+WHAT IT DOES
+Stats: +0 Primary Attribute
+PASSIVE - Lifesteal: Heals the attacker for 5 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain."
+			"item_weighted_dice"		"NEUTRAL · Tier 1 · 18% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Loaded: Increases your base damage maximum by 6.  When calculating your base damage or creep bounty from last hits, the value is computed 2 times and the highest value is taken.
+
+USE IT FOR
+T1. Better damage rolls and last-hit gold."
+			"item_defiant_shell"		"NEUTRAL · Tier 2 · 19% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Reciprocity: When attacked, the hero counter-attacks a target within their attack range for 80% of their regular attack damage.
+
+USE IT FOR
+T2. Counter-attacks when you are attacked."
+			"item_pogo_stick"		"NEUTRAL · Tier 2 · 15% picked · 52% WR
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 300 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T2. Short forward jump."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 37% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 26% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 30% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_flayers_bota"		"NEUTRAL · Tier 4 · 22% picked · 51% WR
+
+WHAT IT DOES
+ACTIVE - Bloodthirst: Gain 15% base damage and 30 attack speed for 6 seconds.
+PASSIVE - Bloodrush: Enemy heroes dying within 1200 units reset the cooldown of Bloodthirst.
+
+USE IT FOR
+T4. Damage and attack speed; resets on kills."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 34% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_divine_regalia"		"NEUTRAL · Tier 5 · 16% picked · 46% WR
+
+WHAT IT DOES
+PASSIVE - Exalted: Increases outgoing damage by 20%.  Dying permanently disables this Neutral Item and the current Enchantment is lost.
+
+USE IT FOR
+T5. More outgoing damage; dying disables it."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"luna_lucent_beam"
+			"2"		"luna_moon_glaive"
+			"3"		"luna_lucent_beam"
+			"4"		"luna_moon_glaive"
+			"5"		"luna_lucent_beam"
+			"6"		"luna_eclipse"
+			"7"		"luna_lucent_beam"
+			"8"		"luna_moon_glaive"
+			"9"		"luna_moon_glaive"
+			"10"		"special_bonus_unique_luna_7"
+			"11"		"luna_lunar_orbit"
+			"12"		"luna_eclipse"
+			"13"		"luna_lunar_orbit"
+			"14"		"luna_lunar_orbit"
+			"15"		"special_bonus_unique_luna_lunar_orbit_glaive_count"
+			"16"		"luna_lunar_orbit"
+			"18"		"luna_eclipse"
+			"20"		"special_bonus_unique_luna_lunar_orbit_speed_damage"
+			"25"		"special_bonus_unique_luna_3"
+		}
+		"AbilityTooltips"
+		{
+			"luna_lucent_beam"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Calls a beam of lunar energy down upon an enemy, damaging and briefly stunning them.
+Cooldown: 9 / 8 / 7 / 6s
+Mana: 90 / 100 / 110 / 120
+Pierces BKB: No
+
+USE IT FOR
+Damage and a short stun on an enemy. Use it to harass, last-hit and finish heroes.
+
+AGHANIM'S SHARD
+Grants Luna an attack damage bonus buff every time an enemy hero is hit by Lucent Beam. Lucent Beams created by Eclipse grant 0% of the damage amount."
+			"luna_moon_glaive"		"ABILITY · skill it at levels 2, 4, 8, 9
+
+WHAT IT DOES
+Empowers Luna's glaives, causing her attacks to bounce between enemy units.  Deals less damage with each bounce.
+Pierces BKB: Yes
+
+USE IT FOR
+Passive: your attacks bounce between enemies. Use it to farm and to hit groups.
+
+GOOD TO KNOW
+- It only procs critical strikes, not other attack modifiers."
+			"luna_eclipse"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Showers random nearby enemies with strikes from Luna's current level of Lucent Beam.  These beams do not stun their targets, and there is a maximum number of times that a single target can be struck.  Also turns day into night for a short time.
+Cooldown: 105s
+Mana: 150 / 200 / 250
+Pierces BKB: No
+
+USE IT FOR
+Beams of Lucent Beam on random nearby enemies, and it turns day into night. Use it when you are in the middle of a fight.
+
+GOOD TO KNOW
+- It does not work if you have no points in Lucent Beam.
+- It stops if you die.
+
+AGHANIM'S SCEPTER
+Allows Luna to cast Eclipse on an allied unit or herself and have its effects follow them, or cast it on an area. Increases total beams, reduces duration, removes the limit on beams per unit, and makes the beams appear twice as fast."
+			"luna_lunar_orbit"		"ABILITY · skill it at levels 11, 13, 14, 16
+
+WHAT IT DOES
+Creates 4 glaives that rotate 225 radius around Luna.  Any enemy unit that collides with a glaive will take a percentage of Luna's Attack Damage.
+Cooldown: 40 / 35 / 30 / 25s
+Mana: 65 / 70 / 75 / 80
+Pierces BKB: Yes
+
+USE IT FOR
+Glaives orbit you and damage enemies who touch them. Use it to hold enemies off while you fight.
+
+AGHANIM'S SHARD
+Increases damage reduction. While active, Luna gains 20% bonus movement speed."
+			"special_bonus_unique_luna_7"		"TALENT · level 10 · 91% picked · 50% WR
+
+WHAT IT DOES
+-5% Moon Glaives Damage Reduction
+
+OTHER OPTION
++0.5s Lucent Beam Ministun (9% picked, 54% WR)"
+			"special_bonus_unique_luna_lunar_orbit_glaive_count"		"TALENT · level 15 · 94% picked · 52% WR
+
+WHAT IT DOES
++1 Lunar Orbit Glaive
+
+OTHER OPTION
++80 Lucent Beam Damage (6% picked, 45% WR)"
+			"special_bonus_unique_luna_lunar_orbit_speed_damage"		"TALENT · level 20 · 95% picked · 56% WR
+
+WHAT IT DOES
+1.5x Lunar Orbit Damage / Speed
+
+OTHER OPTION
+-40s Eclipse Cooldown (5% picked, 46% WR)"
+			"special_bonus_unique_luna_3"		"TALENT · level 25 · 98% picked · 62% WR
+
+WHAT IT DOES
++25/50 Lunar Blessing Allied/Self Damage
+
+OTHER OPTION
+Lucent Beam Hits An Additional Target (2% picked, 59% WR)"
+		}
+	}
+}

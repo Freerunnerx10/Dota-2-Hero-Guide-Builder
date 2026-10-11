@@ -1,0 +1,490 @@
+"guidedata"
+{
+	"Hero"		"enchantress"
+	"Title"		"Enchantress Offlane · Pos 3 · 53% WR"
+	"Role"		"#DOTA_HeroGuide_Role_OffLane"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Enchantress Offlane · Pos 3 · 53% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 718 matches · 53% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Impetus | 2. Nature's Attendants | 3. Impetus | 4. Nature's Attendants | 5. Impetus | 6. Untouchable | 7. Impetus | 8. Enchant | 9. Enchant | 11. Enchant | 12. Untouchable | 13. Enchant | 14. Nature's Attendants | 16. Nature's Attendants | 18. Untouchable
+ALTERNATIVE ORDER (3% of games, 58% WR): Nature's Attendants | Enchant | Enchant | Nature's Attendants | Enchant | Untouchable | Enchant | Impetus | Impetus | Impetus. It matches the main order until level 1, where it takes Nature's Attendants instead of Impetus. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +5 Armor for Enchantress and her units — 75% picked, 55% WR. Other option: +30 Movespeed during Nature's Attendants (25% picked, 50% WR)
+Level 15: +30 Attack Speed for Enchantress and her units — 86% picked, 55% WR. Other option: +8 Nature's Attendants Heal (14% picked, 63% WR)
+Level 20: +150 Health / +25 Damage  for Enchantress and her units — 65% picked, 60% WR. Other option: +9 Nature's Attendants Wisps (35% picked, 66% WR)
+Level 25: +6.5% Impetus Damage — 89% picked, 67% WR. Other option: +80 Untouchable Attack Slow (11% picked, 53% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6917"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_circlet"
+				"item"		"item_circlet"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_power_treads"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_aghanims_shard"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_blink"
+				"item"		"item_hurricane_pike"
+				"item"		"item_black_king_bar"
+				"item"		"item_force_staff"
+				"item"		"item_bloodthorn"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_duelist_gloves"
+				"item"		"item_dormant_curio"
+				"item"		"item_mana_draught"
+				"item"		"item_essence_ring"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_prophets_pendulum"
+				"item"		"item_desolator_2"
+				"item"		"item_demonicon"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_faerie_fire"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_branches"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_circlet"		"STARTING · in 5% of starting inventories
+
+WHAT IT DOES
+Stats: +2 All Attributes
+
+USE IT FOR
+All attributes.
+
+BUILDS INTO
+Bracer, Wraith Band, Null Talisman, Urn of Shadows"
+			"item_magic_wand"		"CORE · 81% picked · 53% WR · avg min 3
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_power_treads"		"CORE · 71% picked · 51% WR · avg min 13
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_ultimate_scepter"		"CORE · 95% picked · 55% WR · avg min 15
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+ON ENCHANTRESS
+- Enchant: Enchantress can control multiple creeps at a time.
+- Adds Little Friends: Enchantress roots an enemy unit. All creeps, ally, enemy and neutral within a radius will gain bonus movement and attack speed and attack the chosen target for 6 seconds.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_aghanims_shard"		"CORE · 51% picked · 63% WR · avg min 26
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON ENCHANTRESS
+- Adds Sproink: Leaps backward, dodges incoming projectiles, and launches an Impetus attack on the 2 furthest enemy units within Enchantress' attack range + 100."
+			"item_blink"		"SITUATIONAL · 49% picked · 62% WR · avg min 23
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+BUY IT WHEN
+Standard initiation tool for most heroes.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_hurricane_pike"		"SITUATIONAL · 43% picked · 61% WR · avg min 28
+
+WHAT IT DOES
+Stats: +15 Intelligence, +200 Health, +20 Agility, +15 Strength, +130 Attack Range (Ranged Only)
+ACTIVE - Hurricane Thrust: Pushes you and target enemy 425 units away from each other, and for 6 seconds, allows you to make 5 attacks against the target without range restrictions and with +100 attack speed.  Can be…
+
+USE IT FOR
+Self or enemy push that increases attack range.
+
+BUY IT WHEN
+Buy vs melee carries that jump on you.
+
+ON ENCHANTRESS
+More attack range for Impetus, and a way to push melee heroes off you.
+
+PAIRS WITH
+- Force Staff effect: Pike pushes you away from a melee carry and lets you right-click from range."
+			"item_black_king_bar"		"SITUATIONAL · 21% picked · 60% WR · avg min 34
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_force_staff"		"SITUATIONAL · 20% picked · 56% WR · avg min 25
+
+WHAT IT DOES
+Stats: +10 Intelligence, +175 Health
+ACTIVE - Force: Pushes any target unit 600 units in the direction it is facing.
+
+USE IT FOR
+Pushes a unit a short distance.
+
+BUY IT WHEN
+Buy to save allies or reposition, or to cancel enemy initiations.
+
+PAIRS WITH
+- Blink Dagger: Force Staff can reposition or save an ally while Blink is on cooldown.
+
+BUILDS INTO
+Hurricane Pike"
+			"item_bloodthorn"		"SITUATIONAL · 20% picked · 66% WR · avg min 32
+
+WHAT IT DOES
+Stats: +25 Intelligence, +70 Attack Speed, +4 Mana Regeneration, +0 Health Regeneration, +20 Damage
+ACTIVE - Soul Rend: Silences a target for 5 seconds.  At the end of the silence, an additional 60% of all damage taken during the silence will be dealt to the target as magical damage.
+PASSIVE - Pierce: Grants each attack a 40% chance to pierce through evasion and deal 60 bonus magical damage.
+
+USE IT FOR
+Silence with critical hits.
+
+BUY IT WHEN
+Buy vs evasion heroes and to guarantee crits on a silenced target.
+
+PAIRS WITH
+- Monkey King Bar / Greater Crit: Bloodthorn makes every hit crit and never miss."
+			"item_arcane_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON ENCHANTRESS
+- Enchant: Enchantress can control multiple creeps at a time.
+- Adds Little Friends: Enchantress roots an enemy unit. All creeps, ally, enemy and neutral within a radius will gain bonus movement and attack speed and attack the chosen target for 6 seconds.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_duelist_gloves"		"NEUTRAL · Tier 1 · 22% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Boldness: Grants 20 attack speed as long as there are enemy heroes within 1200 units.
+
+USE IT FOR
+T1. Attack speed whenever enemy heroes are near."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 14% picked · 63% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 25% picked · 55% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_essence_ring"		"NEUTRAL · Tier 2 · 15% picked · 55% WR
+
+WHAT IT DOES
+ACTIVE - Life Essence: Increases your current and max health by 240 for 10 seconds.
+
+USE IT FOR
+T2. Big temporary health boost."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 31% picked · 43% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 19% picked · 57% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 19% picked · 43% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_prophets_pendulum"		"NEUTRAL · Tier 4 · 17% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Linger: 30% of incoming damage is delayed over 5 seconds.
+
+USE IT FOR
+T4. Delays part of incoming damage."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 25% picked · 100% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_demonicon"		"NEUTRAL · Tier 5 · 25% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit, reveals invisible units, and deals magical damage to whoever kills it.
+
+USE IT FOR
+T5. Summons warriors and archers."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"enchantress_impetus"
+			"2"		"enchantress_natures_attendants"
+			"3"		"enchantress_impetus"
+			"4"		"enchantress_natures_attendants"
+			"5"		"enchantress_impetus"
+			"6"		"enchantress_untouchable"
+			"7"		"enchantress_impetus"
+			"8"		"enchantress_enchant"
+			"9"		"enchantress_enchant"
+			"10"		"special_bonus_unique_enchantress_enchant_armor"
+			"11"		"enchantress_enchant"
+			"12"		"enchantress_untouchable"
+			"13"		"enchantress_enchant"
+			"14"		"enchantress_natures_attendants"
+			"15"		"special_bonus_unique_enchantress_enchant_attackspeed"
+			"16"		"enchantress_natures_attendants"
+			"18"		"enchantress_untouchable"
+			"20"		"special_bonus_unique_enchantress_enchant_health_damage"
+			"25"		"special_bonus_unique_enchantress_4"
+		}
+		"AbilityTooltips"
+		{
+			"enchantress_impetus"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Places an enchantment on each attack while activated, causing it to deal additional damage based on how far away the target is.  The farther the target, the greater the damage dealt.  Deals double damage to illusions.
+Cooldown: 6 / 4 / 2 / 0s
+Mana: 40 / 45 / 50 / 55
+Pierces BKB: No
+
+USE IT FOR
+Your attacks deal more damage the further away the target is. Attack from max range and kite.
+
+GOOD TO KNOW
+- Distance counts at hit time and is capped at 1750."
+			"enchantress_natures_attendants"		"ABILITY · skill it at levels 2, 4, 14, 16
+
+WHAT IT DOES
+A cloud of wisps heals Enchantress and any friendly units nearby.
+Cooldown: 35s
+Mana: 140
+Pierces BKB: Yes
+
+USE IT FOR
+Wisps heal you and nearby allies over time. Use it for sustain while farming or in fights.
+
+GOOD TO KNOW
+- Units with full health are not selected."
+			"enchantress_untouchable"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Enchantress beguiles her enemies, slowing their attacks when she is attacked.
+Pierces BKB: Yes
+
+USE IT FOR
+Slows the attack speed of anyone who attacks you. Makes you hard to kill with right-clicks.
+
+GOOD TO KNOW
+- All units who directly attack Enchantress will get slowed.
+- The slow is applied on the attacking unit when the attack starts, not when damage is applied."
+			"enchantress_enchant"		"ABILITY · skill it at levels 8, 9, 11, 13
+
+WHAT IT DOES
+Enchantress charms an enemy.  If the enemy is a hero, they are dispelled and slowed for 3. 5 / 4 / 4. 5 / 5s, and Enchantress and her units gain bonus attack range against the target.
+Cooldown: 30 / 24 / 18 / 12s
+Mana: 70
+Pierces BKB: No
+
+USE IT FOR
+Slows a hero (and dispels it) or takes control of a creep. Use it on a target to chase, or on a neutral to farm.
+
+GOOD TO KNOW
+- Illusions can be converted.
+
+AGHANIM'S SCEPTER
+Enchantress can control multiple creeps at a time."
+			"special_bonus_unique_enchantress_enchant_armor"		"TALENT · level 10 · 75% picked · 55% WR
+
+WHAT IT DOES
++5 Armor for Enchantress and her units
+
+OTHER OPTION
++30 Movespeed during Nature's Attendants (25% picked, 50% WR)"
+			"special_bonus_unique_enchantress_enchant_attackspeed"		"TALENT · level 15 · 86% picked · 55% WR
+
+WHAT IT DOES
++30 Attack Speed for Enchantress and her units
+
+OTHER OPTION
++8 Nature's Attendants Heal (14% picked, 63% WR)"
+			"special_bonus_unique_enchantress_enchant_health_damage"		"TALENT · level 20 · 65% picked · 60% WR
+
+WHAT IT DOES
++150 Health / +25 Damage  for Enchantress and her units
+
+OTHER OPTION
++9 Nature's Attendants Wisps (35% picked, 66% WR)"
+			"special_bonus_unique_enchantress_4"		"TALENT · level 25 · 89% picked · 67% WR
+
+WHAT IT DOES
++6.5% Impetus Damage
+
+OTHER OPTION
++80 Untouchable Attack Slow (11% picked, 53% WR)"
+		}
+	}
+}

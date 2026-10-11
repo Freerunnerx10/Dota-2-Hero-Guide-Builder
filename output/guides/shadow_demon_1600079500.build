@@ -1,0 +1,531 @@
+"guidedata"
+{
+	"Hero"		"shadow_demon"
+	"Title"		"Shadow Demon Hard Support · Pos 5 · 50% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Shadow Demon Hard Support · Pos 5 · 50% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 1051 matches · 50% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Disruption | 2. Shadow Poison | 3. Shadow Poison | 4. Disseminate | 5. Shadow Poison | 6. Demonic Purge | 7. Shadow Poison | 8. Disseminate | 9. Disseminate | 11. Disseminate | 12. Demonic Purge | 13. Disruption | 14. Disruption | 16. Disruption | 18. Demonic Purge
+ALTERNATIVE ORDER (5% of games, 41% WR): Shadow Poison | Disruption | Shadow Poison | Disseminate | Shadow Poison | Demonic Purge | Shadow Poison | Disseminate | Disseminate | Disseminate. It matches the main order until level 1, where it takes Shadow Poison instead of Disruption. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +8 Strength — 67% picked, 51% WR. Other option: +15% Shadow Poison Damage (33% picked, 48% WR)
+Level 15: -1s Shadow Poison Cooldown — 71% picked, 55% WR. Other option: +20 Movement Speed (29% picked, 60% WR)
+Level 20: -20s Demonic Purge Cooldown — 56% picked, 61% WR. Other option: +15% Disseminate Shared Damage (44% picked, 63% WR)
+Level 25: 2 Charges of Disruption — 85% picked, 64% WR. Other option: Demonic Purge Applies Shadow Poison (15% picked, 75% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_ward_sentry"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_arcane_boots"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_blink"
+				"item"		"item_aghanims_shard"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_aether_lens"
+				"item"		"item_glimmer_cape"
+				"item"		"item_ghost"
+				"item"		"item_force_staff"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_ultimate_scepter"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_dormant_curio"
+				"item"		"item_ash_legion_shield"
+				"item"		"item_pogo_stick"
+				"item"		"item_searing_signet"
+				"item"		"item_psychic_headband"
+				"item"		"item_searing_signet"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_demonicon"
+				"item"		"item_spider_legs"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_sentry"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_magic_stick"		"STARTING · standard start
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_faerie_fire"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_magic_wand"		"CORE · 70% picked · 49% WR · avg min 8
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_arcane_boots"		"CORE · 80% picked · 50% WR · avg min 11
+
+WHAT IT DOES
+Stats: +45 Movement Speed, +0.25 Mana Regeneration, +125 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_blink"		"CORE · 81% picked · 53% WR · avg min 23
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_aghanims_shard"		"CORE · 56% picked · 54% WR · avg min 27
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON SHADOW DEMON
+- Adds Demonic Cleanse: Cleanses the target allied unit, removing negative buffs for the duration. At the end of the duration, the unit is healed. Units under the effect of Disruption can still be affected by Demonic Cleans…"
+			"item_aether_lens"		"SITUATIONAL · 38% picked · 55% WR · avg min 28
+
+WHAT IT DOES
+Stats: +300 Mana, +2.5 Mana Regeneration, +225 Cast Range
+
+USE IT FOR
+Extends spell range and mana.
+
+BUY IT WHEN
+Buy on supports with long-range or targeted spells.
+
+ON SHADOW DEMON
+More range for Disruption and Demonic Purge.
+
+PAIRS WITH
+- Spells with long cast range: extend them for safer casts."
+			"item_glimmer_cape"		"SITUATIONAL · 30% picked · 51% WR · avg min 26
+
+WHAT IT DOES
+Stats: +20% Magic Resistance
+ACTIVE - Glimmer: After a 0. 5 second delay, grants invisibility, 20 movement speed and a magic damage barrier that absorbs up to 375 damage to you or a target allied unit for 5 seconds.
+
+USE IT FOR
+Makes allies invisible and adds magic resist.
+
+BUY IT WHEN
+Buy vs magic damage or to save a target.
+
+ON SHADOW DEMON
+Protect an ally you just disrupted.
+
+PAIRS WITH
+- Pipe / Mekansm: team defense items stack against magic burst."
+			"item_ghost"		"SITUATIONAL · 18% picked · 57% WR · avg min 29
+
+WHAT IT DOES
+Stats: +5 All Attributes
+ACTIVE - Ghost Form: You enter ghost form for 4 seconds, becoming immune to physical damage, but are unable to attack and -30% more vulnerable to magic damage.
+
+USE IT FOR
+Ethereal form that blocks physical damage.
+
+BUY IT WHEN
+Buy vs right-click carries (Sven, PA, Troll, Void).
+
+BUILDS INTO
+Crella's Crozier, Ethereal Blade"
+			"item_force_staff"		"SITUATIONAL · 16% picked · 55% WR · avg min 28
+
+WHAT IT DOES
+Stats: +10 Intelligence, +175 Health
+ACTIVE - Force: Pushes any target unit 600 units in the direction it is facing.
+
+USE IT FOR
+Pushes a unit a short distance.
+
+BUY IT WHEN
+Buy to save allies or reposition, or to cancel enemy initiations.
+
+ON SHADOW DEMON
+Save an ally or reposition yourself.
+
+PAIRS WITH
+- Blink Dagger: Force Staff can reposition or save an ally while Blink is on cooldown.
+
+BUILDS INTO
+Hurricane Pike"
+			"item_ultimate_scepter"		"SITUATIONAL · 28% picked · 61% WR · avg min 36
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON SHADOW DEMON
+- Demonic Purge: Causes Demonic Purge to break and gain 2 charges.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_black_king_bar"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_arcane_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON SHADOW DEMON
+- Demonic Purge: Causes Demonic Purge to break and gain 2 charges.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 19% picked · 54% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_ash_legion_shield"		"NEUTRAL · Tier 1 · 16% picked · 46% WR
+
+WHAT IT DOES
+ACTIVE - Shield Wall: Reduce your own movement speed by 20 to provide a 160 physical damage barrier to allied player controlled units in a 800 unit radius.  Lasts for 6 seconds.
+
+USE IT FOR
+T1. Physical damage barrier for nearby allies."
+			"item_pogo_stick"		"NEUTRAL · Tier 2 · 22% picked · 54% WR
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 300 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T2. Short forward jump."
+			"item_searing_signet"		"NEUTRAL · Tier 3 · 14% picked · 46% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_psychic_headband"		"NEUTRAL · Tier 3 · 18% picked · 45% WR
+
+WHAT IT DOES
+ACTIVE - Psychic Push: Pushes the target enemy unit away from you 400 distance.
+
+USE IT FOR
+T3. Pushes an enemy away."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 26% picked · 55% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 16% picked · 50% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_demonicon"		"NEUTRAL · Tier 5 · 24% picked · 75% WR
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit, reveals invisible units, and deals magical damage to whoever kills it.
+
+USE IT FOR
+T5. Summons warriors and archers."
+			"item_spider_legs"		"NEUTRAL · Tier 5 · 18% picked · 67% WR
+
+WHAT IT DOES
+ACTIVE - Skitter: Grants you 20% bonus movement speed, 50% improved turn rate, and free pathing for 14 seconds.  Walking over trees causes them to be destroyed.
+
+USE IT FOR
+T5. Big move speed and free pathing."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"shadow_demon_disruption"
+			"2"		"shadow_demon_shadow_poison"
+			"3"		"shadow_demon_shadow_poison"
+			"4"		"shadow_demon_disseminate"
+			"5"		"shadow_demon_shadow_poison"
+			"6"		"shadow_demon_demonic_purge"
+			"7"		"shadow_demon_shadow_poison"
+			"8"		"shadow_demon_disseminate"
+			"9"		"shadow_demon_disseminate"
+			"10"		"special_bonus_strength_8"
+			"11"		"shadow_demon_disseminate"
+			"12"		"shadow_demon_demonic_purge"
+			"13"		"shadow_demon_disruption"
+			"14"		"shadow_demon_disruption"
+			"15"		"special_bonus_unique_shadow_demon_3"
+			"16"		"shadow_demon_disruption"
+			"18"		"shadow_demon_demonic_purge"
+			"20"		"special_bonus_unique_shadow_demon_9"
+			"25"		"special_bonus_unique_shadow_demon_7"
+		}
+		"AbilityTooltips"
+		{
+			"shadow_demon_disruption"		"ABILITY · skill it at levels 1, 13, 14, 16
+
+WHAT IT DOES
+Banishes the targeted unit from the battlefield for a short duration.  Upon returning, two illusions of the banished unit with bonus base damage are created under Shadow Demon's control.
+Cooldown: 26 / 24 / 22 / 20s
+Mana: 120
+Pierces BKB: No
+
+USE IT FOR
+Banish a unit for a short time; two illusions of it appear when it returns. Use it to save an ally or to remove an enemy.
+
+GOOD TO KNOW
+- It always creates the illusions, even on allies."
+			"shadow_demon_shadow_poison"		"ABILITY · skill it at levels 2, 3, 5, 7
+
+WHAT IT DOES
+Deals damage in a line, and afflicts enemy units with a poison effect.  The poison deals 1/2/4/8/16 times the stack damage based on the number of stacks on the target, up to 5 stacks.  Additional stacks cause 60 damage each.  This deferred damage is dealt when Shadow Poison's duration is expired, or the Release sub-ability is used.
+Cooldown: 2.5s
+Mana: 40
+Pierces BKB: No
+
+USE IT FOR
+Poison in a line that builds in stacks; release it for big damage. Use it to chip heroes in lane.
+
+GOOD TO KNOW
+- Shadow Poison can affect units under Disruption."
+			"shadow_demon_disseminate"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Whenever the target takes damage, all enemies, including the target itself if it is an enemy, within 675 range of the target also receive a portion of that damage.  Can target enemy and allied units.  Effect is paused if the target is hidden by Disruption.
+Cooldown: 26 / 22 / 18 / 14s
+Mana: 100
+Pierces BKB: No
+
+USE IT FOR
+Whenever the target takes damage, nearby enemies take a portion. Use it on a target your team is hitting.
+
+GOOD TO KNOW
+- Damage done by this ability is considered reflected damage. Reflected damage does not provide any lifesteal and cannot be reflected."
+			"shadow_demon_demonic_purge"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Purges the target enemy unit, removing positive buffs, and slowing the target for the duration.  The unit slowly regains its speed until the end of the duration, upon which damage is dealt.  Units under the effect of Disruption can still be affected by Demonic Purge.
+Cooldown: 70 / 65 / 60s
+Mana: 150 / 175 / 200
+Pierces BKB: Yes
+
+USE IT FOR
+Remove an enemy's buffs and slow it; it takes damage at the end. Use it to catch a hero.
+
+GOOD TO KNOW
+- The slow starts at 100% and fades to 20%.
+
+AGHANIM'S SCEPTER
+Causes Demonic Purge to break and gain 2 charges."
+			"special_bonus_strength_8"		"TALENT · level 10 · 67% picked · 51% WR
+
+WHAT IT DOES
++8 Strength
+
+OTHER OPTION
++15% Shadow Poison Damage (33% picked, 48% WR)"
+			"special_bonus_unique_shadow_demon_3"		"TALENT · level 15 · 71% picked · 55% WR
+
+WHAT IT DOES
+-1s Shadow Poison Cooldown
+
+OTHER OPTION
++20 Movement Speed (29% picked, 60% WR)"
+			"special_bonus_unique_shadow_demon_9"		"TALENT · level 20 · 56% picked · 61% WR
+
+WHAT IT DOES
+-20s Demonic Purge Cooldown
+
+OTHER OPTION
++15% Disseminate Shared Damage (44% picked, 63% WR)"
+			"special_bonus_unique_shadow_demon_7"		"TALENT · level 25 · 85% picked · 64% WR
+
+WHAT IT DOES
+2 Charges of Disruption
+
+OTHER OPTION
+Demonic Purge Applies Shadow Poison (15% picked, 75% WR)"
+		}
+	}
+}

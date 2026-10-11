@@ -1,0 +1,492 @@
+"guidedata"
+{
+	"Hero"		"templar_assassin"
+	"Title"		"Templar Assassin Carry · Pos 1 · 46% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Templar Assassin Carry · Pos 1 · 46% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 3650 matches · 46% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Meld | 2. Psi Blades | 3. Meld | 4. Psi Blades | 5. Meld | 6. Psionic Trap | 7. Meld | 8. Psi Blades | 9. Psi Blades | 11. Refraction | 12. Psionic Trap | 13. Refraction | 14. Refraction | 16. Refraction | 18. Psionic Trap
+ALTERNATIVE ORDER (11% of games, 48% WR): Meld | Psi Blades | Meld | Refraction | Meld | Psionic Trap | Meld | Psi Blades | Psi Blades | Psi Blades. It matches the main order until level 4, where it takes Refraction instead of Psi Blades. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +1.5s Meld Debuff Duration — 58% picked, 45% WR. Other option: +15% Psionic Trap Slow (42% picked, 49% WR)
+Level 15: +225 Meld Attack Range — 87% picked, 47% WR. Other option: +3 Psionic Traps (13% picked, 52% WR)
+Level 20: +4 Meld Armor Reduction — 78% picked, 52% WR. Other option: Refraction Dispels (22% picked, 45% WR)
+Level 25: 0.8s Meld Hit Bash — 87% picked, 54% WR. Other option: +4 Refraction Instances (13% picked, 59% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_magic_wand"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_power_treads"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_desolator"
+				"item"		"item_dragon_lance"
+				"item"		"item_blink"
+				"item"		"item_lesser_crit"
+				"item"		"item_hurricane_pike"
+				"item"		"item_greater_crit"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_monkey_king_bar"
+				"item"		"item_aghanims_shard"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_swift_blink"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_possessed_mask"
+				"item"		"item_weighted_dice"
+				"item"		"item_mana_draught"
+				"item"		"item_pogo_stick"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_flayers_bota"
+				"item"		"item_desolator_2"
+				"item"		"item_divine_regalia"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_magic_wand"		"CORE · 79% picked · 47% WR · avg min 0
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_power_treads"		"CORE · 100% picked · 46% WR · avg min 6
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_desolator"		"CORE · 96% picked · 47% WR · avg min 15
+
+WHAT IT DOES
+Stats: +55 Damage
+PASSIVE - Corruption: Your attacks reduce the target's armor by -6 for 7 seconds.
+PASSIVE - Soul Stealer: Desolator gains +2 damage every time an enemy hero dies while affected by Corruption, to a maximum of 30.
+
+USE IT FOR
+Armor reduction and damage.
+
+ON TEMPLAR ASSASSIN
+Armor reduction on top of Meld's armor reduction.
+
+PAIRS WITH
+- Greater Crit: armor reduction multiplies crit damage."
+			"item_dragon_lance"		"CORE · 93% picked · 48% WR · avg min 16
+
+WHAT IT DOES
+Stats: +15 Agility, +10 Strength, +130 Attack Range (Ranged Only)
+
+USE IT FOR
+Attribute stats and bonus range.
+
+BUILDS INTO
+Hurricane Pike, Hydra's Breath"
+			"item_blink"		"CORE · 95% picked · 48% WR · avg min 18
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_lesser_crit"		"CORE · 67% picked · 52% WR · avg min 24
+
+WHAT IT DOES
+Stats: +32 Damage
+PASSIVE - Critical Strike: Grants each attack a 30% chance to deal 160% damage.
+
+USE IT FOR
+Critical strike and damage.
+
+PAIRS WITH
+- Mask of Madness: more attacks means more crit chances.
+
+BUILDS INTO
+Daedalus, Revenant's Brooch"
+			"item_hurricane_pike"		"CORE · 61% picked · 53% WR · avg min 26
+
+WHAT IT DOES
+Stats: +15 Intelligence, +200 Health, +20 Agility, +15 Strength, +130 Attack Range (Ranged Only)
+ACTIVE - Hurricane Thrust: Pushes you and target enemy 425 units away from each other, and for 6 seconds, allows you to make 5 attacks against the target without range restrictions and with +100 attack speed.  Can be…
+
+USE IT FOR
+Self or enemy push that increases attack range.
+
+PAIRS WITH
+- Force Staff effect: Pike pushes you away from a melee carry and lets you right-click from range."
+			"item_greater_crit"		"CORE · 60% picked · 58% WR · avg min 28
+
+WHAT IT DOES
+Stats: +88 Damage
+PASSIVE - Critical Strike: Grants each attack a 30% chance to deal 225% damage.
+
+USE IT FOR
+Large critical strike chance.
+
+PAIRS WITH
+- Desolator / Blight Stone: armor reduction makes big crits hit harder.
+- Mask of Madness: more attacks means more crit chances."
+			"item_black_king_bar"		"SITUATIONAL · 39% picked · 48% WR · avg min 30
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+ON TEMPLAR ASSASSIN
+Lets you keep attacking from range with Psi Blades.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_monkey_king_bar"		"SITUATIONAL · 31% picked · 51% WR · avg min 31
+
+WHAT IT DOES
+Stats: +50 Damage, +50 Attack Speed, +50 Attack Range (Melee Only)
+PASSIVE - Pierce: Grants each attack a 80% chance to pierce through evasion and deal 70 bonus magical damage.
+
+USE IT FOR
+True strike and bonus damage.
+
+BUY IT WHEN
+Buy vs evasion (Phantom Assassin, Windranger, Bloodseeker w/ Butterfly).
+
+PAIRS WITH
+- Disables: stun the target first so evasion heroes can't dodge your pierce hits."
+			"item_aghanims_shard"		"SITUATIONAL · 22% picked · 59% WR · avg min 35
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON TEMPLAR ASSASSIN
+- Refraction: Increases bonus damage. Refraction can be cast while disabled."
+			"item_swift_blink"		"SITUATIONAL · 31% picked · 66% WR · avg min 37
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON TEMPLAR ASSASSIN
+- Adds Psionic Projection: CHANNELED - Allows Templar Assassin to teleport to any Psionic Trap after channeling for %abilitychanneltime% seconds, detonating it upon arrival as if it was fully charged and instantly dealing 400…
+- Psionic Trap: When activated, traps now silence affected enemies.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · 0% picked · 53% WR · avg min 46
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_possessed_mask"		"NEUTRAL · Tier 1 · 20% picked · 47% WR
+
+WHAT IT DOES
+Stats: +0 Primary Attribute
+PASSIVE - Lifesteal: Heals the attacker for 5 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain."
+			"item_weighted_dice"		"NEUTRAL · Tier 1 · 18% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Loaded: Increases your base damage maximum by 6.  When calculating your base damage or creep bounty from last hits, the value is computed 2 times and the highest value is taken.
+
+USE IT FOR
+T1. Better damage rolls and last-hit gold."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 27% picked · 45% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_pogo_stick"		"NEUTRAL · Tier 2 · 17% picked · 47% WR
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 300 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T2. Short forward jump."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 39% picked · 47% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 29% picked · 43% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 35% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_flayers_bota"		"NEUTRAL · Tier 4 · 21% picked · 44% WR
+
+WHAT IT DOES
+ACTIVE - Bloodthirst: Gain 15% base damage and 30 attack speed for 6 seconds.
+PASSIVE - Bloodrush: Enemy heroes dying within 1200 units reset the cooldown of Bloodthirst.
+
+USE IT FOR
+T4. Damage and attack speed; resets on kills."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 28% picked · 79% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_divine_regalia"		"NEUTRAL · Tier 5 · 28% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Exalted: Increases outgoing damage by 20%.  Dying permanently disables this Neutral Item and the current Enchantment is lost.
+
+USE IT FOR
+T5. More outgoing damage; dying disables it."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"templar_assassin_meld"
+			"2"		"templar_assassin_psi_blades"
+			"3"		"templar_assassin_meld"
+			"4"		"templar_assassin_psi_blades"
+			"5"		"templar_assassin_meld"
+			"6"		"templar_assassin_psionic_trap"
+			"7"		"templar_assassin_meld"
+			"8"		"templar_assassin_psi_blades"
+			"9"		"templar_assassin_psi_blades"
+			"10"		"special_bonus_unique_templar_assassin_meld_duration"
+			"11"		"templar_assassin_refraction"
+			"12"		"templar_assassin_psionic_trap"
+			"13"		"templar_assassin_refraction"
+			"14"		"templar_assassin_refraction"
+			"15"		"special_bonus_unique_templar_assassin_meld_attack_range_bonus"
+			"16"		"templar_assassin_refraction"
+			"18"		"templar_assassin_psionic_trap"
+			"20"		"special_bonus_unique_templar_assassin_8"
+			"25"		"special_bonus_unique_templar_assassin_7"
+		}
+		"AbilityTooltips"
+		{
+			"templar_assassin_meld"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Templar Assassin conceals herself, becoming invisible as long as she remains still.  If Meld's invisibility is broken by attacking an enemy, Lanaya's attack will deal bonus damage to the enemy and reduce their armor for 6 seconds.  Bonus damage and debuffs from Meld are applied to all enemies in the Psi Blades split range.
+Cooldown: 11 / 9 / 7 / 5s
+Mana: 35 / 40 / 45 / 50
+Pierces BKB: Yes
+
+USE IT FOR
+Become invisible while still; the first attack deals bonus damage and cuts armor. Use it to ambush.
+
+GOOD TO KNOW
+- Any action except staying still breaks it.
+- It does not reduce armor on towers."
+			"templar_assassin_psi_blades"		"ABILITY · skill it at levels 2, 4, 8, 9
+
+WHAT IT DOES
+Templar Assassin's psi blades slice through the attacked unit, splitting and damaging enemy units directly behind it, while gaining bonus attack range.  For each unit it damages, the split damage is reduced by a percentage.
+Pierces BKB: Yes
+
+USE IT FOR
+Passive: your attacks have more range and split to units behind the target. Position so enemies line up.
+
+GOOD TO KNOW
+- Attack effects like Bash only apply to the main target."
+			"templar_assassin_psionic_trap"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Templar Assassin places mystical traps that invisibly monitor enemy movement.  When sprung at her command, they exert a slowing influence of 20% in a 400 radius.  Trap movement slow charges up to 50% after 3. 5 seconds.
+Cooldown: 11 / 8 / 5s
+Mana: 15 / 15 / 15
+Pierces BKB: No
+
+USE IT FOR
+Place invisible traps; spring them to slow enemies. Use them to hold a choke or to chase.
+
+GOOD TO KNOW
+- Traps last indefinitely.
+
+AGHANIM'S SCEPTER
+When activated, traps now silence affected enemies."
+			"templar_assassin_refraction"		"ABILITY · skill it at levels 11, 13, 14, 16
+
+WHAT IT DOES
+Templar Assassin becomes highly elusive, gaining a small barrier and bonus to her damage.  The damage and avoidance effects are separate, and have a limited number of instances.  If a barrier is consumed, a new one is created as long as there are charges left.  If an instance of damage would deal more damage than the remaining barrier, all of the damage is absorbed.
+Cooldown: 14s
+Mana: 95
+Pierces BKB: Yes
+
+USE IT FOR
+A limited number of damage barriers and bonus damage. Use it before a fight.
+
+GOOD TO KNOW
+- HP removal bypasses it.
+
+AGHANIM'S SHARD
+Increases bonus damage. Refraction can be cast while disabled."
+			"special_bonus_unique_templar_assassin_meld_duration"		"TALENT · level 10 · 58% picked · 45% WR
+
+WHAT IT DOES
++1.5s Meld Debuff Duration
+
+OTHER OPTION
++15% Psionic Trap Slow (42% picked, 49% WR)"
+			"special_bonus_unique_templar_assassin_meld_attack_range_bonus"		"TALENT · level 15 · 87% picked · 47% WR
+
+WHAT IT DOES
++225 Meld Attack Range
+
+OTHER OPTION
++3 Psionic Traps (13% picked, 52% WR)"
+			"special_bonus_unique_templar_assassin_8"		"TALENT · level 20 · 78% picked · 52% WR
+
+WHAT IT DOES
++4 Meld Armor Reduction
+
+OTHER OPTION
+Refraction Dispels (22% picked, 45% WR)"
+			"special_bonus_unique_templar_assassin_7"		"TALENT · level 25 · 87% picked · 54% WR
+
+WHAT IT DOES
+0.8s Meld Hit Bash
+
+OTHER OPTION
++4 Refraction Instances (13% picked, 59% WR)"
+		}
+	}
+}

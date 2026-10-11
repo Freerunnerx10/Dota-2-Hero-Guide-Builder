@@ -1,0 +1,520 @@
+"guidedata"
+{
+	"Hero"		"slardar"
+	"Title"		"Slardar Offlane · Pos 3 · 47% WR"
+	"Role"		"#DOTA_HeroGuide_Role_OffLane"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Slardar Offlane · Pos 3 · 47% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 2908 matches · 47% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Slithereen Crush | 2. Bash of the Deep | 3. Slithereen Crush | 4. Guardian Sprint | 5. Slithereen Crush | 6. Corrosive Haze | 7. Slithereen Crush | 8. Guardian Sprint | 9. Guardian Sprint | 11. Guardian Sprint | 12. Corrosive Haze | 13. Bash of the Deep | 14. Bash of the Deep | 16. Bash of the Deep | 18. Corrosive Haze
+ALTERNATIVE ORDER (14% of games, 47% WR): Slithereen Crush | Bash of the Deep | Slithereen Crush | Guardian Sprint | Slithereen Crush | Corrosive Haze | Slithereen Crush | Bash of the Deep | Bash of the Deep | Bash of the Deep. It matches the main order until level 8, where it takes Bash of the Deep instead of Guardian Sprint. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +2s Guardian Sprint Duration — 63% picked, 49% WR. Other option: +30 Bash of the Deep Damage (37% picked, 45% WR)
+Level 15: -3 Corrosive Haze Armor — 64% picked, 53% WR. Other option: +250 Health (36% picked, 51% WR)
+Level 20: +125 Slithereen Crush Damage — 97% picked, 62% WR. Other option: +16% Seaborn Sentinel Bonus Attack Damage (3% picked, 67% WR)
+Level 25: Corrosive Haze Undispellable — 88% picked, 68% WR. Other option: -3s Slithereen Crush Cooldown (13% picked, 77% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_quelling_blade"
+				"item"		"item_gauntlets"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_circlet"
+				"item"		"item_tango"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_bracer"
+				"item"		"item_magic_wand"
+				"item"		"item_power_treads"
+				"item"		"item_soul_ring"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_blink"
+				"item"		"item_aghanims_shard"
+				"item"		"item_black_king_bar"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_echo_sabre"
+				"item"		"item_ultimate_scepter"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_assault"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_duelist_gloves"
+				"item"		"item_chipped_vest"
+				"item"		"item_defiant_shell"
+				"item"		"item_mana_draught"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_cloak_of_flames"
+				"item"		"item_giant_maul"
+				"item"		"item_prophets_pendulum"
+				"item"		"item_desolator_2"
+				"item"		"item_minotaur_horn"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_circlet"		"STARTING · in 2% of starting inventories
+
+WHAT IT DOES
+Stats: +2 All Attributes
+
+USE IT FOR
+All attributes.
+
+BUILDS INTO
+Bracer, Wraith Band, Null Talisman, Urn of Shadows"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_quelling_blade"		"STARTING · in 46% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Chop Tree: Destroy a target tree.
+PASSIVE - Quell: Increases attack damage against non-hero units by 8 for melee heroes, and 4 for ranged.
+
+USE IT FOR
+Last-hit creeps better and cut trees for pathing.
+
+PAIRS WITH
+- Trees: cut trees for pathing. DO NOT chop your own planted Iron Branch; keep it for upgrading a Magic Stick into a Magic Wand, or to eat with a Tango for longer health regen.
+
+BUILDS INTO
+Battle Fury"
+			"item_gauntlets"		"STARTING · in 2% of starting inventories
+
+WHAT IT DOES
+Stats: +3 Strength
+
+USE IT FOR
+Cheap strength.
+
+BUILDS INTO
+Bracer, Soul Ring"
+			"item_bracer"		"CORE · 69% picked · 48% WR · avg min 2
+
+WHAT IT DOES
+Stats: +5 Strength, +2 Agility, +2 Intelligence, +0.75 Health Regeneration, +50 Health
+
+USE IT FOR
+Cheap strength, agility and intelligence."
+			"item_magic_wand"		"CORE · 72% picked · 49% WR · avg min 6
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_power_treads"		"CORE · 96% picked · 47% WR · avg min 8
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_soul_ring"		"CORE · 65% picked · 49% WR · avg min 9
+
+WHAT IT DOES
+Stats: +6 Strength, +2 Armor
+ACTIVE - Sacrifice: Consume %abilityhealthcost% health to temporarily gain 170 mana.  Lasts 10 seconds.
+
+USE IT FOR
+Sacrifice health for mana.
+
+PAIRS WITH
+- Spell casters with cheap spells: convert health into mana for an extra cast."
+			"item_blink"		"CORE · 97% picked · 48% WR · avg min 14
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+ON SLARDAR
+Blink in, then Slithereen Crush.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_aghanims_shard"		"CORE · 92% picked · 49% WR · avg min 18
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON SLARDAR
+- Slithereen Crush: Slithereen Crush now applies Corrosive Haze for a short time to units affected."
+			"item_black_king_bar"		"CORE · 70% picked · 55% WR · avg min 27
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+ON SLARDAR
+Lets you stay on a target without being disabled.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_echo_sabre"		"SITUATIONAL · 30% picked · 57% WR · avg min 22
+
+WHAT IT DOES
+Stats: +20 Damage, +15 Strength, +1.75 Mana Regeneration
+PASSIVE - Echo Strike: Causes melee attacks to attack twice in quick succession.  The double attacks apply a 100% movement slow for 0.
+
+USE IT FOR
+Double hit that slows the target: bursts targets, catches runners, and with cleave speeds up camp farming.
+
+BUY IT WHEN
+Buy on melee carries that want early damage and a way to stick to targets.
+
+PAIRS WITH
+- Mask of Madness: attack speed plus double hit melts camps and waves.
+
+BUILDS INTO
+Harpoon"
+			"item_ultimate_scepter"		"SITUATIONAL · 23% picked · 69% WR · avg min 34
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON SLARDAR
+- Slithereen Crush: Increases Slithereen Crush puddle radius and duration.
+- Seaborn Sentinel: Provides additional HP Regen, Armor and Status Resistance while in a puddle, trail, or river. Increases puddle/trail radius by 75% and puddle/trail duration by 5s.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_assault"		"SITUATIONAL · 18% picked · 70% WR · avg min 37
+
+WHAT IT DOES
+Stats: +30 Attack Speed, +10 Armor
+PASSIVE - Assault Aura: Grants 30 attack speed and 5 armor to nearby allied units and structures, and decreases nearby enemy unit and structure armor by -5.
+
+USE IT FOR
+Armor aura that reduces enemy armor.
+
+BUY IT WHEN
+Buy for pushing or vs a physical team.
+
+PAIRS WITH
+- Shiva's Guard: armor aura plus attack-speed slow."
+			"item_overwhelming_blink"		"STAPLE · 1% picked · 74% WR · avg min 51
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · 0% picked · 67% WR · avg min 48
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON SLARDAR
+- Slithereen Crush: Increases Slithereen Crush puddle radius and duration.
+- Seaborn Sentinel: Provides additional HP Regen, Armor and Status Resistance while in a puddle, trail, or river. Increases puddle/trail radius by 75% and puddle/trail duration by 5s.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_duelist_gloves"		"NEUTRAL · Tier 1 · 22% picked · 46% WR
+
+WHAT IT DOES
+PASSIVE - Boldness: Grants 20 attack speed as long as there are enemy heroes within 1200 units.
+
+USE IT FOR
+T1. Attack speed whenever enemy heroes are near."
+			"item_chipped_vest"		"NEUTRAL · Tier 1 · 18% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Chipper: Every time you are attacked, you return 30 damage to heroes and 15 damage to creeps.
+
+USE IT FOR
+T1. Returns damage to every attacker."
+			"item_defiant_shell"		"NEUTRAL · Tier 2 · 20% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Reciprocity: When attacked, the hero counter-attacks a target within their attack range for 80% of their regular attack damage.
+
+USE IT FOR
+T2. Counter-attacks when you are attacked."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 16% picked · 49% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 31% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_cloak_of_flames"		"NEUTRAL · Tier 3 · 23% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Immolate: Burns enemy units in a 375 unit radius for 40 damage per second.  Illusions deal 25 damage per second.
+
+USE IT FOR
+T3. Aura that burns nearby enemies."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 29% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_prophets_pendulum"		"NEUTRAL · Tier 4 · 13% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Linger: 30% of incoming damage is delayed over 5 seconds.
+
+USE IT FOR
+T4. Delays part of incoming damage."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 32% picked · 56% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_minotaur_horn"		"NEUTRAL · Tier 5 · 29% picked · 63% WR
+
+WHAT IT DOES
+ACTIVE - Lesser Avatar: Applies a basic dispel.  Grants 50% magic resistance and immunity to reflected and pure damage for 2s.
+
+USE IT FOR
+T5. Short BKB-like spell immunity."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"slardar_slithereen_crush"
+			"2"		"slardar_bash"
+			"3"		"slardar_slithereen_crush"
+			"4"		"slardar_sprint"
+			"5"		"slardar_slithereen_crush"
+			"6"		"slardar_amplify_damage"
+			"7"		"slardar_slithereen_crush"
+			"8"		"slardar_sprint"
+			"9"		"slardar_sprint"
+			"10"		"special_bonus_unique_slardar_7"
+			"11"		"slardar_sprint"
+			"12"		"slardar_amplify_damage"
+			"13"		"slardar_bash"
+			"14"		"slardar_bash"
+			"15"		"special_bonus_unique_slardar_5"
+			"16"		"slardar_bash"
+			"18"		"slardar_amplify_damage"
+			"20"		"special_bonus_unique_slardar"
+			"25"		"special_bonus_unique_slardar_3"
+		}
+		"AbilityTooltips"
+		{
+			"slardar_slithereen_crush"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Slams the ground, leaving a puddle of water, and stunning and damaging nearby enemy units.  After the stun, the affected units are slowed.
+Cooldown: 8.5 / 8 / 7.5 / 7s
+Mana: 100
+Pierces BKB: No
+
+USE IT FOR
+Stun and damage nearby enemies, leaving a puddle. Use it to start fights and to stop runners.
+
+AGHANIM'S SHARD
+Slithereen Crush now applies Corrosive Haze for a short time to units affected.
+
+AGHANIM'S SCEPTER
+Increases Slithereen Crush puddle radius and duration."
+			"slardar_bash"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+After 3 attacks, your next attack will bash the target.
+Pierces BKB: Yes
+
+USE IT FOR
+Passive: your fourth attack bashes. Attack the same target.
+
+GOOD TO KNOW
+- It does not stack with Skull Basher or other bashes."
+			"slardar_sprint"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Slardar slithers ahead, moving significantly faster and passing through units.  Slardar has 100% slow resistance for the first 2. 5s.  The slow resistance gradually fades over the remaining sprint duration.
+Cooldown: 33 / 28 / 23 / 18s
+Mana: 25
+
+USE IT FOR
+Speed, phasing and slow resistance. Use it to engage or to escape.
+
+GOOD TO KNOW
+- It does not interrupt channeling."
+			"slardar_amplify_damage"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Reduces enemy armor to amplify physical damage and provides True Sight and vision of the targeted unit, revealing invisibility.  The enemy unit leaves a trail of water behind it.
+Cooldown: 5s
+Mana: 25
+Pierces BKB: Yes
+
+USE IT FOR
+Corrosive Haze: reduces armor, reveals invisibility and gives vision of the target. Use it on a hero your team is hitting."
+			"special_bonus_unique_slardar_7"		"TALENT · level 10 · 63% picked · 49% WR
+
+WHAT IT DOES
++2s Guardian Sprint Duration
+
+OTHER OPTION
++30 Bash of the Deep Damage (37% picked, 45% WR)"
+			"special_bonus_unique_slardar_5"		"TALENT · level 15 · 64% picked · 53% WR
+
+WHAT IT DOES
+-3 Corrosive Haze Armor
+
+OTHER OPTION
++250 Health (36% picked, 51% WR)"
+			"special_bonus_unique_slardar"		"TALENT · level 20 · 97% picked · 62% WR
+
+WHAT IT DOES
++125 Slithereen Crush Damage
+
+OTHER OPTION
++16% Seaborn Sentinel Bonus Attack Damage (3% picked, 67% WR)"
+			"special_bonus_unique_slardar_3"		"TALENT · level 25 · 88% picked · 68% WR
+
+WHAT IT DOES
+Corrosive Haze Undispellable
+
+OTHER OPTION
+-3s Slithereen Crush Cooldown (13% picked, 77% WR)"
+		}
+	}
+}

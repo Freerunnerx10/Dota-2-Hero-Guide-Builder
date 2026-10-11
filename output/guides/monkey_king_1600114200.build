@@ -1,0 +1,514 @@
+"guidedata"
+{
+	"Hero"		"monkey_king"
+	"Title"		"Monkey King Mid · Pos 2 · 48% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Monkey King Mid · Pos 2 · 48% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 1319 matches · 48% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Boundless Strike | 2. Jingu Mastery | 3. Jingu Mastery | 4. Boundless Strike | 5. Jingu Mastery | 6. Tree Dance | 7. Jingu Mastery | 8. Wukong's Command | 9. Boundless Strike | 11. Boundless Strike | 12. Tree Dance | 13. Wukong's Command | 14. Wukong's Command | 16. Wukong's Command | 18. Tree Dance
+ALTERNATIVE ORDER (4% of games, 61% WR): Boundless Strike | Jingu Mastery | Jingu Mastery | Boundless Strike | Jingu Mastery | Tree Dance | Jingu Mastery | Boundless Strike | Boundless Strike | Wukong's Command. It matches the main order until level 8, where it takes Boundless Strike instead of Wukong's Command. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +300 Tree Dance Cast Range — 68% picked, 46% WR. Other option: +0.2s Boundless Strike Stun Duration (32% picked, 54% WR)
+Level 15: +110 Jingu Mastery Damage — 97% picked, 52% WR. Other option: 0 Cooldown Primal Spring (3% picked, 38% WR)
+Level 20: +60% Boundless Strike Critical Damage — 94% picked, 59% WR. Other option: Jingu Mastery Undispellable (6% picked, 56% WR)
+Level 25: Additional Wukong's Command Ring — 98% picked, 67% WR. Other option: -1 Jingu Mastery Required Hits (2% picked, 100% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6964"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_slippers"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_circlet"
+				"item"		"item_ward_observer"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_power_treads"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_black_king_bar"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_desolator"
+				"item"		"item_echo_sabre"
+				"item"		"item_harpoon"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_skadi"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_duelist_gloves"
+				"item"		"item_possessed_mask"
+				"item"		"item_defiant_shell"
+				"item"		"item_medallion_of_courage"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_flayers_bota"
+				"item"		"item_desolator_2"
+				"item"		"item_minotaur_horn"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_observer"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_circlet"		"STARTING · in 26% of starting inventories
+
+WHAT IT DOES
+Stats: +2 All Attributes
+
+USE IT FOR
+All attributes.
+
+BUILDS INTO
+Bracer, Wraith Band, Null Talisman, Urn of Shadows"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_slippers"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +3 Agility
+
+USE IT FOR
+Agility.
+
+BUILDS INTO
+Wraith Band"
+			"item_magic_wand"		"CORE · 73% picked · 50% WR · avg min 5
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_power_treads"		"CORE · 76% picked · 48% WR · avg min 6
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_black_king_bar"		"CORE · 63% picked · 52% WR · avg min 25
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+ON MONKEY KING
+Lets you stay on a target without being disabled.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_aghanims_shard"		"SITUATIONAL · 44% picked · 59% WR · avg min 28
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON MONKEY KING
+- Boundless Strike: Boundless Strike applies Primal Spring with 35% of the max channeling duration power to enemies along the staff and at the end of the staff. When Boundless Strike is set to alt-cast, Monkey King leaps to the end of his…"
+			"item_desolator"		"SITUATIONAL · 39% picked · 57% WR · avg min 19
+
+WHAT IT DOES
+Stats: +55 Damage
+PASSIVE - Corruption: Your attacks reduce the target's armor by -6 for 7 seconds.
+PASSIVE - Soul Stealer: Desolator gains +2 damage every time an enemy hero dies while affected by Corruption, to a maximum of 30.
+
+USE IT FOR
+Armor reduction and damage.
+
+BUY IT WHEN
+Buy to kill towers and tanky heroes faster.
+
+PAIRS WITH
+- Greater Crit: armor reduction multiplies crit damage."
+			"item_echo_sabre"		"SITUATIONAL · 36% picked · 55% WR · avg min 16
+
+WHAT IT DOES
+Stats: +20 Damage, +15 Strength, +1.75 Mana Regeneration
+PASSIVE - Echo Strike: Causes melee attacks to attack twice in quick succession.  The double attacks apply a 100% movement slow for 0.
+
+USE IT FOR
+Double hit that slows the target: bursts targets, catches runners, and with cleave speeds up camp farming.
+
+BUY IT WHEN
+Buy on melee carries that want early damage and a way to stick to targets.
+
+PAIRS WITH
+- Mask of Madness: attack speed plus double hit melts camps and waves.
+
+BUILDS INTO
+Harpoon"
+			"item_harpoon"		"SITUATIONAL · 24% picked · 65% WR · avg min 26
+
+WHAT IT DOES
+Stats: +25 Damage, +25 Strength, +10 Agility, +10 Intelligence, +2.0 Mana Regeneration
+ACTIVE - Draw Forth: When targeting an enemy, fire a harpoon at them, that pulls you and the target closer together, up to 35% of the distance between you and your target.  If the caster is melee, the hero and…
+PASSIVE - Echo Strike: Causes melee attacks to attack twice in quick succession.  The double attacks apply a 100% movement slow for 1 seconds on the first strike.
+
+USE IT FOR
+Pulls you toward a target and gives stats.
+
+BUY IT WHEN
+Buy to stick to slippery targets.
+
+PAIRS WITH
+- Echo Sabre: Harpoon pulls you to the target, Echo slows it so it can't escape."
+			"item_skadi"		"SITUATIONAL · 16% picked · 71% WR · avg min 36
+
+WHAT IT DOES
+Stats: +35 All Attributes, +0 Health, +0 Mana
+PASSIVE - Cold Attack: Attacks lower enemy movement by -25% if they are melee and -50% if they are ranged.  Attacks also lower enemy attack speed by -20% and Health Restoration by 50%.
+
+USE IT FOR
+Slow, stats and health.
+
+BUY IT WHEN
+Buy vs mobile heroes you can't catch.
+
+PAIRS WITH
+- Manta Style: Skadi slows while Manta gives speed and illusions."
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON MONKEY KING
+- Wukong's Command: Spawns a monkey soldier near Monkey King at regular intervals. Soldiers do not spawn while invisible or on trees. Soldiers only attack buildings when Monkey King himself is nearby. Soldiers can now gain Jingu Mastery ch…
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_duelist_gloves"		"NEUTRAL · Tier 1 · 26% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Boldness: Grants 20 attack speed as long as there are enemy heroes within 1200 units.
+
+USE IT FOR
+T1. Attack speed whenever enemy heroes are near."
+			"item_possessed_mask"		"NEUTRAL · Tier 1 · 18% picked · 47% WR
+
+WHAT IT DOES
+Stats: +0 Primary Attribute
+PASSIVE - Lifesteal: Heals the attacker for 5 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain."
+			"item_defiant_shell"		"NEUTRAL · Tier 2 · 24% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Reciprocity: When attacked, the hero counter-attacks a target within their attack range for 80% of their regular attack damage.
+
+USE IT FOR
+T2. Counter-attacks when you are attacked."
+			"item_medallion_of_courage"		"NEUTRAL · Tier 2 · 13% picked · 48% WR
+
+WHAT IT DOES
+ACTIVE - Valor: Increases armor by 7 or decreases armor by -4 for 8s depending on if cast on an ally or enemy.  Cannot be cast on self.
+
+USE IT FOR
+T2. Lowers an enemy's armor or raises an ally's.
+
+PAIRS WITH
+- Solar Crest: it upgrades Medallion."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 33% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 28% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 35% picked · 55% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_flayers_bota"		"NEUTRAL · Tier 4 · 18% picked · 44% WR
+
+WHAT IT DOES
+ACTIVE - Bloodthirst: Gain 15% base damage and 30 attack speed for 6 seconds.
+PASSIVE - Bloodrush: Enemy heroes dying within 1200 units reset the cooldown of Bloodthirst.
+
+USE IT FOR
+T4. Damage and attack speed; resets on kills."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 24% picked · 60% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_minotaur_horn"		"NEUTRAL · Tier 5 · 19% picked · 75% WR
+
+WHAT IT DOES
+ACTIVE - Lesser Avatar: Applies a basic dispel.  Grants 50% magic resistance and immunity to reflected and pure damage for 2s.
+
+USE IT FOR
+T5. Short BKB-like spell immunity."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"monkey_king_boundless_strike"
+			"2"		"monkey_king_jingu_mastery"
+			"3"		"monkey_king_jingu_mastery"
+			"4"		"monkey_king_boundless_strike"
+			"5"		"monkey_king_jingu_mastery"
+			"6"		"monkey_king_tree_dance"
+			"7"		"monkey_king_jingu_mastery"
+			"8"		"monkey_king_wukongs_command"
+			"9"		"monkey_king_boundless_strike"
+			"10"		"special_bonus_unique_monkey_king_7"
+			"11"		"monkey_king_boundless_strike"
+			"12"		"monkey_king_tree_dance"
+			"13"		"monkey_king_wukongs_command"
+			"14"		"monkey_king_wukongs_command"
+			"15"		"special_bonus_unique_monkey_king_2"
+			"16"		"monkey_king_wukongs_command"
+			"18"		"monkey_king_tree_dance"
+			"20"		"special_bonus_unique_monkey_king_10"
+			"25"		"special_bonus_unique_monkey_king_6"
+		}
+		"AbilityTooltips"
+		{
+			"monkey_king_boundless_strike"		"ABILITY · skill it at levels 1, 4, 9, 11
+
+WHAT IT DOES
+Monkey King enlarges his staff and slams it against the ground, stunning enemies in a line and damaging them with bonus damage and a critical hit based on his attack.  Has True Strike.
+Cooldown: 24 / 21 / 18 / 15s
+Mana: 85 / 90 / 95 / 100
+Pierces BKB: No
+
+USE IT FOR
+A line stun with a critical strike on everything it hits. Use it to start fights and to count hits for Jingu Mastery.
+
+GOOD TO KNOW
+- It adds to your Jingu Mastery hit counter.
+
+AGHANIM'S SHARD
+Boundless Strike applies Primal Spring with 35% of the max channeling duration power to enemies along the staff and at the end of the staff. When Boundless Strike is set to alt-cast, Monkey King leaps to the end of his staff."
+			"monkey_king_jingu_mastery"		"ABILITY · skill it at levels 2, 3, 5, 7
+
+WHAT IT DOES
+Monkey King's attacks awaken the Jingu Bang's power.  Upon the fourth hit on the same enemy hero, Monkey King earns 4 charged attacks that have bonus damage and lifesteal.
+Cooldown: 0s
+Pierces BKB: Yes
+
+USE IT FOR
+Passive: hit the same hero four times to earn charged attacks with bonus damage and lifesteal. Focus one target.
+
+GOOD TO KNOW
+- Boundless Strike adds to the hit counter.
+- Charges cannot be dispelled."
+			"monkey_king_tree_dance"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Monkey King jumps to a tree and perches atop it.  While perched, he gains the Primal Spring ability-a channeled leap attack.  If Monkey King's tree is destroyed, he falls and is stunned for 3s.  Taking damage while on the ground puts Tree Dance on cooldown.
+Cooldown: 0.9 / 0.6 / 0.3 / 0s
+
+USE IT FOR
+Hop between trees to move, scout and escape; perched on a tree you can leap with an attack. Use trees to reposition.
+
+GOOD TO KNOW
+- Taking damage on the ground puts Tree Dance on cooldown.
+- If your tree is destroyed you fall and are stunned."
+			"monkey_king_wukongs_command"		"ABILITY · skill it at levels 8, 13, 14, 16
+
+WHAT IT DOES
+Monkey King creates a circular formation of soldiers that spread out from his position.  If Monkey King leaves the area his soldiers disperse.  The soldiers have Monkey King's attack that attacks at a fixed rate of 1. 1s, and only targets enemy Heroes.
+Cooldown: 100 / 90 / 80s
+Mana: 100
+
+USE IT FOR
+Ultimate: soldiers spread out around you and attack enemy heroes. Stay inside the ring and fight.
+
+GOOD TO KNOW
+- If you leave the area they disperse.
+- The soldiers do not copy Basher or Abyssal.
+
+AGHANIM'S SCEPTER
+Spawns a monkey soldier near Monkey King at regular intervals. Soldiers do not spawn while invisible or on trees. Soldiers only attack buildings when Monkey King himself is nearby. Soldiers can now gain Jingu Mastery charges independently."
+			"special_bonus_unique_monkey_king_7"		"TALENT · level 10 · 68% picked · 46% WR
+
+WHAT IT DOES
++300 Tree Dance Cast Range
+
+OTHER OPTION
++0.2s Boundless Strike Stun Duration (32% picked, 54% WR)"
+			"special_bonus_unique_monkey_king_2"		"TALENT · level 15 · 97% picked · 52% WR
+
+WHAT IT DOES
++110 Jingu Mastery Damage
+
+OTHER OPTION
+0 Cooldown Primal Spring (3% picked, 38% WR)"
+			"special_bonus_unique_monkey_king_10"		"TALENT · level 20 · 94% picked · 59% WR
+
+WHAT IT DOES
++60% Boundless Strike Critical Damage
+
+OTHER OPTION
+Jingu Mastery Undispellable (6% picked, 56% WR)"
+			"special_bonus_unique_monkey_king_6"		"TALENT · level 25 · 98% picked · 67% WR
+
+WHAT IT DOES
+Additional Wukong's Command Ring
+
+OTHER OPTION
+-1 Jingu Mastery Required Hits (2% picked, 100% WR)"
+		}
+	}
+}

@@ -1,0 +1,524 @@
+"guidedata"
+{
+	"Hero"		"nevermore"
+	"Title"		"Shadow Fiend Mid · Pos 2 · 38% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Shadow Fiend Mid · Pos 2 · 38% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 2368 matches · 38% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Shadowraze | 2. Presence of the Dark Lord | 3. Shadowraze | 4. Presence of the Dark Lord | 5. Shadowraze | 6. Requiem of Souls | 7. Shadowraze | 8. Presence of the Dark Lord | 9. Presence of the Dark Lord | 11. Feast of Souls | 12. Requiem of Souls | 13. Feast of Souls | 14. Feast of Souls | 16. Feast of Souls | 18. Requiem of Souls
+ALTERNATIVE ORDER (28% of games, 35% WR): Shadowraze | Presence of the Dark Lord | Shadowraze | Presence of the Dark Lord | Shadowraze | Requiem of Souls | Shadowraze | Presence of the Dark Lord | Presence of the Dark Lord | +{s:bonus_stack_bonus_damage} Shadowraze Stack Damage. It matches the main order until level 11, where it takes +{s:bonus_stack_bonus_damage} Shadowraze Stack Damage instead of Feast of Souls. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +30 Shadowraze Stack Damage — 85% picked, 38% WR. Other option: +30 Feast of Souls Attack Speed (15% picked, 39% WR)
+Level 15: +1.5 Presence Armor Reduction — 53% picked, 40% WR. Other option: +2 Feast of Souls Souls Collected Per Hero (47% picked, 39% WR)
+Level 20: +0.2s Requiem Fear per line — 50% picked, 46% WR. Other option: +5 Necromastery Max Souls (50% picked, 47% WR)
+Level 25: Feast of Souls Grants +30% Cast Speed — 58% picked, 56% WR. Other option: Shadowraze Applies Attack Damage (42% picked, 54% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_ward_observer"
+				"item"		"item_tango"
+				"item"		"item_enchanted_mango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_bottle"
+				"item"		"item_magic_wand"
+				"item"		"item_power_treads"
+				"item"		"item_yasha"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_yasha_and_kaya"
+				"item"		"item_blink"
+				"item"		"item_black_king_bar"
+				"item"		"item_ultimate_scepter"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_travel_boots"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_dormant_curio"
+				"item"		"item_duelist_gloves"
+				"item"		"item_mana_draught"
+				"item"		"item_searing_signet"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_serrated_shiv"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_divine_regalia"
+				"item"		"item_dezun_bloodrite"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_faerie_fire"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_ward_observer"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_enchanted_mango"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +0.4 Health Regeneration
+USE - Eat Mango: Instantly restores 100 mana.
+
+USE IT FOR
+Instant mana to cast a key spell, and can be shared."
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_bottle"		"CORE · 99% picked · 38% WR · avg min 2
+
+WHAT IT DOES
+ACTIVE - Regenerate: Consumes a charge to restore 110 health and 60 mana over 2. 7 seconds.
+PASSIVE - Store Rune: Runes can be stored in the Bottle for later use by right-clicking them.  Unused runes will automatically activate after 90 seconds.
+
+USE IT FOR
+Restores health and mana and stores runes."
+			"item_magic_wand"		"CORE · 64% picked · 39% WR · avg min 5
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_power_treads"		"CORE · 60% picked · 38% WR · avg min 7
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_yasha"		"CORE · 65% picked · 40% WR · avg min 12
+
+WHAT IT DOES
+Stats: +16 Agility, +15 Attack Speed, +10% Movement Speed
+
+USE IT FOR
+Move speed and attack speed.
+
+BUILDS INTO
+Manta Style, Sange and Yasha, Yasha and Kaya"
+			"item_yasha_and_kaya"		"CORE · 88% picked · 40% WR · avg min 16
+
+WHAT IT DOES
+Stats: +16 Agility, +16 Intelligence, +20 Attack Speed, +40% Mana Regen Amplification, +12% Movement Speed
+
+USE IT FOR
+Spell amp and move speed."
+			"item_blink"		"CORE · 89% picked · 40% WR · avg min 17
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_black_king_bar"		"CORE · 68% picked · 42% WR · avg min 26
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+ON NEVERMORE
+Keeps you from being disabled before you cast Requiem of Souls.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_ultimate_scepter"		"CORE · 52% picked · 52% WR · avg min 29
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+ON NEVERMORE
+- Requiem of Souls: Reduces cooldown and causes Requiem of Souls to return back to Shadow Fiend. The wave back to Shadow Fiend heals him for all the damage it dealt.
+- Necromastery: Increases max souls.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_travel_boots"		"SITUATIONAL · 28% picked · 48% WR · avg min 22
+
+WHAT IT DOES
+Stats: +90 Movement Speed, TOWN PORTAL SCROLL COOLDOWN: 40
+UPGRADE - Town Portal Scroll: Upgrades your Town Portal Scroll, allowing it to target units, reduces cooldown and does not consume a charge on usage.
+
+USE IT FOR
+Teleport to any allied unit.
+
+BUY IT WHEN
+Buy to farm and defend across the map.
+
+PAIRS WITH
+- Black King Bar: teleport in, then BKB.
+
+BUILDS INTO
+Boots of Travel 2"
+			"item_aghanims_shard"		"STAPLE · 7% picked · 54% WR · avg min 37
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON NEVERMORE
+- Shadowraze: Cooldown reduced by 2s per enemy hero hit. Applies a stacking 12% movement speed debuff on enemies hit."
+			"item_overwhelming_blink"		"STAPLE · 2% picked · 76% WR · avg min 45
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · 2% picked · 53% WR · avg min 46
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_arcane_blink"		"STAPLE · 1% picked · 65% WR · avg min 49
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON NEVERMORE
+- Requiem of Souls: Reduces cooldown and causes Requiem of Souls to return back to Shadow Fiend. The wave back to Shadow Fiend heals him for all the damage it dealt.
+- Necromastery: Increases max souls.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 16% picked · 43% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_duelist_gloves"		"NEUTRAL · Tier 1 · 14% picked · 39% WR
+
+WHAT IT DOES
+PASSIVE - Boldness: Grants 20 attack speed as long as there are enemy heroes within 1200 units.
+
+USE IT FOR
+T1. Attack speed whenever enemy heroes are near."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 24% picked · 40% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_searing_signet"		"NEUTRAL · Tier 2 · 23% picked · 36% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 22% picked · 43% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 17% picked · 40% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 39% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 13% picked · 43% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_divine_regalia"		"NEUTRAL · Tier 5 · 20% picked · 67% WR
+
+WHAT IT DOES
+PASSIVE - Exalted: Increases outgoing damage by 20%.  Dying permanently disables this Neutral Item and the current Enchantment is lost.
+
+USE IT FOR
+T5. More outgoing damage; dying disables it."
+			"item_dezun_bloodrite"		"NEUTRAL · Tier 5 · 15% picked · 71% WR
+
+WHAT IT DOES
+PASSIVE - Blood Invocation: Spells have a 16% larger Area of Effect, but now additionally cost health equal to 35% of their mana cost.
+
+USE IT FOR
+T5. Larger spell area at a health cost."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"nevermore_shadowraze1"
+			"2"		"nevermore_dark_lord"
+			"3"		"nevermore_shadowraze1"
+			"4"		"nevermore_dark_lord"
+			"5"		"nevermore_shadowraze1"
+			"6"		"nevermore_requiem"
+			"7"		"nevermore_shadowraze1"
+			"8"		"nevermore_dark_lord"
+			"9"		"nevermore_dark_lord"
+			"10"		"special_bonus_unique_nevermore_7"
+			"11"		"nevermore_frenzy"
+			"12"		"nevermore_requiem"
+			"13"		"nevermore_frenzy"
+			"14"		"nevermore_frenzy"
+			"15"		"special_bonus_unique_nevermore_3"
+			"16"		"nevermore_frenzy"
+			"18"		"nevermore_requiem"
+			"20"		"special_bonus_unique_nevermore_6"
+			"25"		"special_bonus_unique_nevermore_frenzy_castspeed"
+		}
+		"AbilityTooltips"
+		{
+			"nevermore_shadowraze1"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Shadow Fiend razes the ground directly in front of him, dealing damage to enemy units in the area, dealing bonus damage based on his current Necromastery Soul amount.  Adds a stacking damage amplifier on the target that causes the enemy to take bonus Shadowraze damage per stack.
+Cooldown: 9s
+Mana: 75
+Pierces BKB: No
+
+USE IT FOR
+Raze the ground in front of you; damage grows with your souls and with each Raze already on the target. Use it to harass and to combo with Requiem.
+
+GOOD TO KNOW
+- Shadowraze has three versions at different distances.
+- Stacks on the target amplify later Razes.
+
+AGHANIM'S SHARD
+Cooldown reduced by 2s per enemy hero hit. Applies a stacking 12% movement speed debuff on enemies hit."
+			"nevermore_dark_lord"		"ABILITY · skill it at levels 2, 4, 8, 9
+
+WHAT IT DOES
+Shadow Fiend's presence reduces the armor of nearby enemies.
+Pierces BKB: Yes
+
+USE IT FOR
+Passive aura that lowers nearby enemies' armor. Makes your whole team's right-click damage stronger.
+
+GOOD TO KNOW
+- It does not affect enemies who cannot see you."
+			"nevermore_requiem"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Shadow Fiend gathers up to 20 of his captured souls to release them as lines of demonic energy.  Units near Shadow Fiend when the souls are released can be damaged by several lines of energy.  Any unit damaged by Requiem of Souls will be feared and have its movement speed and magic resistance reduced for 0. 6 seconds for each line hit up to a maximum of 2.
+Cooldown: 120 / 110 / 100s
+Mana: 150 / 175 / 200
+Damage: 80/120/160 (Magical)
+Pierces BKB: No
+
+USE IT FOR
+Release your souls as lines of energy that damage, fear and slow. Damage depends on how many souls you hold, so collect souls first.
+
+GOOD TO KNOW
+- One line per soul.
+- If released on death, fear and slow do not apply.
+
+AGHANIM'S SCEPTER
+Reduces cooldown and causes Requiem of Souls to return back to Shadow Fiend. The wave back to Shadow Fiend heals him for all the damage it dealt."
+			"nevermore_frenzy"		"ABILITY · skill it at levels 11, 13, 14, 16
+
+WHAT IT DOES
+Shadow Fiend gains Bonus Movement and Attack Speed for 8 seconds.  For the duration of the effect, every 0. 5s he collects souls from 2 enemies in a 600 radius.  After the effect is over, he loses the souls whose owners are still alive, retaining the rest for 8s, after which souls that are over the Necromastery max stack count are also lost.
+Cooldown: 21s
+Mana: 60 / 65 / 70 / 75
+
+USE IT FOR
+Feast of Souls: speed and attack speed while you gather souls from nearby enemies. Use it to chase and to collect souls fast.
+
+GOOD TO KNOW
+- Souls from enemies that are still alive are lost when it ends."
+			"special_bonus_unique_nevermore_7"		"TALENT · level 10 · 85% picked · 38% WR
+
+WHAT IT DOES
++30 Shadowraze Stack Damage
+
+OTHER OPTION
++30 Feast of Souls Attack Speed (15% picked, 39% WR)"
+			"special_bonus_unique_nevermore_3"		"TALENT · level 15 · 53% picked · 40% WR
+
+WHAT IT DOES
++1.5 Presence Armor Reduction
+
+OTHER OPTION
++2 Feast of Souls Souls Collected Per Hero (47% picked, 39% WR)"
+			"special_bonus_unique_nevermore_6"		"TALENT · level 20 · 50% picked · 46% WR
+
+WHAT IT DOES
++0.2s Requiem Fear per line
+
+OTHER OPTION
++5 Necromastery Max Souls (50% picked, 47% WR)"
+			"special_bonus_unique_nevermore_frenzy_castspeed"		"TALENT · level 25 · 58% picked · 56% WR
+
+WHAT IT DOES
+Feast of Souls Grants +30% Cast Speed
+
+OTHER OPTION
+Shadowraze Applies Attack Damage (42% picked, 54% WR)"
+		}
+	}
+}

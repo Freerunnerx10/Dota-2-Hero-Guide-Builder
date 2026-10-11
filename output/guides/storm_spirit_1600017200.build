@@ -1,0 +1,495 @@
+"guidedata"
+{
+	"Hero"		"storm_spirit"
+	"Title"		"Storm Spirit Mid · Pos 2 · 48% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Storm Spirit Mid · Pos 2 · 48% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 5280 matches · 48% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Static Remnant | 2. Overload | 3. Static Remnant | 4. Electric Vortex | 5. Static Remnant | 6. Ball Lightning | 7. Static Remnant | 8. Overload | 9. Overload | 11. Overload | 12. Ball Lightning | 13. Electric Vortex | 14. Electric Vortex | 16. Electric Vortex | 18. Ball Lightning
+ALTERNATIVE ORDER (25% of games, 48% WR): Static Remnant | Overload | Static Remnant | Overload | Static Remnant | Ball Lightning | Static Remnant | Electric Vortex | Overload | Overload. It matches the main order until level 4, where it takes Overload instead of Electric Vortex. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +1.5 Mana Regen — 96% picked, 48% WR. Other option: +25/25% Overload Attack/Movement Speed Slow (4% picked, 49% WR)
+Level 15: +60 Static Remnant Damage — 64% picked, 50% WR. Other option: +250 Health (36% picked, 50% WR)
+Level 20: -1.25s Static Remnant Cooldown — 50% picked, 60% WR. Other option: +0.2s Electric Vortex Duration (50% picked, 55% WR)
+Level 25: 2x Overload Attack Bounce — 78% picked, 67% WR. Other option: 450 Distance Auto Remnant in Ball Lightning (22% picked, 64% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_ward_observer"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_bottle"
+				"item"		"item_magic_wand"
+				"item"		"item_soul_ring"
+				"item"		"item_power_treads"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_kaya"
+				"item"		"item_witch_blade"
+				"item"		"item_kaya_and_sange"
+				"item"		"item_black_king_bar"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_devastator"
+				"item"		"item_sphere"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_ultimate_scepter"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_duelist_gloves"
+				"item"		"item_occult_bracelet"
+				"item"		"item_mana_draught"
+				"item"		"item_searing_signet"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_spellslinger"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_divine_regalia"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_ward_observer"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_bottle"		"CORE · 100% picked · 48% WR · avg min 1
+
+WHAT IT DOES
+ACTIVE - Regenerate: Consumes a charge to restore 110 health and 60 mana over 2. 7 seconds.
+PASSIVE - Store Rune: Runes can be stored in the Bottle for later use by right-clicking them.  Unused runes will automatically activate after 90 seconds.
+
+USE IT FOR
+Restores health and mana and stores runes."
+			"item_magic_wand"		"CORE · 90% picked · 48% WR · avg min 5
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_soul_ring"		"CORE · 87% picked · 48% WR · avg min 7
+
+WHAT IT DOES
+Stats: +6 Strength, +2 Armor
+ACTIVE - Sacrifice: Consume %abilityhealthcost% health to temporarily gain 170 mana.  Lasts 10 seconds.
+
+USE IT FOR
+Sacrifice health for mana.
+
+PAIRS WITH
+- Spell casters with cheap spells: convert health into mana for an extra cast."
+			"item_power_treads"		"CORE · 95% picked · 48% WR · avg min 8
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_kaya"		"CORE · 91% picked · 50% WR · avg min 17
+
+WHAT IT DOES
+Stats: +16 Intelligence, +10% Spell Amplification, +30% Mana Regen Amplification
+
+USE IT FOR
+Spell amplification and mana.
+
+BUILDS INTO
+Meteor Hammer, Kaya and Sange, Yasha and Kaya"
+			"item_witch_blade"		"CORE · 80% picked · 53% WR · avg min 20
+
+WHAT IT DOES
+Stats: +40 Attack Speed, +12 Intelligence, +1.5 Mana Regeneration, +5 Armor, +300 Projectile Speed
+PASSIVE - Witch Blade: Causes your next attack to apply a poison for 4 seconds, slowing by 25% and dealing 0. 75x your intelligence as damage every second.
+
+USE IT FOR
+Attack speed and poison.
+
+BUILDS INTO
+Parasma"
+			"item_kaya_and_sange"		"CORE · 67% picked · 57% WR · avg min 23
+
+WHAT IT DOES
+Stats: +16 Strength, +16 Intelligence, +25% Slow Resistance, +40% Mana Regen Amplification, +12% Spell Amplification
+
+USE IT FOR
+Spell amp and status resistance."
+			"item_black_king_bar"		"CORE · 56% picked · 50% WR · avg min 27
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_devastator"		"SITUATIONAL · 45% picked · 67% WR · avg min 32
+
+WHAT IT DOES
+Stats: +40 Intelligence, +40 Attack Speed, +7 Armor, +1.5 Mana Regeneration, +300 Projectile Speed
+PASSIVE - Witch Blade: Causes your next attack to have true strike, apply a poison for 4 seconds, slowing by 25% and dealing 0. 75x your intelligence as damage every second.
+PASSIVE - Magic Corruption: Your attacks reduce the enemy's Magic resistance by 20% for 4 seconds.
+
+USE IT FOR
+Armor reduction and damage burst.
+
+BUY IT WHEN
+Buy to burn towers and kill high-armor heroes."
+			"item_sphere"		"SITUATIONAL · 21% picked · 66% WR · avg min 32
+
+WHAT IT DOES
+Stats: +16 All Attributes, +6.5 Health Regeneration, +4.25 Mana Regeneration
+PASSIVE - Spellblock: Blocks most targeted spells once every 14 seconds.
+ACTIVE - Transfer Spellblock: Temporarily removes Spellblock from the item's owner and transfers it to an allied unit for 14 seconds.
+
+USE IT FOR
+Blocks a targeted spell.
+
+BUY IT WHEN
+Buy vs Duel, Hex, Assassinate and other single-target disables."
+			"item_aghanims_shard"		"SITUATIONAL · 30% picked · 63% WR · avg min 36
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON STORM SPIRIT
+- Overload: Can be activated to grant Storm Spirit and nearby allied heroes 3 Overload charges. Provides bonus Attack Speed. Lasts up to 12 seconds or until the charges are depleted."
+			"item_ultimate_scepter"		"SITUATIONAL · 17% picked · 56% WR · avg min 39
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON STORM SPIRIT
+- Electric Vortex: Electric Vortex affects all enemies within a radius around Storm Spirit.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_arcane_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON STORM SPIRIT
+- Electric Vortex: Electric Vortex affects all enemies within a radius around Storm Spirit.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_duelist_gloves"		"NEUTRAL · Tier 1 · 19% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Boldness: Grants 20 attack speed as long as there are enemy heroes within 1200 units.
+
+USE IT FOR
+T1. Attack speed whenever enemy heroes are near."
+			"item_occult_bracelet"		"NEUTRAL · Tier 1 · 19% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Rites of Eloshar: Each time the wearer is attacked, they gain a stack of 0. 4 mana regen, up to 5 stacks.
+
+USE IT FOR
+T1. Mana regen that stacks as you are attacked."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 36% picked · 47% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_searing_signet"		"NEUTRAL · Tier 2 · 29% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 22% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_spellslinger"		"NEUTRAL · Tier 3 · 17% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Salvo: 20% of the mana used to cast abilities is recovered over 10 seconds.
+
+USE IT FOR
+T3. Recovers part of the mana you use."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 5 · 30% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 14% picked · 52% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_divine_regalia"		"NEUTRAL · Tier 5 · 16% picked · 36% WR
+
+WHAT IT DOES
+PASSIVE - Exalted: Increases outgoing damage by 20%.  Dying permanently disables this Neutral Item and the current Enchantment is lost.
+
+USE IT FOR
+T5. More outgoing damage; dying disables it."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"storm_spirit_static_remnant"
+			"2"		"storm_spirit_overload"
+			"3"		"storm_spirit_static_remnant"
+			"4"		"storm_spirit_electric_vortex"
+			"5"		"storm_spirit_static_remnant"
+			"6"		"storm_spirit_ball_lightning"
+			"7"		"storm_spirit_static_remnant"
+			"8"		"storm_spirit_overload"
+			"9"		"storm_spirit_overload"
+			"10"		"special_bonus_mp_regen_150"
+			"11"		"storm_spirit_overload"
+			"12"		"storm_spirit_ball_lightning"
+			"13"		"storm_spirit_electric_vortex"
+			"14"		"storm_spirit_electric_vortex"
+			"15"		"special_bonus_unique_storm_spirit_5"
+			"16"		"storm_spirit_electric_vortex"
+			"18"		"storm_spirit_ball_lightning"
+			"20"		"special_bonus_unique_storm_spirit_8"
+			"25"		"special_bonus_unique_storm_spirit_7"
+		}
+		"AbilityTooltips"
+		{
+			"storm_spirit_static_remnant"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Creates an explosively charged image of Storm Spirit that walks to the target position and lasts for %abilityduration% seconds.  Will detonate and deal damage if an enemy unit comes near it.
+Cooldown: 3.5s
+Mana: 70 / 80 / 90 / 100
+Pierces BKB: No
+
+USE IT FOR
+Place a charged remnant that detonates when enemies come near. Use it to farm and to harass.
+
+GOOD TO KNOW
+- It explodes when it expires too."
+			"storm_spirit_overload"		"ABILITY · skill it at levels 2, 8, 9, 11
+
+WHAT IT DOES
+Casting a spell creates an electrical charge, which is released in a burst on Storm's next attack, dealing damage and slowing nearby enemies.
+Pierces BKB: No
+
+USE IT FOR
+Passive: each spell charges your next attack with damage and a slow. Cast a spell, then attack.
+
+GOOD TO KNOW
+- Items do not trigger it.
+- Charges do not stack.
+
+AGHANIM'S SHARD
+Can be activated to grant Storm Spirit and nearby allied heroes 3 Overload charges. Provides bonus Attack Speed. Lasts up to 12 seconds or until the charges are depleted."
+			"storm_spirit_electric_vortex"		"ABILITY · skill it at levels 4, 13, 14, 16
+
+WHAT IT DOES
+A vortex that pulls an enemy unit to Storm Spirit's location.
+Cooldown: 20 / 18 / 16 / 14s
+Mana: 60 / 70 / 80 / 90
+Pierces BKB: No
+
+USE IT FOR
+Pull an enemy to you. Use it to catch a target and set up a kill.
+
+AGHANIM'S SCEPTER
+Electric Vortex affects all enemies within a radius around Storm Spirit."
+			"storm_spirit_ball_lightning"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Storm Spirit becomes volatile electricity, charging across the battlefield until he depletes his mana or reaches his target.  The activation mana cost is 25+7. 5% of his total mana pool, and the cost per 100 units traveled is 10+0. 65% of his total mana pool.
+Mana: 30
+Damage: 6/10/14 (Magical)
+Pierces BKB: No
+
+USE IT FOR
+Travel as lightning, invulnerable, at a mana cost. Use it to engage, escape and chase.
+
+GOOD TO KNOW
+- You can use abilities and items while traveling.
+- It destroys trees."
+			"special_bonus_mp_regen_150"		"TALENT · level 10 · 96% picked · 48% WR
+
+WHAT IT DOES
++1.5 Mana Regen
+
+OTHER OPTION
++25/25% Overload Attack/Movement Speed Slow (4% picked, 49% WR)"
+			"special_bonus_unique_storm_spirit_5"		"TALENT · level 15 · 64% picked · 50% WR
+
+WHAT IT DOES
++60 Static Remnant Damage
+
+OTHER OPTION
++250 Health (36% picked, 50% WR)"
+			"special_bonus_unique_storm_spirit_8"		"TALENT · level 20 · 50% picked · 60% WR
+
+WHAT IT DOES
+-1.25s Static Remnant Cooldown
+
+OTHER OPTION
++0.2s Electric Vortex Duration (50% picked, 55% WR)"
+			"special_bonus_unique_storm_spirit_7"		"TALENT · level 25 · 78% picked · 67% WR
+
+WHAT IT DOES
+2x Overload Attack Bounce
+
+OTHER OPTION
+450 Distance Auto Remnant in Ball Lightning (22% picked, 64% WR)"
+		}
+	}
+}

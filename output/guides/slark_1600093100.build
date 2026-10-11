@@ -1,0 +1,508 @@
+"guidedata"
+{
+	"Hero"		"slark"
+	"Title"		"Slark Carry · Pos 1 · 53% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Slark Carry · Pos 1 · 53% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 9811 matches · 53% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Pounce | 2. Saltwater Shiv | 3. Dark Pact | 4. Dark Pact | 5. Dark Pact | 6. Shadow Dance | 7. Dark Pact | 8. Pounce | 9. Pounce | 11. Pounce | 12. Shadow Dance | 13. Saltwater Shiv | 14. Saltwater Shiv | 16. Saltwater Shiv | 18. Shadow Dance
+ALTERNATIVE ORDER (13% of games, 50% WR): Saltwater Shiv | Pounce | Dark Pact | Dark Pact | Dark Pact | Shadow Dance | Dark Pact | Pounce | Pounce | Pounce. It matches the main order until level 1, where it takes Saltwater Shiv instead of Pounce. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +0.5s Pounce Leash — 56% picked, 55% WR. Other option: -0.75s Dark Pact Cooldown (44% picked, 51% WR)
+Level 15: +70 Dark Pact Damage — 83% picked, 55% WR. Other option: +30 Shadow Dance Regen (17% picked, 55% WR)
+Level 20: +100 Shadow Dance Attack Speed — 77% picked, 60% WR. Other option: +20s Essence Shift Duration (23% picked, 61% WR)
+Level 25: +1 Agility gain/stolen per Essence Shift Stack — 55% picked, 66% WR. Other option: +1.5s Shadow Dance Duration (45% picked, 67% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_quelling_blade"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_power_treads"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_diffusal_blade"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_aghanims_shard"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_disperser"
+				"item"		"item_mage_slayer"
+				"item"		"item_skadi"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_duelist_gloves"
+				"item"		"item_occult_bracelet"
+				"item"		"item_mana_draught"
+				"item"		"item_defiant_shell"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_flayers_bota"
+				"item"		"item_desolator_2"
+				"item"		"item_minotaur_horn"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_quelling_blade"		"STARTING · standard start
+
+WHAT IT DOES
+ACTIVE - Chop Tree: Destroy a target tree.
+PASSIVE - Quell: Increases attack damage against non-hero units by 8 for melee heroes, and 4 for ranged.
+
+USE IT FOR
+Last-hit creeps better and cut trees for pathing.
+
+PAIRS WITH
+- Trees: cut trees for pathing. DO NOT chop your own planted Iron Branch; keep it for upgrading a Magic Stick into a Magic Wand, or to eat with a Tango for longer health regen.
+
+BUILDS INTO
+Battle Fury"
+			"item_magic_stick"		"STARTING · in 62% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_branches"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_magic_wand"		"CORE · 86% picked · 54% WR · avg min 5
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_power_treads"		"CORE · 99% picked · 53% WR · avg min 6
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_diffusal_blade"		"CORE · 82% picked · 54% WR · avg min 13
+
+WHAT IT DOES
+Stats: +15 Agility, +10 Intelligence
+ACTIVE - Inhibit: Targets an enemy, slowing it for 4 seconds.
+PASSIVE - Manabreak: Each attack burns 40 mana from the target, and deals 1 physical damage per burned mana.  Illusions do not burn mana.
+
+USE IT FOR
+Mana burn and slow.
+
+ON SLARK
+Slow and mana burn help you stick to a target.
+
+PAIRS WITH
+- Manta Style: illusions also burn mana.
+
+BUILDS INTO
+Disperser"
+			"item_ultimate_scepter"		"CORE · 71% picked · 58% WR · avg min 23
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+ON SLARK
+- Pounce: Provides charges and increases range.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_aghanims_shard"		"CORE · 61% picked · 61% WR · avg min 30
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON SLARK
+- Adds Depth Shroud: Creates a cloud at the target location. All allies inside the radius are hidden and affected by Shadow Dance."
+			"item_black_king_bar"		"SITUATIONAL · 30% picked · 51% WR · avg min 32
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+ON SLARK
+Dark Pact dispels, but BKB covers the times it is on cooldown.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_disperser"		"SITUATIONAL · 27% picked · 69% WR · avg min 34
+
+WHAT IT DOES
+Stats: +40 Agility, +10 Intelligence
+ACTIVE - Suppress: Dispels both the wearer and the target.  Enemy targets are slowed for 5 seconds.
+PASSIVE - Manabreak: Each attack burns 40 mana from the target, and deals 1 physical damage per burned mana.  Illusions do not burn mana.
+
+USE IT FOR
+Upgraded Diffusal with speed and dispel.
+
+BUY IT WHEN
+Buy to chase and dispel buffs."
+			"item_mage_slayer"		"SITUATIONAL · 21% picked · 56% WR · avg min 17
+
+WHAT IT DOES
+Stats: +20% Magic Resistance, +6 Health Regeneration, +2.5 Mana Regeneration, +15 Damage
+PASSIVE - Mage Slayer: Places a debuff when you attack enemies, dealing 40 physical damage per second and causing them to do 40% less spell damage for 3 seconds.
+
+USE IT FOR
+Reduces enemy magic damage and slows spellcasters.
+
+BUY IT WHEN
+Buy vs spell casters with right-click."
+			"item_skadi"		"SITUATIONAL · 19% picked · 71% WR · avg min 34
+
+WHAT IT DOES
+Stats: +35 All Attributes, +0 Health, +0 Mana
+PASSIVE - Cold Attack: Attacks lower enemy movement by -25% if they are melee and -50% if they are ranged.  Attacks also lower enemy attack speed by -20% and Health Restoration by 50%.
+
+USE IT FOR
+Slow, stats and health.
+
+BUY IT WHEN
+Buy vs mobile heroes you can't catch.
+
+PAIRS WITH
+- Manta Style: Skadi slows while Manta gives speed and illusions."
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · 2% picked · 80% WR · avg min 45
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON SLARK
+- Pounce: Provides charges and increases range.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_duelist_gloves"		"NEUTRAL · Tier 1 · 22% picked · 54% WR
+
+WHAT IT DOES
+PASSIVE - Boldness: Grants 20 attack speed as long as there are enemy heroes within 1200 units.
+
+USE IT FOR
+T1. Attack speed whenever enemy heroes are near."
+			"item_occult_bracelet"		"NEUTRAL · Tier 1 · 15% picked · 54% WR
+
+WHAT IT DOES
+PASSIVE - Rites of Eloshar: Each time the wearer is attacked, they gain a stack of 0. 4 mana regen, up to 5 stacks.
+
+USE IT FOR
+T1. Mana regen that stacks as you are attacked."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 24% picked · 54% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_defiant_shell"		"NEUTRAL · Tier 2 · 18% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Reciprocity: When attacked, the hero counter-attacks a target within their attack range for 80% of their regular attack damage.
+
+USE IT FOR
+T2. Counter-attacks when you are attacked."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 35% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 23% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 26% picked · 54% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_flayers_bota"		"NEUTRAL · Tier 4 · 17% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Bloodthirst: Gain 15% base damage and 30 attack speed for 6 seconds.
+PASSIVE - Bloodrush: Enemy heroes dying within 1200 units reset the cooldown of Bloodthirst.
+
+USE IT FOR
+T4. Damage and attack speed; resets on kills."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 40% picked · 59% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_minotaur_horn"		"NEUTRAL · Tier 5 · 16% picked · 60% WR
+
+WHAT IT DOES
+ACTIVE - Lesser Avatar: Applies a basic dispel.  Grants 50% magic resistance and immunity to reflected and pure damage for 2s.
+
+USE IT FOR
+T5. Short BKB-like spell immunity."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"slark_pounce"
+			"2"		"slark_saltwater_shiv"
+			"3"		"slark_dark_pact"
+			"4"		"slark_dark_pact"
+			"5"		"slark_dark_pact"
+			"6"		"slark_shadow_dance"
+			"7"		"slark_dark_pact"
+			"8"		"slark_pounce"
+			"9"		"slark_pounce"
+			"10"		"special_bonus_unique_slark"
+			"11"		"slark_pounce"
+			"12"		"slark_shadow_dance"
+			"13"		"slark_saltwater_shiv"
+			"14"		"slark_saltwater_shiv"
+			"15"		"special_bonus_unique_slark_2"
+			"16"		"slark_saltwater_shiv"
+			"18"		"slark_shadow_dance"
+			"20"		"special_bonus_unique_slark_7"
+			"25"		"special_bonus_unique_slark_5"
+		}
+		"AbilityTooltips"
+		{
+			"slark_pounce"		"ABILITY · skill it at levels 1, 8, 9, 11
+
+WHAT IT DOES
+Slark leaps forward, leashing and applying Essence Shift stacks to the first hero he connects.  That unit can only move a limited distance away from Slark's landing position.
+Cooldown: 24 / 20 / 16 / 12s
+Mana: 75
+Pierces BKB: No
+
+USE IT FOR
+Leap forward and leash the first hero you hit. Use it to catch a target.
+
+GOOD TO KNOW
+- Debuff-immune units cannot be leashed.
+
+AGHANIM'S SCEPTER
+Provides charges and increases range."
+			"slark_saltwater_shiv"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+Slark slices the target with his salty shiv, stealing a portion of the target's movement speed, Health Regen and Health Restoration.  These effects stack independently.
+Cooldown: 12 / 10.5 / 9 / 7.5s
+Mana: 25 / 30 / 35 / 40
+Pierces BKB: No
+
+USE IT FOR
+Steal an enemy's movement speed, regeneration and healing. Use it on a target you are chasing."
+			"slark_dark_pact"		"ABILITY · skill it at levels 3, 4, 5, 7
+
+WHAT IT DOES
+After a short delay, Slark sacrifices some of his life blood, purging most negative debuffs and dealing damage to enemy units around him and to himself.  Slark only takes 30% of the damage.
+Cooldown: 9 / 8 / 7 / 6s
+Mana: 65
+Pierces BKB: No
+
+USE IT FOR
+Purge debuffs and pulse damage around you; you only take part of it. Use it to break a disable.
+
+GOOD TO KNOW
+- You cannot kill yourself with it."
+			"slark_shadow_dance"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+When not visible to the enemy team, Slark passively gains bonus movement speed and health regeneration.  If Slark is damaged by a neutral unit, the passive movement and health regeneration bonuses are lost for 2 seconds.  When activated, Slark hides himself in a cloud of shadows, becoming immune to detection.  Attacking, casting spells, and using items will not reveal Slark, but enemies can see the cloud itself.
+Cooldown: 50 / 40 / 30s
+Mana: 100
+
+USE IT FOR
+Hide yourself when not seen by the enemy; gain speed and regeneration. Use it to escape and to ambush."
+			"special_bonus_unique_slark"		"TALENT · level 10 · 56% picked · 55% WR
+
+WHAT IT DOES
++0.5s Pounce Leash
+
+OTHER OPTION
+-0.75s Dark Pact Cooldown (44% picked, 51% WR)"
+			"special_bonus_unique_slark_2"		"TALENT · level 15 · 83% picked · 55% WR
+
+WHAT IT DOES
++70 Dark Pact Damage
+
+OTHER OPTION
++30 Shadow Dance Regen (17% picked, 55% WR)"
+			"special_bonus_unique_slark_7"		"TALENT · level 20 · 77% picked · 60% WR
+
+WHAT IT DOES
++100 Shadow Dance Attack Speed
+
+OTHER OPTION
++20s Essence Shift Duration (23% picked, 61% WR)"
+			"special_bonus_unique_slark_5"		"TALENT · level 25 · 55% picked · 66% WR
+
+WHAT IT DOES
++1 Agility gain/stolen per Essence Shift Stack
+
+OTHER OPTION
++1.5s Shadow Dance Duration (45% picked, 67% WR)"
+		}
+	}
+}

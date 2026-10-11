@@ -1,0 +1,525 @@
+"guidedata"
+{
+	"Hero"		"rubick"
+	"Title"		"Rubick Mid · Pos 2 · 51% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Rubick Mid · Pos 2 · 51% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 1983 matches · 51% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Fade Bolt | 2. Telekinesis | 3. Fade Bolt | 4. Arcane Supremacy | 5. Fade Bolt | 6. Spell Steal | 7. Fade Bolt | 8. Arcane Supremacy | 9. Arcane Supremacy | 11. Arcane Supremacy | 12. Spell Steal | 13. Telekinesis | 14. Telekinesis | 16. Telekinesis | 18. Spell Steal
+ALTERNATIVE ORDER (22% of games, 50% WR): Fade Bolt | Arcane Supremacy | Fade Bolt | Telekinesis | Fade Bolt | Spell Steal | Fade Bolt | Arcane Supremacy | Arcane Supremacy | Arcane Supremacy. It matches the main order until level 2, where it takes Arcane Supremacy instead of Telekinesis. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +200 Health — 88% picked, 51% WR. Other option: -2s Telekinesis Cooldown (12% picked, 52% WR)
+Level 15: -40% Stolen Spells Mana Cost — 57% picked, 54% WR. Other option: -4s Fade Bolt Cooldown (43% picked, 51% WR)
+Level 20: Telekinesis Landing Deals 300 Damage — 84% picked, 60% WR. Other option: +12% Fade Bolt Damage Reduction (16% picked, 56% WR)
+Level 25: +40% Spell Amp For Stolen Spells — 87% picked, 62% WR. Other option: 1.5x Curiosity Bonuses (13% picked, 69% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_ward_observer"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_bottle"
+				"item"		"item_magic_wand"
+				"item"		"item_phylactery"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_blink"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_aghanims_shard"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_travel_boots"
+				"item"		"item_wind_lace"
+				"item"		"item_cyclone"
+				"item"		"item_meteor_hammer"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_octarine_core"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_overwhelming_blink"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_dormant_curio"
+				"item"		"item_occult_bracelet"
+				"item"		"item_searing_signet"
+				"item"		"item_mana_draught"
+				"item"		"item_searing_signet"
+				"item"		"item_partisans_brand"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_fallen_sky"
+				"item"		"item_dezun_bloodrite"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_observer"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_branches"		"STARTING · in 3% of starting inventories
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_bottle"		"CORE · 80% picked · 50% WR · avg min 2
+
+WHAT IT DOES
+ACTIVE - Regenerate: Consumes a charge to restore 110 health and 60 mana over 2. 7 seconds.
+PASSIVE - Store Rune: Runes can be stored in the Bottle for later use by right-clicking them.  Unused runes will automatically activate after 90 seconds.
+
+USE IT FOR
+Restores health and mana and stores runes."
+			"item_magic_wand"		"CORE · 84% picked · 51% WR · avg min 5
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_phylactery"		"CORE · 53% picked · 52% WR · avg min 12
+
+WHAT IT DOES
+Stats: +6 All Attributes, +5.5 Health Regeneration, +2.25 Mana Regeneration
+PASSIVE - Empower Spell: The next Unit Target spell you cast on an enemy deals a separate 150 bonus damage to the target and slows them by 30% for 3s.
+
+USE IT FOR
+Magic resist and burst damage.
+
+BUILDS INTO
+Khanda"
+			"item_blink"		"CORE · 86% picked · 53% WR · avg min 20
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_ultimate_scepter"		"CORE · 81% picked · 54% WR · avg min 26
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+ON RUBICK
+- Spell Steal: Increases the number of spells that can be stolen to 2. Increases cast range, and upgrades stolen spells to their Scepter version.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_aghanims_shard"		"CORE · 66% picked · 54% WR · avg min 28
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON RUBICK
+- Telekinesis: Allows you to target yourself or allies with Telekinesis. Throw distance is increased to 225 and throw delay is reduced to 0.5 seconds.
+- Spell Steal: Upgrades stolen spells to their Shard version."
+			"item_travel_boots"		"SITUATIONAL · 41% picked · 59% WR · avg min 22
+
+WHAT IT DOES
+Stats: +90 Movement Speed, TOWN PORTAL SCROLL COOLDOWN: 40
+UPGRADE - Town Portal Scroll: Upgrades your Town Portal Scroll, allowing it to target units, reduces cooldown and does not consume a charge on usage.
+
+USE IT FOR
+Teleport to any allied unit.
+
+BUY IT WHEN
+Buy to farm and defend across the map.
+
+PAIRS WITH
+- Black King Bar: teleport in, then BKB.
+
+BUILDS INTO
+Boots of Travel 2"
+			"item_wind_lace"		"SITUATIONAL · 25% picked · 50% WR · avg min 15
+
+WHAT IT DOES
+Stats: +15 Movement Speed
+
+USE IT FOR
+Move speed.
+
+BUY IT WHEN
+Used in Tranquil Boots.
+
+BUILDS INTO
+Eul's Scepter of Divinity, Drum of Endurance, Solar Crest, Tranquil Boots"
+			"item_cyclone"		"SITUATIONAL · 23% picked · 56% WR · avg min 29
+
+WHAT IT DOES
+Stats: +10 Intelligence, +2.5 Mana Regeneration, +20 Movement Speed
+ACTIVE - Cyclone: Sweeps a target unit up into a cyclone, making them invulnerable for 2. 5 seconds.
+
+USE IT FOR
+Makes a target invulnerable for a short time.
+
+BUY IT WHEN
+Buy to dodge a key disable or to protect an ally.
+
+BUILDS INTO
+Wind Waker"
+			"item_meteor_hammer"		"SITUATIONAL · 19% picked · 59% WR · avg min 15
+
+WHAT IT DOES
+Stats: +6 Strength, +6 Agility, +24 Intelligence, +10% Spell Amplification, +35% Mana Regen Amplification
+ACTIVE - Meteor Hammer: CHANNELED - After a successful channel, summons a meteor that strikes a 400 AoE, stunning enemies for 0. 75 seconds and dealing impact damage.
+
+USE IT FOR
+Channeled burn on a target or building.
+
+BUY IT WHEN
+Buy to push towers or pin down a target."
+			"item_octarine_core"		"SITUATIONAL · 15% picked · 63% WR · avg min 39
+
+WHAT IT DOES
+Stats: +25% Cooldown Reduction, +450 Health, +450 Mana, +6 Mana Regeneration
+
+USE IT FOR
+Cooldown reduction and spell lifesteal.
+
+BUY IT WHEN
+Buy on spell casters that rely on cooldowns.
+
+PAIRS WITH
+- Refresher: both reduce cooldowns on ultimate-focused casters."
+			"item_black_king_bar"		"STAPLE · 11% picked · 54% WR · avg min 36
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_overwhelming_blink"		"STAPLE · 0% picked · 50% WR · avg min 57
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_arcane_blink"		"STAPLE · 1% picked · 67% WR · avg min 55
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON RUBICK
+- Spell Steal: Increases the number of spells that can be stolen to 2. Increases cast range, and upgrades stolen spells to their Scepter version.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 26% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_occult_bracelet"		"NEUTRAL · Tier 1 · 13% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Rites of Eloshar: Each time the wearer is attacked, they gain a stack of 0. 4 mana regen, up to 5 stacks.
+
+USE IT FOR
+T1. Mana regen that stacks as you are attacked."
+			"item_searing_signet"		"NEUTRAL · Tier 3 · 18% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 20% picked · 54% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_partisans_brand"		"NEUTRAL · Tier 3 · 18% picked · 46% WR
+
+WHAT IT DOES
+PASSIVE - Brand: Increases spell damage dealt to player controlled units by 9%.
+
+USE IT FOR
+T3. More spell damage to player heroes."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 47% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 16% picked · 50% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_fallen_sky"		"NEUTRAL · Tier 5 · 24% picked · 20% WR
+
+WHAT IT DOES
+ACTIVE - Fallen Sky: Transform into a meteor that strikes down at the target area after 1 seconds in a 315 AoE, stunning enemies for 1. 6 seconds and dealing impact damage.
+
+USE IT FOR
+T5. Meteor that stuns an area."
+			"item_dezun_bloodrite"		"NEUTRAL · Tier 5 · 21% picked · 67% WR
+
+WHAT IT DOES
+PASSIVE - Blood Invocation: Spells have a 16% larger Area of Effect, but now additionally cost health equal to 35% of their mana cost.
+
+USE IT FOR
+T5. Larger spell area at a health cost."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"rubick_fade_bolt"
+			"2"		"rubick_telekinesis"
+			"3"		"rubick_fade_bolt"
+			"4"		"rubick_arcane_supremacy"
+			"5"		"rubick_fade_bolt"
+			"6"		"rubick_spell_steal"
+			"7"		"rubick_fade_bolt"
+			"8"		"rubick_arcane_supremacy"
+			"9"		"rubick_arcane_supremacy"
+			"10"		"special_bonus_hp_200"
+			"11"		"rubick_arcane_supremacy"
+			"12"		"rubick_spell_steal"
+			"13"		"rubick_telekinesis"
+			"14"		"rubick_telekinesis"
+			"15"		"special_bonus_unique_rubick_6"
+			"16"		"rubick_telekinesis"
+			"18"		"rubick_spell_steal"
+			"20"		"special_bonus_unique_rubick_8"
+			"25"		"special_bonus_unique_rubick_5"
+		}
+		"AbilityTooltips"
+		{
+			"rubick_fade_bolt"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Rubick creates a powerful stream of arcane energy that travels between enemy units, dealing damage and reducing their attack and spell damage.  Each jump deals less damage.
+Cooldown: 16 / 14 / 12 / 10s
+Mana: 110 / 125 / 140 / 155
+Pierces BKB: No
+
+USE IT FOR
+A bolt that jumps between enemies, damaging them and reducing their damage. Use it to weaken a team."
+			"rubick_telekinesis"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+Rubick uses his telekinetic powers to lift the enemy into the air briefly and then hurls them back at the ground.  The unit lands on the ground with such force that it stuns nearby enemies.
+Cooldown: 22 / 19 / 16 / 13s
+Mana: 110
+Pierces BKB: No
+
+USE IT FOR
+Lift an enemy into the air, then throw them. Use it to set up a stun or to move a target.
+
+GOOD TO KNOW
+- The lifted unit is stunned and does not take the landing stun.
+
+AGHANIM'S SHARD
+Allows you to target yourself or allies with Telekinesis. Throw distance is increased to 225 and throw delay is reduced to 0.5 seconds."
+			"rubick_arcane_supremacy"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Rubick's mastery of the arcane allows him to have a larger cast range and bonus spell amplification.
+
+USE IT FOR
+Passive: larger cast range and spell amplification. Makes your stolen spells stronger."
+			"rubick_spell_steal"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Rubick studies the trace magical essence of one enemy hero, learning the secrets of the last spell the hero cast.  Rubick can use this spell as his own for several minutes or until he dies.
+Cooldown: 16 / 10 / 4s
+Mana: 25 / 25 / 25
+Pierces BKB: Yes
+
+USE IT FOR
+Steal the last spell an enemy cast and use it as your own. Use it right after an enemy casts something good.
+
+GOOD TO KNOW
+- You cannot steal item abilities.
+- You steal the Shard version if you have a Shard.
+
+AGHANIM'S SHARD
+Upgrades stolen spells to their Shard version.
+
+AGHANIM'S SCEPTER
+Increases the number of spells that can be stolen to 2. Increases cast range, and upgrades stolen spells to their Scepter version."
+			"special_bonus_hp_200"		"TALENT · level 10 · 88% picked · 51% WR
+
+WHAT IT DOES
++200 Health
+
+OTHER OPTION
+-2s Telekinesis Cooldown (12% picked, 52% WR)"
+			"special_bonus_unique_rubick_6"		"TALENT · level 15 · 57% picked · 54% WR
+
+WHAT IT DOES
+-40% Stolen Spells Mana Cost
+
+OTHER OPTION
+-4s Fade Bolt Cooldown (43% picked, 51% WR)"
+			"special_bonus_unique_rubick_8"		"TALENT · level 20 · 84% picked · 60% WR
+
+WHAT IT DOES
+Telekinesis Landing Deals 300 Damage
+
+OTHER OPTION
++12% Fade Bolt Damage Reduction (16% picked, 56% WR)"
+			"special_bonus_unique_rubick_5"		"TALENT · level 25 · 87% picked · 62% WR
+
+WHAT IT DOES
++40% Spell Amp For Stolen Spells
+
+OTHER OPTION
+1.5x Curiosity Bonuses (13% picked, 69% WR)"
+		}
+	}
+}

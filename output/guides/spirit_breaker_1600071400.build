@@ -1,0 +1,434 @@
+"guidedata"
+{
+	"Hero"		"spirit_breaker"
+	"Title"		"Spirit Breaker Soft Support · Pos 4 · 51% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Spirit Breaker Soft Support · Pos 4 · 51% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 10966 matches · 51% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Greater Bash | 2. Charge of Darkness | 3. Greater Bash | 4. Bulldoze | 5. Greater Bash | 6. Nether Strike | 7. Greater Bash | 8. Charge of Darkness | 9. Charge of Darkness | 11. Charge of Darkness | 12. Nether Strike | 13. Bulldoze | 14. Bulldoze | 16. Bulldoze | 18. Nether Strike
+ALTERNATIVE ORDER (10% of games, 55% WR): Greater Bash | Charge of Darkness | Greater Bash | Charge of Darkness | Greater Bash | Nether Strike | Greater Bash | Charge of Darkness | Charge of Darkness | Bulldoze. It matches the main order until level 4, where it takes Charge of Darkness instead of Bulldoze. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +500 Night Vision — 69% picked, 53% WR. Other option: +4 Armor (31% picked, 51% WR)
+Level 15: +60 Charge of Darkness Bonus Speed — 75% picked, 60% WR. Other option: -3s Bulldoze Cooldown (25% picked, 58% WR)
+Level 20: Bulldoze 375 All Damage Barrier — 55% picked, 66% WR. Other option: +8%/+2% Empowering Haste Movespeed Bonus (45% picked, 63% WR)
+Level 25: -4s Charge of Darkness Cooldown — 74% picked, 64% WR. Other option: +20% Greater Bash Damage (26% picked, 67% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_boots"
+				"item"		"item_ward_observer"
+				"item"		"item_ward_sentry"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_phase_boots"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_invis_sword"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_ancient_janggo"
+				"item"		"item_cyclone"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_aghanims_shard"
+				"item"		"item_overwhelming_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_kobold_cup"
+				"item"		"item_chipped_vest"
+				"item"		"item_searing_signet"
+				"item"		"item_mana_draught"
+				"item"		"item_cloak_of_flames"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_spider_legs"
+				"item"		"item_fallen_sky"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_boots"		"STARTING · in 84% of starting inventories
+
+WHAT IT DOES
+Stats: +45 Movement Speed
+
+USE IT FOR
+Basic move speed.
+
+BUILDS INTO
+Boots of Travel, Phase Boots, Power Treads, Arcane Boots"
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_ward_sentry"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_ward_observer"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_phase_boots"		"CORE · 94% picked · 51% WR · avg min 9
+
+WHAT IT DOES
+Stats: +50 Movement Speed, +18 Damage (MELEE), +12 Damage (RANGED), +4 Armor
+ACTIVE - Phase: Gives 20% increased movement speed on melee heroes, and 10% on ranged heroes, and lets you move through units and turn more quickly for 3 seconds.
+
+USE IT FOR
+Move speed, damage, and phase to chase or escape.
+
+PAIRS WITH
+- Blink Dagger: Phase to close in, then Blink on cooldown to start the fight."
+			"item_invis_sword"		"CORE · 68% picked · 55% WR · avg min 24
+
+WHAT IT DOES
+Stats: +25 Damage, +35 Attack Speed
+ACTIVE - Shadow Walk: Makes you invisible for 17 seconds, or until you attack or cast a spell.  While Shadow Walk is active, you move 20% faster and can move through units.
+
+USE IT FOR
+Invisibility and bonus damage.
+
+BUILDS INTO
+Silver Edge"
+			"item_ancient_janggo"		"SITUATIONAL · 42% picked · 58% WR · avg min 16
+
+WHAT IT DOES
+Stats: +8 Strength, +0 Intelligence
+ACTIVE - Endurance: Gives +35 attack speed and +13% movement speed to nearby allies for 6 seconds.
+PASSIVE - Swiftness Aura: Grants 15 movement speed and 2. 5 health regeneration to allies.
+
+USE IT FOR
+Team speed and attack boost with charges.
+
+BUY IT WHEN
+Buy to push or chase as a team.
+
+PAIRS WITH
+- Mekansm: team buff plus heal for a push.
+
+BUILDS INTO
+Boots of Bearing"
+			"item_cyclone"		"SITUATIONAL · 24% picked · 59% WR · avg min 28
+
+WHAT IT DOES
+Stats: +10 Intelligence, +2.5 Mana Regeneration, +20 Movement Speed
+ACTIVE - Cyclone: Sweeps a target unit up into a cyclone, making them invulnerable for 2. 5 seconds.
+
+USE IT FOR
+Makes a target invulnerable for a short time.
+
+BUY IT WHEN
+Buy to dodge a key disable or to protect an ally.
+
+BUILDS INTO
+Wind Waker"
+			"item_black_king_bar"		"STAPLE · 10% picked · 63% WR · avg min 34
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+ON SPIRIT BREAKER
+Lets you finish your charge and bash without being disabled.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_aghanims_shard"		"STAPLE · 7% picked · 58% WR · avg min 30
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON SPIRIT BREAKER
+- Charge of Darkness: Increases Charge of Darkness Bonus Speed by %bonus_movement_speed%.
+- Adds Planar Pocket: Barathrum gains magic resistance and distorts reality around the selected hero, making any unit-targeted spells cast by enemy heroes get redirected towards Spirit Breaker. Can be cast on both allied…"
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON SPIRIT BREAKER
+- Greater Bash: Increases knockback. If a knocked-back enemy collides with another enemy, the second enemy is bashed (creeps only receive 20% damage), and the original target takes 25% of Greater Bash's damage again.
+- Nether Strike: Greatly increases knockback.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_kobold_cup"		"NEUTRAL · Tier 1 · 16% picked · 52% WR
+
+WHAT IT DOES
+ACTIVE - One for the Road: Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 6 seconds.
+
+USE IT FOR
+T1. Team move speed burst."
+			"item_chipped_vest"		"NEUTRAL · Tier 1 · 15% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Chipper: Every time you are attacked, you return 30 damage to heroes and 15 damage to creeps.
+
+USE IT FOR
+T1. Returns damage to every attacker."
+			"item_searing_signet"		"NEUTRAL · Tier 2 · 19% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 10% picked · 56% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_cloak_of_flames"		"NEUTRAL · Tier 3 · 25% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Immolate: Burns enemy units in a 375 unit radius for 40 damage per second.  Illusions deal 25 damage per second.
+
+USE IT FOR
+T3. Aura that burns nearby enemies."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 18% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 30% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 11% picked · 45% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_spider_legs"		"NEUTRAL · Tier 5 · 28% picked · 100% WR
+
+WHAT IT DOES
+ACTIVE - Skitter: Grants you 20% bonus movement speed, 50% improved turn rate, and free pathing for 14 seconds.  Walking over trees causes them to be destroyed.
+
+USE IT FOR
+T5. Big move speed and free pathing."
+			"item_fallen_sky"		"NEUTRAL · Tier 5 · 12% picked · 67% WR
+
+WHAT IT DOES
+ACTIVE - Fallen Sky: Transform into a meteor that strikes down at the target area after 1 seconds in a 315 AoE, stunning enemies for 1. 6 seconds and dealing impact damage.
+
+USE IT FOR
+T5. Meteor that stuns an area."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"spirit_breaker_greater_bash"
+			"2"		"spirit_breaker_charge_of_darkness"
+			"3"		"spirit_breaker_greater_bash"
+			"4"		"spirit_breaker_bulldoze"
+			"5"		"spirit_breaker_greater_bash"
+			"6"		"spirit_breaker_nether_strike"
+			"7"		"spirit_breaker_greater_bash"
+			"8"		"spirit_breaker_charge_of_darkness"
+			"9"		"spirit_breaker_charge_of_darkness"
+			"10"		"special_bonus_night_vision_500"
+			"11"		"spirit_breaker_charge_of_darkness"
+			"12"		"spirit_breaker_nether_strike"
+			"13"		"spirit_breaker_bulldoze"
+			"14"		"spirit_breaker_bulldoze"
+			"15"		"special_bonus_unique_spirit_breaker_increased_charge_speed"
+			"16"		"spirit_breaker_bulldoze"
+			"18"		"spirit_breaker_nether_strike"
+			"20"		"special_bonus_unique_spirit_breaker_shield"
+			"25"		"special_bonus_unique_spirit_breaker_4"
+		}
+		"AbilityTooltips"
+		{
+			"spirit_breaker_greater_bash"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Gives a chance to stun and knockback an enemy unit on an attack.  Deals a percentage of movement speed as damage.
+Cooldown: 1.2s
+Pierces BKB: Yes
+
+USE IT FOR
+Passive: attacks can stun and knock back, dealing damage based on your move speed. The faster you are the more it hits.
+
+GOOD TO KNOW
+- It does not stack with Skull Basher.
+- Break stops the passive chance.
+
+AGHANIM'S SCEPTER
+Increases knockback. If a knocked-back enemy collides with another enemy, the second enemy is bashed (creeps only receive 20% damage), and the original target takes 25% of Greater Bash's damage again."
+			"spirit_breaker_charge_of_darkness"		"ABILITY · skill it at levels 2, 8, 9, 11
+
+WHAT IT DOES
+Spirit Breaker fixes his sight on an enemy unit and starts charging through all objects, starting at 25% of the bonus speed and reaching his max speed after 1. 5s.  All enemy units passed through and the targeted unit will be hit by a Greater Bash.  If the targeted unit dies, Spirit Breaker will change his target to the nearest enemy unit to that location.
+Cooldown: 22 / 19 / 16 / 13s
+Mana: 80 / 90 / 100 / 110
+Pierces BKB: No
+
+USE IT FOR
+Charge at an enemy anywhere on the map; everything you pass through is hit by a Greater Bash. Use it to start a fight or to pick off a hero.
+
+GOOD TO KNOW
+- You pass through trees, cliffs and units.
+- The cooldown starts when the charge ends.
+
+AGHANIM'S SHARD
+Increases Charge of Darkness Bonus Speed by %bonus_movement_speed%."
+			"spirit_breaker_bulldoze"		"ABILITY · skill it at levels 4, 13, 14, 16
+
+WHAT IT DOES
+Spirit Breaker gains movement speed and status resistance to ram through enemies.  Can be used while charging.
+Cooldown: 22 / 20 / 18 / 16s
+Mana: 30 / 40 / 50 / 60
+
+USE IT FOR
+Speed and status resistance. Use it while charging or to get through a disable."
+			"spirit_breaker_nether_strike"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Spirit Breaker slips into the nether realm, reappearing next to his hapless victim.  Upon reappearing, a Greater Bash of the current level occurs and deals bonus damage.  Knocks back for double the normal distance.
+Cooldown: 75 / 55 / 35s
+Mana: 125 / 150 / 175
+Pierces BKB: Yes
+
+USE IT FOR
+Ultimate: appear behind a target and Greater Bash it with bonus damage. Use it to kill a hero.
+
+GOOD TO KNOW
+- Spirit Breaker appears behind the target to deliver the bash.
+
+AGHANIM'S SCEPTER
+Greatly increases knockback."
+			"special_bonus_night_vision_500"		"TALENT · level 10 · 69% picked · 53% WR
+
+WHAT IT DOES
++500 Night Vision
+
+OTHER OPTION
++4 Armor (31% picked, 51% WR)"
+			"special_bonus_unique_spirit_breaker_increased_charge_speed"		"TALENT · level 15 · 75% picked · 60% WR
+
+WHAT IT DOES
++60 Charge of Darkness Bonus Speed
+
+OTHER OPTION
+-3s Bulldoze Cooldown (25% picked, 58% WR)"
+			"special_bonus_unique_spirit_breaker_shield"		"TALENT · level 20 · 55% picked · 66% WR
+
+WHAT IT DOES
+Bulldoze 375 All Damage Barrier
+
+OTHER OPTION
++8%/+2% Empowering Haste Movespeed Bonus (45% picked, 63% WR)"
+			"special_bonus_unique_spirit_breaker_4"		"TALENT · level 25 · 74% picked · 64% WR
+
+WHAT IT DOES
+-4s Charge of Darkness Cooldown
+
+OTHER OPTION
++20% Greater Bash Damage (26% picked, 67% WR)"
+		}
+	}
+}

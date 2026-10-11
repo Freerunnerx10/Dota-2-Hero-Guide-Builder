@@ -1,0 +1,593 @@
+"guidedata"
+{
+	"Hero"		"troll_warlord"
+	"Title"		"Troll Warlord Carry · Pos 1 · 52% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Troll Warlord Carry · Pos 1 · 52% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 991 matches · 52% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Whirling Axes (Melee) | 2. Berserker's Rage | 3. Whirling Axes (Melee) | 4. Fervor | 5. Whirling Axes (Melee) | 6. Battle Trance | 7. Whirling Axes (Melee) | 8. Fervor | 9. Fervor | 11. Fervor | 12. Battle Trance | 13. Berserker's Rage | 14. Berserker's Rage | 16. Berserker's Rage | 18. Battle Trance
+ALTERNATIVE ORDER (6% of games, 56% WR): Whirling Axes (Melee) | Berserker's Rage | Whirling Axes (Melee) | Fervor | Whirling Axes (Melee) | Battle Trance | Whirling Axes (Melee) | Berserker's Rage | Berserker's Rage | Berserker's Rage. It matches the main order until level 8, where it takes Berserker's Rage instead of Fervor. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +20 Berserker's Rage Movement Speed — 82% picked, 53% WR. Other option: +2.5s Whirling Axes Debuff Duration (18% picked, 49% WR)
+Level 15: +4 Fervor Attack Speed — 61% picked, 53% WR. Other option: +1s Battle Trance Duration (39% picked, 52% WR)
+Level 20: +160 Whirling Axes Damage — 81% picked, 58% WR. Other option: Allies Receive Battle Trance Attack Speed (19% picked, 53% WR)
+Level 25: Battle Trance Strong Dispels — 89% picked, 66% WR. Other option: Whirling Axes Pierce Magic Immunity (11% picked, 46% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_quelling_blade"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_power_treads"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_bfury"
+				"item"		"item_yasha"
+				"item"		"item_black_king_bar"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_sange_and_yasha"
+				"item"		"item_wind_lace"
+				"item"		"item_aghanims_shard"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_manta"
+				"item"		"item_blink"
+				"item"		"item_monkey_king_bar"
+				"item"		"item_satanic"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_abyssal_blade"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_overwhelming_blink"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_possessed_mask"
+				"item"		"item_duelist_gloves"
+				"item"		"item_defiant_shell"
+				"item"		"item_poor_mans_shield"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_flayers_bota"
+				"item"		"item_desolator_2"
+				"item"		"item_minotaur_horn"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_quelling_blade"		"STARTING · in 89% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Chop Tree: Destroy a target tree.
+PASSIVE - Quell: Increases attack damage against non-hero units by 8 for melee heroes, and 4 for ranged.
+
+USE IT FOR
+Last-hit creeps better and cut trees for pathing.
+
+PAIRS WITH
+- Trees: cut trees for pathing. DO NOT chop your own planted Iron Branch; keep it for upgrading a Magic Stick into a Magic Wand, or to eat with a Tango for longer health regen.
+
+BUILDS INTO
+Battle Fury"
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_magic_stick"		"STARTING · in 72% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_magic_wand"		"CORE · 79% picked · 51% WR · avg min 4
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_power_treads"		"CORE · 78% picked · 51% WR · avg min 6
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_bfury"		"CORE · 100% picked · 52% WR · avg min 13
+
+WHAT IT DOES
+Stats: +50 Damage, +7.5 Health Regeneration, +2.75 Mana Regeneration
+ACTIVE - Chop Tree: Destroy a target tree.
+PASSIVE - Quell: Increases attack damage against non-hero units by 10 for melee heroes, and 5 for ranged.
+
+USE IT FOR
+Cleave, farming and regen.
+
+PAIRS WITH
+- Quelling Blade: it is an ingredient, and Battle Fury then cuts trees and cleaves waves for fast farming."
+			"item_yasha"		"CORE · 82% picked · 55% WR · avg min 17
+
+WHAT IT DOES
+Stats: +16 Agility, +15 Attack Speed, +10% Movement Speed
+
+USE IT FOR
+Move speed and attack speed.
+
+BUILDS INTO
+Manta Style, Sange and Yasha, Yasha and Kaya"
+			"item_black_king_bar"		"CORE · 76% picked · 53% WR · avg min 25
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+ON TROLL WARLORD
+Lets you stay on a target and keep Fervor stacks.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_sange_and_yasha"		"SITUATIONAL · 44% picked · 60% WR · avg min 22
+
+WHAT IT DOES
+Stats: +16 Strength, +16 Agility, +16% Status Resistance, +20 Attack Speed, +12% Movement Speed
+
+USE IT FOR
+Move speed and slow resist.
+
+BUY IT WHEN
+Buy on carries that need stats and chase."
+			"item_wind_lace"		"SITUATIONAL · 40% picked · 55% WR · avg min 13
+
+WHAT IT DOES
+Stats: +15 Movement Speed
+
+USE IT FOR
+Move speed.
+
+BUY IT WHEN
+Used in Tranquil Boots.
+
+BUILDS INTO
+Eul's Scepter of Divinity, Drum of Endurance, Solar Crest, Tranquil Boots"
+			"item_aghanims_shard"		"SITUATIONAL · 37% picked · 66% WR · avg min 32
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON TROLL WARLORD
+- Fervor: Grants Troll 16% + 3% chance per Fervor stack of firing an additional ranged attack to any unit within its ranged attack range plus 175 when attacking an enemy unit."
+			"item_ultimate_scepter"		"SITUATIONAL · 37% picked · 57% WR · avg min 25
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON TROLL WARLORD
+- Whirling Axes (Ranged): Causes Whirling Axes (Ranged) to dispel enemies. Reduces cooldown and mana cost. DISPEL TYPE: Basic Dispel
+- Whirling Axes (Melee): Causes Whirling Axes (Melee) to dispel Troll Warlord. Reduces cooldown and mana cost. DISPEL TYPE: Basic Dispel
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_manta"		"SITUATIONAL · 32% picked · 57% WR · avg min 22
+
+WHAT IT DOES
+Stats: +10 Strength, +26 Agility, +10 Intelligence, +15 Attack Speed, +10% Movement Speed
+ACTIVE - Mirror Image: Creates 2 images of your hero that last 18 seconds.  Melee images deal 33% damage, while Ranged images deal 28%.
+
+USE IT FOR
+Illusions that dodge disables.
+
+BUY IT WHEN
+Buy vs Silence/Dispel or to split-push.
+
+PAIRS WITH
+- Skadi: stat item plus slow lets you stay on a target."
+			"item_blink"		"SITUATIONAL · 28% picked · 56% WR · avg min 30
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+BUY IT WHEN
+Standard initiation tool for most heroes.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_monkey_king_bar"		"SITUATIONAL · 22% picked · 56% WR · avg min 32
+
+WHAT IT DOES
+Stats: +50 Damage, +50 Attack Speed, +50 Attack Range (Melee Only)
+PASSIVE - Pierce: Grants each attack a 80% chance to pierce through evasion and deal 70 bonus magical damage.
+
+USE IT FOR
+True strike and bonus damage.
+
+BUY IT WHEN
+Buy vs evasion (Phantom Assassin, Windranger, Bloodseeker w/ Butterfly).
+
+PAIRS WITH
+- Disables: stun the target first so evasion heroes can't dodge your pierce hits."
+			"item_satanic"		"SITUATIONAL · 18% picked · 66% WR · avg min 34
+
+WHAT IT DOES
+Stats: +25 Strength, +25 Damage, +30% Lifesteal
+ACTIVE - Unholy Rage: Increases Lifesteal percentage to 175% for 6 seconds.
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Lifesteal active and strength.
+
+BUY IT WHEN
+Buy when you are the primary damage and want survivability vs physical damage.
+
+ON TROLL WARLORD
+Lifesteal on top of Battle Trance.
+
+PAIRS WITH
+- Butterfly / Greater Crit: Satanic sustain keeps you alive while you deal damage."
+			"item_abyssal_blade"		"SITUATIONAL · 16% picked · 69% WR · avg min 37
+
+WHAT IT DOES
+Stats: +35 Damage, +26 Strength, +30% Slow Resistance, +20% Health Restoration
+ACTIVE - Overwhelm: Stuns a target enemy unit for 1. 6 seconds.
+PASSIVE - Bash: Grants melee heroes a 25% chance on hit to stun the target for 1. 2 seconds and deal 120 bonus physical damage.
+
+USE IT FOR
+Bash and a strong single-target stun.
+
+BUY IT WHEN
+Buy vs mobile or BKB-dependent targets.
+
+PAIRS WITH
+- Blink Dagger: Blink in, then bash through BKB."
+			"item_overwhelming_blink"		"STAPLE · 0% picked · 100% WR · avg min 54
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_swift_blink"		"STAPLE · 9% picked · 69% WR · avg min 40
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON TROLL WARLORD
+- Whirling Axes (Ranged): Causes Whirling Axes (Ranged) to dispel enemies. Reduces cooldown and mana cost. DISPEL TYPE: Basic Dispel
+- Whirling Axes (Melee): Causes Whirling Axes (Melee) to dispel Troll Warlord. Reduces cooldown and mana cost. DISPEL TYPE: Basic Dispel
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_possessed_mask"		"NEUTRAL · Tier 1 · 24% picked · 49% WR
+
+WHAT IT DOES
+Stats: +0 Primary Attribute
+PASSIVE - Lifesteal: Heals the attacker for 5 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain."
+			"item_duelist_gloves"		"NEUTRAL · Tier 1 · 17% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Boldness: Grants 20 attack speed as long as there are enemy heroes within 1200 units.
+
+USE IT FOR
+T1. Attack speed whenever enemy heroes are near."
+			"item_defiant_shell"		"NEUTRAL · Tier 2 · 18% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Reciprocity: When attacked, the hero counter-attacks a target within their attack range for 80% of their regular attack damage.
+
+USE IT FOR
+T2. Counter-attacks when you are attacked."
+			"item_poor_mans_shield"		"NEUTRAL · Tier 2 · 14% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Damage Block: Gives a 100% chance to block 30 damage from incoming attacks on melee heroes, and 20 damage on ranged.  Has a 50% chance to block damage from creeps.
+
+USE IT FOR
+T2. Blocks damage from every attack."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 41% picked · 48% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 24% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 29% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_flayers_bota"		"NEUTRAL · Tier 4 · 20% picked · 58% WR
+
+WHAT IT DOES
+ACTIVE - Bloodthirst: Gain 15% base damage and 30 attack speed for 6 seconds.
+PASSIVE - Bloodrush: Enemy heroes dying within 1200 units reset the cooldown of Bloodthirst.
+
+USE IT FOR
+T4. Damage and attack speed; resets on kills."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 42% picked · 60% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_minotaur_horn"		"NEUTRAL · Tier 5 · 17% picked · 0% WR
+
+WHAT IT DOES
+ACTIVE - Lesser Avatar: Applies a basic dispel.  Grants 50% magic resistance and immunity to reflected and pure damage for 2s.
+
+USE IT FOR
+T5. Short BKB-like spell immunity."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"troll_warlord_whirling_axes_melee"
+			"2"		"troll_warlord_berserkers_rage"
+			"3"		"troll_warlord_whirling_axes_melee"
+			"4"		"troll_warlord_fervor"
+			"5"		"troll_warlord_whirling_axes_melee"
+			"6"		"troll_warlord_battle_trance"
+			"7"		"troll_warlord_whirling_axes_melee"
+			"8"		"troll_warlord_fervor"
+			"9"		"troll_warlord_fervor"
+			"10"		"special_bonus_unique_troll_warlord_2"
+			"11"		"troll_warlord_fervor"
+			"12"		"troll_warlord_battle_trance"
+			"13"		"troll_warlord_berserkers_rage"
+			"14"		"troll_warlord_berserkers_rage"
+			"15"		"special_bonus_unique_troll_warlord_5"
+			"16"		"troll_warlord_berserkers_rage"
+			"18"		"troll_warlord_battle_trance"
+			"20"		"special_bonus_unique_troll_warlord_3"
+			"25"		"special_bonus_unique_troll_warlord_4"
+		}
+		"AbilityTooltips"
+		{
+			"troll_warlord_whirling_axes_melee"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Troll hurls two axes around him in a close range area of effect, damaging enemy units and causing them to miss some attacks.
+Cooldown: 9s
+Mana: 50
+Pierces BKB: No
+
+USE IT FOR
+Hurl axes around you to damage and blind enemies. Use it in melee form.
+
+GOOD TO KNOW
+- Does not affect Roshan.
+
+AGHANIM'S SCEPTER
+Causes Whirling Axes (Melee) to dispel Troll Warlord. Reduces cooldown and mana cost. DISPEL TYPE: Basic Dispel"
+			"troll_warlord_berserkers_rage"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+While in melee form, Troll Warlord's attacks have a chance to ensnare, preventing the target from moving or using mobility spells and has additional movement speed.  When in ranged form, Troll Warlord's attacks have a chance to Maim the target, dealing bonus damage, and slowing the target's movement and attack speed.
+Pierces BKB: Yes
+
+USE IT FOR
+Toggle between ranged and melee forms. In melee your attacks can ensnare; in ranged they can maim.
+
+GOOD TO KNOW
+- You can toggle without interrupting channeling."
+			"troll_warlord_fervor"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+With each continuous blow on the same target, Troll gains increased attack speed.  If Troll changes targets, the stacks drop to zero.
+
+USE IT FOR
+Passive: attack speed grows with each hit on the same target. Do not switch targets.
+
+GOOD TO KNOW
+- Break stops new stacks.
+
+AGHANIM'S SHARD
+Grants Troll 16% + 3% chance per Fervor stack of firing an additional ranged attack to any unit within its ranged attack range plus 175 when attacking an enemy unit."
+			"troll_warlord_battle_trance"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Troll unleashes a powerful battle trance, that forces you to continuously attack the closest enemy unit within 900 range, prioritizing heroes.  Damage does not kill you during this mode.  Grants you bonus lifesteal, attack speed, slow resistance and movement speed.  Applies a Basic Dispel.
+Cooldown: 90 / 80 / 70s
+Mana: 150
+
+USE IT FOR
+Ultimate: you keep attacking the nearest enemy, with lifesteal, speed and slow resistance. Use it to win a fight.
+
+GOOD TO KNOW
+- You cannot die from damage while it lasts, but Culling Blade still kills."
+			"special_bonus_unique_troll_warlord_2"		"TALENT · level 10 · 82% picked · 53% WR
+
+WHAT IT DOES
++20 Berserker's Rage Movement Speed
+
+OTHER OPTION
++2.5s Whirling Axes Debuff Duration (18% picked, 49% WR)"
+			"special_bonus_unique_troll_warlord_5"		"TALENT · level 15 · 61% picked · 53% WR
+
+WHAT IT DOES
++4 Fervor Attack Speed
+
+OTHER OPTION
++1s Battle Trance Duration (39% picked, 52% WR)"
+			"special_bonus_unique_troll_warlord_3"		"TALENT · level 20 · 81% picked · 58% WR
+
+WHAT IT DOES
++160 Whirling Axes Damage
+
+OTHER OPTION
+Allies Receive Battle Trance Attack Speed (19% picked, 53% WR)"
+			"special_bonus_unique_troll_warlord_4"		"TALENT · level 25 · 89% picked · 66% WR
+
+WHAT IT DOES
+Battle Trance Strong Dispels
+
+OTHER OPTION
+Whirling Axes Pierce Magic Immunity (11% picked, 46% WR)"
+		}
+	}
+}

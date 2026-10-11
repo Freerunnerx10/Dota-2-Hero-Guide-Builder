@@ -1,0 +1,489 @@
+"guidedata"
+{
+	"Hero"		"skywrath_mage"
+	"Title"		"Skywrath Mage Soft Support · Pos 4 · 48% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Skywrath Mage Soft Support · Pos 4 · 48% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 4184 matches · 48% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Concussive Shot | 2. Arcane Bolt | 3. Arcane Bolt | 4. Ancient Seal | 5. Arcane Bolt | 6. Mystic Flare | 7. Arcane Bolt | 8. Ancient Seal | 9. Ancient Seal | 11. Ancient Seal | 12. Mystic Flare | 13. Concussive Shot | 14. Concussive Shot | 16. Concussive Shot | 18. Mystic Flare
+ALTERNATIVE ORDER (5% of games, 53% WR): Concussive Shot | Arcane Bolt | Concussive Shot | Ancient Seal | Concussive Shot | Mystic Flare | Concussive Shot | Ancient Seal | Ancient Seal | Ancient Seal. It matches the main order until level 3, where it takes Concussive Shot instead of Arcane Bolt. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +125 Arcane Bolt Cast Range — 78% picked, 48% WR. Other option: +1.5 Mana Regen (22% picked, 51% WR)
+Level 15: -6s Ancient Seal Cooldown — 91% picked, 54% WR. Other option: +20% Concussive Shot Slow (9% picked, 54% WR)
+Level 20: +10% Ancient Seal Increased Magic Damage — 66% picked, 59% WR. Other option: Global Concussive Shot (34% picked, 58% WR)
+Level 25: +400 Mystic Flare Damage — 58% picked, 64% WR. Other option: +1.5x Arcane Bolt Int Multiplier (42% picked, 64% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6BCC"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_mantle"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_circlet"
+				"item"		"item_ward_sentry"
+				"item"		"item_tango"
+				"item"		"item_blood_grenade"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_aghanims_shard"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_arcane_boots"
+				"item"		"item_blink"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_wind_lace"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_sheepstick"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_dormant_curio"
+				"item"		"item_kobold_cup"
+				"item"		"item_searing_signet"
+				"item"		"item_mana_draught"
+				"item"		"item_spellslinger"
+				"item"		"item_partisans_brand"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_harmonizer"
+				"item"		"item_conjurers_catalyst"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_sentry"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_circlet"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 All Attributes
+
+USE IT FOR
+All attributes.
+
+BUILDS INTO
+Bracer, Wraith Band, Null Talisman, Urn of Shadows"
+			"item_mantle"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +3 Intelligence
+
+USE IT FOR
+Intelligence.
+
+BUILDS INTO
+Null Talisman"
+			"item_branches"		"STARTING · in 1% of starting inventories
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_aghanims_shard"		"CORE · 55% picked · 49% WR · avg min 24
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON SKYWRATH MAGE
+- Arcane Bolt: When Skywrath Mage casts Arcane Bolt, 2 bolts are created, one aimed at the original target, and two others aimed at random enemies within 500 range of the original target. Heroes will take priority."
+			"item_arcane_boots"		"SITUATIONAL · 49% picked · 50% WR · avg min 12
+
+WHAT IT DOES
+Stats: +45 Movement Speed, +0.25 Mana Regeneration, +125 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+BUY IT WHEN
+Buy for mana-hungry cores or to support your team's spell use.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_blink"		"SITUATIONAL · 28% picked · 60% WR · avg min 29
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+BUY IT WHEN
+Standard initiation tool for most heroes.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_ultimate_scepter"		"SITUATIONAL · 24% picked · 57% WR · avg min 34
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON SKYWRATH MAGE
+- Concussive Shot: When Skywrath Mage casts Concussive Shot, a different random target within 500 range of the original target will be hit with the same ability. Heroes will take priority.
+- Ancient Seal: Anytime Skywrath Mage casts Ancient Seal, a different random target within 500 range of the original target will be affected by the same ability. Heroes will take priority.
+- Mystic Flare: When Skywrath Mage casts Mystic Flare, another Mystic Flare will be created on the position of a different random target enemy within 500 range of the original target. Heroes will take priority.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_wind_lace"		"SITUATIONAL · 17% picked · 47% WR · avg min 14
+
+WHAT IT DOES
+Stats: +15 Movement Speed
+
+USE IT FOR
+Move speed.
+
+BUY IT WHEN
+Used in Tranquil Boots.
+
+BUILDS INTO
+Eul's Scepter of Divinity, Drum of Endurance, Solar Crest, Tranquil Boots"
+			"item_sheepstick"		"SITUATIONAL · 16% picked · 63% WR · avg min 39
+
+WHAT IT DOES
+Stats: +30 Intelligence, +8.5 Mana Regeneration
+ACTIVE - Hex: Turns a target unit into a harmless critter for 2. 8 seconds.
+
+USE IT FOR
+Hex that disables and slows.
+
+BUY IT WHEN
+Buy to lock down the most dangerous carry.
+
+PAIRS WITH
+- Blink Dagger: Hex the target right after you arrive."
+			"item_black_king_bar"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_arcane_blink"		"STAPLE · 0% picked · 50% WR · avg min 59
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON SKYWRATH MAGE
+- Concussive Shot: When Skywrath Mage casts Concussive Shot, a different random target within 500 range of the original target will be hit with the same ability. Heroes will take priority.
+- Ancient Seal: Anytime Skywrath Mage casts Ancient Seal, a different random target within 500 range of the original target will be affected by the same ability. Heroes will take priority.
+- Mystic Flare: When Skywrath Mage casts Mystic Flare, another Mystic Flare will be created on the position of a different random target enemy within 500 range of the original target. Heroes will take priority.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 23% picked · 47% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_kobold_cup"		"NEUTRAL · Tier 1 · 15% picked · 49% WR
+
+WHAT IT DOES
+ACTIVE - One for the Road: Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 6 seconds.
+
+USE IT FOR
+T1. Team move speed burst."
+			"item_searing_signet"		"NEUTRAL · Tier 2 · 31% picked · 46% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 26% picked · 51% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_spellslinger"		"NEUTRAL · Tier 3 · 23% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Salvo: 20% of the mana used to cast abilities is recovered over 10 seconds.
+
+USE IT FOR
+T3. Recovers part of the mana you use."
+			"item_partisans_brand"		"NEUTRAL · Tier 3 · 18% picked · 45% WR
+
+WHAT IT DOES
+PASSIVE - Brand: Increases spell damage dealt to player controlled units by 9%.
+
+USE IT FOR
+T3. More spell damage to player heroes."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 5 · 18% picked · 57% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 17% picked · 50% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_harmonizer"		"NEUTRAL · Tier 5 · 19% picked · 67% WR
+
+WHAT IT DOES
+PASSIVE - Balance: Gain 5% spell manacost reduction for every spell off cooldown and 6% spell amplification for every spell on cooldown.
+
+USE IT FOR
+T5. Spell mana and amp boost by cooldown state."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"skywrath_mage_concussive_shot"
+			"2"		"skywrath_mage_arcane_bolt"
+			"3"		"skywrath_mage_arcane_bolt"
+			"4"		"skywrath_mage_ancient_seal"
+			"5"		"skywrath_mage_arcane_bolt"
+			"6"		"skywrath_mage_mystic_flare"
+			"7"		"skywrath_mage_arcane_bolt"
+			"8"		"skywrath_mage_ancient_seal"
+			"9"		"skywrath_mage_ancient_seal"
+			"10"		"special_bonus_unique_skywrath_6"
+			"11"		"skywrath_mage_ancient_seal"
+			"12"		"skywrath_mage_mystic_flare"
+			"13"		"skywrath_mage_concussive_shot"
+			"14"		"skywrath_mage_concussive_shot"
+			"15"		"special_bonus_unique_skywrath"
+			"16"		"skywrath_mage_concussive_shot"
+			"18"		"skywrath_mage_mystic_flare"
+			"20"		"special_bonus_unique_skywrath_3"
+			"25"		"special_bonus_unique_skywrath_5"
+		}
+		"AbilityTooltips"
+		{
+			"skywrath_mage_concussive_shot"		"ABILITY · skill it at levels 1, 13, 14, 16
+
+WHAT IT DOES
+Skywrath Mage sets off a long range shot that hits the closest hero within a long range.  Upon impact, it deals damage and slows in an area of effect.
+Cooldown: 15 / 14 / 13 / 12s
+Mana: 80 / 85 / 90 / 95
+Pierces BKB: No
+
+USE IT FOR
+A long-range shot that hits the closest hero and slows. Use it to chase and to harass.
+
+GOOD TO KNOW
+- If no enemy heroes are in range or they are in fog, Concussive Shot targets the nearest enemy creep.
+- Damages creeps around the impact area.
+- Provides 400 vision around the projectile, and reveals the target area for 3.34 seconds upon impact.
+
+AGHANIM'S SCEPTER
+When Skywrath Mage casts Concussive Shot, a different random target within 500 range of the original target will be hit with the same ability. Heroes will take priority."
+			"skywrath_mage_arcane_bolt"		"ABILITY · skill it at levels 2, 3, 5, 7
+
+WHAT IT DOES
+Skywrath Mage launches a slow-moving bolt of arcane magic, dealing damage to an enemy unit based on Skywrath Mage's intelligence.
+Cooldown: 5 / 4 / 3 / 2s
+Mana: 70
+Pierces BKB: No
+
+USE IT FOR
+A slow bolt that deals damage based on your intelligence. Use it to harass and to finish.
+
+GOOD TO KNOW
+- The projectile moves very slowly (500 ms), providing 325 vision around it. Upon impact, it will reveal the target area for 3.34 seconds.
+- Arcane Bolt cannot be disjointed.
+
+AGHANIM'S SHARD
+When Skywrath Mage casts Arcane Bolt, 2 bolts are created, one aimed at the original target, and two others aimed at random enemies within 500 range of the original target. Heroes will take priority."
+			"skywrath_mage_ancient_seal"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Skywrath Mage seals the targeted unit with an ancient rune, silencing it and causing it to take additional damage from spells.
+Cooldown: 14s
+Mana: 80 / 90 / 100 / 110
+Pierces BKB: No
+
+USE IT FOR
+Silences a target and makes it take more spell damage. Use it before you burst.
+
+GOOD TO KNOW
+- The magic damage resistance reduction doesn't affect creeps.
+
+AGHANIM'S SCEPTER
+Anytime Skywrath Mage casts Ancient Seal, a different random target within 500 range of the original target will be affected by the same ability. Heroes will take priority."
+			"skywrath_mage_mystic_flare"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Skywrath Mage uses his ultimate magical ability to conjure a precise and violent mystical field that lays waste to his adversaries.  Deals massive damage distributed evenly among any Heroes in the area over 2 seconds.
+Cooldown: 55 / 35 / 15s
+Mana: 300 / 550 / 800
+Pierces BKB: No
+
+USE IT FOR
+Ultimate: damage spread among heroes in the area, so it is better on a single target. Use it on a disabled hero.
+
+GOOD TO KNOW
+- It destroys illusions.
+
+AGHANIM'S SCEPTER
+When Skywrath Mage casts Mystic Flare, another Mystic Flare will be created on the position of a different random target enemy within 500 range of the original target. Heroes will take priority."
+			"special_bonus_unique_skywrath_6"		"TALENT · level 10 · 78% picked · 48% WR
+
+WHAT IT DOES
++125 Arcane Bolt Cast Range
+
+OTHER OPTION
++1.5 Mana Regen (22% picked, 51% WR)"
+			"special_bonus_unique_skywrath"		"TALENT · level 15 · 91% picked · 54% WR
+
+WHAT IT DOES
+-6s Ancient Seal Cooldown
+
+OTHER OPTION
++20% Concussive Shot Slow (9% picked, 54% WR)"
+			"special_bonus_unique_skywrath_3"		"TALENT · level 20 · 66% picked · 59% WR
+
+WHAT IT DOES
++10% Ancient Seal Increased Magic Damage
+
+OTHER OPTION
+Global Concussive Shot (34% picked, 58% WR)"
+			"special_bonus_unique_skywrath_5"		"TALENT · level 25 · 58% picked · 64% WR
+
+WHAT IT DOES
++400 Mystic Flare Damage
+
+OTHER OPTION
++1.5x Arcane Bolt Int Multiplier (42% picked, 64% WR)"
+		}
+	}
+}

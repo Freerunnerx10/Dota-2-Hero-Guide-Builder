@@ -1,0 +1,545 @@
+"guidedata"
+{
+	"Hero"		"obsidian_destroyer"
+	"Title"		"Outworld Devourer Mid · Pos 2 · 53% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Outworld Devourer Mid · Pos 2 · 53% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 14742 matches · 53% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Astral Imprisonment | 2. Arcane Orb | 3. Astral Imprisonment | 4. Objurgation | 5. Astral Imprisonment | 6. Sanity's Eclipse | 7. Astral Imprisonment | 8. Arcane Orb | 9. Arcane Orb | 11. Arcane Orb | 12. Sanity's Eclipse | 13. Objurgation | 14. Objurgation | 16. Objurgation | 18. Sanity's Eclipse
+ALTERNATIVE ORDER (8% of games, 51% WR): Astral Imprisonment | Arcane Orb | Astral Imprisonment | Objurgation | Astral Imprisonment | Sanity's Eclipse | Arcane Orb | Arcane Orb | Arcane Orb | Astral Imprisonment. It matches the main order until level 7, where it takes Arcane Orb instead of Astral Imprisonment. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +200 Mana — 69% picked, 54% WR. Other option: +100 Astral Imprisonment Cast Range (31% picked, 53% WR)
+Level 15: +0.8% of Current Mana as Movement Speed — 88% picked, 56% WR. Other option: +5% Essence Flux Mana Restored (12% picked, 55% WR)
+Level 20: -10s Objurgation Cooldown — 76% picked, 64% WR. Other option: +12% Astral Imprisonment Mana Capacity Steal (24% picked, 61% WR)
+Level 25: -60s Sanity's Eclipse Cooldown — 55% picked, 66% WR. Other option: +1.5% Arcane Orb Damage (45% picked, 68% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6934"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_mantle"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_circlet"
+				"item"		"item_ward_observer"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_power_treads"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_witch_blade"
+				"item"		"item_force_staff"
+				"item"		"item_blink"
+				"item"		"item_hurricane_pike"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_sheepstick"
+				"item"		"item_devastator"
+				"item"		"item_ultimate_scepter"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_swift_blink"
+				"item"		"item_arcane_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_duelist_gloves"
+				"item"		"item_dormant_curio"
+				"item"		"item_essence_ring"
+				"item"		"item_pogo_stick"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_serrated_shiv"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_giant_maul"
+				"item"		"item_divine_regalia"
+				"item"		"item_fallen_sky"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_ward_observer"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_mantle"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +3 Intelligence
+
+USE IT FOR
+Intelligence.
+
+BUILDS INTO
+Null Talisman"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_circlet"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 All Attributes
+
+USE IT FOR
+All attributes.
+
+BUILDS INTO
+Bracer, Wraith Band, Null Talisman, Urn of Shadows"
+			"item_magic_wand"		"CORE · 59% picked · 54% WR · avg min 5
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_power_treads"		"CORE · 98% picked · 54% WR · avg min 8
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm."
+			"item_witch_blade"		"CORE · 75% picked · 57% WR · avg min 16
+
+WHAT IT DOES
+Stats: +40 Attack Speed, +12 Intelligence, +1.5 Mana Regeneration, +5 Armor, +300 Projectile Speed
+PASSIVE - Witch Blade: Causes your next attack to apply a poison for 4 seconds, slowing by 25% and dealing 0. 75x your intelligence as damage every second.
+
+USE IT FOR
+Attack speed and poison.
+
+BUILDS INTO
+Parasma"
+			"item_force_staff"		"CORE · 58% picked · 54% WR · avg min 19
+
+WHAT IT DOES
+Stats: +10 Intelligence, +175 Health
+ACTIVE - Force: Pushes any target unit 600 units in the direction it is facing.
+
+USE IT FOR
+Pushes a unit a short distance.
+
+ON OBSIDIAN DESTROYER
+Save an ally or reposition yourself.
+
+PAIRS WITH
+- Blink Dagger: Force Staff can reposition or save an ally while Blink is on cooldown.
+
+BUILDS INTO
+Hurricane Pike"
+			"item_blink"		"CORE · 82% picked · 59% WR · avg min 20
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_hurricane_pike"		"CORE · 60% picked · 61% WR · avg min 25
+
+WHAT IT DOES
+Stats: +15 Intelligence, +200 Health, +20 Agility, +15 Strength, +130 Attack Range (Ranged Only)
+ACTIVE - Hurricane Thrust: Pushes you and target enemy 425 units away from each other, and for 6 seconds, allows you to make 5 attacks against the target without range restrictions and with +100 attack speed.  Can be…
+
+USE IT FOR
+Self or enemy push that increases attack range.
+
+PAIRS WITH
+- Force Staff effect: Pike pushes you away from a melee carry and lets you right-click from range."
+			"item_black_king_bar"		"SITUATIONAL · 35% picked · 54% WR · avg min 30
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_sheepstick"		"SITUATIONAL · 34% picked · 68% WR · avg min 34
+
+WHAT IT DOES
+Stats: +30 Intelligence, +8.5 Mana Regeneration
+ACTIVE - Hex: Turns a target unit into a harmless critter for 2. 8 seconds.
+
+USE IT FOR
+Hex that disables and slows.
+
+BUY IT WHEN
+Buy to lock down the most dangerous carry.
+
+PAIRS WITH
+- Blink Dagger: Hex the target right after you arrive."
+			"item_devastator"		"SITUATIONAL · 27% picked · 73% WR · avg min 35
+
+WHAT IT DOES
+Stats: +40 Intelligence, +40 Attack Speed, +7 Armor, +1.5 Mana Regeneration, +300 Projectile Speed
+PASSIVE - Witch Blade: Causes your next attack to have true strike, apply a poison for 4 seconds, slowing by 25% and dealing 0. 75x your intelligence as damage every second.
+PASSIVE - Magic Corruption: Your attacks reduce the enemy's Magic resistance by 20% for 4 seconds.
+
+USE IT FOR
+Armor reduction and damage burst.
+
+BUY IT WHEN
+Buy to burn towers and kill high-armor heroes."
+			"item_ultimate_scepter"		"SITUATIONAL · 23% picked · 68% WR · avg min 31
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON OBSIDIAN DESTROYER
+- Arcane Orb: Arcane Orb bounces to an additional target for %bounce_damage_reduction%% less damage.
+- Objurgation: Increases max mana to barrier. Damage that would bring Outworld Destroyer below 20% health is prevented. When that happens, Outworld Destroyer receives a strong dispel and gains an undispellable instance of Objurgation.…
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_aghanims_shard"		"STAPLE · 10% picked · 66% WR · avg min 36
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON OBSIDIAN DESTROYER
+- Astral Imprisonment: Astral Imprisonment now deals damage in an area. Also allows allies to move at 70% movement speed during Astral Imprisonment (they are visible, but untargettable and can't perform any other actions)."
+			"item_swift_blink"		"STAPLE · 3% picked · 74% WR · avg min 47
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_arcane_blink"		"STAPLE · 1% picked · 77% WR · avg min 45
+
+WHAT IT DOES
+Stats: +25 Intelligence
+ACTIVE - Arcane Blink: Teleport to a target point up to 1400 units away.  After teleportation, you restore 250 health and 100 mana.
+
+USE IT FOR
+Blink with spell amp and mana.
+
+BUY IT WHEN
+Buy on intelligence casters.
+
+PAIRS WITH
+- Kaya items: spell-amp blink for casters."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON OBSIDIAN DESTROYER
+- Arcane Orb: Arcane Orb bounces to an additional target for %bounce_damage_reduction%% less damage.
+- Objurgation: Increases max mana to barrier. Damage that would bring Outworld Destroyer below 20% health is prevented. When that happens, Outworld Destroyer receives a strong dispel and gains an undispellable instance of Objurgation.…
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · 3% picked · 69% WR · avg min 36
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_duelist_gloves"		"NEUTRAL · Tier 1 · 23% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Boldness: Grants 20 attack speed as long as there are enemy heroes within 1200 units.
+
+USE IT FOR
+T1. Attack speed whenever enemy heroes are near."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 15% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_essence_ring"		"NEUTRAL · Tier 2 · 24% picked · 55% WR
+
+WHAT IT DOES
+ACTIVE - Life Essence: Increases your current and max health by 240 for 10 seconds.
+
+USE IT FOR
+T2. Big temporary health boost."
+			"item_pogo_stick"		"NEUTRAL · Tier 2 · 21% picked · 53% WR
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 300 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T2. Short forward jump."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 24% picked · 54% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · 20% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 31% picked · 56% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 13% picked · 54% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_divine_regalia"		"NEUTRAL · Tier 5 · 24% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Exalted: Increases outgoing damage by 20%.  Dying permanently disables this Neutral Item and the current Enchantment is lost.
+
+USE IT FOR
+T5. More outgoing damage; dying disables it."
+			"item_fallen_sky"		"NEUTRAL · Tier 5 · 16% picked · 55% WR
+
+WHAT IT DOES
+ACTIVE - Fallen Sky: Transform into a meteor that strikes down at the target area after 1 seconds in a 315 AoE, stunning enemies for 1. 6 seconds and dealing impact damage.
+
+USE IT FOR
+T5. Meteor that stuns an area."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"obsidian_destroyer_astral_imprisonment"
+			"2"		"obsidian_destroyer_arcane_orb"
+			"3"		"obsidian_destroyer_astral_imprisonment"
+			"4"		"obsidian_destroyer_objurgation"
+			"5"		"obsidian_destroyer_astral_imprisonment"
+			"6"		"obsidian_destroyer_sanity_eclipse"
+			"7"		"obsidian_destroyer_astral_imprisonment"
+			"8"		"obsidian_destroyer_arcane_orb"
+			"9"		"obsidian_destroyer_arcane_orb"
+			"10"		"special_bonus_mp_200"
+			"11"		"obsidian_destroyer_arcane_orb"
+			"12"		"obsidian_destroyer_sanity_eclipse"
+			"13"		"obsidian_destroyer_objurgation"
+			"14"		"obsidian_destroyer_objurgation"
+			"15"		"special_bonus_unique_outworld_devourer_3"
+			"16"		"obsidian_destroyer_objurgation"
+			"18"		"obsidian_destroyer_sanity_eclipse"
+			"20"		"special_bonus_unique_outworld_devourer_barrier"
+			"25"		"special_bonus_unique_outworld_devourer_5"
+		}
+		"AbilityTooltips"
+		{
+			"obsidian_destroyer_astral_imprisonment"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Steals a percentage of the target's max mana and places them into an astral prison.  The hidden unit is invulnerable and disabled.  When the astral prison implodes, it deals damage to the target.
+Cooldown: 18 / 16 / 14 / 12s
+Mana: 150
+Pierces BKB: No
+
+USE IT FOR
+Imprison a hero (or ally) so it is invulnerable and disabled, then damaged when it ends. Use it to save an ally or to remove a hero from a fight.
+
+GOOD TO KNOW
+- Imprisoned units can still be hit by Sanity's Eclipse.
+
+AGHANIM'S SHARD
+Astral Imprisonment now deals damage in an area. Also allows allies to move at 70% movement speed during Astral Imprisonment (they are visible, but untargettable and can't perform any other actions)."
+			"obsidian_destroyer_arcane_orb"		"ABILITY · skill it at levels 2, 8, 9, 11
+
+WHAT IT DOES
+Adds extra pure damage to Outworld Destroyer's attacks, based on his remaining mana pool.
+Cooldown: 4.5 / 3 / 1.5 / 0s
+Pierces BKB: No
+
+USE IT FOR
+Your attacks deal extra Pure damage based on your mana. Use it for harass and farming.
+
+GOOD TO KNOW
+- Damage uses your mana after the cost is spent.
+
+AGHANIM'S SCEPTER
+Arcane Orb bounces to an additional target for %bounce_damage_reduction%% less damage."
+			"obsidian_destroyer_objurgation"		"ABILITY · skill it at levels 4, 13, 14, 16
+
+WHAT IT DOES
+Increases Outworld Destroyer's maximum mana.  When cast, protects Outworld Destroyer with an all damage barrier equal to a flat amount and a percentage of his maximum mana.
+Cooldown: 36 / 33 / 30 / 27s
+Mana: 175
+
+USE IT FOR
+Passive max mana and an active barrier. Use the barrier to survive a burst.
+
+AGHANIM'S SCEPTER
+Increases max mana to barrier. Damage that would bring Outworld Destroyer below 20% health is prevented. When that happens, Outworld Destroyer receives a strong dispel and gains an undispellable instance of Objurgation. This effect cannot…"
+			"obsidian_destroyer_sanity_eclipse"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Unleashes a psychic blast that deals damage to enemies based on the difference between your max mana and the target's max mana.  Sanity's Eclipse can hit units trapped by Astral Imprisonment.
+Cooldown: 140 / 130 / 120s
+Mana: 200 / 300 / 400
+Pierces BKB: No
+
+USE IT FOR
+Ultimate: damage based on the difference between your max mana and the enemies'. Use it on heroes with low max mana.
+
+GOOD TO KNOW
+- It works on units in Astral Imprisonment."
+			"special_bonus_mp_200"		"TALENT · level 10 · 69% picked · 54% WR
+
+WHAT IT DOES
++200 Mana
+
+OTHER OPTION
++100 Astral Imprisonment Cast Range (31% picked, 53% WR)"
+			"special_bonus_unique_outworld_devourer_3"		"TALENT · level 15 · 88% picked · 56% WR
+
+WHAT IT DOES
++0.8% of Current Mana as Movement Speed
+
+OTHER OPTION
++5% Essence Flux Mana Restored (12% picked, 55% WR)"
+			"special_bonus_unique_outworld_devourer_barrier"		"TALENT · level 20 · 76% picked · 64% WR
+
+WHAT IT DOES
+-10s Objurgation Cooldown
+
+OTHER OPTION
++12% Astral Imprisonment Mana Capacity Steal (24% picked, 61% WR)"
+			"special_bonus_unique_outworld_devourer_5"		"TALENT · level 25 · 55% picked · 66% WR
+
+WHAT IT DOES
+-60s Sanity's Eclipse Cooldown
+
+OTHER OPTION
++1.5% Arcane Orb Damage (45% picked, 68% WR)"
+		}
+	}
+}

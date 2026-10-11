@@ -1,0 +1,514 @@
+"guidedata"
+{
+	"Hero"		"ursa"
+	"Title"		"Ursa Carry · Pos 1 · 52% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Ursa Carry · Pos 1 · 52% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 4534 matches · 52% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Fury Swipes | 2. Earthshock | 3. Fury Swipes | 4. Overpower | 5. Fury Swipes | 6. Enrage | 7. Fury Swipes | 8. Overpower | 9. Overpower | 11. Overpower | 12. Enrage | 13. Earthshock | 14. Earthshock | 16. Earthshock | 18. Enrage
+ALTERNATIVE ORDER (13% of games, 48% WR): Earthshock | Fury Swipes | Fury Swipes | Overpower | Fury Swipes | Enrage | Fury Swipes | Overpower | Overpower | Overpower. It matches the main order until level 1, where it takes Earthshock instead of Fury Swipes. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +9s Fury Swipes Reset Time — 78% picked, 52% WR. Other option: +1.75 Mana Regen (22% picked, 52% WR)
+Level 15: +25% Enrage Status Resistance — 73% picked, 54% WR. Other option: +0.5% Maul Health As Damage (27% picked, 53% WR)
+Level 20: +6 Fury Swipes Damage — 92% picked, 57% WR. Other option: +300 Earthshock Radius (8% picked, 56% WR)
+Level 25: +3 Overpower Attacks — 88% picked, 66% WR. Other option: Earthshock has 2 Charges (12% picked, 60% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB6DEF"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_quelling_blade"
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_magic_stick"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_phase_boots"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_bfury"
+				"item"		"item_blink"
+				"item"		"item_basher"
+				"item"		"item_black_king_bar"
+				"item"		"item_aghanims_shard"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_abyssal_blade"
+				"item"		"item_monkey_king_bar"
+				"item"		"item_ultimate_scepter"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_swift_blink"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_overwhelming_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_possessed_mask"
+				"item"		"item_duelist_gloves"
+				"item"		"item_defiant_shell"
+				"item"		"item_pogo_stick"
+				"item"		"item_serrated_shiv"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_giant_maul"
+				"item"		"item_serrated_shiv"
+				"item"		"item_desolator_2"
+				"item"		"item_minotaur_horn"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_quelling_blade"		"STARTING · in 90% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Chop Tree: Destroy a target tree.
+PASSIVE - Quell: Increases attack damage against non-hero units by 8 for melee heroes, and 4 for ranged.
+
+USE IT FOR
+Last-hit creeps better and cut trees for pathing.
+
+PAIRS WITH
+- Trees: cut trees for pathing. DO NOT chop your own planted Iron Branch; keep it for upgrading a Magic Stick into a Magic Wand, or to eat with a Tango for longer health regen.
+
+BUILDS INTO
+Battle Fury"
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_magic_stick"		"STARTING · in 74% of starting inventories
+
+WHAT IT DOES
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 10 charges.
+
+USE IT FOR
+Burst heal and mana that charges when enemies cast spells. This is only the Stick; it needs 2 Iron Branches to become a Magic Wand.
+
+PAIRS WITH
+- Iron Branch: add 2 Iron Branches to upgrade it into a Magic Wand.
+- Faerie Fire: use the Stick for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Magic Wand"
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_magic_wand"		"CORE · 71% picked · 53% WR · avg min 6
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_phase_boots"		"CORE · 73% picked · 52% WR · avg min 6
+
+WHAT IT DOES
+Stats: +50 Movement Speed, +18 Damage (MELEE), +12 Damage (RANGED), +4 Armor
+ACTIVE - Phase: Gives 20% increased movement speed on melee heroes, and 10% on ranged heroes, and lets you move through units and turn more quickly for 3 seconds.
+
+USE IT FOR
+Move speed, damage, and phase to chase or escape.
+
+PAIRS WITH
+- Blink Dagger: Phase to close in, then Blink on cooldown to start the fight."
+			"item_bfury"		"CORE · 98% picked · 52% WR · avg min 14
+
+WHAT IT DOES
+Stats: +50 Damage, +7.5 Health Regeneration, +2.75 Mana Regeneration
+ACTIVE - Chop Tree: Destroy a target tree.
+PASSIVE - Quell: Increases attack damage against non-hero units by 10 for melee heroes, and 5 for ranged.
+
+USE IT FOR
+Cleave, farming and regen.
+
+PAIRS WITH
+- Quelling Blade: it is an ingredient, and Battle Fury then cuts trees and cleaves waves for fast farming."
+			"item_blink"		"CORE · 97% picked · 53% WR · avg min 17
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink"
+			"item_basher"		"CORE · 82% picked · 58% WR · avg min 23
+
+WHAT IT DOES
+Stats: +30 Damage, +10 Strength
+PASSIVE - Bash: Grants melee heroes a 25% chance on hit to stun the target for 1. 2 seconds and deal 100 bonus physical damage.
+
+USE IT FOR
+Chance to bash on attack.
+
+BUILDS INTO
+Abyssal Blade"
+			"item_black_king_bar"		"CORE · 60% picked · 53% WR · avg min 26
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_aghanims_shard"		"CORE · 56% picked · 62% WR · avg min 27
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON URSA
+- Earthshock: Earthshock applies 3 Fury Swipes to enemies hit."
+			"item_abyssal_blade"		"SITUATIONAL · 46% picked · 69% WR · avg min 33
+
+WHAT IT DOES
+Stats: +35 Damage, +26 Strength, +30% Slow Resistance, +20% Health Restoration
+ACTIVE - Overwhelm: Stuns a target enemy unit for 1. 6 seconds.
+PASSIVE - Bash: Grants melee heroes a 25% chance on hit to stun the target for 1. 2 seconds and deal 120 bonus physical damage.
+
+USE IT FOR
+Bash and a strong single-target stun.
+
+BUY IT WHEN
+Buy vs mobile or BKB-dependent targets.
+
+PAIRS WITH
+- Blink Dagger: Blink in, then bash through BKB."
+			"item_monkey_king_bar"		"SITUATIONAL · 30% picked · 59% WR · avg min 33
+
+WHAT IT DOES
+Stats: +50 Damage, +50 Attack Speed, +50 Attack Range (Melee Only)
+PASSIVE - Pierce: Grants each attack a 80% chance to pierce through evasion and deal 70 bonus magical damage.
+
+USE IT FOR
+True strike and bonus damage.
+
+BUY IT WHEN
+Buy vs evasion (Phantom Assassin, Windranger, Bloodseeker w/ Butterfly).
+
+PAIRS WITH
+- Disables: stun the target first so evasion heroes can't dodge your pierce hits."
+			"item_ultimate_scepter"		"SITUATIONAL · 29% picked · 63% WR · avg min 28
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON URSA
+- Enrage: Reduces cooldown and allows Ursa to use Enrage while disabled.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_swift_blink"		"SITUATIONAL · 19% picked · 76% WR · avg min 40
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON URSA
+- Enrage: Reduces cooldown and allows Ursa to use Enrage while disabled.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_possessed_mask"		"NEUTRAL · Tier 1 · 25% picked · 54% WR
+
+WHAT IT DOES
+Stats: +0 Primary Attribute
+PASSIVE - Lifesteal: Heals the attacker for 5 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain."
+			"item_duelist_gloves"		"NEUTRAL · Tier 1 · 14% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Boldness: Grants 20 attack speed as long as there are enemy heroes within 1200 units.
+
+USE IT FOR
+T1. Attack speed whenever enemy heroes are near."
+			"item_defiant_shell"		"NEUTRAL · Tier 2 · 15% picked · 49% WR
+
+WHAT IT DOES
+PASSIVE - Reciprocity: When attacked, the hero counter-attacks a target within their attack range for 80% of their regular attack damage.
+
+USE IT FOR
+T2. Counter-attacks when you are attacked."
+			"item_pogo_stick"		"NEUTRAL · Tier 2 · 15% picked · 54% WR
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 300 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T2. Short forward jump."
+			"item_serrated_shiv"		"NEUTRAL · Tier 4 · 15% picked · 56% WR
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 25% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage."
+			"item_giant_maul"		"NEUTRAL · Tier 4 · 33% picked · 55% WR
+
+WHAT IT DOES
+PASSIVE - Crushing Blow: Empowers the next attack to be a critical hit dealing 150% damage.  Hitting an enemy with an empowered attack temporarily decreases their movement speed by 10%, attack speed by 15%, and cas…
+
+USE IT FOR
+T4. Crits that slow and weaken the target."
+			"item_desolator_2"		"NEUTRAL · Tier 5 · 35% picked · 68% WR
+
+WHAT IT DOES
+PASSIVE - Greater Corruption: Your attacks reduce the target's armor by -13 for 7 seconds.
+
+USE IT FOR
+T5. Large armor reduction on attack."
+			"item_minotaur_horn"		"NEUTRAL · Tier 5 · 18% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Lesser Avatar: Applies a basic dispel.  Grants 50% magic resistance and immunity to reflected and pure damage for 2s.
+
+USE IT FOR
+T5. Short BKB-like spell immunity."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"ursa_fury_swipes"
+			"2"		"ursa_earthshock"
+			"3"		"ursa_fury_swipes"
+			"4"		"ursa_overpower"
+			"5"		"ursa_fury_swipes"
+			"6"		"ursa_enrage"
+			"7"		"ursa_fury_swipes"
+			"8"		"ursa_overpower"
+			"9"		"ursa_overpower"
+			"10"		"special_bonus_unique_ursa_4"
+			"11"		"ursa_overpower"
+			"12"		"ursa_enrage"
+			"13"		"ursa_earthshock"
+			"14"		"ursa_earthshock"
+			"15"		"special_bonus_unique_ursa_8"
+			"16"		"ursa_earthshock"
+			"18"		"ursa_enrage"
+			"20"		"special_bonus_unique_ursa"
+			"25"		"special_bonus_unique_ursa_7"
+		}
+		"AbilityTooltips"
+		{
+			"ursa_fury_swipes"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Ursa's claws dig deeper wounds in the enemy, causing consecutive attacks to the same enemy to deal more damage.  If the same target is not attacked after 8 / 12 / 16 / 20 seconds, the bonus damage is lost.
+Pierces BKB: Yes
+
+USE IT FOR
+Always active. Build your attack and farming patterns around it.
+
+GOOD TO KNOW
+- Break disables the application of new stacks.
+- Break does not disable the effects of existing stacks."
+			"ursa_earthshock"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+Ursa leaps forward 250 units and slams the earth, causing a powerful shock to damage and slow all enemy units in a nearby area for %abilityduration% seconds.
+Cooldown: 15 / 13 / 11 / 9s
+Mana: 95
+Damage: 75/125/175/225 (Magical)
+Pierces BKB: No
+
+USE IT FOR
+Slows enemies. Use it to chase, kite, or stop a runner.
+
+AGHANIM'S SHARD
+Earthshock applies 3 Fury Swipes to enemies hit."
+			"ursa_overpower"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Using his skill in combat, Ursa gains increased attack speed and slow resistance for a number of subsequent attacks.
+Cooldown: 12 / 11 / 10 / 9s
+Mana: 45 / 50 / 55 / 60
+
+USE IT FOR
+Slows enemies. Use it to chase, kite, or stop a runner.
+
+GOOD TO KNOW
+- Missing an attack still consumes a charge of Overpower."
+			"ursa_enrage"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Ursa goes into a frenzy, providing damage reduction and status resistance.  Removes any existing debuffs.
+Cooldown: 60 / 45 / 30s
+Pierces BKB: Yes
+
+USE IT FOR
+See the description for how to use it.
+
+AGHANIM'S SCEPTER
+Reduces cooldown and allows Ursa to use Enrage while disabled."
+			"special_bonus_unique_ursa_4"		"TALENT · level 10 · 78% picked · 52% WR
+
+WHAT IT DOES
++9s Fury Swipes Reset Time
+
+OTHER OPTION
++1.75 Mana Regen (22% picked, 52% WR)"
+			"special_bonus_unique_ursa_8"		"TALENT · level 15 · 73% picked · 54% WR
+
+WHAT IT DOES
++25% Enrage Status Resistance
+
+OTHER OPTION
++0.5% Maul Health As Damage (27% picked, 53% WR)"
+			"special_bonus_unique_ursa"		"TALENT · level 20 · 92% picked · 57% WR
+
+WHAT IT DOES
++6 Fury Swipes Damage
+
+OTHER OPTION
++300 Earthshock Radius (8% picked, 56% WR)"
+			"special_bonus_unique_ursa_7"		"TALENT · level 25 · 88% picked · 66% WR
+
+WHAT IT DOES
++3 Overpower Attacks
+
+OTHER OPTION
+Earthshock has 2 Charges (12% picked, 60% WR)"
+		}
+	}
+}

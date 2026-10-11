@@ -1,0 +1,510 @@
+"guidedata"
+{
+	"Hero"		"mirana"
+	"Title"		"Mirana Soft Support · Pos 4 · 50% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Support"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Mirana Soft Support · Pos 4 · 50% WR
+SOURCE: Dota2ProTracker — most played build in 10,000+ MMR pubs, last 8 days. 8740 matches · 50% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+SKILL ORDER
+1. Sacred Arrow | 2. Leap | 3. Starstorm | 4. Starstorm | 5. Starstorm | 6. Moonlight Shadow | 7. Starstorm | 8. Sacred Arrow | 9. Sacred Arrow | 11. Sacred Arrow | 12. Moonlight Shadow | 13. Leap | 14. Leap | 16. Leap | 18. Moonlight Shadow
+ALTERNATIVE ORDER (10% of games, 52% WR): Starstorm | Leap | Starstorm | Sacred Arrow | Starstorm | Moonlight Shadow | Starstorm | Sacred Arrow | Sacred Arrow | Sacred Arrow. It matches the main order until level 1, where it takes Starstorm instead of Sacred Arrow. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+
+TALENTS (the pick most players take, and the other option)
+Level 10: -2s Starstorm Cooldown — 58% picked, 52% WR. Other option: +150 Leap Distance (42% picked, 51% WR)
+Level 15: Moonlight Shadow gives +20% Evasion — 89% picked, 58% WR. Other option: +100 Leap Attack Speed (11% picked, 61% WR)
+Level 20: +200 Starstorm Damage — 99% picked, 67% WR. Other option: +50 Celestial Quiver Damage (1% picked, 61% WR)
+Level 25: +2 Multishot Sacred Arrows — 98% picked, 70% WR. Other option: -30s Moonlight Shadow Cooldown (2% picked, 71% WR)
+
+Data updated: 2026-10-11"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACB68E0"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_branches"
+				"item"		"item_branches"
+				"item"		"item_circlet"
+				"item"		"item_ward_observer"
+				"item"		"item_ward_sentry"
+				"item"		"item_tango"
+				"item"		"item_faerie_fire"
+				"item"		"item_blood_grenade"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_urn_of_shadows"
+				"item"		"item_magic_wand"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_essence_distiller"
+				"item"		"item_wind_lace"
+				"item"		"item_cyclone"
+				"item"		"item_ultimate_scepter"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_arcane_boots"
+				"item"		"item_spirit_vessel"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_black_king_bar"
+				"item"		"item_aghanims_shard"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_ash_legion_shield"
+				"item"		"item_dormant_curio"
+				"item"		"item_searing_signet"
+				"item"		"item_mana_draught"
+				"item"		"item_partisans_brand"
+				"item"		"item_searing_signet"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_fallen_sky"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_blood_grenade"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +50 Health
+USE - Throw Grenade: Throw a grenade at the target area.  Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds.
+
+USE IT FOR
+Slow and damage to harass lane opponents or contest runes."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration."
+			"item_ward_sentry"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants a Sentry Ward, an invisible watcher that grants True Sight, the ability to see invisible enemy units and wards, to any existing allied vision within a 1050 radius.  Lasts 7 minutes.
+
+USE IT FOR
+Gives true sight to see invisible units and removes enemy Observer Wards.
+
+PAIRS WITH
+- Dust: Sentry clears wards, Dust reveals heroes."
+			"item_circlet"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 All Attributes
+
+USE IT FOR
+All attributes.
+
+BUILDS INTO
+Bracer, Wraith Band, Null Talisman, Urn of Shadows"
+			"item_ward_observer"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective."
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand"
+			"item_faerie_fire"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal."
+			"item_urn_of_shadows"		"CORE · 78% picked · 50% WR · avg min 7
+
+WHAT IT DOES
+Stats: +1.25 Mana Regeneration, +2 All Attributes, +2 Armor
+ACTIVE - Soul Release: Provides 30 health regeneration when cast on allies, and deals 25 damage per second when cast on enemies.  Lasts 8 seconds.
+
+USE IT FOR
+Heal or damage over time.
+
+PAIRS WITH
+- Spirit Vessel: Urn is its recipe, so you can upgrade later.
+
+BUILDS INTO
+Spirit Vessel, Essence Distiller"
+			"item_magic_wand"		"CORE · 71% picked · 51% WR · avg min 7
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket"
+			"item_essence_distiller"		"CORE · 55% picked · 51% WR · avg min 13
+
+WHAT IT DOES
+Stats: +1.75 Mana Regeneration, +3 All Attributes, +6 Armor, +150 Mana
+ACTIVE - Soul Release: Provides 40 health regeneration when cast on allies.  Can be ground targeted to lie dormant for up to 15s and attach to the first enemy that comes within 400 radius.
+
+USE IT FOR
+Mana, armor and regeneration for allies."
+			"item_wind_lace"		"CORE · 66% picked · 50% WR · avg min 15
+
+WHAT IT DOES
+Stats: +15 Movement Speed
+
+USE IT FOR
+Move speed.
+
+BUILDS INTO
+Eul's Scepter of Divinity, Drum of Endurance, Solar Crest, Tranquil Boots"
+			"item_cyclone"		"CORE · 63% picked · 54% WR · avg min 23
+
+WHAT IT DOES
+Stats: +10 Intelligence, +2.5 Mana Regeneration, +20 Movement Speed
+ACTIVE - Cyclone: Sweeps a target unit up into a cyclone, making them invulnerable for 2. 5 seconds.
+
+USE IT FOR
+Makes a target invulnerable for a short time.
+
+BUILDS INTO
+Wind Waker"
+			"item_ultimate_scepter"		"CORE · 61% picked · 60% WR · avg min 29
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+ON MIRANA
+- Sacred Arrow: Causes Sacred Arrow to release a Starstorm on enemies along the travel path of the primary arrow, releasing a second Starstorm that deals less damage to the impacted unit.
+
+BUILDS INTO
+Aghanim's Blessing"
+			"item_arcane_boots"		"SITUATIONAL · 39% picked · 53% WR · avg min 13
+
+WHAT IT DOES
+Stats: +45 Movement Speed, +0.25 Mana Regeneration, +125 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+BUY IT WHEN
+Buy for mana-hungry cores or to support your team's spell use.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves"
+			"item_spirit_vessel"		"SITUATIONAL · 15% picked · 55% WR · avg min 17
+
+WHAT IT DOES
+Stats: +1.75 Mana Regeneration, +10 All Attributes, +2 Armor, +0 Health
+ACTIVE - Soul Release: When used against enemies, it reduces health by 4% of current health per second, and reduces Health Restoration by 70%.  Deals 25 damage per second.
+
+USE IT FOR
+Reduces enemy healing and burns health.
+
+BUY IT WHEN
+Buy vs heavy regen or high-HP heroes (Alchemist, Huskar, Timbersaw, Troll).
+
+PAIRS WITH
+- Orchid / Dagon: reduce healing and burn health on tanky targets."
+			"item_black_king_bar"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+BUY IT WHEN
+Buy vs heavy magic damage, disables and silences.
+
+ON MIRANA
+Keeps you from being disabled so you can keep firing.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival."
+			"item_aghanims_shard"		"STAPLE · 12% picked · 65% WR · avg min 36
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON MIRANA
+- Leap: Grants +1 Leap charge.
+- Celestial Quiver: Grants 3 temporary Charges while Leap's buff is active."
+			"item_swift_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON MIRANA
+- Sacred Arrow: Causes Sacred Arrow to release a Starstorm on enemies along the travel path of the primary arrow, releasing a second Starstorm that deals less damage to the impacted unit.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry."
+			"item_ash_legion_shield"		"NEUTRAL · Tier 1 · 16% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Shield Wall: Reduce your own movement speed by 20 to provide a 160 physical damage barrier to allied player controlled units in a 800 unit radius.  Lasts for 6 seconds.
+
+USE IT FOR
+T1. Physical damage barrier for nearby allies."
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · 16% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger."
+			"item_searing_signet"		"NEUTRAL · Tier 3 · 18% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Burn Through: Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds.  Burn damage against non-hero targets is decreased by 50%.
+
+USE IT FOR
+T2. Burns enemies hit by strong spells."
+			"item_mana_draught"		"NEUTRAL · Tier 2 · 18% picked · 51% WR
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 70 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time."
+			"item_partisans_brand"		"NEUTRAL · Tier 3 · 18% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Brand: Increases spell damage dealt to player controlled units by 9%.
+
+USE IT FOR
+T3. More spell damage to player heroes."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 5 · 26% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies."
+			"item_enchanters_bauble"		"NEUTRAL · Tier 4 · 14% picked · 60% WR
+
+WHAT IT DOES
+Stats: CURRENT BONUS: 0%
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 15%.  Every time this item is crafted again the bonus is increased by 40%.
+
+USE IT FOR
+T4. Boosts your neutral enchantment."
+			"item_fallen_sky"		"NEUTRAL · Tier 5 · 14% picked · 65% WR
+
+WHAT IT DOES
+ACTIVE - Fallen Sky: Transform into a meteor that strikes down at the target area after 1 seconds in a 315 AoE, stunning enemies for 1. 6 seconds and dealing impact damage.
+
+USE IT FOR
+T5. Meteor that stuns an area."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"mirana_arrow"
+			"2"		"mirana_leap"
+			"3"		"mirana_starfall"
+			"4"		"mirana_starfall"
+			"5"		"mirana_starfall"
+			"6"		"mirana_invis"
+			"7"		"mirana_starfall"
+			"8"		"mirana_arrow"
+			"9"		"mirana_arrow"
+			"10"		"special_bonus_unique_mirana_3"
+			"11"		"mirana_arrow"
+			"12"		"mirana_invis"
+			"13"		"mirana_leap"
+			"14"		"mirana_leap"
+			"15"		"special_bonus_unique_mirana_5"
+			"16"		"mirana_leap"
+			"18"		"mirana_invis"
+			"20"		"special_bonus_unique_mirana_7"
+			"25"		"special_bonus_unique_mirana_2"
+		}
+		"AbilityTooltips"
+		{
+			"mirana_arrow"		"ABILITY · skill it at levels 1, 8, 9, 11
+
+WHAT IT DOES
+Fires a long-range arrow with deadly precision, which stuns and damages the first enemy unit it strikes.  The stun duration ranges from 0. 01 to 2. 3 / 3.
+Cooldown: 19 / 18 / 17 / 16s
+Mana: 90
+Damage: 60/150/240/330 (Magical)
+Pierces BKB: No
+
+USE IT FOR
+A long-range arrow that stuns the first enemy it hits; the further it flies, the longer the stun. Use it to start a fight or catch a runner.
+
+GOOD TO KNOW
+- It can hit invisible units.
+- It instantly kills non-hero creeps it hits.
+
+AGHANIM'S SCEPTER
+Causes Sacred Arrow to release a Starstorm on enemies along the travel path of the primary arrow, releasing a second Starstorm that deals less damage to the impacted unit."
+			"mirana_leap"		"ABILITY · skill it at levels 2, 13, 14, 16
+
+WHAT IT DOES
+Mirana leaps forward into battle, empowering herself with a ferocious roar that grants bonus attack and movement speed.  Speed bonus lasts 5 seconds.
+Cooldown: 0s
+Mana: 50
+
+USE IT FOR
+Leap forward with attack and move speed. Use it to chase and to escape.
+
+AGHANIM'S SHARD
+Grants +1 Leap charge."
+			"mirana_starfall"		"ABILITY · skill it at levels 3, 4, 5, 7
+
+WHAT IT DOES
+Calls down a wave of meteors to damage nearby enemy units.  The closest enemy unit to Mirana in a 675 radius will be struck a second time.
+Cooldown: 12 / 12 / 12 / 12s
+Mana: 80 / 90 / 100 / 110
+Pierces BKB: No
+
+USE IT FOR
+Meteors hit nearby enemies, and the nearest enemy is struck again. Use it to clear waves and add damage.
+
+GOOD TO KNOW
+- It cannot hit invisible units."
+			"mirana_invis"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Turns Mirana and all allied heroes invisible and grants bonus movement speed.  Mirana gains bonus outgoing damage during the duration.  If a hero is revealed, invisibility will restore after the fade delay as long as Moonlight Shadow's duration has not expired.
+Cooldown: 120 / 110 / 100s
+Mana: 125
+Pierces BKB: Yes
+
+USE IT FOR
+Turn your team invisible with speed. Use it to gank, escape or push.
+
+GOOD TO KNOW
+- Units affected will not auto-attack."
+			"special_bonus_unique_mirana_3"		"TALENT · level 10 · 58% picked · 52% WR
+
+WHAT IT DOES
+-2s Starstorm Cooldown
+
+OTHER OPTION
++150 Leap Distance (42% picked, 51% WR)"
+			"special_bonus_unique_mirana_5"		"TALENT · level 15 · 89% picked · 58% WR
+
+WHAT IT DOES
+Moonlight Shadow gives +20% Evasion
+
+OTHER OPTION
++100 Leap Attack Speed (11% picked, 61% WR)"
+			"special_bonus_unique_mirana_7"		"TALENT · level 20 · 99% picked · 67% WR
+
+WHAT IT DOES
++200 Starstorm Damage
+
+OTHER OPTION
++50 Celestial Quiver Damage (1% picked, 61% WR)"
+			"special_bonus_unique_mirana_2"		"TALENT · level 25 · 98% picked · 70% WR
+
+WHAT IT DOES
++2 Multishot Sacred Arrows
+
+OTHER OPTION
+-30s Moonlight Shadow Cooldown (2% picked, 71% WR)"
+		}
+	}
+}
