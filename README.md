@@ -1,5 +1,5 @@
 ﻿<p align="center">
-  <img src="resources/Dota2-Guide-Builder-Logo.svg" alt="Dota 2 Guide Builder Logo" width="140" />
+  <img src="resources/Dota 2 - Hero Guild Builder.jpg" alt="Dota 2 Guide Builder Logo" width="140" />
 </p>
 
 <h1 align="center">Dota 2 Guide Builder</h1>
@@ -90,6 +90,7 @@ pm start).
 - Generated guides follow the Valve KeyValues format used by the in‑game guide editor.
 - Keep your output/guides folder backed up; timestamps ensure reinstalling overwrites in place.
 - For contribution guidelines, see CONTRIBUTING.md.
+
 
 
 
