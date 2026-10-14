@@ -163,7 +163,7 @@ test("role item groups, late situational and super-late situational", async () =
   const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
   const g = buildGuide(c, SAMPLE_AXE, 0, "7.41f");
   const cats = Object.fromEntries(g.itemCategories.map((x) => [x.title, x.items]));
-  assert.ok(cats["Offlane Items — Laning"]?.length, "offlane laning options");
+  assert.deepEqual(cats["Offlane Items — Laning"]?.slice(0, 2), ["item_bracer", "item_helm_of_iron_will"], "items Axe players buy, by pick rate");
   assert.ok(cats["Offlane Items — Mid Game"]?.includes("item_crimson_guard"));
   assert.deepEqual(cats["Late Game — Situational"]?.slice(0, 2), ["item_shivas_guard", "item_assault"], "late items at a lower pick-rate bar");
   assert.ok(cats["Super Late & Turbo — Situational"]?.length);
@@ -172,4 +172,21 @@ test("role item groups, late situational and super-late situational", async () =
   assert.match(g.itemTooltips.get("item_crimson_guard")!, /^ROLE · Offlane option/);
   const support = buildGuide(c, { ...SAMPLE_AXE, heroId: 26, position: 5 }, 0, "7.41f");
   assert.ok(support.itemCategories.find((x) => x.title === "Hard Support Items — Laning")?.items.includes("item_ward_observer"));
+});
+
+test("role items follow the hero's own stats, then attribute and attack type", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const carry = (heroId: number, extra: { item: string; pr: number }[], matches = 5000) =>
+    buildGuide(c, {
+      ...SAMPLE_AXE, heroId, position: 1, matches,
+      items: [...SAMPLE_AXE.items.filter((e) => e.item !== "item_bfury"), ...extra.map((e) => ({ ...e, winRate: 0.5, avgMinute: 15, unit: "hero" as const }))],
+    }, 0, "7.41f").itemCategories.flatMap((x) => x.items);
+  // Slark (agi melee): players don't buy Battle Fury, so it isn't offered; Sven players who do, get it.
+  assert.ok(!carry(93, []).includes("item_bfury"));
+  assert.ok(carry(18, [{ item: "item_bfury", pr: 0.12 }]).includes("item_bfury"));
+  assert.ok(!carry(18, [{ item: "item_bfury", pr: 0.01 }]).includes("item_bfury"), "under 2% of games is not an option");
+  // Thin stats: Drow (agi, ranged) gets agility picks, never Battle Fury, Echo Sabre, Vanguard or Bracer.
+  const thin = buildGuide(c, { ...SAMPLE_AXE, heroId: 6, position: 1, matches: 40, items: [] }, 0, "7.41f").itemCategories.flatMap((x) => x.items);
+  for (const no of ["item_bfury", "item_echo_sabre", "item_vanguard", "item_bracer", "item_hand_of_midas"]) assert.ok(!thin.includes(no), no);
+  assert.ok(thin.includes("item_wraith_band"));
 });

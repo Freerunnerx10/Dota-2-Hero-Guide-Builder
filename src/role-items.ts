@@ -44,5 +44,58 @@ export const ROLE_ITEMS: Record<number, RolePool> = {
   },
 };
 
-/** Items only melee heroes get full value from. */
-export const MELEE_ONLY = new Set(["item_bfury"]);
+type Attr = "str" | "agi" | "int" | "all";
+
+/** Who an item suits, for when the hero's own stats are too thin to decide.
+ *  attrs: primary attributes it suits (missing = any). melee: melee heroes only (e.g. Battle Fury's cleave).
+ *  build: a build-defining item (farming or playstyle items like Battle Fury, Midas, Radiance) — only shown when
+ *  this hero's own stats show players buying it, never guessed from role alone. */
+export const ITEM_FIT: Record<string, { attrs?: Attr[]; melee?: boolean; build?: boolean }> = {
+  // stat items for the lane
+  item_wraith_band: { attrs: ["agi"] },
+  item_bracer: { attrs: ["str"] },
+  item_null_talisman: { attrs: ["int"] },
+  item_falcon_blade: { attrs: ["agi", "str", "all"] },
+  item_soul_ring: { build: true },
+  item_orb_of_corrosion: { build: true },
+  item_mask_of_madness: { attrs: ["agi"], build: true },
+  item_helm_of_iron_will: { attrs: ["str", "all"] },
+  // farming and playstyle items
+  item_bfury: { melee: true, build: true },
+  item_maelstrom: { build: true },
+  item_hand_of_midas: { build: true },
+  item_radiance: { build: true },
+  item_desolator: { build: true },
+  item_echo_sabre: { melee: true, build: true },
+  item_blink: { build: true },
+  item_overwhelming_blink: { attrs: ["str"], build: true },
+  item_refresher: { build: true },
+  item_witch_blade: { attrs: ["int", "agi"], build: true },
+  item_orchid: { build: true },
+  item_bloodthorn: { build: true },
+  item_mage_slayer: { build: true },
+  item_ethereal_blade: { attrs: ["int", "agi"], build: true },
+  item_octarine_core: { attrs: ["int", "all"], build: true },
+  // attribute-leaning items
+  item_manta: { attrs: ["agi", "all"] },
+  item_sange_and_yasha: { attrs: ["str", "agi"] },
+  item_butterfly: { attrs: ["agi"] },
+  item_satanic: { attrs: ["str", "agi"] },
+  item_skadi: { attrs: ["agi", "str", "all"] },
+  item_disperser: { attrs: ["agi"] },
+  item_abyssal_blade: { attrs: ["str", "agi"], melee: true },
+  item_kaya: { attrs: ["int", "all"] },
+  item_cyclone: { attrs: ["int", "all"] },
+  item_sheepstick: { attrs: ["int", "all"] },
+  item_devastator: { attrs: ["int", "all"] },
+  item_vanguard: { melee: true },
+  item_heart: { attrs: ["str", "all"] },
+};
+
+/** Whether an item suits a hero by attribute and attack type (ignores stats). */
+export function fitsHero(item: string, attr: string, melee: boolean): boolean {
+  const f = ITEM_FIT[item];
+  if (!f) return true;
+  if (f.melee && !melee) return false;
+  return !f.attrs || f.attrs.includes(attr as Attr);
+}
