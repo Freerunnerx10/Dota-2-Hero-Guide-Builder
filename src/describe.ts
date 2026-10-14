@@ -56,14 +56,14 @@ function upgradeText(c: Constants, hero: string, key: string): string {
   return lines.join("\n");
 }
 
-export type ItemKind = "STARTING" | "CORE" | "SITUATIONAL" | "STAPLE" | "BOOTS" | "NEUTRAL";
+export type ItemKind = "STARTING" | "CORE" | "SITUATIONAL" | "STAPLE" | "BOOTS" | "NEUTRAL" | "ROLE";
 
 export function itemTooltip(c: Constants, hero: string, name: string, kind: ItemKind, statText: string): string {
   const key = name.replace(/^item_/, "");
   const note = ITEM_NOTES[key];
   const use = note?.[0] || CORE_WHY[name] || NEUTRAL_USE[name] || "";
   const vs = note?.[1] || BUY_IF[name] || "";
-  const conditional = kind === "SITUATIONAL" || kind === "STAPLE" || kind === "BOOTS";
+  const conditional = kind === "SITUATIONAL" || kind === "STAPLE" || kind === "BOOTS" || kind === "ROLE";
   const sections = [`${kind} · ${statText}`, `WHAT IT DOES\n${itemWhat(c, name).join("\n")}`];
   if (use) sections.push(`USE IT FOR\n${use}`);
   if (conditional) sections.push(`BUY IT WHEN\n${vs || generic}`);

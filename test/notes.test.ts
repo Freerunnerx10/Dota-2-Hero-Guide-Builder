@@ -75,3 +75,10 @@ test("item effects come from the game values", async () => {
   const missing = Object.values(KIND_COUNTERS).flatMap((k) => k.items).filter((i) => !inGame(i));
   assert.deepEqual(missing, []);
 });
+
+test("role item lists are shop items", async () => {
+  const { ROLE_ITEMS } = await import("../src/role-items.js");
+  const items = (await import("../knowledge/game/items.json", { with: { type: "json" } })).default.items as Record<string, { source: string; obsolete?: boolean }>;
+  const bad = Object.values(ROLE_ITEMS).flatMap((r) => [...r.laning, ...r.mid, ...r.late]).filter((i) => items[i]?.source !== "shop" || items[i]?.obsolete);
+  assert.deepEqual(bad, []);
+});
