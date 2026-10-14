@@ -127,3 +127,16 @@ test("every shop item, neutral trinket and enhancement gets a COUNTERED BY secti
   assert.match(itemCounteredBy(c, "item_satanic", "axe"), /- Healing: .*Spirit Vessel/);
   assert.match(itemCounteredBy(c, "item_rod_of_atos", "axe"), /Linken's Sphere/);
 });
+
+test("matchups for every hero, from what the skills do", async () => {
+  const { matchups } = await import("../src/builder.js");
+  const { HERO_TAGS } = await import("../src/counters.js");
+  const heroes = Object.keys(HERO_TAGS);
+  const all = heroes.map((h) => matchups(c, h));
+  assert.equal(all.filter((m) => !m.weak.length).length, 0, "every hero has someone whose skills answer theirs");
+  assert.ok(all.filter((m) => m.strong.length).length >= heroes.length - 3, "nearly every hero answers someone");
+  assert.match(matchups(c, "zuus").strong.join("\n"), /Riki: your Lightning Bolt answers their Cloak and Dagger/);
+  assert.match(matchups(c, "riki").weak.join("\n"), /Slardar: their Corrosive Haze answers your Cloak and Dagger/);
+  const g = buildGuide(c, axe, 0, "7.41f");
+  assert.match(g.overview, /MATCHUPS[^\n]*\n.*\nStrong against:\n- /);
+});

@@ -39,7 +39,9 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
   - `ABILITY_COUNTERS`: hero abilities that answer something, with a `how`.
   - `TAG_ANSWERS`: which `how` answers which tag.
   - `ITEM_COUNTERED_BY`: what beats an item.
-  - These feed COUNTERS / COUNTERED BY / GOOD AGAINST in tooltips and COUNTERED BY in the overview.
+  - These feed COUNTERS / COUNTERED BY / GOOD AGAINST in tooltips, and COUNTERED BY and MATCHUPS in the overview.
+  - MATCHUPS (`matchups()` in builder.ts) ranks heroes by how their skills answer each other (weights in `HOW_WEIGHT` / `TAG_WEIGHT`). It is not based on win rates, and the overview heading says so.
+  - Every `ABILITY_COUNTERS` entry must be supported by that ability's own description in `knowledge/game/heroes.json`. Don't add an entry from general knowledge if the text doesn't say it (e.g. a knockback interrupting channels).
 - `src/item-effects.ts`: what each item gives its owner, read from its game values, and what answers each effect. Drives COUNTERED BY for every item, neutral trinket and enhancement. Only positive values count; enhancements can have negative "penalty" values.
 - `src/hero-notes.ts`: `ROLE_NOTES` (Pos 1–5) and `HERO_NOTES` (every hero; `section` = playstyle/laning/item/ability).
 - `src/item-notes.ts`, `item-pairs.ts`, `situational.ts`, `knowledge.ts`, `ability-notes.ts`: hand-written item/skill guidance.

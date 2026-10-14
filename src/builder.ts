@@ -45,6 +45,8 @@ export interface BuilderOptions {
   lateStaples: boolean;
   /** Show the COUNTERED BY section in the overview (items enemies may buy against this hero). */
   countersInOverview: boolean;
+  /** Show the MATCHUPS section in the overview (strong/weak against, from the counter data). */
+  matchupsInOverview: boolean;
 }
 export const defaultOptions: BuilderOptions = {
   coreThreshold: 0.5,
@@ -53,7 +55,9 @@ export const defaultOptions: BuilderOptions = {
   neutralsPerTier: 2,
   lateStaples: true,
   countersInOverview: true,
+  matchupsInOverview: true,
 };
+const MAX_MATCHUPS = 5;
 
 // Plausible unix-timestamp-like id, unique per hero+position+slot.
 function stableId(heroId: number, position: number, slot: number): number {
@@ -113,6 +117,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
     ...section("TALENTS (the pick most players take, and the other option)", notes.talents),
     ...section("NEUTRAL ITEMS (per tier: trinket + enhancement)", neutralLines),
     ...(opt.countersInOverview ? section("COUNTERED BY (items enemies may buy against you)", counteredBy(c, g.hero)) : []),
+    ...(opt.matchupsInOverview ? section("MATCHUPS (from what each hero's skills do, not win rates)", matchupLines(c, g.hero)) : []),
     ...(recentChangeLines(c, g.hero, patch).length ? ["", ...recentChangeLines(c, g.hero, patch)] : []),
     "",
     footerLine(now),
@@ -122,6 +127,75 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
 
 function heroNoteLines(hero: string, section: string): string[] {
   return (HERO_NOTES[hero] ?? []).filter((n) => n.section === section && !n.ref).map((n) => `- ${n.text}`);
+}
+
+interface MatchEdge { answer: string; target: string; weight: number }
+
+/** How decisive an answer is: hard counters (true sight vs invisibility, Break vs passives) rank above general ones. */
+const HOW_WEIGHT: Partial<Record<CounterHow, number>> = {
+  true_sight: 3, kills_illusions: 3, break: 2.5, heal_cut: 2.5, true_strike: 2.5, dispel_enemy: 2, spell_reflect: 2,
+  hex: 2, silence: 1.5, root: 1.5, leash: 1.5, stun: 1.5, debuff_immune: 1.5, dispel_ally: 1.5, dispel_self: 1.5,
+};
+const TAG_WEIGHT: Partial<Record<keyof typeof TAG_ANSWERS, number>> = {
+  invisibility: 2, illusions: 2, heavy_healing: 2, evasion: 2, strong_passive: 2, channeling: 1.5, mobility: 1.5, big_disable: 1.5,
+};
+
+/** Every way one hero's skills answer another's: attacker's ability vs the defender's tagged ability or trait. */
+function edges(attacker: string, defender: string): MatchEdge[] {
+  const out: MatchEdge[] = [];
+  for (const a of ABILITY_COUNTERS.filter((x) => x.hero === attacker))
+    for (const t of HERO_TAGS[defender] ?? [])
+      if (TAG_ANSWERS[t.tag].includes(a.how)) {
+        const answer = `${a.ability}${a.needs ? ` (with Aghanim's ${a.needs})` : ""}`;
+        const target = t.ability ?? TAG_LABEL[t.tag];
+        const weight = (HOW_WEIGHT[a.how] ?? 1) * (TAG_WEIGHT[t.tag] ?? 1) * (t.ability ? 1 : 0.5) * (a.needs ? 0.5 : 1);
+        const same = out.find((e) => e.answer === answer && e.target === target);
+        if (same) same.weight = Math.max(same.weight, weight);
+        else out.push({ answer, target, weight });
+      }
+  return out;
+}
+
+/** "your Smoke Screen answers their physical damage and Blink" — up to two of the strongest answers. */
+function describe(e: MatchEdge[], who: "your" | "their"): string {
+  const byAnswer = new Map<string, MatchEdge[]>();
+  for (const x of [...e].sort((a, b) => b.weight - a.weight)) byAnswer.set(x.answer, [...(byAnswer.get(x.answer) ?? []), x]);
+  const other = who === "your" ? "their" : "your";
+  return [...byAnswer]
+    .slice(0, 2)
+    .map(([answer, xs]) => `${who} ${answer} answers ${other} ${xs.slice(0, 2).map((x) => x.target).join(" and ")}`)
+    .join("; ");
+}
+
+/** Heroes this hero is strong / weak against, from the counter data (skills only, not items or win rates). */
+export function matchups(c: Constants, hero: string): { strong: string[]; weak: string[] } {
+  const others = Object.keys(HERO_TAGS).filter((h) => h !== hero);
+  const rank = (pairs: [string, MatchEdge[]][], who: "your" | "their") =>
+    pairs
+      .filter(([, e]) => e.length)
+      .map(([h, e]) => {
+        const best = new Map<string, number>(); // strongest answer to each of the defender's targets
+        for (const x of e) best.set(x.target, Math.max(best.get(x.target) ?? 0, x.weight));
+        return { h, e, score: [...best.values()].reduce((n, w) => n + w, 0) };
+      })
+      .sort((a, b) => b.score - a.score || heroTitle(c, a.h).localeCompare(heroTitle(c, b.h)))
+      .slice(0, MAX_MATCHUPS)
+      .map(({ h, e }) => `- ${heroTitle(c, h)}: ${describe(e, who)}`);
+  return {
+    strong: rank(others.map((h) => [h, edges(hero, h)]), "your"),
+    weak: rank(others.map((h) => [h, edges(h, hero)]), "their"),
+  };
+}
+
+function matchupLines(c: Constants, hero: string): string[] {
+  const { strong, weak } = matchups(c, hero);
+  return [
+    '"X answers Y" means that skill stops, reveals or weakens it.',
+    "Strong against:",
+    ...(strong.length ? strong : ["- No clear edge from your skills alone; items decide these matchups."]),
+    "Weak against:",
+    ...(weak.length ? weak : ["- No hero's skills directly answer yours; watch for the items in COUNTERED BY."]),
+  ];
 }
 
 /** "- Cloak and Dagger (invisibility): Dust of Appearance, Sentry Ward, Gem of True Sight" */
