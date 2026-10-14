@@ -35,17 +35,17 @@ export const ITEM_COUNTERS: { item: string; tag: CounterTag; reason: string }[] 
   { item: "item_dust", tag: "invisibility", reason: "Reveals invisible enemies in an area for a short time. Cheap answer for a fight or gank." },
   { item: "item_ward_sentry", tag: "invisibility", reason: "Gives true sight in an area. Place on paths and fight areas the invisible hero uses." },
   { item: "item_gem", tag: "invisibility", reason: "Permanent true sight around the carrier. Drops on death, so give it to a hero who dies rarely." },
-  { item: "item_monkey_king_bar", tag: "evasion", reason: "Attacks cannot miss, ignoring evasion." },
-  { item: "item_bloodthorn", tag: "evasion", reason: "Silences, and attacks on the silenced target cannot miss." },
+  { item: "item_monkey_king_bar", tag: "evasion", reason: "Most attacks pierce evasion." },
+  { item: "item_bloodthorn", tag: "evasion", reason: "Silences, and attacks on the silenced target have True Strike." },
   { item: "item_spirit_vessel", tag: "heavy_healing", reason: "Reduces healing and regeneration on the target." },
-  { item: "item_shivas_guard", tag: "heavy_healing", reason: "Aura reduces enemy healing and attack speed nearby." },
-  { item: "item_shivas_guard", tag: "physical_burst", reason: "Armor plus an aura that slows enemy attack speed." },
+  { item: "item_skadi", tag: "heavy_healing", reason: "Attacks reduce the target's health restoration and slow it." },
+  { item: "item_shivas_guard", tag: "physical_burst", reason: "Armor plus an aura that lowers enemy attack speed." },
   { item: "item_black_king_bar", tag: "magic_burst", reason: "Spell immunity and magic resistance block most magic damage." },
   { item: "item_black_king_bar", tag: "big_disable", reason: "Spell immunity stops most stuns and disables during the fight." },
   { item: "item_pipe", tag: "magic_burst", reason: "Team-wide magic damage barrier. Best when several enemies deal magic damage." },
-  { item: "item_glimmer_cape", tag: "magic_burst", reason: "Invisibility and magic resistance on an ally." },
+  { item: "item_glimmer_cape", tag: "magic_burst", reason: "Invisibility and a magic damage barrier on an ally." },
   { item: "item_ghost", tag: "physical_burst", reason: "Makes the target immune to attacks for a short time." },
-  { item: "item_solar_crest", tag: "physical_burst", reason: "Armor on an ally; can also make an enemy's attacks miss." },
+  { item: "item_solar_crest", tag: "physical_burst", reason: "Gives an ally armor and a barrier that absorbs physical damage." },
   { item: "item_heavens_halberd", tag: "physical_burst", reason: "Disarms an enemy right-clicker for several seconds." },
   { item: "item_blade_mail", tag: "physical_burst", reason: "Returns damage to attackers, punishing heroes who focus you." },
   { item: "item_sphere", tag: "targeted_disable", reason: "Blocks one targeted spell every few seconds." },
@@ -58,10 +58,10 @@ export const ITEM_COUNTERS: { item: string; tag: CounterTag; reason: string }[] 
   { item: "item_nullifier", tag: "defensive_saves", reason: "Dispels the target and stops them using items like Ghost Scepter, Eul's or Glimmer." },
   { item: "item_mjollnir", tag: "illusions", reason: "Chain lightning hits many illusions at once." },
   { item: "item_radiance", tag: "illusions", reason: "Constant burn damage wears down illusions around you." },
-  { item: "item_bfury", tag: "illusions", reason: "Cleave damages groups of illusions." },
+  { item: "item_bfury", tag: "illusions", reason: "Cleave damages groups of illusions (melee heroes only)." },
   { item: "item_mjollnir", tag: "summons", reason: "Chain lightning clears groups of summoned units." },
   { item: "item_radiance", tag: "summons", reason: "Constant burn damage clears summoned units." },
-  { item: "item_bfury", tag: "summons", reason: "Cleave clears groups of summoned units." },
+  { item: "item_bfury", tag: "summons", reason: "Cleave clears groups of summoned units (melee heroes only)." },
 ];
 
 /** Keyed by short hero name. ability = the ability responsible (display name), if any. */
@@ -219,7 +219,9 @@ export type CounterHow =
   | "break" // turns off passives
   | "dispel_enemy" // removes an enemy's buffs (Ghost Scepter, Glimmer Cape, Eul's...)
   | "kills_illusions" // destroys illusions instantly
-  | "multi_hit"; // hits many units at once (illusions, summons)
+  | "multi_hit" // hits many units at once (illusions, summons)
+  | "armor_cut" // reduces enemy armor
+  | "mana_burn"; // burns enemy mana
 
 /** Which kinds of answer deal with each hero tag. */
 export const TAG_ANSWERS: Record<CounterTag, CounterHow[]> = {
@@ -318,6 +320,13 @@ export const ABILITY_COUNTERS: { hero: string; ability: string; how: CounterHow;
   { hero: "winter_wyvern", ability: "Winter's Curse", how: "dispel_enemy", reason: "Dispels the target before freezing it." },
   { hero: "troll_warlord", ability: "Whirling Axes (Ranged)", how: "dispel_enemy", needs: "Scepter", reason: "Dispels enemies hit." },
   { hero: "sven", ability: "Storm Hammer", how: "dispel_enemy", needs: "Scepter", reason: "Basic dispel on the target." },
+  // armor reduction and mana burn
+  { hero: "slardar", ability: "Corrosive Haze", how: "armor_cut", reason: "Reduces the target's armor." },
+  { hero: "dazzle", ability: "Weave", how: "armor_cut", reason: "Dazzle's spells reduce enemy armor." },
+  { hero: "templar_assassin", ability: "Meld", how: "armor_cut", reason: "The attack that breaks Meld reduces armor." },
+  { hero: "antimage", ability: "Mana Break", how: "mana_burn", reason: "Attacks burn mana." },
+  { hero: "nyx_assassin", ability: "Mana Burn", how: "mana_burn", reason: "Nyx's damage burns mana." },
+  { hero: "nyx_assassin", ability: "Mind Flare", how: "mana_burn", reason: "Burns part of the target's mana." },
   // illusions and summons
   { hero: "lion", ability: "Hex", how: "kills_illusions", reason: "Destroys an illusion instantly." },
   { hero: "shadow_shaman", ability: "Hex", how: "kills_illusions", reason: "Destroys an illusion instantly." },
@@ -335,12 +344,7 @@ export const ITEM_COUNTERED_BY: { item: string; items: string[]; how: CounterHow
   { item: "item_invis_sword", items: ["item_dust", "item_ward_sentry", "item_gem"], how: ["true_sight"], reason: "Detection reveals you, and you lose invisibility when you attack or cast." },
   { item: "item_silver_edge", items: ["item_dust", "item_ward_sentry", "item_gem"], how: ["true_sight"], reason: "Detection reveals you, and you lose invisibility when you attack or cast." },
   { item: "item_glimmer_cape", items: ["item_dust", "item_ward_sentry", "item_gem", "item_nullifier"], how: ["true_sight", "dispel_enemy"], reason: "Detection reveals the target; dispels remove the cape's effect." },
-  { item: "item_butterfly", items: ["item_monkey_king_bar", "item_bloodthorn"], how: ["true_strike"], reason: "Attacks that can't miss ignore its evasion." },
-  { item: "item_satanic", items: ["item_spirit_vessel", "item_shivas_guard"], how: ["heal_cut"], reason: "Healing reduction cuts the lifesteal." },
-  { item: "item_heart", items: ["item_spirit_vessel", "item_shivas_guard"], how: ["heal_cut"], reason: "Healing reduction cuts the regeneration." },
-  { item: "item_mekansm", items: ["item_spirit_vessel", "item_shivas_guard"], how: ["heal_cut"], reason: "Healing reduction cuts the heal." },
-  { item: "item_guardian_greaves", items: ["item_spirit_vessel", "item_shivas_guard"], how: ["heal_cut"], reason: "Healing reduction cuts the heal." },
-  { item: "item_holy_locket", items: ["item_spirit_vessel", "item_shivas_guard"], how: ["heal_cut"], reason: "Healing reduction cuts the heal." },
+  { item: "item_butterfly", items: ["item_monkey_king_bar", "item_bloodthorn"], how: ["true_strike"], reason: "These let attacks pierce its evasion." },
   { item: "item_ghost", items: ["item_nullifier"], how: ["dispel_enemy"], reason: "Magic damage still hits an ethereal hero, and dispels remove the effect." },
   { item: "item_cyclone", items: ["item_nullifier", "item_sheepstick"], how: ["hex"], reason: "Stop them using items before they can cast it on themselves." },
   { item: "item_wind_waker", items: ["item_nullifier", "item_sheepstick"], how: ["hex"], reason: "Stop them using items before they can cast it on themselves." },
@@ -352,7 +356,16 @@ export const ITEM_COUNTERED_BY: { item: string; items: string[]; how: CounterHow
   { item: "item_arcane_blink", items: ["item_rod_of_atos", "item_sheepstick", "item_abyssal_blade"], how: ["root", "hex", "leash"], reason: "Damage puts Blink on a short cooldown; roots, hex and stuns stop it." },
   { item: "item_black_king_bar", items: ["item_abyssal_blade"], how: [], reason: "Physical attacks still hurt, and some stuns (like Abyssal Blade's) go through debuff immunity. Wait it out before using your disables." },
   { item: "item_sphere", items: [], how: [], reason: "Blocks one targeted spell: pop it with a cheap targeted spell or item first, then use your real disable." },
-  { item: "item_lotus_orb", items: [], how: ["dispel_enemy"], reason: "Don't cast targeted spells on a hero with the shell active; use area spells or wait it out." },
-  { item: "item_manta", items: ["item_mjollnir", "item_radiance", "item_bfury"], how: ["kills_illusions", "multi_hit"], reason: "Area damage and illusion-killing spells clear the illusions quickly." },
+  { item: "item_lotus_orb", items: ["item_nullifier"], how: ["dispel_enemy"], reason: "Targeted spells cast on the shielded hero are sent back at you (the hero still takes them too): use area spells or wait it out." },
+  { item: "item_manta", items: ["item_mjollnir", "item_radiance", "item_bfury", "item_sheepstick"], how: ["kills_illusions", "multi_hit"], reason: "Area damage and illusion-killing spells clear the illusions quickly." },
   { item: "item_blade_mail", items: [], how: [], reason: "Stop attacking the Blade Mail holder while it's active, or you take your own damage back." },
+  { item: "item_ward_observer", items: ["item_ward_sentry", "item_gem"], how: [], reason: "True Sight shows the ward so it can be destroyed." },
+  { item: "item_ward_sentry", items: ["item_ward_sentry", "item_gem"], how: [], reason: "True Sight shows the ward so it can be destroyed." },
+  { item: "item_gem", items: [], how: [], reason: "The Gem drops when its carrier dies: kill the carrier and take it." },
+  // Neutral items: weaknesses stated in the item's own description.
+  { item: "item_mana_draught", items: [], how: [], reason: "Hitting the hero with an enemy hero's attack cancels the mana restore." },
+  { item: "item_pogo_stick", items: [], how: [], reason: "Damage from a player turns it off for a few seconds, so hit the hero before it jumps away." },
+  { item: "item_divine_regalia", items: [], how: [], reason: "Dying turns it off for good: focus the holder." },
+  { item: "item_riftshadow_prism", items: ["item_mjollnir", "item_radiance", "item_bfury", "item_sheepstick"], how: ["kills_illusions", "multi_hit"], reason: "The illusion takes extra damage: area damage clears it and Hex destroys it." },
+  { item: "item_chipped_vest", items: [], how: [], reason: "Only attacks trigger it: spells avoid the returned damage." },
 ];
