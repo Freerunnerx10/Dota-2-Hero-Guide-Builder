@@ -18,7 +18,9 @@
     "update": "tsx scripts/update.ts",
     "sync-talents": "tsx scripts/sync-talents.ts",
     "patch-watch": "tsx scripts/patch-watch.ts",
-    "check-sources": "tsx scripts/check-sources.ts"
+    "check-sources": "tsx scripts/check-sources.ts",
+    "sample-guide": "tsx scripts/sample-guide.ts",
+    "preview": "tsx scripts/preview.ts"
   },
   "engines": {
     "node": ">=18.17"

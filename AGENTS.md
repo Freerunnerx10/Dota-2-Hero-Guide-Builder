@@ -18,6 +18,8 @@ Owner runs it on a Windows PC with Steam + Dota 2 installed. Current patch: 7.41
 | `npm start -- --installed --install` | Rebuild the guides in the Steam folder and update them in place. Add `--dry-run` to preview. |
 | `npm run check-sources` | Validate the STRATZ token/query fields and what OpenDota returns. Run before a big pull. |
 | `npm run patch-watch` | After a game update: what changed and which guides it affects. |
+| `npm run sample-guide` | Build a sample Axe guide from SAMPLE DATA (no stats pull) to `output/sample/`, plus an HTML preview. |
+| `npm run preview -- <file.build>` | Render any guide as an HTML page laid out like the in-game viewer, with size checks. |
 | `npm test` | Unit tests (offline). `npx tsc --noEmit -p .` must also pass. |
 
 After an install, the user opens Dota 2 → Guides → **Publish All**.
@@ -57,6 +59,12 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
 - Installed at `Steam/userdata/<account>/570/remote/guides/<hero>_<id>.build`. New guide id = 1_600_000_000 + heroId*1000 + pos*100 + slot.
 - The overview ends with the footer `Guide and data updated: DD/MM/YYYY HH:MM UTC`. Keep this exact format.
 - **Never** copy a generated file over an installed one or reset `AssociatedWorkshopItemID`. Doing that created duplicate Workshop guides in the past.
+
+## Size limits (`src/limits.ts`)
+- Dota publishes the guide **Overview as the Workshop description**. This was checked against a published guide.
+- Steam's documented limits are 8,000 bytes for a description and 128 bytes for a title (Steamworks ISteamRemoteStorage).
+- The overview is built from prioritised blocks. Low-priority ones are dropped to stay under 7,800 bytes: recent changes first, then matchups, counters and so on. The CLI prints what was dropped.
+- No limit is documented for tooltips. `--max-tooltip N` (`maxTooltipChars`) drops trailing tooltip sections (counters first) if a cap is ever needed.
 
 ## Rules for changes
 - **Accuracy:** anything a guide states about an ability or item must match the current game text in `knowledge/game/heroes.json` / `items.json`.

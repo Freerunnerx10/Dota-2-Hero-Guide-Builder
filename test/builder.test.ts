@@ -140,3 +140,21 @@ test("matchups for every hero, from what the skills do", async () => {
   const g = buildGuide(c, axe, 0, "7.41f");
   assert.match(g.overview, /MATCHUPS[^\n]*\n.*\nStrong against:\n- /);
 });
+
+test("overview stays under Steam's 8000-byte description limit by dropping low-priority sections", async () => {
+  const { fitOverview, fitTooltip, bytes, titleFits } = await import("../src/limits.js");
+  const big = (n: number) => ["x".repeat(n)];
+  const r = fitOverview([
+    { name: "header", priority: Infinity, lines: ["Title"] },
+    { name: "matchups", priority: 2, lines: big(5000) },
+    { name: "recent changes", priority: 1, lines: big(3000) },
+    { name: "playstyle", priority: 10, lines: big(1000) },
+    { name: "footer", priority: Infinity, lines: ["Guide and data updated: 14/10/2026 05:12 UTC"] },
+  ]);
+  assert.deepEqual(r.dropped, ["recent changes"]);
+  assert.ok(bytes(r.text) <= 7800 && r.text.endsWith("UTC"));
+  assert.equal(fitTooltip("WHAT IT DOES\nx\n\nGOOD AGAINST\ny\n\nCOUNTERED BY\nz", 30), "WHAT IT DOES\nx\n\nGOOD AGAINST\ny");
+  const g = buildGuide(c, axe, 0, "7.41f");
+  assert.ok(titleFits(g.title));
+  assert.ok(bytes(g.overview) <= 7800);
+});

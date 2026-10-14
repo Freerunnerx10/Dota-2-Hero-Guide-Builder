@@ -5,6 +5,7 @@ import { recentChangeLines } from "./patch-notes.js";
 import { abilityTooltip, itemTooltip, pct, statLine } from "./describe.js";
 import { HERO_NOTES, ROLE_NOTES } from "./hero-notes.js";
 import { HERO_ITEM_NOTES } from "./item-pairs.js";
+import { fitOverview, fitTooltip, type OverviewBlock } from "./limits.js";
 import { counterItemsFor, itemEffects, KIND_COUNTERS, onlyStats } from "./item-effects.js";
 import { ABILITY_COUNTERS, HERO_TAGS, ITEM_COUNTERED_BY, ITEM_COUNTERS, TAG_ANSWERS, TAG_LABEL, type CounterHow } from "./counters.js";
 import { enhancementOptions } from "./stats/aggregate.js";
@@ -47,6 +48,8 @@ export interface BuilderOptions {
   countersInOverview: boolean;
   /** Show the MATCHUPS section in the overview (strong/weak against, from the counter data). */
   matchupsInOverview: boolean;
+  /** Optional cap on tooltip length; trailing sections (counters first) are dropped to fit. Unset = no cap. */
+  maxTooltipChars?: number;
 }
 export const defaultOptions: BuilderOptions = {
   coreThreshold: 0.5,
@@ -98,30 +101,42 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
 
   const source = SOURCE_DETAIL[stats.sources.join("+")] ?? stats.sources.join(" and ");
   const section = (heading: string, lines: string[]) => (lines.length ? ["", heading, ...lines] : []);
-  g.overview = [
-    title,
-    `SOURCE: ${source} — most played build in ${stats.bracketLabel} pubs, last ${stats.windowDays} days. ${stats.matches} matches · ${pct(stats.winRate)} win rate.`,
-    "",
-    "HOW TO READ",
-    "- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.",
-    "- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.",
-    ...section(`YOUR JOB (Pos ${stats.position} ${posLabel})`, (ROLE_NOTES[stats.position] ?? []).map((l) => `- ${l}`)),
-    ...section("PLAYSTYLE", heroNoteLines(g.hero, "playstyle")),
-    ...section("LANING", heroNoteLines(g.hero, "laning")),
-    ...section("ITEMS", heroNoteLines(g.hero, "item")),
-    "",
-    "SKILL ORDER",
-    notes.main || "Not enough recent games to call a skill order yet.",
-    ...(notes.alt ? [notes.alt] : []),
-    ...(HERO_OVERVIEW[g.hero] ? [HERO_OVERVIEW[g.hero]] : []),
-    ...section("TALENTS (the pick most players take, and the other option)", notes.talents),
-    ...section("NEUTRAL ITEMS (per tier: trinket + enhancement)", neutralLines),
-    ...(opt.countersInOverview ? section("COUNTERED BY (items enemies may buy against you)", counteredBy(c, g.hero)) : []),
-    ...(opt.matchupsInOverview ? section("MATCHUPS (from what each hero's skills do, not win rates)", matchupLines(c, g.hero)) : []),
-    ...(recentChangeLines(c, g.hero, patch).length ? ["", ...recentChangeLines(c, g.hero, patch)] : []),
-    "",
-    footerLine(now),
-  ].join("\n");
+  // Priority: Infinity = never dropped; otherwise lower numbers are dropped first if the overview is over Steam's limit.
+  const blocks: OverviewBlock[] = [
+    { name: "header", priority: Infinity, lines: [
+      title,
+      `SOURCE: ${source} — most played build in ${stats.bracketLabel} pubs, last ${stats.windowDays} days. ${stats.matches} matches · ${pct(stats.winRate)} win rate.`,
+    ] },
+    { name: "how to read", priority: 4, lines: [
+      "",
+      "HOW TO READ",
+      "- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.",
+      "- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.",
+    ] },
+    { name: "your job", priority: 9, lines: section(`YOUR JOB (Pos ${stats.position} ${posLabel})`, (ROLE_NOTES[stats.position] ?? []).map((l) => `- ${l}`)) },
+    { name: "playstyle", priority: 10, lines: section("PLAYSTYLE", heroNoteLines(g.hero, "playstyle")) },
+    { name: "laning", priority: 8, lines: section("LANING", heroNoteLines(g.hero, "laning")) },
+    { name: "item notes", priority: 6, lines: section("ITEMS", heroNoteLines(g.hero, "item")) },
+    { name: "skill order", priority: Infinity, lines: [
+      "",
+      "SKILL ORDER",
+      notes.main || "Not enough recent games to call a skill order yet.",
+      ...(notes.alt ? [notes.alt] : []),
+      ...(HERO_OVERVIEW[g.hero] ? [HERO_OVERVIEW[g.hero]] : []),
+    ] },
+    { name: "talents", priority: 7, lines: section("TALENTS (the pick most players take, and the other option)", notes.talents) },
+    { name: "neutral items", priority: 5, lines: section("NEUTRAL ITEMS (per tier: trinket + enhancement)", neutralLines) },
+    { name: "countered by", priority: 3, lines: opt.countersInOverview ? section("COUNTERED BY (items enemies may buy against you)", counteredBy(c, g.hero)) : [] },
+    { name: "matchups", priority: 2, lines: opt.matchupsInOverview ? section("MATCHUPS (from what each hero's skills do, not win rates)", matchupLines(c, g.hero)) : [] },
+    { name: "recent changes", priority: 1, lines: recentChangeLines(c, g.hero, patch).length ? ["", ...recentChangeLines(c, g.hero, patch)] : [] },
+    { name: "footer", priority: Infinity, lines: ["", footerLine(now)] },
+  ];
+  const fitted = fitOverview(blocks);
+  g.overview = fitted.text;
+  g.dropped = fitted.dropped;
+  if (opt.maxTooltipChars) {
+    for (const m of [g.itemTooltips, g.abilityTooltips]) for (const [k, v] of m) m.set(k, fitTooltip(v, opt.maxTooltipChars));
+  }
   return g;
 }
 
