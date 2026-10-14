@@ -5,13 +5,13 @@
 <h1 align="center">Dota 2 Guide Builder</h1>
 
 <p align="center">
-  Build and manage Dota 2 hero guides with automated data from Pro Tracker and Liquipedia.
+  Build and keep Dota 2 hero guides up to date with automated data from STRATZ, OpenDota and the game files.
 </p>
 
 <p align="center">
-  <a href="https://github.com/youruser/Dota-2-Guide-Builder/releases/latest"><img src="https://img.shields.io/github/v/release/youruser/Dota-2-Guide-Builder?style=flat-square&label=latest%20release" alt="Latest Release" /></a>
-  <a href="https://github.com/youruser/Dota-2-Guide-Builder/releases"><img src="https://img.shields.io/github/downloads/youruser/Dota-2-Guide-Builder/total?style=flat-square" alt="Total Downloads" /></a>
-  <a href="https://github.com/youruser/Dota-2-Guide-Builder/stargazers"><img src="https://img.shields.io/github/stars/youruser/Dota-2-Guide-Builder?style=flat-square" alt="GitHub Stars" /></a>
+  <a href="https://github.com/Freerunnerx10/Dota-2-Hero-Guide-Builder/releases/latest"><img src="https://img.shields.io/github/v/release/Freerunnerx10/Dota-2-Hero-Guide-Builder?style=flat-square&label=latest%20release" alt="Latest Release" /></a>
+  <a href="https://github.com/Freerunnerx10/Dota-2-Hero-Guide-Builder/releases"><img src="https://img.shields.io/github/downloads/Freerunnerx10/Dota-2-Hero-Guide-Builder/total?style=flat-square" alt="Total Downloads" /></a>
+  <a href="https://github.com/Freerunnerx10/Dota-2-Hero-Guide-Builder/stargazers"><img src="https://img.shields.io/github/stars/Freerunnerx10/Dota-2-Hero-Guide-Builder?style=flat-square" alt="GitHub Stars" /></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-111827?style=flat-square" alt="Platform" />
   <img src="https://img.shields.io/badge/runtime-Node.js-111827?style=flat-square" alt="Runtime Node.js" />
 </p>
@@ -24,73 +24,70 @@
 
 ## Overview
 
-Dota 2 Guide Builder is a tool for creating, editing, and exporting in‑game guide files (.build) for Dota 2 heroes. It pulls the latest ability, item, and talent data from Dota 2 Pro Tracker and allows manual enrichment from Liquipedia, then outputs Valve KeyValues files ready for the Steam workshop.
+Dota 2 Guide Builder creates and updates in‑game hero guide files (.build) for Dota 2. It pulls high‑rank build statistics (items, skill order, talents, neutral items) from STRATZ and OpenDota, combines them with the current game data and hand‑written beginner notes, and updates the guides in your Steam guides folder **in place**, so one click on "Publish All" in Dota updates the same Workshop guides your subscribers already have.
 
 ## Tech Stack
 
-- **Node.js** (v18+) with TypeScript
-- **Inquirer** for CLI prompts (or optionally a React/Electron UI)
-- **fs-extra** for file system operations
-- **axios** for HTTP requests to Pro Tracker API
-- **Prettier** & **ESLint** for code quality
-- **Vitest** for testing
+- **Node.js** (v18.17+) with TypeScript, run through **tsx**
+- **curl** for HTTP requests (cached under `~/.cache/dota-meta-guides`)
+- **STRATZ** GraphQL API and **OpenDota** API for match statistics
+- **dotabuff/d2vpkr** mirror of the game files for items, neutral items, talents, ids and patch notes
+- **node:test** for tests
 
 ## Features
 
-- Automated fetching of hero data (abilities, talents, facets) from the official Dota 2 API
-- Merge with Liquipedia‑sourced notes (item/ability tips) via manual paste or CSV import
-- Generate guide files for any hero and any role (Core, Support, OffLane)
-- Templated item builds with categories: Starting, Early/Mid/Late Game, Situational, Super Late & Turbo, Top Neutral Items
-- Ability order and talent recommendations based on Pro Tracker win‑rate statistics
-- Tooltips for items and abilities pulled from the game’s schema
-- CLI‑driven workflow with interactive prompts; optional GUI mode
-- Export to Steam‑compatible .build files with proper IDs and timestamps
-- Validation against the latest game patch
+- Hero build statistics from STRATZ (items, talents, win rates by rank bracket and position) and OpenDota (skill order, neutral trinkets and enhancements, starting items, Spirit Bear items)
+- Updates guides in place: keeps each guide's Workshop ID, bumps its revision, and leaves guides alone when only the date would change
+- Generate guides for any hero and position (Carry, Mid, Offlane, Soft Support, Hard Support), or just the ones you already have
+- Item categories: Starting, Early / Mid / Late Game, Situational, Super Late & Turbo, Top Neutral Items, Neutral Enhancements
+- Lone Druid: items that usually end up on the Spirit Bear get their own categories
+- Neutral enhancements limited to the ones each hero can actually be offered
+- Beginner notes: what each position does, how to play each hero, and which items enemies may buy against them
+- Tooltips for items and abilities, including what an item is good against and hero‑specific tips
+- Recent changes for each hero from Valve's own patch notes, and a report of what changed after each game update
+- One double‑click update on Windows (`Update-Guides.bat`)
 
 ## Installation
 
 1. Clone or download this repository.
-2. Ensure [Node.js](https://nodejs.org) (v18+) is installed.
+2. Ensure [Node.js](https://nodejs.org) (v18.17+) is installed.
 3. Install dependencies:
-   `ash
+   ```bash
    npm install
-   `
-4. (Optional) Copy .env.example to .env and fill in any API keys if required.
-5. Run the builder:
-   `ash
-   npm start
-   `
-6. Follow the prompts to select a hero, role, and output location.
+   ```
+4. Get a free STRATZ token: log in at [stratz.com](https://stratz.com), open [stratz.com/api](https://stratz.com/api) and copy your token. Save it as a user environment variable named `STRATZ_TOKEN` (optional: `OPENDOTA_API_KEY`).
+5. Check the data sources:
+   ```bash
+   npm run check-sources
+   ```
 
-## Build for Production
+## One-Click Update
 
-If you prefer a bundled executable:
+Close Dota 2, then double‑click **Update-Guides.bat** (or run `npm run update`). It:
 
-`ash
-npm run package
-`
+1. refreshes the game data (items, neutral tiers, talents, ids, patch notes),
+2. reports what changed in the game since the last run,
+3. pulls fresh stats for every guide in your Steam guides folder,
+4. updates the guides whose content changed, in place.
 
-This creates a platform‑specific binary via pkg or electron-builder.
+Then open Dota 2 > Guides and click **Publish All**. `Preview-Guide-Changes.bat` shows what would change without writing anything.
 
 ## Usage
 
-1. Launch the tool (
-pm start).
-2. Choose a hero from the list.
-3. Select the role you want to build a guide for (Core, Support, OffLane).
-4. Review the fetched data; you can optionally paste Liquipedia notes for items or abilities.
-5. Confirm the item build categories and ability order.
-6. The tool will write a <hero>_<timestamp>.build file to the output/guides folder.
-7. Copy the .build file into your Steam userdata/<id>/570/remote/ directory to see it in‑game.
+1. Launch the tool (`npm start -- <hero> [options]`, or `npm start -- --help` for all options).
+2. Choose heroes by name (`npm start -- axe lina`), all heroes (`--all-heroes`), or the guides you already have (`--installed`).
+3. Pick positions with `--positions 1,3` (default: every position the hero is really played in).
+4. Add `--install` to update the guides in your Steam guides folder in place; add `--dry-run` to only show what would change.
+5. Use `--no-pull` to rebuild from the last pulled stats (`knowledge/stats/latest.json`) without contacting STRATZ or OpenDota.
+6. The tool writes `<hero>_<id>.build` files to the `output/guides` folder, and with `--install` updates `Steam/userdata/<id>/570/remote/guides/`.
+7. Run `npm test` to check the notes, stats and installer.
 
 ## Notes
 
-- The tool relies on the public Dota 2 Pro Tracker API; rate limits are respected automatically.
-- Liquipedia data must be supplied manually (copy‑paste) due to IP‑based restrictions on scraping.
-- Generated guides follow the Valve KeyValues format used by the in‑game guide editor.
-- Keep your output/guides folder backed up; timestamps ensure reinstalling overwrites in place.
-- For contribution guidelines, see CONTRIBUTING.md.
-
-
-
-
+- **Publishing:** Dota stores each guide's Workshop link in the local file. Copying a freshly generated file over it breaks that link and the next publish creates a new guide, so always use `--install` (or the update) rather than copying files. Edit and publish from one PC; Steam Cloud and the Workshop carry the guides to your other PCs.
+- **Rate limits:** STRATZ allows 2,000 requests an hour on a free token. OpenDota allows 60 a minute and 3,000 a day without a key (calls above that are charged with a key), so the tool scans the match feed once for all heroes, caches matches, and stops at `--max-requests` (default 1,500).
+- **Sample sizes:** skill orders and neutral picks need matches whose replays OpenDota has parsed. When a pull has too few, the guide keeps that section from the previous pull rather than emptying it.
+- **Rank bracket:** STRATZ data uses the Divine/Immortal bracket; OpenDota's match feed filters by average match rank, down to Divine 5.
+- **Dota2ProTracker** is no longer used: its terms of service forbid automated access and reuse of its data.
+- Notes and counter tags are written for patch 7.41f; `npm test` flags any that name an ability a hero no longer has.
+- Keep your `output/guides` folder backed up; backups of every guide changed in your Steam folder go to `backups/`.

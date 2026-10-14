@@ -6,3 +6,8 @@ npm-debug.log
 dist/
 build/
 coverage/
+
+# guide tool
+backups/
+logs/
+knowledge/game/fingerprint.json

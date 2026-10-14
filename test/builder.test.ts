@@ -1,0 +1,103 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { buildGuide, footerLine } from "../src/builder.js";
+import { Constants } from "../src/constants.js";
+import { renderGuide } from "../src/guide.js";
+import { readGuide } from "../src/install.js";
+import type { BuildStats } from "../src/stats/types.js";
+
+const c = await Constants.load();
+const BH = "axe_battle_hunger", CH = "axe_counter_helix", BC = "axe_berserkers_call", CB = "axe_culling_blade";
+
+/** The numbers on the published Axe Pos 3 guide (output/guides/axe_1600002300.build). */
+const axe: BuildStats = {
+  heroId: 2, position: 3, sources: ["STRATZ", "OpenDota"], bracketLabel: "Divine/Immortal", windowDays: 8,
+  pulledAt: "2026-10-14T05:00:00Z", matches: 9419, winRate: 0.49,
+  startingInventory: ["item_ring_of_protection", "item_gauntlets", "item_gauntlets", "item_branches", "item_tango"],
+  startingItems: [{ item: "item_gauntlets", pr: 0.03, winRate: 0.5 }],
+  items: [
+    { item: "item_magic_wand", pr: 0.62, winRate: 0.5, avgMinute: 6, unit: "hero" },
+    { item: "item_phase_boots", pr: 0.96, winRate: 0.49, avgMinute: 7, unit: "hero" },
+    { item: "item_blade_mail", pr: 0.58, winRate: 0.5, avgMinute: 16, unit: "hero" },
+    { item: "item_blink", pr: 0.8, winRate: 0.51, avgMinute: 17, unit: "hero" },
+    { item: "item_lotus_orb", pr: 0.2, winRate: 0.55, avgMinute: 24, unit: "hero" },
+  ],
+  skillOrders: [
+    { sequence: [BH, CH, CH, BC, CH, CB, CH, BC, BC, BC, CB, BH, BH, BH, CB], pr: 0.8, winRate: 0.49 },
+    { sequence: [BH, CH, BC, CH, CH, CB, CH, BC, BC, BC], pr: 0.07, winRate: 0.52 },
+  ],
+  talents: [
+    { name: "special_bonus_unique_axe_8", level: 10, pr: 0.84, winRate: 0.49 },
+    { name: "special_bonus_unique_axe_culling_blade_speed_duration", level: 10, pr: 0.16, winRate: 0.48 },
+    { name: "special_bonus_unique_axe", level: 15, pr: 0.82, winRate: 0.53 },
+    { name: "special_bonus_unique_axe_7", level: 15, pr: 0.18, winRate: 0.46 },
+    { name: "special_bonus_unique_axe_4", level: 20, pr: 0.58, winRate: 0.58 },
+    { name: "special_bonus_strength_15", level: 20, pr: 0.42, winRate: 0.59 },
+    { name: "special_bonus_unique_axe_2", level: 25, pr: 0.81, winRate: 0.62 },
+    { name: "special_bonus_unique_axe_5", level: 25, pr: 0.19, winRate: 0.7 },
+  ],
+  neutrals: [
+    { tier: 1, kind: "trinket", item: "item_chipped_vest", pr: 0.4, winRate: 0.52 },
+    { tier: 1, kind: "enhancement", item: "item_enhancement_mystical", pr: 0.7, winRate: 0.5 }, // not offered to strength heroes
+    { tier: 1, kind: "enhancement", item: "item_enhancement_brawny", pr: 0.6, winRate: 0.53 },
+  ],
+  samples: { stratzMatches: 9419, openDotaMatches: 40, parsedMatches: 25 },
+};
+
+test("Axe overview keeps the published skill order and talent lines", async () => {
+  const published = readGuide("axe.build", await readFile("output/guides/axe_1600002300.build", "utf8"))!;
+  const g = buildGuide(c, axe, 0, "7.41f", undefined, new Date("2026-10-14T05:12:00Z"));
+  const lines = g.overview.split("\n");
+  const want = published.text.split("\n");
+  for (const prefix of ["1. Battle Hunger |", "ALTERNATIVE ORDER", "Level 10:", "Level 15:", "Level 20:", "Level 25:"]) {
+    const a = lines.find((l) => l.startsWith(prefix));
+    const b = want.find((l) => l.startsWith(prefix));
+    assert.equal(a, b, prefix);
+  }
+  assert.equal(g.title, published.title);
+  assert.equal(lines.at(-1), "Guide and data updated: 14/10/2026 05:12 UTC");
+  assert.ok(g.overview.includes("SOURCE: STRATZ (items, talents) and OpenDota (skill order, neutral items) — most played build in Divine/Immortal pubs, last 8 days. 9419 matches · 49% win rate."));
+  assert.ok(g.overview.includes("YOUR JOB (Pos 3 Offlane)"));
+  assert.ok(g.overview.includes("PLAYSTYLE\n- Berserker's Call forces nearby enemies"));
+  assert.ok(g.overview.includes("- Berserker's Call (big disable): Black King Bar"));
+  assert.ok(g.overview.includes("Tier 1 (0:00): Chipped Vest (40%, 52% WR) + Brawny (60%, 53% WR)"), "only enhancements Axe can get");
+});
+
+test("item groups, talents in the ability order, and tooltips", () => {
+  const g = buildGuide(c, axe, 0, "7.41f");
+  const cats = Object.fromEntries(g.itemCategories.map((x) => [x.title, x.items]));
+  assert.deepEqual(cats["Early Game (0-12 min)"], ["item_magic_wand", "item_phase_boots"]);
+  assert.deepEqual(cats["Mid Game (12-35 min)"], ["item_blade_mail", "item_blink"]);
+  assert.deepEqual(cats["Mid Game — Situational"], ["item_lotus_orb"]);
+  assert.deepEqual(cats["Neutral Enhancements"], ["item_enhancement_brawny"]);
+  assert.equal(g.abilityOrder.get(10), "special_bonus_unique_axe_8");
+  assert.equal(g.abilityOrder.get(25), "special_bonus_unique_axe_2");
+  assert.ok(g.itemTooltips.get("item_blink")!.includes("ON AXE"), "hero item note");
+  assert.ok(g.itemTooltips.get("item_lotus_orb")!.includes("GOOD AGAINST"), "counter section");
+});
+
+test("Lone Druid gets Spirit Bear groups", () => {
+  const ld: BuildStats = { ...axe, heroId: 80, position: 1, talents: [], neutrals: [], skillOrders: [],
+    items: [
+      { item: "item_phase_boots", pr: 0.9, winRate: 0.5, avgMinute: 5, unit: "hero" },
+      { item: "item_maelstrom", pr: 0.7, winRate: 0.52, avgMinute: 13, unit: "spirit_bear" },
+      { item: "item_basher", pr: 0.3, winRate: 0.55, unit: "spirit_bear" },
+    ] };
+  const g = buildGuide(c, ld, 0, "7.41f");
+  const cats = Object.fromEntries(g.itemCategories.map((x) => [x.title, x.items]));
+  assert.deepEqual(cats["Spirit Bear — Core"], ["item_maelstrom"]);
+  assert.deepEqual(cats["Spirit Bear — Situational"], ["item_basher"]);
+  assert.ok(g.overview.includes("Not enough recent games to call a skill order yet."));
+});
+
+test("rendered guide reads back as the same hero and position", () => {
+  const g = buildGuide(c, axe, 0, "7.41f");
+  const back = readGuide("x", renderGuide(g))!;
+  assert.equal(back.hero, "axe");
+  assert.equal(back.position, 3);
+});
+
+test("footer uses UK date order", () => {
+  assert.equal(footerLine(new Date("2026-03-04T09:05:00Z")), "Guide and data updated: 04/03/2026 09:05 UTC");
+});

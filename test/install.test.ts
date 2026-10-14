@@ -1,0 +1,91 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mkdtemp, readFile, readdir, writeFile, copyFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { contentKey, installGuides, readGuide } from "../src/install.js";
+import type { Guide } from "../src/guide.js";
+
+const PUBLISHED_ID = "0x000000003F8B2C1A";
+
+function axeGuide(overviewTail = ""): Guide {
+  return {
+    hero: "axe",
+    title: "Axe Offlane · Pos 3 · 51% WR",
+    overview: `Axe Offlane · Pos 3 · 51% WR\nSKILL ORDER\n1. Battle Hunger${overviewTail}\n\nGuide and data updated: 14/10/2026 05:00 UTC`,
+    role: "#DOTA_HeroGuide_Role_OffLane",
+    gameplayVersion: "7.41f",
+    itemCategories: [{ title: "#DOTA_Item_Build_Starting_Items", items: ["item_tango", "item_branches"] }],
+    abilityOrder: new Map([[1, "axe_battle_hunger"]]),
+    itemTooltips: new Map([["item_tango", "Regen"]]),
+    abilityTooltips: new Map(),
+    id: 1600002300,
+  };
+}
+
+/** A Steam guides folder holding the repo's real Axe guide, marked as published, plus an unpublished copy. */
+async function steamFolder() {
+  const dir = await mkdtemp(join(tmpdir(), "guides-"));
+  const real = await readFile("output/guides/axe_1600002300.build", "utf8");
+  const published = real
+    .replace('"AssociatedWorkshopItemID"\t\t"0x0000000000000000"', `"AssociatedWorkshopItemID"\t\t"${PUBLISHED_ID}"`)
+    .replace('"GuideRevision"\t\t"1"', '"GuideRevision"\t\t"7"');
+  await writeFile(join(dir, "axe_1712345678.build"), published); // name Steam might give it
+  await copyFile("output/guides/axe_1600002300.build", join(dir, "axe_1600002300.build")); // unpublished duplicate
+  return dir;
+}
+
+test("reads the real guide format", async () => {
+  const g = readGuide("x.build", await readFile("output/guides/axe_1600002300.build", "utf8"))!;
+  assert.equal(g.hero, "axe");
+  assert.equal(g.position, 3);
+  assert.equal(g.meta.workshopId, "0x0000000000000000");
+});
+
+test("updates the published guide in place and keeps its Workshop ID", async () => {
+  const dir = await steamFolder();
+  const backups = join(dir, "..", `backups-${Date.now()}`);
+  const [r] = await installGuides([axeGuide()], dir, { backupDir: backups, now: 1_800_000_000 });
+  assert.equal(r.status, "updated");
+  assert.equal(r.file, "axe_1712345678.build");
+  assert.deepEqual(r.duplicates, ["axe_1600002300.build"]);
+  const after = readGuide(r.file, await readFile(join(dir, r.file), "utf8"))!;
+  assert.equal(after.meta.workshopId, PUBLISHED_ID);
+  assert.equal(after.meta.revision, 8);
+  assert.equal(after.title, "Axe Offlane · Pos 3 · 51% WR");
+  assert.deepEqual((await readdir(dir)).sort(), ["axe_1600002300.build", "axe_1712345678.build"], "nothing created or deleted");
+  assert.equal((await readdir(backups)).length, 1);
+});
+
+test("leaves a guide alone when only the date would change", async () => {
+  const dir = await steamFolder();
+  await installGuides([axeGuide()], dir, { now: 1_800_000_000 });
+  const before = await readFile(join(dir, "axe_1712345678.build"), "utf8");
+  const g = axeGuide();
+  g.overview = g.overview.replace("14/10/2026 05:00", "15/10/2026 09:30");
+  const [r] = await installGuides([g], dir, { now: 1_800_090_000 });
+  assert.equal(r.status, "unchanged");
+  assert.equal(await readFile(join(dir, "axe_1712345678.build"), "utf8"), before);
+});
+
+test("dry run writes nothing", async () => {
+  const dir = await steamFolder();
+  const before = await readFile(join(dir, "axe_1712345678.build"), "utf8");
+  const [r] = await installGuides([axeGuide(" changed")], dir, { dryRun: true });
+  assert.equal(r.status, "would-update");
+  assert.equal(await readFile(join(dir, "axe_1712345678.build"), "utf8"), before);
+});
+
+test("creates a new file only when no guide exists for that hero and position", async () => {
+  const dir = await steamFolder();
+  const g = { ...axeGuide(), title: "Axe Carry · Pos 1 · 50% WR", id: 1600002100 };
+  const [r] = await installGuides([g], dir);
+  assert.equal(r.status, "new");
+  assert.equal(r.file, "axe_1600002100.build");
+});
+
+test("contentKey ignores timestamps, ids and the footer", () => {
+  const a = '\t"TimeUpdated"\t\t"0x1"\n\t"Title"\t\t"x"\nData updated: 2026-10-11"';
+  const b = '\t"TimeUpdated"\t\t"0x2"\n\t"Title"\t\t"x"\nGuide and data updated: 14/10/2026 05:00 UTC"';
+  assert.equal(contentKey(a), contentKey(b));
+});
