@@ -18,6 +18,7 @@ Owner runs it on a Windows PC with Steam + Dota 2 installed. Current patch: 7.41
 | `npm start -- --installed --install` | Rebuild the guides in the Steam folder and update them in place. Add `--dry-run` to preview. |
 | `npm run check-sources` | Validate the STRATZ token/query fields and what OpenDota returns. Run before a big pull. |
 | `npm run patch-watch` | After a game update: what changed and which guides it affects. |
+| `npm run check-notes` | Check hand-written notes, counters and item lists against the current game (`src/validate.ts`). Step 4 of every update. |
 | `npm run sample-guide` | Build a sample Axe guide from SAMPLE DATA (no stats pull) to `output/sample/`, plus an HTML preview. |
 | `npm run preview [-- <file.build or folder>]` | One guide → an `.html` next to it. A folder (default: the Steam guides folder) → `output/preview/index.html`. Every CLI run also writes that index (`src/preview.ts`, `writePreviewSite`) with each guide's status from the run. |
 | `npm test` | Unit tests (offline). `npx tsc --noEmit -p .` must also pass. |
@@ -28,6 +29,9 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
 
 ## Pipeline
 1. **Game data** (`scripts/sync-game-data.ts`, `sync-talents.ts`, `sync-hero-feed.ts`) → `knowledge/game/*.json`. Source: game files mirrored at `dotabuff/d2vpkr` (raw.githubusercontent.com) and the dota2.com hero feed. These are the source of truth for what exists in the current patch.
+   - When the client version in `items.json` changes, `update.ts` force-refreshes the hero feed (`sync-hero-feed --force`) and the OpenDota constants (`scripts/refresh-game-text.ts`, otherwise cached for a week).
+   - These refreshes are best-effort: a failure keeps the old copy and the update continues.
+   - Then `check-notes` runs (see Rules for changes).
 2. **Stats** (`src/stats/`): `stratz.ts` (GraphQL) + `opendota.ts` (parsed public matches, shared feed scan, 30-day cache, request budget) → `aggregate.ts` → `BuildStats` per hero/position, saved to `knowledge/stats/latest.json`. `collect.ts` carries the previous pull's sections forward when a new pull has too little data.
 3. **Build** (`src/builder.ts`): `buildGuide(constants, stats, slot, patch)` → `Guide` (items by category, item tooltips, skill order, skill/talent tooltips, overview text).
 4. **Render** (`src/guide.ts`): `renderGuide` → KeyValues text.
@@ -102,6 +106,9 @@ Every change must be recorded in `CHANGELOG.md`, in the same commit as the chang
     - Scepter/Shard requirements are stated
     - counter items are shop items
   - Extend that test when adding data.
+  - The same checks live in `src/validate.ts` (`checkData`), which runs in `npm test` and in every update.
+    - When everything passes, `check-notes` saves each hero's ability names to `knowledge/game/notes-baseline.json`. A later patch that removes or renames an ability is then caught even inside note text. Commit that file.
+    - At build time, `liveData()` in builder.ts drops `HERO_TAGS` / `ABILITY_COUNTERS` entries whose ability no longer exists, or whose Aghanim's upgrade is gone. Notes are not dropped automatically: the check lists them for fixing.
 - Write for beginners: short sentences, no jargon without explanation, no numbers that go stale. "WHAT IT DOES" is generated from game values.
 - Data sources and terms:
   - Allowed: STRATZ and OpenDota (within rate limits).

@@ -190,3 +190,18 @@ test("role items follow the hero's own stats, then attribute and attack type", a
   for (const no of ["item_bfury", "item_echo_sabre", "item_vanguard", "item_bracer", "item_hand_of_midas"]) assert.ok(!thin.includes(no), no);
   assert.ok(thin.includes("item_wraith_band"));
 });
+
+test("guides skip counters for abilities a patch removed", async () => {
+  const { abilityCounters, counteredBy, matchups } = await import("../src/builder.js");
+  const patched = Object.create(c) as typeof c;
+  const orig = c.heroFeed.bind(c);
+  patched.heroFeed = (h: string) => {
+    const f = orig(h);
+    return h === "axe" && f ? { ...f, abilities: f.abilities.filter((a) => a.title !== "Berserker's Call") } : f;
+  };
+  assert.ok(counteredBy(c, "axe").join("\n").includes("Berserker's Call"));
+  assert.ok(!counteredBy(patched, "axe").join("\n").includes("Berserker's Call"));
+  assert.ok(!matchups(patched, "axe").strong.join("\n").includes("Berserker's Call"));
+  assert.equal(abilityCounters(patched, "axe", "Berserker's Call"), "");
+  assert.ok(matchups(c, "axe").strong.join("\n").includes("Berserker's Call"), "the real data is untouched");
+});

@@ -71,10 +71,11 @@ Dota 2 Guide Builder creates and updates in‑game hero guide files (.build) for
 
 Close Dota 2, then double‑click **Update-Guides.bat** (or run `npm run update`). It:
 
-1. refreshes the game data (items, neutral tiers, talents, ids, patch notes),
+1. refreshes the game data (items, neutral tiers, talents, ids, patch notes). After a game update it also refreshes all hero ability text and item descriptions straight away,
 2. reports what changed in the game since the last run,
-3. pulls fresh stats for every guide in your Steam guides folder,
-4. updates the guides whose content changed, in place.
+3. checks the hand‑written notes and counters against the game and lists anything a patch made out of date (guides skip counters for abilities that no longer exist),
+4. pulls fresh stats for every guide in your Steam guides folder,
+5. rewrites the guides whose content changed, in place: each keeps its Workshop ID, so Publish All updates the same Workshop guide. Edits made in Dota's guide editor are replaced, so make lasting changes in the tool's notes instead.
 
 When it finishes, the preview page opens in your browser so you can check the guides. Then open Dota 2 > Guides and click **Publish All**. `Preview-Guide-Changes.bat` shows what would change without writing anything.
 
