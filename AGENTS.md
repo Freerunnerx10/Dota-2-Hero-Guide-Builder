@@ -45,6 +45,7 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
   - MATCHUPS (`matchups()` in builder.ts) ranks heroes by how their skills answer each other (weights in `HOW_WEIGHT` / `TAG_WEIGHT`). It is not based on win rates, and the overview heading says so.
   - Every `ABILITY_COUNTERS` entry must be supported by that ability's own description in `knowledge/game/heroes.json`. Don't add an entry from general knowledge if the text doesn't say it (e.g. a knockback interrupting channels).
 - `src/item-effects.ts`: what each item gives its owner, read from its game values, and what answers each effect. Drives COUNTERED BY for every item, neutral trinket and enhancement. Only positive values count; enhancements can have negative "penalty" values.
+- `src/role-items.ts`: `ROLE_ITEMS`, the item options for each position (laning / mid / late). They become the "<Role> Items — Laning" and "— Mid Game" groups and fill "Super Late & Turbo — Situational". The hero's own pick rates decide the order, and items already shown elsewhere are skipped.
 - `src/hero-notes.ts`: `ROLE_NOTES` (Pos 1–5) and `HERO_NOTES` (every hero; `section` = playstyle/laning/item/ability).
 - `src/item-notes.ts`, `item-pairs.ts`, `situational.ts`, `knowledge.ts`, `ability-notes.ts`: hand-written item/skill guidance.
 - `src/patch-notes.ts`: RECENT CHANGES from Valve's patch notes.

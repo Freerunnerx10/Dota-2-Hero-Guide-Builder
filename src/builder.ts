@@ -5,6 +5,7 @@ import { recentChangeLines } from "./patch-notes.js";
 import { abilityTooltip, itemTooltip, pct, statLine } from "./describe.js";
 import { HERO_NOTES, ROLE_NOTES } from "./hero-notes.js";
 import { HERO_ITEM_NOTES } from "./item-pairs.js";
+import { MELEE_ONLY, ROLE_ITEMS } from "./role-items.js";
 import { fitOverview, fitTooltip, type OverviewBlock } from "./limits.js";
 import { counterItemsFor, itemEffects, KIND_COUNTERS, onlyStats } from "./item-effects.js";
 import { ABILITY_COUNTERS, HERO_TAGS, ITEM_COUNTERED_BY, ITEM_COUNTERS, TAG_ANSWERS, TAG_LABEL, type CounterHow } from "./counters.js";
@@ -48,6 +49,10 @@ export interface BuilderOptions {
   countersInOverview: boolean;
   /** Show the MATCHUPS section in the overview (strong/weak against, from the counter data). */
   matchupsInOverview: boolean;
+  /** Fewer games reach the late game, so late items qualify as situational at a lower pick rate. */
+  lateSituationalFloor: number;
+  /** Items per role group ("Offlane Items — Laning" etc.) and in "Super Late & Turbo — Situational". */
+  roleItemsPerGroup: number;
   /** Optional cap on tooltip length; trailing sections (counters first) are dropped to fit. Unset = no cap. */
   maxTooltipChars?: number;
 }
@@ -59,6 +64,8 @@ export const defaultOptions: BuilderOptions = {
   lateStaples: true,
   countersInOverview: true,
   matchupsInOverview: true,
+  lateSituationalFloor: 0.08,
+  roleItemsPerGroup: 6,
 };
 const MAX_MATCHUPS = 5;
 
@@ -112,6 +119,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
       "HOW TO READ",
       "- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.",
       "- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.",
+      `- '${ROLE_ITEMS[stats.position]?.name ?? "Role"} Items' groups are common picks for this position: choose by matchup.`,
     ] },
     { name: "your job", priority: 9, lines: section(`YOUR JOB (Pos ${stats.position} ${posLabel})`, (ROLE_NOTES[stats.position] ?? []).map((l) => `- ${l}`)) },
     { name: "playstyle", priority: 10, lines: section("PLAYSTYLE", heroNoteLines(g.hero, "playstyle")) },
@@ -350,9 +358,10 @@ function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions
   ];
   for (const [label, inPhase] of phases) {
     const entries = pool.filter((e) => inPhase(e.avgMinute!));
+    const floor = label.startsWith("Late") ? opt.lateSituationalFloor : opt.situationalFloor;
     const core = entries.filter((e) => e.pr >= opt.coreThreshold).sort((a, b) => a.avgMinute! - b.avgMinute!);
     const sit = entries
-      .filter((e) => e.pr >= opt.situationalFloor && e.pr < opt.coreThreshold)
+      .filter((e) => e.pr >= floor && e.pr < opt.coreThreshold)
       .sort((a, b) => b.pr - a.pr)
       .slice(0, opt.maxSituational);
     if (core.length) g.itemCategories.push({ title: label, items: core.map((e) => e.item) });
@@ -363,7 +372,51 @@ function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions
 
   addSpiritBear(c, g, stats, opt);
   ensureBoots(c, g, pool);
+  addRoleItems(c, g, stats, pool, opt);
   if (opt.lateStaples) addLateStaples(c, g, pool, stats.heroId);
+  addSuperLateSituational(c, g, stats, pool, opt);
+}
+
+/** Role options for this hero, best first: items this hero actually buys (by pick rate), then the role's usual order. */
+function rolePicks(c: Constants, g: Guide, heroId: number, pool: ItemStat[], candidates: string[], max: number): string[] {
+  const present = new Set(g.itemCategories.flatMap((cat) => cat.items));
+  const pr = new Map(pool.map((e) => [e.item, e.pr]));
+  return candidates
+    .filter((i) => !present.has(i) && c.isCurrent(i) && !(MELEE_ONLY.has(i) && !c.isMelee(heroId)))
+    .map((i, idx) => ({ i, idx, pr: pr.get(i) ?? 0 }))
+    .sort((a, b) => b.pr - a.pr || a.idx - b.idx)
+    .slice(0, max)
+    .map((x) => x.i);
+}
+
+function roleTip(c: Constants, g: Guide, item: string, role: string, pool: ItemStat[]) {
+  const e = pool.find((x) => x.item === item);
+  tip(c, g, item, "ROLE", e ? `${role} option · ${statLine(e)}` : `${role} option · a common pick for this role`);
+}
+
+/** "Offlane Items — Laning" / "— Mid Game": what a player in this position usually picks from, by matchup. */
+function addRoleItems(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[], opt: BuilderOptions) {
+  const role = ROLE_ITEMS[stats.position];
+  if (!role) return;
+  for (const [phase, list] of [["Laning", role.laning], ["Mid Game", role.mid]] as const) {
+    const items = rolePicks(c, g, stats.heroId, pool, list, opt.roleItemsPerGroup);
+    if (!items.length) continue;
+    g.itemCategories.push({ title: `${role.name} Items — ${phase}`, items });
+    for (const i of items) roleTip(c, g, i, role.name, pool);
+  }
+}
+
+/** Late luxury and answer items for very long or Turbo games: late items this hero buys now and then, then role picks. */
+function addSuperLateSituational(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[], opt: BuilderOptions) {
+  const role = ROLE_ITEMS[stats.position];
+  const fromStats = pool
+    .filter((e) => (e.avgMinute ?? 0) >= EARLY_END * 2 && e.pr >= 0.03 && e.pr < opt.coreThreshold)
+    .sort((a, b) => b.pr - a.pr)
+    .map((e) => e.item);
+  const items = rolePicks(c, g, stats.heroId, pool, [...new Set([...fromStats, ...(role?.late ?? [])])], opt.roleItemsPerGroup);
+  if (!items.length) return;
+  g.itemCategories.push({ title: "Super Late & Turbo — Situational", items });
+  for (const i of items) roleTip(c, g, i, role?.name ?? "Late", pool);
 }
 
 /** Lone Druid: items that usually end up on the Spirit Bear get their own categories. */

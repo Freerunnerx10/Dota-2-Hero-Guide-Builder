@@ -26,6 +26,10 @@ export const SAMPLE_AXE: BuildStats = {
     item("item_black_king_bar", 0.5, 0.53, 26),
     item("item_lotus_orb", 0.2, 0.55, 24),
     item("item_ultimate_scepter", 0.25, 0.54, 30),
+    item("item_shivas_guard", 0.14, 0.56, 38),
+    item("item_assault", 0.1, 0.57, 41),
+    item("item_heart", 0.09, 0.55, 43),
+    item("item_refresher", 0.05, 0.58, 46),
   ],
   skillOrders: [
     { sequence: [BH, CH, CH, BC, CH, CB, CH, BC, BC, BC, CB, BH, BH, BH, CB], pr: 0.8, winRate: 0.49 },

@@ -158,3 +158,18 @@ test("overview stays under Steam's 8000-byte description limit by dropping low-p
   assert.ok(titleFits(g.title));
   assert.ok(bytes(g.overview) <= 7800);
 });
+
+test("role item groups, late situational and super-late situational", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const g = buildGuide(c, SAMPLE_AXE, 0, "7.41f");
+  const cats = Object.fromEntries(g.itemCategories.map((x) => [x.title, x.items]));
+  assert.ok(cats["Offlane Items — Laning"]?.length, "offlane laning options");
+  assert.ok(cats["Offlane Items — Mid Game"]?.includes("item_crimson_guard"));
+  assert.deepEqual(cats["Late Game — Situational"]?.slice(0, 2), ["item_shivas_guard", "item_assault"], "late items at a lower pick-rate bar");
+  assert.ok(cats["Super Late & Turbo — Situational"]?.length);
+  const shown = g.itemCategories.filter((x) => !/Starting|Neutral/.test(x.title)).flatMap((x) => x.items);
+  assert.deepEqual(shown.filter((x, i) => shown.indexOf(x) !== i), [], "no item in two groups");
+  assert.match(g.itemTooltips.get("item_crimson_guard")!, /^ROLE · Offlane option/);
+  const support = buildGuide(c, { ...SAMPLE_AXE, heroId: 26, position: 5 }, 0, "7.41f");
+  assert.ok(support.itemCategories.find((x) => x.title === "Hard Support Items — Laning")?.items.includes("item_ward_observer"));
+});
