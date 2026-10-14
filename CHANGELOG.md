@@ -1,0 +1,55 @@
+# Changelog
+
+All notable changes to this project are listed here, newest first.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each change goes under **Added**, **Changed**, **Fixed** or **Removed**.
+Dates are UTC (DD/MM/YYYY).
+
+## [Unreleased]
+
+### Added
+- **Changelog** (this file). AGENTS.md now requires every change to be recorded here. (14/10/2026)
+- **Role item groups** for each position, e.g. "Offlane Items — Laning" and "Offlane Items — Mid Game" (`src/role-items.ts`). (14/10/2026)
+  - Items come from the hero's own stats when there are enough games: an item shows only if that hero's players buy it in 2%+ of games.
+  - With thin stats, items are matched by primary attribute and melee/ranged.
+  - Build‑defining items (Battle Fury, Midas, Radiance, Echo Sabre, Blink…) are never guessed.
+- **Late Game — Situational** and **Super Late & Turbo — Situational** item groups. (14/10/2026)
+- **Guide size limits** (`src/limits.ts`). (14/10/2026)
+  - Overview kept under Steam's 8,000‑byte Workshop description limit by leaving out the lowest‑priority sections; the update says which.
+  - Title checked against the 128‑byte limit.
+  - Optional `--max-tooltip N` cap.
+- **HTML guide preview**: `npm run preview -- <file.build>`, laid out like the in‑game guide with every tooltip and size checks. (14/10/2026)
+- **Sample guide**: `npm run sample-guide` builds a sample Axe guide (marked SAMPLE DATA) and its preview. (14/10/2026)
+- **MATCHUPS** section in every overview: top 5 heroes each hero is strong and weak against, and which skill answers which. Based on what the skills do, not win rates. (14/10/2026)
+- **Skill counters for all 127 heroes.** (14/10/2026)
+  - New "channeled spell" tag, answered by stuns, silences and hex.
+  - New answers: making attacks miss or weaker, damage reduction, area damage.
+  - Scepter/Shard‑only counters marked.
+- **COUNTERED BY on every item, neutral trinket and enhancement**, worked out from the item's own game values (`src/item-effects.ts`). (14/10/2026)
+- **COUNTERS and COUNTERED BY on skill tooltips**, and COUNTERED BY on item tooltips. (14/10/2026)
+- **AGENTS.md** (and CLAUDE.md, which imports it): context for AI agents working on the repo. (14/10/2026)
+- **Core stats and install pipeline** (14/10/2026):
+  - Stats from STRATZ and OpenDota.
+  - In‑place guide updates that keep Workshop IDs.
+  - One‑click `Update-Guides.bat` / `Preview-Guide-Changes.bat`.
+  - Patch watch, talents sync, neutral tiers and enhancements, Lone Druid Spirit Bear items.
+  - Beginner notes for every hero and position.
+  - Recent changes from Valve's patch notes.
+
+### Changed
+- README updated for role items, counters, matchups, size limits, preview and the changelog. (14/10/2026)
+- Small flat bonuses (under 5 armor, 5 health regen or 60 movement speed) no longer get COUNTERED BY lines. (14/10/2026)
+- Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
+
+### Fixed
+- Counter and "buy it when" text corrected against 7.41f item descriptions (14/10/2026):
+  - Shiva's Guard has no healing reduction.
+  - Monkey King Bar pierces evasion on most attacks, not all.
+  - Solar Crest no longer makes enemy attacks miss.
+  - Glimmer Cape gives a magic‑damage barrier, not magic resistance.
+  - Battle Fury cleave is melee‑only.
+  - Bloodthorn no longer guarantees crits.
+  - Hood of Defiance is no longer in the shop.
+- Duplicate Workshop guides: installing no longer copies files over published guides, so "Publish All" updates the existing guides. (14/10/2026)
+
+### Removed
+- Dota2ProTracker as a data source (its terms forbid automated access). (14/10/2026)
