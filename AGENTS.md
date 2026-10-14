@@ -1,0 +1,82 @@
+# AGENTS.md — context for AI agents
+
+Read this before changing anything. `README.md` is the user-facing doc; this file is for agents working on the code.
+
+## What this is
+A TypeScript tool that writes and updates **Dota 2 in-game hero guides** (`.build` files) from recent high-MMR match stats, then updates the copies in the user's Steam guides folder **in place** so "Publish All" in Dota pushes them to the existing Workshop items (no duplicates).
+
+Guides are written for beginners: plain-English item and skill tooltips, what each position (Pos 1–5) does, hero notes, counters, neutral items/enhancements, Lone Druid's Spirit Bear items, and recent patch changes.
+
+Owner runs it on a Windows PC with Steam + Dota 2 installed. Current patch: 7.41f.
+
+## How it's used
+| Command | What it does |
+|---|---|
+| `Update-Guides.bat` / `npm run update` | Full run: check Dota is closed, sync game data + talents, patch-watch, pull stats, rebuild and install every guide already in the Steam guides folder. |
+| `Preview-Guide-Changes.bat` / `npm run update -- --dry-run` | Same, writes nothing; lists what would change. |
+| `npm start -- axe --positions 3` | Build one hero's guides into `output/guides/`. `npm start -- --help` lists flags. |
+| `npm start -- --installed --install` | Rebuild the guides in the Steam folder and update them in place. Add `--dry-run` to preview. |
+| `npm run check-sources` | Validate the STRATZ token/query fields and what OpenDota returns. Run before a big pull. |
+| `npm run patch-watch` | After a game update: what changed and which guides it affects. |
+| `npm test` | Unit tests (offline). `npx tsc --noEmit -p .` must also pass. |
+
+After an install, the user opens Dota 2 → Guides → **Publish All**.
+
+Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API_KEY` (optional; without it the free limit is 60/min, 3,000/day).
+
+## Pipeline
+1. **Game data** (`scripts/sync-game-data.ts`, `sync-talents.ts`, `sync-hero-feed.ts`) → `knowledge/game/*.json`. Source: game files mirrored at `dotabuff/d2vpkr` (raw.githubusercontent.com) and the dota2.com hero feed. These are the source of truth for what exists in the current patch.
+2. **Stats** (`src/stats/`): `stratz.ts` (GraphQL) + `opendota.ts` (parsed public matches, shared feed scan, 30-day cache, request budget) → `aggregate.ts` → `BuildStats` per hero/position, saved to `knowledge/stats/latest.json`. `collect.ts` carries the previous pull's sections forward when a new pull has too little data.
+3. **Build** (`src/builder.ts`): `buildGuide(constants, stats, slot, patch)` → `Guide` (items by category, item tooltips, skill order, skill/talent tooltips, overview text).
+4. **Render** (`src/guide.ts`): `renderGuide` → KeyValues text.
+5. **Install** (`src/install.ts`): finds the matching installed guide (published one first, then same file name), keeps its Workshop id, bumps `GuideRevision`, backs up the old file to `backups/`, never deletes. Skips files where only timestamps/footer would change.
+
+## Where things live
+- `src/describe.ts`: tooltip text (WHAT IT DOES, USE IT FOR, BUY IT WHEN, PAIRS WITH, BUILDS INTO; skill tooltips).
+- `src/counters.ts`: counter data.
+  - `HERO_TAGS`: what each hero brings, e.g. invisibility from a named ability.
+  - `ITEM_COUNTERS`: items that answer a tag.
+  - `ABILITY_COUNTERS`: hero abilities that answer something, with a `how`.
+  - `TAG_ANSWERS`: which `how` answers which tag.
+  - `ITEM_COUNTERED_BY`: what beats an item.
+  - These feed COUNTERS / COUNTERED BY / GOOD AGAINST in tooltips and COUNTERED BY in the overview.
+- `src/hero-notes.ts`: `ROLE_NOTES` (Pos 1–5) and `HERO_NOTES` (every hero; `section` = playstyle/laning/item/ability).
+- `src/item-notes.ts`, `item-pairs.ts`, `situational.ts`, `knowledge.ts`, `ability-notes.ts`: hand-written item/skill guidance.
+- `src/patch-notes.ts`: RECENT CHANGES from Valve's patch notes.
+- `src/constants.ts`: one object that loads all game data; use `Constants.load()`.
+- `knowledge/abilities/*.md`, `knowledge/ITEMS.md`: generated reference reports (game text + wiki notes) for writing notes.
+- `output/guides/`: generated guides. `knowledge/stats/`: last pull.
+- `resources/`: README logo. Keep it.
+
+## Guide file facts (`.build`, Valve KeyValues)
+- Root `guidedata`: `Hero` (short name, e.g. `axe`), `Title` (no patch prefix; Steam adds e.g. "7.41f (Offlane)"), `Role`, `GameplayVersion`, `Overview`, `GuideRevision`, `AssociatedWorkshopItemID` (hex), `OriginalCreatorID`, `GuideFormatVersion` 2, `TimeUpdated` (hex), `TimePublished`.
+- `ItemBuild { Items { <category> { item… } } ItemTooltips }`, `AbilityBuild { AbilityOrder { <level> <ability> } AbilityTooltips }`.
+- Installed at `Steam/userdata/<account>/570/remote/guides/<hero>_<id>.build`. New guide id = 1_600_000_000 + heroId*1000 + pos*100 + slot.
+- The overview ends with the footer `Guide and data updated: DD/MM/YYYY HH:MM UTC`. Keep this exact format.
+- **Never** copy a generated file over an installed one or reset `AssociatedWorkshopItemID`. Doing that created duplicate Workshop guides in the past.
+
+## Rules for changes
+- **Accuracy:** anything a guide states about an ability or item must match the current game text in `knowledge/game/heroes.json` / `items.json`.
+  - If an ability needs Aghanim's Scepter or Shard, say so.
+  - `test/notes.test.ts` checks:
+    - every named ability exists on that hero
+    - notes don't name another hero's ability
+    - Scepter/Shard requirements are stated
+    - counter items are shop items
+  - Extend that test when adding data.
+- Write for beginners: short sentences, no jargon without explanation, no numbers that go stale. "WHAT IT DOES" is generated from game values.
+- Data sources and terms:
+  - Allowed: STRATZ and OpenDota (within rate limits).
+  - Allowed: game files via d2vpkr, dota2.com feed, Fandom wiki API.
+  - **Do not use Dota2ProTracker.** Its terms forbid automated access.
+- Don't delete user files in the Steam folder; the installer only updates or creates.
+- Keep the README layout and logo. The README has a UTF-8 BOM; preserve it.
+- Run `npm test` and `npx tsc --noEmit -p .` before committing.
+
+## Known gaps / unverified
+- **STRATZ:** the query fields are unverified against the live schema (the dev sandbox can't reach api.stratz.com). Run `npm run check-sources` on the user's PC.
+- **Unchecked in the Dota client:**
+  - whether the "Neutral Enhancements" item category displays
+  - whether long tooltips or the ~2,800-character overview get cut off
+- **OpenDota:** the parse rate limits skill-order and neutral data. Combos with too few parsed matches carry the previous data forward or omit the section.
+- `meta.config.json` (`patch`, `mmr` label) is a fallback only; the patch normally comes from `knowledge/game/patch.json`.
