@@ -89,7 +89,8 @@ When it finishes, the preview page opens in your browser so you can check the gu
 6. The tool writes `<hero>_<id>.build` files to the `output/guides` folder, and with `--install` updates `Steam/userdata/<id>/570/remote/guides/`.
 7. Every run writes a preview page, `output/preview/index.html`, listing every guide with what changed and its size; click a guide to see it as it looks in game. The `.bat` launchers open it when they finish. `npm run preview` previews your whole Steam guides folder, `npm run preview -- <file.build>` a single guide, and `npm run sample-guide` builds a sample Axe guide (marked SAMPLE DATA) in `output/sample/`.
 8. If long tooltips turn out to be cut off in game, add `--max-tooltip 1000` (or another length) to drop the last sections of long tooltips, counters first.
-9. Run `npm test` to check the notes, counters, stats and installer.
+9. Guides stay steady between updates: a guide is only rewritten when its advice changes, and items near the 50% core line keep their group until they clearly cross it. Use `--min-change 3` to react to smaller shifts, or `--force-update` to rewrite everything (e.g. after a big patch).
+10. Run `npm test` to check the notes, counters, stats and installer.
 
 ## Notes
 
@@ -101,6 +102,7 @@ When it finishes, the preview page opens in your browser so you can check the gu
 - Notes and counter tags are written for patch 7.41f; `npm test` flags any that name an ability a hero no longer has.
 - **Counters and matchups** only use what the 7.41f ability and item text says. A skill that needs Aghanim's Scepter or Shard says so. Matchups rank heroes by how their skills answer each other; they are not win rates.
 - **Role items** are common picks for each position, listed in `src/role-items.ts` and easy to edit. With enough stats a role item only shows when that hero's players buy it in at least 2% of games.
+- **Daily updates:** each run uses the last 8 days of games, so the guides follow the meta gradually. Pick and win rates that move less than 5 points don't count as a change, so Publish All only resends guides whose advice really changed. The "Guide and data updated" date shows when a guide last changed.
 - **Size limits:** Dota publishes the guide overview as the Workshop description, which Steam caps at 8,000 bytes (titles at 128). If an overview would be longer, the update leaves out the lowest‑priority sections (recent changes first) and says which. No limit is documented for tooltips.
 - **Tests** run automatically on GitHub for every push and pull request. They also check that [CHANGELOG.md](CHANGELOG.md) lists every change.
 - Keep your `output/guides` folder backed up; backups of every guide changed in your Steam folder go to `backups/`.

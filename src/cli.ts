@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { buildGuide, defaultOptions, footerLine, POSITION_LABELS } from "./builder.js";
 import { writePreviewSite, type PreviewEntry } from "./preview.js";
+import { DEFAULT_CHANGE_RULE, readPrevious } from "./stability.js";
 import { Constants } from "./constants.js";
 import { guideFilename, renderGuide, type Guide } from "./guide.js";
 import { installGuides, scanInstalled, steamGuidesDir } from "./install.js";
@@ -23,6 +24,10 @@ const HELP = `Usage: npm start -- [hero ...] [options]
   --guides-dir DIR       explicit Steam guides folder (needed with several accounts)
   --max-requests N       OpenDota network requests allowed this run (default 1500; free limit is 3000/day)
   --max-tooltip N        cap each item/skill tooltip at N characters (drops trailing sections, counters first)
+  --min-change N         with --install: rewrite a guide only if a pick/win rate moved N+ points (default 5)
+                         or anything else changed (items, skills, talents, text, game values)
+  --force-update         with --install: rewrite every guide whose content changed at all, and ignore the
+                         buffers that keep items in their group (useful right after a big patch)
 
 Stats come from STRATZ (set STRATZ_TOKEN) and OpenDota (optional OPENDOTA_API_KEY).`;
 
@@ -35,7 +40,7 @@ async function main() {
   };
   if (flag("help") || !args.length) return console.log(HELP);
 
-  const valueFlags = new Set(["positions", "min-matches", "min-share", "patch", "out", "guides-dir", "max-requests", "max-tooltip"]);
+  const valueFlags = new Set(["positions", "min-matches", "min-share", "patch", "out", "guides-dir", "max-requests", "max-tooltip", "min-change"]);
   const heroQueries: string[] = [];
   for (let i = 0; i < args.length; i++) {
     if (args[i].startsWith("--")) {
@@ -97,11 +102,22 @@ async function main() {
   if (missing.length)
     console.warn(`No stats for ${missing.length} hero/positions, so those guides are left as they are: ${missing.slice(0, 8).join(", ")}${missing.length > 8 ? ", …" : ""}`);
 
+  // The installed copy of each guide, so the builder keeps items and picks steady between updates.
+  const installed = guidesDir && existsSync(guidesDir) && !flag("force-update") ? await scanInstalled(guidesDir) : [];
+  const previousOf = (hero: string, position: number) => {
+    const same = installed.filter((g) => g.hero === hero && g.position === position);
+    const pick = same.find((g) => !/^0x0+$/i.test(g.meta.workshopId)) ?? same[0];
+    return pick ? readPrevious(pick.text) : undefined;
+  };
   const outDir = val("out") ?? "output/guides";
   await mkdir(outDir, { recursive: true });
   const guides: Guide[] = [];
   for (const s of chosen) {
-    const g = buildGuide(c, s, 0, patch, { ...defaultOptions, maxTooltipChars: val("max-tooltip") ? +val("max-tooltip")! : undefined });
+    const g = buildGuide(c, s, 0, patch, {
+      ...defaultOptions,
+      maxTooltipChars: val("max-tooltip") ? +val("max-tooltip")! : undefined,
+      previous: previousOf(c.heroShortName(s.heroId), s.position),
+    });
     if (g.dropped?.length) console.log(`  ${c.hero(s.heroId).localized_name} pos ${s.position}: overview over Steam's 8000-byte limit, left out: ${g.dropped.join(", ")}`);
     const gone = g.itemCategories.flatMap((cat) => cat.items).filter((i) => !c.isCurrent(i) && !i.startsWith("item_enhancement_"));
     if (gone.length) console.warn(`  warning: ${g.hero} pos ${s.position} lists items not in the current game: ${gone.join(", ")}`);
@@ -115,7 +131,12 @@ async function main() {
 
   if (flag("install")) {
     if (!guidesDir) throw new Error("Could not auto-detect the Steam guides folder; pass --guides-dir.");
-    const results = await installGuides(guides, guidesDir, { dryRun: flag("dry-run"), backupDir: "backups" });
+    const results = await installGuides(guides, guidesDir, {
+      dryRun: flag("dry-run"),
+      backupDir: "backups",
+      force: flag("force-update"),
+      changeRule: { ...DEFAULT_CHANGE_RULE, minPoints: +(val("min-change") ?? DEFAULT_CHANGE_RULE.minPoints) },
+    });
     const count = (s: string) => results.filter((r) => r.status === s).length;
     for (const r of results) {
       if (r.status !== "unchanged") console.log(`  ${r.status.padEnd(12)} ${r.file}${/^0x0+$/i.test(r.workshopId) ? "" : `  (Workshop ${BigInt(r.workshopId)})`}`);

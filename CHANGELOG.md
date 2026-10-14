@@ -7,6 +7,18 @@ Dates are UTC (DD/MM/YYYY).
 ## [Unreleased]
 
 ### Added
+- **Guides stay steady between daily updates** (`src/stability.ts`). (14/10/2026)
+  - **Buffer around the lines:**
+    - An item already core stays core until it drops below 45%; a new item needs 55% to become core.
+    - The same buffer applies to the situational floor (±3 points) and the 2% role‑item bar.
+    - The installed main skill order is kept while it's within 5 points of the most popular one, and each talent pick while it's within 10.
+  - **Only real changes update a guide:** a guide is rewritten only when its advice changes:
+    - items, groups or order
+    - skill order or talents
+    - any text or game value
+    - a pick or win rate moving 5+ points
+  - Smaller drift and new match counts leave it as it is, so Publish All only resends guides that really changed.
+  - `--min-change N` sets the points; `--force-update` rewrites everything and ignores the buffers (e.g. after a big patch).
 - **Game updates refresh all game text at once.** When the update sees a new game version, it re‑fetches the hero ability text (dota2.com) and the item and ability descriptions (OpenDota) straight away, instead of waiting up to a week for the caches to expire. If a source is down, the previous copy is kept and the update carries on with a warning. (14/10/2026)
 - **Notes check in every update** (`npm run check-notes`, step 4 of the update). It reports hand‑written notes, counters and item lists that no longer match the game, and what to fix:
   - abilities a patch removed or renamed, including names mentioned in note text

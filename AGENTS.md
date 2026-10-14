@@ -70,6 +70,20 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
 - The overview ends with the footer `Guide and data updated: DD/MM/YYYY HH:MM UTC`. Keep this exact format.
 - **Never** copy a generated file over an installed one or reset `AssociatedWorkshopItemID`. Doing that created duplicate Workshop guides in the past.
 
+## Stability between updates (`src/stability.ts`)
+- The CLI reads each installed guide (`readPrevious`) and passes it to `buildGuide` as `opt.previous`.
+- `opt.buffers` (`DEFAULT_BUFFERS`) moves each line depending on whether the item or pick is already shown:
+  - core 50% ±5
+  - situational floor ±3
+  - role 2% ±0.5
+  - main skill order kept within 5 points
+  - talent kept within 10 points
+- With no installed guide the plain lines apply. `--force-update` skips the buffers.
+- `installGuides` rewrites a guide only if `adviceDiffers(old, new)`. It masks only labelled stat numbers ("N% picked", "N% WR", "N% win rate", "N% of games", "N% of starting inventories", "(N%, M% WR)", "N matches", "avg min N").
+  - Rates need a 5-point move (`--min-change`), minutes 3. Match counts are ignored.
+  - Every other difference counts: text, items, order, game values.
+- If you add a new stat format to guide text, add its label to `STAT_NUMBER` in stability.ts. Otherwise daily drift in it rewrites every guide.
+
 ## Size limits (`src/limits.ts`)
 - Dota publishes the guide **Overview as the Workshop description**. This was checked against a published guide.
 - Steam's documented limits are 8,000 bytes for a description and 128 bytes for a title (Steamworks ISteamRemoteStorage).
