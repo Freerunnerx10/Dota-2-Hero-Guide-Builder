@@ -39,10 +39,11 @@ Dota 2 Guide Builder creates and updates in‑game hero guide files (.build) for
 - Hero build statistics from STRATZ (items, talents, win rates by rank bracket and position) and OpenDota (skill order, neutral trinkets and enhancements, starting items, Spirit Bear items)
 - Updates guides in place: keeps each guide's Workshop ID, bumps its revision, and leaves guides alone when only the date would change
 - Generate guides for any hero and position (Carry, Mid, Offlane, Soft Support, Hard Support), or just the ones you already have
-- Item categories: Starting, Early / Mid / Late Game with a Situational group for each, Super Late & Turbo (plus Situational), Top Neutral Items, Neutral Enhancements
+- Item categories: Starting, Early / Mid / Late Game with a Situational group for each, Super Late & Turbo (plus Situational), and one group per neutral tier (trinkets + enhancement)
 - Role item groups for each position (e.g. "Offlane Items — Laning" and "— Mid Game"): picked from the hero's own stats, or by primary attribute and melee/ranged when data is thin; build‑defining items like Battle Fury or Midas only appear when players of that hero really buy them
 - Lone Druid: items that usually end up on the Spirit Bear get their own categories
-- Neutral enhancements limited to the ones each hero can actually be offered
+- Neutral enhancements limited to the ones each hero can actually be offered, with the values at each tier; when there's no pick data for a tier, the guide lists the hero's options for it
+- Item descriptions and numbers taken from the game's own files, so they match the current patch
 - Beginner notes: what each position does, how to play each hero, and which items enemies may buy against them
 - Counters everywhere:
   - every skill tooltip says what it counters and what counters it (items and hero abilities)

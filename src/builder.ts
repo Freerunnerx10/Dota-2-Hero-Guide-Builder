@@ -541,35 +541,89 @@ function addLateStaples(c: Constants, g: Guide, pool: ItemStat[], heroId: number
   if (items.length) g.itemCategories.push({ title: "Super Late & Turbo", items });
 }
 
-/** Neutral trinkets and enhancements per tier. Enhancements are only ones this hero can be offered. Returns overview lines. */
+/**
+ * Neutral items, one item group per tier: "Neutral Tier 2 (15:00)" with the most-picked trinkets and enhancement.
+ * Enhancements are limited to the ones this hero can be offered (the global pool plus its attribute's pool). A tier with
+ * no enhancement pick data lists the hero's options from the game files instead. Returns the overview lines.
+ */
 function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions): string[] {
   const ctx = contextFor(c, stats.heroId);
-  const trinkets: string[] = [];
-  const enhancements: string[] = [];
+  const pool = c.attributePool(stats.heroId);
   const lines: string[] = [];
-  const name = (i: string) => c.item(i)?.dname ?? i.replace(/^item_(enhancement_)?/, "").replace(/_/g, " ");
-  for (const tier of [...new Set(stats.neutrals.map((n) => n.tier))].sort((a, b) => a - b)) {
+  const name = (i: string) => c.item(i)?.dname ?? i.replace(/^item_(enhancement_)?/, "").replace(/_/g, " ").replace(/\b\w/g, (x) => x.toUpperCase());
+  /** enhancement -> tiers it is shown at, with pick data if any */
+  const shownEnh = new Map<string, { tier: number; pr?: number; winRate?: number }[]>();
+  for (const t of [...c.neutrals].sort((a, b) => a.tier - b.tier)) {
+    const tier = t.tier;
+    const options = enhancementOptions(ctx, tier);
     const ranked = (kind: "trinket" | "enhancement") =>
-      stats.neutrals
-        .filter((n) => n.tier === tier && n.kind === kind && (kind === "trinket" || enhancementOptions(ctx, tier).has(n.item)))
-        .sort((a, b) => b.pr - a.pr);
-    const t = ranked("trinket").slice(0, opt.neutralsPerTier);
-    const e = ranked("enhancement").slice(0, 1);
-    for (const n of t) {
-      trinkets.push(n.item);
-      tip(c, g, n.item, "NEUTRAL", `Tier ${tier} · ${pct(n.pr)} picked · ${pct(n.winRate)} WR`);
-    }
-    for (const n of e) {
-      enhancements.push(n.item);
-      tip(c, g, n.item, "NEUTRAL", `Tier ${tier} enhancement · ${pct(n.pr)} picked · ${pct(n.winRate)} WR`);
-    }
-    const start = c.neutrals.find((x) => x.tier === tier)?.startTime;
-    const parts = [t[0], e[0]].filter(Boolean).map((n) => `${name(n!.item)} (${pct(n!.pr)}, ${pct(n!.winRate)} WR)`);
-    if (parts.length) lines.push(`Tier ${tier}${start ? ` (${start})` : ""}: ${parts.join(" + ")}`);
+      stats.neutrals.filter((n) => n.tier === tier && n.kind === kind && (kind === "trinket" || options.has(n.item))).sort((a, b) => b.pr - a.pr);
+    const trinkets = ranked("trinket").slice(0, opt.neutralsPerTier);
+    const enh = ranked("enhancement").slice(0, 1);
+    // No pick data: the hero's own options for this tier, attribute pool first (it holds the attribute-specific ones).
+    const fallback = enh.length ? [] : [...Object.keys(t.enhancements[pool] ?? {}), ...Object.keys(t.enhancements.global ?? {})].filter((i, k, a) => a.indexOf(i) === k);
+    for (const n of trinkets) tip(c, g, n.item, "NEUTRAL", `Tier ${tier} · ${pct(n.pr)} picked · ${pct(n.winRate)} WR`);
+    for (const n of enh) shownEnh.set(n.item, [...(shownEnh.get(n.item) ?? []), { tier, pr: n.pr, winRate: n.winRate }]);
+    for (const i of fallback) shownEnh.set(i, [...(shownEnh.get(i) ?? []), { tier }]);
+    const items = [...trinkets.map((n) => n.item), ...enh.map((n) => n.item), ...fallback];
+    if (items.length) g.itemCategories.push({ title: `Neutral Tier ${tier}${t.startTime ? ` (${t.startTime})` : ""}`, items } satisfies ItemCategory);
+    const parts = [
+      ...[trinkets[0]].filter(Boolean).map((n) => `${name(n!.item)} (${pct(n!.pr)}, ${pct(n!.winRate)} WR)`),
+      ...enh.map((n) => `${name(n.item)} (${pct(n.pr)}, ${pct(n.winRate)} WR)`),
+      ...(fallback.length ? [`enhancement options: ${fallback.map(name).join(", ")}`] : []),
+    ];
+    if (parts.length) lines.push(`Tier ${tier}${t.startTime ? ` (${t.startTime})` : ""}: ${parts.join(" + ")}`);
   }
-  if (trinkets.length) g.itemCategories.push({ title: "Top Neutral Items", items: trinkets } satisfies ItemCategory);
-  if (enhancements.length) g.itemCategories.push({ title: "Neutral Enhancements", items: enhancements } satisfies ItemCategory);
+  for (const [item, tiers] of shownEnh) enhancementTip(c, g, item, tiers, pool);
   return lines;
+}
+
+/** The level of an enhancement offered at a tier, for this hero's pools (global or attribute). */
+function enhancementLevel(c: Constants, item: string, tier: number, pool: string): number | undefined {
+  const t = c.neutrals.find((x) => x.tier === tier);
+  return t?.enhancements[pool]?.[item] ?? t?.enhancements.global?.[item];
+}
+
+/** Picks one level's value out of "a / b / c / d" lists, and drops stats that are zero at that level. */
+export function valuesAtLevel(what: string, level: number): string {
+  return what
+    .split("\n")
+    .map((line) => {
+      const picked = line.replace(/([+-]?[\d.]+%?)((?: \/ [+-]?[\d.]+%?)+)/g, (m) => {
+        const vals = m.split(" / ");
+        let v = vals[Math.min(level, vals.length) - 1];
+        if (!/^[+-]/.test(v) && /^[+-]/.test(vals[0])) v = vals[0][0] + v; // keep the sign written on the first value
+        if (vals.at(-1)!.endsWith("%") && !v.endsWith("%")) v += "%"; // "9 / 12 / 15%" -> "12%"
+        return v;
+      });
+      // "Stats: +110 Health, +0 Health Regeneration" -> drop the zero parts
+      const m = /^(Stats: )(.*)$/.exec(picked);
+      if (!m) return picked;
+      const kept = m[2].split(", ").filter((p) => !/^[+-]?0(\.0+)?%?\s/.test(p));
+      return kept.length ? m[1] + kept.join(", ") : "";
+    })
+    .filter(Boolean)
+    .join("\n");
+}
+
+/** Enhancement tooltip: the values at each tier it's shown at, and the tiers that offer stronger versions. */
+function enhancementTip(c: Constants, g: Guide, item: string, shown: { tier: number; pr?: number; winRate?: number }[], pool: string) {
+  const first = shown[0];
+  const header = first.pr != null ? `Tier ${first.tier} enhancement · ${pct(first.pr)} picked · ${pct(first.winRate)} WR` : `Tier ${first.tier} enhancement option (no pick data yet)`;
+  tip(c, g, item, "NEUTRAL", header);
+  const base = g.itemTooltips.get(item)!;
+  const m = /WHAT IT DOES\n([\s\S]*?)(\n\n|$)/.exec(base);
+  if (!m) return;
+  const offered = c.neutrals
+    .map((t) => ({ tier: t.tier, level: enhancementLevel(c, item, t.tier, pool) }))
+    .filter((x): x is { tier: number; level: number } => x.level != null)
+    .sort((a, b) => a.tier - b.tier);
+  const perTier = shown
+    .map(({ tier }) => ({ tier, level: enhancementLevel(c, item, tier, pool) }))
+    .filter((x): x is { tier: number; level: number } => x.level != null)
+    .map(({ tier, level }) => `At Tier ${tier} (level ${level}):\n${valuesAtLevel(m[1], level)}`);
+  const later = offered.length > 1 ? `\nOffered at ${offered.map((o) => `Tier ${o.tier} (level ${o.level})`).join(", ")}: later tiers offer stronger versions.` : "";
+  g.itemTooltips.set(item, base.replace(m[0], `WHAT IT DOES\n${perTier.join("\n") || m[1]}${later}${m[2]}`));
 }
 
 function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt: BuilderOptions = defaultOptions) {

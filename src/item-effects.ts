@@ -157,6 +157,13 @@ function levels(v: string | KV | undefined): number[] {
 const nonZero = (v: string | KV | undefined) => levels(v).some((x) => x !== 0);
 const positive = (key: string, v: string | KV | undefined) => Math.max(0, ...levels(v)) >= (MINIMUM[key] ?? Number.MIN_VALUE);
 
+/** An item's value from the current game files ("9 12 15" -> ["9", "12", "15"]), or undefined if it has none. */
+export function gameValue(item: string, key: string): string[] | undefined {
+  const v = values(item)[key];
+  const raw = typeof v === "string" ? v : typeof v?.value === "string" ? v.value : undefined;
+  return raw?.trim() ? raw.trim().split(/\s+/) : undefined;
+}
+
 /** The effects an item gives its owner, in display order. */
 export function itemEffects(item: string): EffectKind[] {
   const v = values(item);

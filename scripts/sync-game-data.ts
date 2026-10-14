@@ -10,12 +10,13 @@ import { parseKV, type KV } from "../src/kv.js";
 const BASE = "https://raw.githubusercontent.com/dotabuff/d2vpkr/master/dota";
 const opts = { ttlMs: 0, delayMs: 300 };
 
-const [itemsTxt, neutralTxt, inf, idsTxt, notesTxt] = await Promise.all([
+const [itemsTxt, neutralTxt, inf, idsTxt, notesTxt, locTxt] = await Promise.all([
   getText(`${BASE}/scripts/npc/items.txt`, "game_items", opts),
   getText(`${BASE}/scripts/npc/neutral_items.txt`, "game_neutral", opts),
   getText(`${BASE}/steam.inf`, "game_steam_inf", opts),
   getText(`${BASE}/scripts/npc/npc_ability_ids.txt`, "game_ability_ids", opts),
   getText(`${BASE}/resource/localization/patchnotes/patchnotes_english.txt`, "game_patchnotes", opts),
+  getText(`${BASE}/resource/localization/abilities_english.txt`, "game_loc_abilities", opts),
 ]);
 
 const info = Object.fromEntries(inf.split(/\r?\n/).map((l) => l.split("=")).filter((p) => p.length === 2));
@@ -96,6 +97,46 @@ const neutralOut = Object.entries(tiers)
   .sort((a, b) => a.tier - b.tier);
 await writeFile("knowledge/game/neutrals.json", JSON.stringify({ clientVersion: info.ClientVersion, tiers: neutralOut }, null, 1));
 console.log(`Neutral tiers: ${neutralOut.map((t) => `T${t.tier} ${t.trinkets.length} trinkets`).join(", ")}`);
+
+// Item descriptions in the game's own words, with the numbers filled in from the current values
+// ("Active: Arctic Blast — deals 225 magical damage…"). Tooltips use these over OpenDota's copy, which can lag a patch.
+{
+  const tokens = new Map<string, string>();
+  // "\n" line breaks become spaces before parsing (the KeyValues reader would turn them into a bare "n").
+  const loc = parseKV(locTxt.replace(/\\n/g, " "));
+  for (const [k, v] of Object.entries(((loc.lang as KV)?.Tokens ?? {}) as KV)) if (typeof v === "string") tokens.set(k.toLowerCase(), v);
+  const num = (v: string) => (/^-?\d+(\.\d+)?$/.test(v) ? String(+v) : v);
+  const valueOf = (def: KV, key: string): string | undefined => {
+    const v = ((def.AbilityValues ?? {}) as KV)[key];
+    const raw = typeof v === "string" ? v : typeof v?.value === "string" ? v.value : undefined;
+    return raw?.trim() ? raw.trim().split(/\s+/).map(num).join(" / ") : undefined;
+  };
+  const itemText: Record<string, { name: string; sections: { type: string; title: string; text: string }[] }> = {};
+  let unresolved = 0;
+  for (const [key, def] of Object.entries(items)) {
+    if (typeof def === "string" || !key.startsWith("item_") || key.startsWith("item_recipe_")) continue;
+    const raw = tokens.get(`dota_tooltip_ability_${key}_description`);
+    if (!raw) continue;
+    const filled = raw
+      .replace(/%([A-Za-z0-9_]+)%/g, (m, k: string) => valueOf(def, k) ?? (unresolved++, m))
+      .replace(/%%/g, "%")
+      .replace(/<br\s*\/?>/gi, " ");
+    const sections: { type: string; title: string; text: string }[] = [];
+    const parts = filled.split(/<h1>(.*?)<\/h1>/i);
+    for (let i = 1; i < parts.length; i += 2) {
+      const [type, ...title] = parts[i].split(":");
+      const text = parts[i + 1].replace(/<[^>]+>/g, "").replace(/Dispel Type:.*$/i, "").replace(/\s+/g, " ").trim();
+      if (text) sections.push({ type: type.trim().toUpperCase(), title: title.join(":").trim(), text });
+    }
+    if (!sections.length) {
+      const text = filled.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+      if (text) sections.push({ type: "", title: "", text });
+    }
+    itemText[key] = { name: tokens.get(`dota_tooltip_ability_${key}`) ?? key, sections };
+  }
+  await writeFile("knowledge/game/item-text.json", JSON.stringify({ clientVersion: info.ClientVersion, items: itemText }, null, 1));
+  console.log(`Item descriptions: ${Object.keys(itemText).length} from the game's own text (${unresolved} placeholders without a value).`);
+}
 
 // Numeric ids (abilities and items) as the game assigns them.
 const idRoot = (parseKV(idsTxt).DOTAAbilityIDs ?? {}) as KV;

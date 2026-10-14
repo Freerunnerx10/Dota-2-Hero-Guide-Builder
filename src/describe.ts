@@ -1,4 +1,6 @@
 import type { Constants, OdAbility } from "./constants.js";
+import { existsSync, readFileSync } from "node:fs";
+import { gameValue } from "./item-effects.js";
 import { ABILITY_USE, CORE_WHY, NEUTRAL_USE } from "./knowledge.js";
 import { ABILITY_DETAILS } from "./ability-notes.js";
 import { ITEM_NOTES } from "./item-notes.js";
@@ -27,16 +29,43 @@ function tooltip(header: string, what: string[], useLabel: string, use: string):
 
 const sentences = (s: string, n = 2, max = 190) => clip((clean(s).match(/[^.!?]+[.!?]+/g) ?? [clean(s)]).slice(0, n).join(" ").trim(), max);
 
+let itemTextCache: Record<string, { sections: { type: string; title: string; text: string }[] }> | undefined;
+function gameItemText() {
+  if (!itemTextCache) {
+    const file = "knowledge/game/item-text.json";
+    itemTextCache = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).items : {};
+  }
+  return itemTextCache!;
+}
+
+/**
+ * One stat line, e.g. display "- {value}% Intelligence" + values ["-9"] -> "-9% Intelligence".
+ * The sign comes from the value when it has one (penalties are stored as negative numbers), else from the display.
+ */
+export function formatStat(display: string, values: string[]): string {
+  const m = /^([+-])?\s*\{value\}(.*)$/.exec(display);
+  if (!m) return display.replace("{value}", values.join(" / ")).replace(/^\+\s+/, "+").replace(/\s+/g, " ");
+  const negative = values.some((v) => v.startsWith("-"));
+  const sign = negative ? "-" : (m[1] ?? "");
+  return `${sign}${values.map((v) => v.replace(/^[+-]/, "")).join(" / ")}${m[2]}`.replace(/\s+/g, " ");
+}
+
 function itemWhat(c: Constants, name: string): string[] {
   const info = c.item(name);
   if (!info) return ["No description available."];
+  // Numbers come from the current game files when the item has that value; OpenDota only supplies the wording,
+  // since its copy can lag a patch (e.g. enhancement values).
   const stats = (info.attrib ?? [])
     .filter((a) => a.display)
+    .map((a) => ({ a, values: gameValue(name, a.key) ?? (a.value ?? "").split(/\s*\/\s*/).filter(Boolean) }))
+    .filter(({ values }) => values.length && values.some((v) => Number(v) !== 0))
     .slice(0, 5)
-    .map((a) => a.display!.replace("{value}", a.value ?? "").replace(/^\+\s+/, "+").replace(/\s+/g, " "));
-  const lines = (info.abilities ?? [])
-    .slice(0, 2)
-    .map((a) => `${a.type.toUpperCase()} - ${a.title}: ${sentences(a.description)}`);
+    .map(({ a, values }) => formatStat(a.display!, values));
+  // The game's own description with current numbers (knowledge/game/item-text.json); OpenDota's only as a fallback.
+  const own = gameItemText()[name]?.sections;
+  const lines = own?.length
+    ? own.slice(0, 2).map((x) => (x.type ? `${x.type} - ${x.title}: ${sentences(x.text)}` : sentences(x.text)))
+    : (info.abilities ?? []).slice(0, 2).map((a) => `${a.type.toUpperCase()} - ${a.title}: ${sentences(a.description)}`);
   if (stats.length) lines.unshift(`Stats: ${stats.join(", ")}`);
   return lines.length ? lines : ["Stat item."];
 }
