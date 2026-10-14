@@ -7,6 +7,16 @@ Dates are UTC (DD/MM/YYYY).
 ## [Unreleased]
 
 ### Added
+- **Automatic test runs on GitHub** (`.github/workflows/ci.yml`). Every push and pull request runs:
+  - the TypeScript check and all tests, using game constants from a pinned `dotaconstants` package so no OpenDota calls are made
+  - a sample guide build, uploaded as a downloadable preview
+  - a check that `CHANGELOG.md` was updated when code or data changed (14/10/2026)
+- **Preview page for all guides** (`output/preview/index.html`), written by every update, install, dry run or build. (14/10/2026)
+  - Lists each guide with what the run did (updated, new, unchanged, would update), whether it's published, overview size against Steam's limit and its longest tooltip.
+  - Flags any guide that had sections left out to fit, with filters and search.
+  - Each guide links to its in‑game‑style preview.
+  - `Update-Guides.bat` and `Preview-Guide-Changes.bat` open it when they finish.
+  - `npm run preview` with no file previews your whole Steam guides folder.
 - **Changelog** (this file). AGENTS.md now requires every change to be recorded here. (14/10/2026)
 - **Role item groups** for each position, e.g. "Offlane Items — Laning" and "Offlane Items — Mid Game" (`src/role-items.ts`). (14/10/2026)
   - Items come from the hero's own stats when there are enough games: an item shows only if that hero's players buy it in 2%+ of games.
@@ -41,6 +51,7 @@ Dates are UTC (DD/MM/YYYY).
 - Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
 
 ### Fixed
+- `npm run sample-guide` and `npm run preview` did nothing on Windows (the "run directly" check never matched Windows paths). (14/10/2026)
 - Counter and "buy it when" text corrected against 7.41f item descriptions (14/10/2026):
   - Shiva's Guard has no healing reduction.
   - Monkey King Bar pierces evasion on most attacks, not all.

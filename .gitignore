@@ -11,3 +11,4 @@ coverage/
 backups/
 logs/
 knowledge/game/fingerprint.json
+output/preview/

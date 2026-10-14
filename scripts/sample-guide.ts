@@ -2,11 +2,12 @@
 // The numbers are SAMPLE DATA (item lists from the last published Axe guide, made-up pick rates); the guide says so.
 //   npm run sample-guide            -> output/sample/axe_sample.build + output/sample/axe_sample.html
 import { mkdir, writeFile } from "node:fs/promises";
+import { pathToFileURL } from "node:url";
 import { buildGuide } from "../src/builder.js";
 import { Constants } from "../src/constants.js";
 import { renderGuide } from "../src/guide.js";
 import type { BuildStats } from "../src/stats/types.js";
-import { previewHtml } from "./preview.js";
+import { previewHtml } from "../src/preview.js";
 
 const BH = "axe_battle_hunger", CH = "axe_counter_helix", BC = "axe_berserkers_call", CB = "axe_culling_blade";
 const item = (name: string, pr: number, winRate: number, avgMinute: number) => ({ item: name, pr, winRate, avgMinute, unit: "hero" as const });
@@ -71,7 +72,7 @@ export const SAMPLE_AXE: BuildStats = {
   samples: { stratzMatches: 9419, openDotaMatches: 40, parsedMatches: 25 },
 };
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const c = await Constants.load();
   const g = buildGuide(c, SAMPLE_AXE, 0, c.latestPatch());
   const text = renderGuide(g);

@@ -1,0 +1,47 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, for the changelog check
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Seed game constants (no OpenDota calls)
+        run: scripts/ci/seed-constants.sh 10.8.0
+
+      - name: TypeScript check
+        run: npx tsc --noEmit -p .
+
+      - name: Tests
+        run: npm test
+
+      - name: Build the sample guide
+        run: npm run sample-guide
+
+      - name: Changelog updated
+        run: scripts/ci/check-changelog.sh "${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}"
+
+      - name: Upload the sample guide preview
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sample-guide-preview
+          path: output/sample/
+          if-no-files-found: ignore
