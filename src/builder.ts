@@ -7,6 +7,7 @@ import { HERO_NOTES, ROLE_NOTES } from "./hero-notes.js";
 import { HERO_ITEM_NOTES } from "./item-pairs.js";
 import { fitsHero, ITEM_FIT, ROLE_ITEMS } from "./role-items.js";
 import { buildItemFilter } from "./stats/collect.js";
+import { bar, DEFAULT_BUFFERS, type Buffers, type PreviousGuide } from "./stability.js";
 import { fitOverview, fitTooltip, type OverviewBlock } from "./limits.js";
 import { counterItemsFor, itemEffects, KIND_COUNTERS, onlyStats } from "./item-effects.js";
 import { ABILITY_COUNTERS as ALL_ABILITY_COUNTERS, HERO_TAGS as ALL_HERO_TAGS, ITEM_COUNTERED_BY, ITEM_COUNTERS, TAG_ANSWERS, TAG_LABEL, type CounterHow } from "./counters.js";
@@ -80,6 +81,10 @@ export interface BuilderOptions {
   lateSituationalFloor: number;
   /** Items per role group ("Offlane Items — Laning" etc.) and in "Super Late & Turbo — Situational". */
   roleItemsPerGroup: number;
+  /** What the installed guide shows now; with it, the buffers below keep items and picks from flipping daily. */
+  previous?: PreviousGuide;
+  /** Margins around the lines (core 50%, situational floor, role 2%, skill order, talents). */
+  buffers: Buffers;
   /** Optional cap on tooltip length; trailing sections (counters first) are dropped to fit. Unset = no cap. */
   maxTooltipChars?: number;
 }
@@ -93,6 +98,7 @@ export const defaultOptions: BuilderOptions = {
   matchupsInOverview: true,
   lateSituationalFloor: 0.08,
   roleItemsPerGroup: 6,
+  buffers: DEFAULT_BUFFERS,
 };
 const MAX_MATCHUPS = 5;
 
@@ -130,7 +136,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
 
   addItems(c, g, stats, opt);
   const neutralLines = addNeutrals(c, g, stats, opt);
-  addAbilities(c, g, stats, notes);
+  addAbilities(c, g, stats, notes, opt);
   addNoteTooltips(c, g);
   addCounterTooltips(c, g);
 
@@ -393,9 +399,13 @@ function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions
   for (const [label, inPhase] of phases) {
     const entries = pool.filter((e) => inPhase(e.avgMinute!));
     const floor = label.startsWith("Late") ? opt.lateSituationalFloor : opt.situationalFloor;
-    const core = entries.filter((e) => e.pr >= opt.coreThreshold).sort((a, b) => a.avgMinute! - b.avgMinute!);
+    // With an installed guide, items keep their group unless they clearly cross the line (see stability.ts).
+    const prev = opt.previous;
+    const coreBar = (item: string) => bar(opt.coreThreshold, opt.buffers.core, prev && prev.core.has(item));
+    const sitBar = (item: string) => bar(floor, opt.buffers.situational, prev && prev.shown.has(item));
+    const core = entries.filter((e) => e.pr >= coreBar(e.item)).sort((a, b) => a.avgMinute! - b.avgMinute!);
     const sit = entries
-      .filter((e) => e.pr >= floor && e.pr < opt.coreThreshold)
+      .filter((e) => e.pr >= sitBar(e.item) && e.pr < coreBar(e.item))
       .sort((a, b) => b.pr - a.pr)
       .slice(0, opt.maxSituational);
     if (core.length) g.itemCategories.push({ title: label, items: core.map((e) => e.item) });
@@ -425,7 +435,7 @@ const trustStats = (stats: BuildStats, pool: ItemStat[]) => stats.matches >= 200
  * - Items the stats never record (wards, Dust, Smoke and other consumables, basic parts like Ring of Health) are
  *   always judged by attribute and attack type.
  */
-function rolePicks(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[], candidates: string[], max: number): string[] {
+function rolePicks(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[], candidates: string[], max: number, opt: BuilderOptions = defaultOptions): string[] {
   const present = new Set(g.itemCategories.flatMap((cat) => cat.items));
   const pr = new Map(pool.map((e) => [e.item, e.pr]));
   const trusted = trustStats(stats, pool);
@@ -435,7 +445,7 @@ function rolePicks(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[], 
   return candidates
     .filter((i) => !present.has(i) && c.isCurrent(i))
     .filter((i) => {
-      const bought = (pr.get(i) ?? 0) >= ROLE_MIN_PR;
+      const bought = (pr.get(i) ?? 0) >= bar(ROLE_MIN_PR, opt.buffers.role, opt.previous && opt.previous.shown.has(i));
       if (bought) return true;
       if (trusted && recorded(i)) return false; // the stats see this item and the hero rarely buys it
       return !ITEM_FIT[i]?.build && fitsHero(i, attr, melee);
@@ -456,7 +466,7 @@ function addRoleItems(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[
   const role = ROLE_ITEMS[stats.position];
   if (!role) return;
   for (const [phase, list] of [["Laning", role.laning], ["Mid Game", role.mid]] as const) {
-    const items = rolePicks(c, g, stats, pool, list, opt.roleItemsPerGroup);
+    const items = rolePicks(c, g, stats, pool, list, opt.roleItemsPerGroup, opt);
     if (!items.length) continue;
     g.itemCategories.push({ title: `${role.name} Items — ${phase}`, items });
     for (const i of items) roleTip(c, g, i, role.name, pool);
@@ -470,7 +480,7 @@ function addSuperLateSituational(c: Constants, g: Guide, stats: BuildStats, pool
     .filter((e) => (e.avgMinute ?? 0) >= EARLY_END * 2 && e.pr >= 0.03 && e.pr < opt.coreThreshold)
     .sort((a, b) => b.pr - a.pr)
     .map((e) => e.item);
-  const items = rolePicks(c, g, stats, pool, [...new Set([...fromStats, ...(role?.late ?? [])])], opt.roleItemsPerGroup);
+  const items = rolePicks(c, g, stats, pool, [...new Set([...fromStats, ...(role?.late ?? [])])], opt.roleItemsPerGroup, opt);
   if (!items.length) return;
   g.itemCategories.push({ title: "Super Late & Turbo — Situational", items });
   for (const i of items) roleTip(c, g, i, role?.name ?? "Late", pool);
@@ -562,8 +572,14 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
   return lines;
 }
 
-function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes) {
-  const [main, alt] = stats.skillOrders;
+function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt: BuilderOptions = defaultOptions) {
+  let [main, alt] = stats.skillOrders;
+  // Keep the installed main order while it is still close to the most popular one.
+  const prevOrder = opt.previous?.abilityOrder;
+  if (main && alt && prevOrder) {
+    const follows = (seq: string[]) => seq.length > 0 && seq.every((ab, i) => prevOrder.get(ABILITY_LEVELS[i]) === ab);
+    if (!follows(main.sequence) && follows(alt.sequence) && alt.pr >= main.pr - opt.buffers.skillOrder) [main, alt] = [alt, main];
+  }
   if (main?.sequence.length) {
     const prefix = main.sequence;
     const points = new Map<string, number>();
@@ -617,14 +633,17 @@ function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes) {
       notes.alt = `ALTERNATIVE ORDER (${pct(alt.pr)} of games, ${pct(alt.winRate)} WR): ${altNames.join(" | ")}. ${diverge} Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.`;
     }
   }
-  addTalents(c, g, stats, notes);
+  addTalents(c, g, stats, notes, opt);
 }
 
-function addTalents(c: Constants, g: Guide, stats: BuildStats, notes: Notes) {
+function addTalents(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt: BuilderOptions = defaultOptions) {
   const title = (name: string) => c.talent(name)?.title ?? c.abilityDisplay(name);
   for (const level of TALENT_LEVELS) {
     const opts = stats.talents.filter((t) => t.level === level).sort((a, b) => b.pr - a.pr);
     if (!opts.length) continue;
+    // Keep the installed talent while it is still close to the most popular one.
+    const kept = opts.find((t) => t.name === opt.previous?.abilityOrder.get(level));
+    if (kept && kept !== opts[0] && kept.pr >= opts[0].pr - opt.buffers.talent) opts.splice(opts.indexOf(kept), 1), opts.unshift(kept);
     const [chosen, other] = opts;
     g.abilityOrder.set(level, chosen.name);
     const alt = other ? `${title(other.name)} (${pct(other.pr)} picked, ${pct(other.winRate)} WR)` : "none";

@@ -4,35 +4,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { Constants } from "./constants.js";
+import { child, nodes, parseOrdered, str } from "./kv-ordered.js";
 import { bytes, OVERVIEW_MARGIN_BYTES, TITLE_PREFIX_RESERVE, WORKSHOP_DESCRIPTION_MAX_BYTES, WORKSHOP_TITLE_MAX_BYTES } from "./limits.js";
-
-/** Order-preserving KeyValues reader (guide files repeat the "item" key, which an object would collapse). */
-type Node = { key: string; value: string | Node[] };
-function parseOrdered(text: string): Node[] {
-  const tokens: string[] = [];
-  const re = /"((?:[^"\\]|\\.)*)"|([{}])|\/\/[^\n]*/g;
-  for (let m; (m = re.exec(text)); ) {
-    if (m[1] !== undefined) tokens.push(`"${m[1].replace(/\\"/g, '"').replace(/\\\\/g, "\\").replace(/\\n/g, "\n")}`);
-    else if (m[2]) tokens.push(m[2]);
-  }
-  let i = 0;
-  const block = (): Node[] => {
-    const out: Node[] = [];
-    while (i < tokens.length && tokens[i] !== "}") {
-      const key = tokens[i++].slice(1);
-      if (tokens[i] === "{") {
-        i++;
-        out.push({ key, value: block() });
-        i++;
-      } else out.push({ key, value: (tokens[i++] ?? '"').slice(1) });
-    }
-    return out;
-  };
-  return block();
-}
-const child = (n: Node[] | undefined, key: string) => n?.find((x) => x.key === key)?.value;
-const str = (v: unknown) => (typeof v === "string" ? v : "");
-const nodes = (v: unknown) => (Array.isArray(v) ? (v as Node[]) : []);
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const CDN = "https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react";

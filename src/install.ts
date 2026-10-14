@@ -6,6 +6,7 @@
 // creates a NEW Workshop guide. Updating in place keeps the ID, so "Publish All" updates the same guide.
 
 import { existsSync, readdirSync } from "node:fs";
+import { adviceDiffers, type ChangeRule } from "./stability.js";
 import { copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseKV, type KV } from "./kv.js";
@@ -105,6 +106,10 @@ export function pickExisting(g: Guide, position: number, installed: InstalledGui
 
 export interface InstallOptions {
   dryRun?: boolean;
+  /** Rewrite guides even when only small stat drift changed (default: keep them, see stability.ts). */
+  force?: boolean;
+  /** What counts as a real change (default: rates move 5+ points, purchase times 3+ minutes). */
+  changeRule?: ChangeRule;
   backupDir?: string;
   now?: number; // unix seconds, for tests
 }
@@ -131,7 +136,8 @@ export async function installGuides(guides: Guide[], dest: string, opt: InstallO
 
     const meta: GuideMeta = { ...target.meta, revision: target.meta.revision + 1 };
     const text = renderGuide(g, now, meta);
-    if (contentKey(text) === contentKey(target.text)) {
+    const same = opt.force ? contentKey(text) === contentKey(target.text) : !adviceDiffers(target.text, text, opt.changeRule);
+    if (same) {
       results.push({ guide: g, file: target.file, status: "unchanged", workshopId: target.meta.workshopId, duplicates: dupNames });
       continue;
     }
