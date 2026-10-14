@@ -30,6 +30,16 @@ export const SAMPLE_AXE: BuildStats = {
     item("item_assault", 0.1, 0.57, 41),
     item("item_heart", 0.09, 0.55, 43),
     item("item_refresher", 0.05, 0.58, 46),
+    // lower pick-rate role items (what an offlaner picks from by matchup)
+    item("item_bracer", 0.12, 0.5, 5),
+    item("item_helm_of_iron_will", 0.05, 0.5, 8),
+    item("item_orb_of_corrosion", 0.04, 0.52, 6),
+    item("item_vanguard", 0.12, 0.5, 11),
+    item("item_crimson_guard", 0.08, 0.54, 22),
+    item("item_pipe", 0.06, 0.55, 24),
+    item("item_heavens_halberd", 0.04, 0.56, 27),
+    item("item_spirit_vessel", 0.03, 0.53, 20),
+    item("item_bfury", 0.005, 0.44, 18),
   ],
   skillOrders: [
     { sequence: [BH, CH, CH, BC, CH, CB, CH, BC, BC, BC, CB, BH, BH, BH, CB], pr: 0.8, winRate: 0.49 },

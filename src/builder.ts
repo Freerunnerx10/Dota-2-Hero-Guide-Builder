@@ -5,7 +5,8 @@ import { recentChangeLines } from "./patch-notes.js";
 import { abilityTooltip, itemTooltip, pct, statLine } from "./describe.js";
 import { HERO_NOTES, ROLE_NOTES } from "./hero-notes.js";
 import { HERO_ITEM_NOTES } from "./item-pairs.js";
-import { MELEE_ONLY, ROLE_ITEMS } from "./role-items.js";
+import { fitsHero, ITEM_FIT, ROLE_ITEMS } from "./role-items.js";
+import { buildItemFilter } from "./stats/collect.js";
 import { fitOverview, fitTooltip, type OverviewBlock } from "./limits.js";
 import { counterItemsFor, itemEffects, KIND_COUNTERS, onlyStats } from "./item-effects.js";
 import { ABILITY_COUNTERS, HERO_TAGS, ITEM_COUNTERED_BY, ITEM_COUNTERS, TAG_ANSWERS, TAG_LABEL, type CounterHow } from "./counters.js";
@@ -377,12 +378,35 @@ function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions
   addSuperLateSituational(c, g, stats, pool, opt);
 }
 
-/** Role options for this hero, best first: items this hero actually buys (by pick rate), then the role's usual order. */
-function rolePicks(c: Constants, g: Guide, heroId: number, pool: ItemStat[], candidates: string[], max: number): string[] {
+/** A hero buys an item "regularly" at this share of games; below it, the stats say the hero skips it. */
+const ROLE_MIN_PR = 0.02;
+/** Enough games and items in the stats to trust "not bought" as a real signal. */
+const trustStats = (stats: BuildStats, pool: ItemStat[]) => stats.matches >= 200 && pool.length >= 10;
+
+/**
+ * Role options that suit this hero, best first.
+ * - Good stats: only items this hero actually buys (>= 2% of games), by pick rate. The role list just limits which
+ *   items count as options for the position, so Battle Fury shows on Sven only if Sven players really buy it.
+ * - Thin stats: items that suit the hero's attribute and attack type; build-defining items (Battle Fury, Midas,
+ *   Radiance...) only if the stats show them.
+ * - Items the stats never record (wards, Dust, Smoke and other consumables, basic parts like Ring of Health) are
+ *   always judged by attribute and attack type.
+ */
+function rolePicks(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[], candidates: string[], max: number): string[] {
   const present = new Set(g.itemCategories.flatMap((cat) => cat.items));
   const pr = new Map(pool.map((e) => [e.item, e.pr]));
+  const trusted = trustStats(stats, pool);
+  const attr = c.primaryAttr(stats.heroId);
+  const melee = c.isMelee(stats.heroId);
+  const recorded = buildItemFilter(c);
   return candidates
-    .filter((i) => !present.has(i) && c.isCurrent(i) && !(MELEE_ONLY.has(i) && !c.isMelee(heroId)))
+    .filter((i) => !present.has(i) && c.isCurrent(i))
+    .filter((i) => {
+      const bought = (pr.get(i) ?? 0) >= ROLE_MIN_PR;
+      if (bought) return true;
+      if (trusted && recorded(i)) return false; // the stats see this item and the hero rarely buys it
+      return !ITEM_FIT[i]?.build && fitsHero(i, attr, melee);
+    })
     .map((i, idx) => ({ i, idx, pr: pr.get(i) ?? 0 }))
     .sort((a, b) => b.pr - a.pr || a.idx - b.idx)
     .slice(0, max)
@@ -399,7 +423,7 @@ function addRoleItems(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[
   const role = ROLE_ITEMS[stats.position];
   if (!role) return;
   for (const [phase, list] of [["Laning", role.laning], ["Mid Game", role.mid]] as const) {
-    const items = rolePicks(c, g, stats.heroId, pool, list, opt.roleItemsPerGroup);
+    const items = rolePicks(c, g, stats, pool, list, opt.roleItemsPerGroup);
     if (!items.length) continue;
     g.itemCategories.push({ title: `${role.name} Items — ${phase}`, items });
     for (const i of items) roleTip(c, g, i, role.name, pool);
@@ -413,7 +437,7 @@ function addSuperLateSituational(c: Constants, g: Guide, stats: BuildStats, pool
     .filter((e) => (e.avgMinute ?? 0) >= EARLY_END * 2 && e.pr >= 0.03 && e.pr < opt.coreThreshold)
     .sort((a, b) => b.pr - a.pr)
     .map((e) => e.item);
-  const items = rolePicks(c, g, stats.heroId, pool, [...new Set([...fromStats, ...(role?.late ?? [])])], opt.roleItemsPerGroup);
+  const items = rolePicks(c, g, stats, pool, [...new Set([...fromStats, ...(role?.late ?? [])])], opt.roleItemsPerGroup);
   if (!items.length) return;
   g.itemCategories.push({ title: "Super Late & Turbo — Situational", items });
   for (const i of items) roleTip(c, g, i, role?.name ?? "Late", pool);
