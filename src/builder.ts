@@ -5,7 +5,7 @@ import { recentChangeLines } from "./patch-notes.js";
 import { abilityTooltip, itemTooltip, pct, statLine } from "./describe.js";
 import { HERO_NOTES, ROLE_NOTES } from "./hero-notes.js";
 import { HERO_ITEM_NOTES } from "./item-pairs.js";
-import { HERO_TAGS, ITEM_COUNTERS, TAG_LABEL } from "./counters.js";
+import { ABILITY_COUNTERS, HERO_TAGS, ITEM_COUNTERED_BY, ITEM_COUNTERS, TAG_ANSWERS, TAG_LABEL, type CounterHow } from "./counters.js";
 import { enhancementOptions } from "./stats/aggregate.js";
 import { contextFor } from "./stats/collect.js";
 import type { BuildStats, ItemStat } from "./stats/types.js";
@@ -31,6 +31,7 @@ const SOURCE_DETAIL: Record<string, string> = {
   "STRATZ+OpenDota": "STRATZ (items, talents) and OpenDota (skill order, neutral items)",
 };
 const MAX_GOOD_AGAINST = 8;
+const MAX_COUNTER_HEROES = 6;
 
 export interface BuilderOptions {
   coreThreshold: number;
@@ -85,6 +86,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
   const neutralLines = addNeutrals(c, g, stats, opt);
   addAbilities(c, g, stats, notes);
   addNoteTooltips(c, g);
+  addCounterTooltips(c, g);
 
   const source = SOURCE_DETAIL[stats.sources.join("+")] ?? stats.sources.join(" and ");
   const section = (heading: string, lines: string[]) => (lines.length ? ["", heading, ...lines] : []);
@@ -147,6 +149,69 @@ export function goodAgainst(c: Constants, item: string, ownHero: string): string
   return lines.length ? `GOOD AGAINST\n${lines.join("\n")}` : "";
 }
 
+const cap = (s: string) => s.replace(/^./, (x) => x.toUpperCase());
+const heroTitle = (c: Constants, h: string) => c.heroFeed(h)?.title ?? h;
+function listMore(names: string[], max: number): string {
+  const more = names.length - max;
+  return `${names.slice(0, max).join(", ")}${more > 0 ? ` and ${more} more` : ""}`;
+}
+
+/** "Zeus (Lightning Bolt), Pudge (Rot, Aghanim's Scepter)" for hero abilities of these kinds. */
+function counterAbilities(c: Constants, how: CounterHow[], ownHero: string): string[] {
+  const byHero = new Map<string, string[]>();
+  for (const a of ABILITY_COUNTERS) {
+    if (!how.includes(a.how) || a.hero === ownHero) continue;
+    const label = `${a.ability}${a.needs ? ` with Aghanim's ${a.needs}` : ""}`;
+    const list = byHero.get(a.hero) ?? byHero.set(a.hero, []).get(a.hero)!;
+    if (!list.includes(label)) list.push(label);
+  }
+  return [...byHero].map(([h, abilities]) => `${heroTitle(c, h)} (${abilities.join(", ")})`);
+}
+
+/** COUNTERED BY section for one of the hero's abilities: items (with reasons) and enemy hero abilities that answer it. */
+export function abilityCounteredBy(c: Constants, hero: string, abilityTitle: string): string {
+  const tags = [...new Set((HERO_TAGS[hero] ?? []).filter((t) => t.ability === abilityTitle).map((t) => t.tag))];
+  const lines: string[] = [];
+  const seenItems = new Set<string>();
+  for (const tag of tags)
+    for (const x of ITEM_COUNTERS.filter((i) => i.tag === tag && !seenItems.has(i.item))) {
+      seenItems.add(x.item);
+      lines.push(`- ${c.item(x.item)?.dname ?? x.item}: ${x.reason}`);
+    }
+  const heroes = counterAbilities(c, [...new Set(tags.flatMap((t) => TAG_ANSWERS[t]))], hero);
+  if (heroes.length) lines.push(`- Heroes: ${listMore(heroes, MAX_COUNTER_HEROES)}`);
+  return lines.length ? `COUNTERED BY\n${lines.join("\n")}` : "";
+}
+
+/** COUNTERS section for one of the hero's abilities: which enemy heroes it answers, and why. */
+export function abilityCounters(c: Constants, hero: string, abilityTitle: string): string {
+  const lines: string[] = [];
+  for (const a of ABILITY_COUNTERS.filter((x) => x.hero === hero && x.ability === abilityTitle)) {
+    const tags = (Object.keys(TAG_ANSWERS) as (keyof typeof TAG_ANSWERS)[]).filter((t) => TAG_ANSWERS[t].includes(a.how));
+    for (const tag of tags) {
+      const enemies = Object.entries(HERO_TAGS)
+        .filter(([h, ts]) => h !== hero && ts.some((t) => t.tag === tag))
+        .map(([h]) => heroTitle(c, h))
+        .sort();
+      if (!enemies.length) continue;
+      lines.push(`- ${cap(TAG_LABEL[tag])}: ${listMore(enemies, MAX_GOOD_AGAINST)}.${a.needs ? ` Needs Aghanim's ${a.needs}.` : ""} ${a.reason}`);
+    }
+  }
+  return lines.length ? `COUNTERS\n${lines.join("\n")}` : "";
+}
+
+/** COUNTERED BY section for an item tooltip: items and hero abilities that beat it. */
+export function itemCounteredBy(c: Constants, item: string, ownHero: string): string {
+  const entry = ITEM_COUNTERED_BY.find((x) => x.item === item);
+  if (!entry) return "";
+  const lines: string[] = [];
+  if (entry.items.length) lines.push(`- Items: ${entry.items.map((i) => c.item(i)?.dname ?? i).join(", ")}`);
+  const heroes = counterAbilities(c, entry.how, ownHero);
+  if (heroes.length) lines.push(`- Heroes: ${listMore(heroes, MAX_COUNTER_HEROES)}`);
+  lines.push(entry.reason);
+  return `COUNTERED BY\n${lines.join("\n")}`;
+}
+
 function tip(c: Constants, g: Guide, name: string, kind: Parameters<typeof itemTooltip>[3], statText: string) {
   const key = name.replace(/^item_/, "");
   const sections = [itemTooltip(c, g.hero, name, kind, statText)];
@@ -154,6 +219,8 @@ function tip(c: Constants, g: Guide, name: string, kind: Parameters<typeof itemT
   if (heroTip && !HERO_ITEM_NOTES[g.hero]?.[key]) sections.push(`ON ${g.hero.replace(/_/g, " ").toUpperCase()}\n${heroTip.text}`);
   const extra = goodAgainst(c, name, g.hero);
   if (extra) sections.push(extra);
+  const beatenBy = itemCounteredBy(c, name, g.hero);
+  if (beatenBy) sections.push(beatenBy);
   g.itemTooltips.set(name, sections.join("\n\n"));
 }
 
@@ -357,5 +424,15 @@ function addNoteTooltips(c: Constants, g: Guide) {
     if (!ability) continue;
     const existing = g.abilityTooltips.get(ability);
     if (existing) g.abilityTooltips.set(ability, `${existing}\n\nTIP\n${n.text}`);
+  }
+}
+
+/** COUNTERS and COUNTERED BY on each skill tooltip in the build. */
+function addCounterTooltips(c: Constants, g: Guide) {
+  for (const a of c.heroFeed(g.hero)?.abilities ?? []) {
+    const existing = g.abilityTooltips.get(a.name);
+    if (!existing) continue;
+    const extra = [abilityCounters(c, g.hero, a.title), abilityCounteredBy(c, g.hero, a.title)].filter(Boolean);
+    if (extra.length) g.abilityTooltips.set(a.name, [existing, ...extra].join("\n\n"));
   }
 }

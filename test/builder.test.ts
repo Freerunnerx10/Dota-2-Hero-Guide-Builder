@@ -101,3 +101,18 @@ test("rendered guide reads back as the same hero and position", () => {
 test("footer uses UK date order", () => {
   assert.equal(footerLine(new Date("2026-03-04T09:05:00Z")), "Guide and data updated: 04/03/2026 09:05 UTC");
 });
+
+test("skill and item tooltips show what they counter and what counters them", () => {
+  const g = buildGuide(c, axe, 0, "7.41f");
+  const call = g.abilityTooltips.get(BC)!;
+  assert.match(call, /COUNTERED BY\n- Black King Bar: /);
+  assert.match(call, /- Heroes: .*Ursa \(Enrage\)/);
+  const helix = g.abilityTooltips.get(CH)!;
+  assert.match(helix, /COUNTERS\n- Illusions: .*Phantom Lancer/);
+  assert.match(helix, /COUNTERED BY\n- Silver Edge: /);
+  const blink = g.itemTooltips.get("item_blink")!;
+  assert.match(blink, /COUNTERED BY\n- Items: Rod of Atos, Scythe of Vyse, Abyssal Blade\n- Heroes: /);
+  const lotus = g.itemTooltips.get("item_lotus_orb")!;
+  assert.match(lotus, /GOOD AGAINST/);
+  assert.match(lotus, /COUNTERED BY/);
+});

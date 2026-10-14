@@ -194,3 +194,165 @@ export const HERO_TAGS: Record<string, { tag: CounterTag; ability?: string }[]> 
   witch_doctor: [{ tag: "targeted_disable", ability: "Paralyzing Cask" }, { tag: "heavy_healing", ability: "Voodoo Restoration" }, { tag: "magic_burst", ability: "Maledict" }], // Witch Doctor
   zuus: [{ tag: "magic_burst", ability: "Thundergod's Wrath" }, { tag: "magic_burst", ability: "Lightning Bolt" }], // Zeus
 };
+
+// ---------------------------------------------------------------------------
+// Hero abilities that answer something, and what beats each item.
+// Every ability here is checked against the current game data (test/notes.test.ts); each one's "how"
+// is taken from its own 7.41f description (knowledge/game/heroes.json).
+
+/** How an ability or item answers a threat. */
+export type CounterHow =
+  | "true_sight" // reveals invisible units
+  | "true_strike" // attacks can't miss
+  | "heal_cut" // stops or reduces healing
+  | "magic_resist" // magic resistance / immunity to magic damage
+  | "disarm" // stops attacks
+  | "physical_block" // blocks physical damage
+  | "dispel_ally" // strong dispel on an ally: removes stuns and other disables
+  | "dispel_self" // strong dispel on yourself
+  | "spell_reflect" // blocks or reflects targeted spells
+  | "debuff_immune" // debuff immunity
+  | "silence" // stops spells (not items)
+  | "root" // stops walking and blinking
+  | "hex" // stops spells, items and attacks
+  | "leash" // limits how far the target can move
+  | "break" // turns off passives
+  | "dispel_enemy" // removes an enemy's buffs (Ghost Scepter, Glimmer Cape, Eul's...)
+  | "kills_illusions" // destroys illusions instantly
+  | "multi_hit"; // hits many units at once (illusions, summons)
+
+/** Which kinds of answer deal with each hero tag. */
+export const TAG_ANSWERS: Record<CounterTag, CounterHow[]> = {
+  invisibility: ["true_sight"],
+  evasion: ["true_strike"],
+  heavy_healing: ["heal_cut"],
+  magic_burst: ["magic_resist"],
+  physical_burst: ["disarm", "physical_block"],
+  targeted_disable: ["spell_reflect", "dispel_ally", "dispel_self"],
+  big_disable: ["debuff_immune", "dispel_ally", "dispel_self"],
+  mobility: ["silence", "root", "hex", "leash"],
+  strong_passive: ["break"],
+  defensive_saves: ["dispel_enemy"],
+  illusions: ["kills_illusions", "multi_hit"],
+  summons: ["multi_hit"],
+};
+
+/** Hero abilities that answer something. needs = only with Aghanim's Scepter/Shard. */
+export const ABILITY_COUNTERS: { hero: string; ability: string; how: CounterHow; needs?: "Scepter" | "Shard"; reason: string }[] = [
+  // true sight
+  { hero: "zuus", ability: "Lightning Bolt", how: "true_sight", reason: "Gives True Sight around the target for a moment." },
+  { hero: "zuus", ability: "Thundergod's Wrath", how: "true_sight", reason: "Gives True Sight around every enemy hero it hits." },
+  { hero: "slardar", ability: "Corrosive Haze", how: "true_sight", reason: "Gives True Sight of the target." },
+  { hero: "bounty_hunter", ability: "Track", how: "true_sight", reason: "Gives True Sight of the tracked hero." },
+  { hero: "bloodseeker", ability: "Thirst", how: "true_sight", reason: "True Sight of enemy heroes below 25% health." },
+  { hero: "drow_ranger", ability: "Gust", how: "true_sight", reason: "Reveals invisible enemies it hits." },
+  { hero: "meepo", ability: "Earthbind", how: "true_sight", reason: "Reveals invisible units it roots." },
+  // true strike
+  { hero: "tusk", ability: "Walrus PUNCH!", how: "true_strike", reason: "The punch can't miss." },
+  { hero: "monkey_king", ability: "Boundless Strike", how: "true_strike", reason: "The strike can't miss." },
+  { hero: "mars", ability: "God's Rebuke", how: "true_strike", reason: "The hit can't miss." },
+  { hero: "kez", ability: "Talon Toss", how: "true_strike", reason: "The thrown Sai can't miss." },
+  // healing reduction
+  { hero: "ancient_apparition", ability: "Ice Blast", how: "heal_cut", reason: "Stops almost all healing and regeneration, and shatters low targets." },
+  { hero: "doom_bringer", ability: "Doom", how: "heal_cut", reason: "The target can't heal or cast spells." },
+  { hero: "pudge", ability: "Rot", how: "heal_cut", needs: "Scepter", reason: "Reduces enemy health restoration." },
+  { hero: "drow_ranger", ability: "Frost Arrows", how: "heal_cut", needs: "Scepter", reason: "Stacks reduce enemy health restoration." },
+  { hero: "oracle", ability: "Rain of Destiny", how: "heal_cut", needs: "Shard", reason: "Enemies in the rain receive less healing." },
+  // magic resistance
+  { hero: "oracle", ability: "Fate's Edict", how: "magic_resist", reason: "Gives an ally 100% magic resistance (but disarms them)." },
+  { hero: "antimage", ability: "Counterspell", how: "magic_resist", reason: "Passive magic resistance." },
+  { hero: "life_stealer", ability: "Rage", how: "magic_resist", reason: "Extra magic resistance while raging." },
+  { hero: "juggernaut", ability: "Blade Fury", how: "magic_resist", reason: "80% magic resistance while spinning." },
+  // disarm / physical block
+  { hero: "oracle", ability: "Fate's Edict", how: "disarm", reason: "Disarms the target." },
+  { hero: "invoker", ability: "Deafening Blast", how: "disarm", reason: "Knocks back and disarms enemies hit." },
+  { hero: "treant", ability: "Leech Seed", how: "disarm", reason: "Roots and disarms the target briefly." },
+  { hero: "techies", ability: "Reactive Tazer", how: "disarm", reason: "Enemies that attack the ally are disarmed." },
+  { hero: "winter_wyvern", ability: "Cold Embrace", how: "physical_block", reason: "The frozen ally takes no physical damage." },
+  // dispels that remove disables
+  { hero: "abaddon", ability: "Aphotic Shield", how: "dispel_ally", reason: "Strong dispel on the ally, plus a damage barrier." },
+  { hero: "oracle", ability: "False Promise", how: "dispel_ally", reason: "Strong dispel on the ally, and delays damage taken." },
+  { hero: "legion_commander", ability: "Press The Attack", how: "dispel_ally", reason: "Strong dispel on the ally." },
+  { hero: "ursa", ability: "Enrage", how: "dispel_self", reason: "Removes debuffs from Ursa." },
+  { hero: "slark", ability: "Dark Pact", how: "dispel_self", reason: "Removes most debuffs from Slark." },
+  { hero: "weaver", ability: "Time Lapse", how: "dispel_self", reason: "Removes most debuffs and returns Weaver to where it was 5 seconds ago." },
+  { hero: "abaddon", ability: "Borrowed Time", how: "dispel_self", reason: "Removes debuffs and turns damage into healing." },
+  { hero: "antimage", ability: "Counterspell", how: "spell_reflect", reason: "When activated, blocks and reflects targeted spells." },
+  { hero: "life_stealer", ability: "Rage", how: "debuff_immune", reason: "Debuff immunity while raging." },
+  { hero: "juggernaut", ability: "Blade Fury", how: "debuff_immune", reason: "Debuff immunity while spinning." },
+  // stop escapes
+  { hero: "silencer", ability: "Global Silence", how: "silence", reason: "Silences every enemy on the map." },
+  { hero: "silencer", ability: "Last Word", how: "silence", reason: "Silences the target." },
+  { hero: "skywrath_mage", ability: "Ancient Seal", how: "silence", reason: "Silences the target." },
+  { hero: "drow_ranger", ability: "Gust", how: "silence", reason: "Silences and knocks back enemies hit." },
+  { hero: "puck", ability: "Waning Rift", how: "silence", reason: "Silences enemies nearby." },
+  { hero: "night_stalker", ability: "Crippling Fear", how: "silence", reason: "Silences enemies near Night Stalker." },
+  { hero: "disruptor", ability: "Static Storm", how: "silence", reason: "Silences enemies in the area." },
+  { hero: "bloodseeker", ability: "Blood Rite", how: "silence", reason: "Silences enemies in the area after a delay." },
+  { hero: "grimstroke", ability: "Phantom's Embrace", how: "silence", reason: "Silences the target while the phantom is attached." },
+  { hero: "kez", ability: "Talon Toss", how: "silence", reason: "Silences the target." },
+  { hero: "crystal_maiden", ability: "Frostbite", how: "root", reason: "Roots the target." },
+  { hero: "meepo", ability: "Earthbind", how: "root", reason: "Roots enemies in an area." },
+  { hero: "naga_siren", ability: "Ensnare", how: "root", reason: "Stops the target moving or blinking." },
+  { hero: "treant", ability: "Overgrowth", how: "root", reason: "Stops enemies moving, blinking, going invisible or attacking." },
+  { hero: "abyssal_underlord", ability: "Pit of Malice", how: "root", reason: "Roots enemies in the pit." },
+  { hero: "medusa", ability: "Gorgon's Grasp", how: "root", reason: "Roots and reveals enemies hit." },
+  { hero: "dark_willow", ability: "Bramble Maze", how: "root", reason: "Roots enemies that walk into a bramble." },
+  { hero: "ember_spirit", ability: "Searing Chains", how: "root", reason: "Holds nearby enemies in place." },
+  { hero: "lone_druid", ability: "Entangle", how: "root", reason: "Roots enemies at 5 stacks; rooted enemies can't blink." },
+  { hero: "lion", ability: "Hex", how: "hex", reason: "Disables spells and attacks." },
+  { hero: "shadow_shaman", ability: "Hex", how: "hex", reason: "Disables spells and attacks." },
+  { hero: "slark", ability: "Pounce", how: "leash", reason: "Leashes the hero hit so it can't move far." },
+  { hero: "batrider", ability: "Flaming Lasso", how: "leash", reason: "Drags the target; it can't move, attack or use abilities." },
+  // break
+  { hero: "hoodwink", ability: "Sharpshooter", how: "break", reason: "Applies Break to the hero hit." },
+  { hero: "doom_bringer", ability: "Doom", how: "break", needs: "Scepter", reason: "Applies Break." },
+  { hero: "naga_siren", ability: "Ensnare", how: "break", needs: "Scepter", reason: "Applies Break." },
+  { hero: "shadow_demon", ability: "Demonic Purge", how: "break", needs: "Scepter", reason: "Applies Break." },
+  { hero: "phantom_assassin", ability: "Fan of Knives", how: "break", needs: "Scepter", reason: "Applies Break to enemies hit." },
+  // dispel enemy buffs
+  { hero: "doom_bringer", ability: "Doom", how: "dispel_enemy", reason: "Dispels the target when cast." },
+  { hero: "shadow_demon", ability: "Demonic Purge", how: "dispel_enemy", reason: "Keeps removing the target's buffs." },
+  { hero: "oracle", ability: "Fortune's End", how: "dispel_enemy", reason: "Removes buffs from enemies in the area." },
+  { hero: "enchantress", ability: "Enchant", how: "dispel_enemy", reason: "Dispels an enemy hero." },
+  { hero: "winter_wyvern", ability: "Winter's Curse", how: "dispel_enemy", reason: "Dispels the target before freezing it." },
+  { hero: "troll_warlord", ability: "Whirling Axes (Ranged)", how: "dispel_enemy", needs: "Scepter", reason: "Dispels enemies hit." },
+  { hero: "sven", ability: "Storm Hammer", how: "dispel_enemy", needs: "Scepter", reason: "Basic dispel on the target." },
+  // illusions and summons
+  { hero: "lion", ability: "Hex", how: "kills_illusions", reason: "Destroys an illusion instantly." },
+  { hero: "shadow_shaman", ability: "Hex", how: "kills_illusions", reason: "Destroys an illusion instantly." },
+  { hero: "disruptor", ability: "Glimpse", how: "kills_illusions", reason: "Kills an illusion instantly." },
+  { hero: "luna", ability: "Moon Glaives", how: "multi_hit", reason: "Attacks bounce between enemy units." },
+  { hero: "medusa", ability: "Split Shot", how: "multi_hit", reason: "Attacks hit several enemies." },
+  { hero: "gyrocopter", ability: "Flak Cannon", how: "multi_hit", reason: "Attacks hit every enemy around Gyrocopter." },
+  { hero: "kunkka", ability: "Tidebringer", how: "multi_hit", reason: "Cleaves a large area." },
+  { hero: "axe", ability: "Counter Helix", how: "multi_hit", reason: "Pure damage to all enemies around Axe." },
+  { hero: "ember_spirit", ability: "Sleight of Fist", how: "multi_hit", reason: "Attacks every enemy in the area." },
+];
+
+/** What beats each item: items that answer it, kinds of hero ability that answer it, and a short reason. */
+export const ITEM_COUNTERED_BY: { item: string; items: string[]; how: CounterHow[]; reason: string }[] = [
+  { item: "item_invis_sword", items: ["item_dust", "item_ward_sentry", "item_gem"], how: ["true_sight"], reason: "Detection reveals you, and you lose invisibility when you attack or cast." },
+  { item: "item_silver_edge", items: ["item_dust", "item_ward_sentry", "item_gem"], how: ["true_sight"], reason: "Detection reveals you, and you lose invisibility when you attack or cast." },
+  { item: "item_glimmer_cape", items: ["item_dust", "item_ward_sentry", "item_gem", "item_nullifier"], how: ["true_sight", "dispel_enemy"], reason: "Detection reveals the target; dispels remove the cape's effect." },
+  { item: "item_butterfly", items: ["item_monkey_king_bar", "item_bloodthorn"], how: ["true_strike"], reason: "Attacks that can't miss ignore its evasion." },
+  { item: "item_satanic", items: ["item_spirit_vessel", "item_shivas_guard"], how: ["heal_cut"], reason: "Healing reduction cuts the lifesteal." },
+  { item: "item_heart", items: ["item_spirit_vessel", "item_shivas_guard"], how: ["heal_cut"], reason: "Healing reduction cuts the regeneration." },
+  { item: "item_mekansm", items: ["item_spirit_vessel", "item_shivas_guard"], how: ["heal_cut"], reason: "Healing reduction cuts the heal." },
+  { item: "item_guardian_greaves", items: ["item_spirit_vessel", "item_shivas_guard"], how: ["heal_cut"], reason: "Healing reduction cuts the heal." },
+  { item: "item_holy_locket", items: ["item_spirit_vessel", "item_shivas_guard"], how: ["heal_cut"], reason: "Healing reduction cuts the heal." },
+  { item: "item_ghost", items: ["item_nullifier"], how: ["dispel_enemy"], reason: "Magic damage still hits an ethereal hero, and dispels remove the effect." },
+  { item: "item_cyclone", items: ["item_nullifier", "item_sheepstick"], how: ["hex"], reason: "Stop them using items before they can cast it on themselves." },
+  { item: "item_wind_waker", items: ["item_nullifier", "item_sheepstick"], how: ["hex"], reason: "Stop them using items before they can cast it on themselves." },
+  { item: "item_force_staff", items: ["item_nullifier", "item_sheepstick"], how: ["hex"], reason: "Stop them using items before they push away." },
+  { item: "item_hurricane_pike", items: ["item_nullifier", "item_sheepstick"], how: ["hex"], reason: "Stop them using items before they push away." },
+  { item: "item_blink", items: ["item_rod_of_atos", "item_sheepstick", "item_abyssal_blade"], how: ["root", "hex", "leash"], reason: "Damage puts Blink on a short cooldown; roots, hex and stuns stop it." },
+  { item: "item_overwhelming_blink", items: ["item_rod_of_atos", "item_sheepstick", "item_abyssal_blade"], how: ["root", "hex", "leash"], reason: "Damage puts Blink on a short cooldown; roots, hex and stuns stop it." },
+  { item: "item_swift_blink", items: ["item_rod_of_atos", "item_sheepstick", "item_abyssal_blade"], how: ["root", "hex", "leash"], reason: "Damage puts Blink on a short cooldown; roots, hex and stuns stop it." },
+  { item: "item_arcane_blink", items: ["item_rod_of_atos", "item_sheepstick", "item_abyssal_blade"], how: ["root", "hex", "leash"], reason: "Damage puts Blink on a short cooldown; roots, hex and stuns stop it." },
+  { item: "item_black_king_bar", items: ["item_abyssal_blade"], how: [], reason: "Physical attacks still hurt, and some stuns (like Abyssal Blade's) go through debuff immunity. Wait it out before using your disables." },
+  { item: "item_sphere", items: [], how: [], reason: "Blocks one targeted spell: pop it with a cheap targeted spell or item first, then use your real disable." },
+  { item: "item_lotus_orb", items: [], how: ["dispel_enemy"], reason: "Don't cast targeted spells on a hero with the shell active; use area spells or wait it out." },
+  { item: "item_manta", items: ["item_mjollnir", "item_radiance", "item_bfury"], how: ["kills_illusions", "multi_hit"], reason: "Area damage and illusion-killing spells clear the illusions quickly." },
+  { item: "item_blade_mail", items: [], how: [], reason: "Stop attacking the Blade Mail holder while it's active, or you take your own damage back." },
+];

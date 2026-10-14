@@ -45,3 +45,17 @@ test("notes don't name other heroes' abilities, and mention Aghanim's when neede
   }
   assert.deepEqual(bad, []);
 });
+
+test("ability counters name abilities the hero has, and say when Aghanim's is needed", async () => {
+  const { ABILITY_COUNTERS, ITEM_COUNTERED_BY, ITEM_COUNTERS } = await import("../src/counters.js");
+  const items = (await import("../knowledge/game/items.json", { with: { type: "json" } })).default.items as Record<string, { source: string }>;
+  const bad: string[] = [];
+  for (const a of ABILITY_COUNTERS) {
+    const mine = own(a.hero);
+    if (!mine.has(a.ability)) bad.push(`${a.hero}: no ability "${a.ability}"`);
+    else if ((mine.get(a.ability) || undefined) !== a.needs && mine.get(a.ability)) bad.push(`${a.hero}: "${a.ability}" needs Aghanim's ${mine.get(a.ability)}`);
+  }
+  for (const x of [...ITEM_COUNTERED_BY.flatMap((e) => [e.item, ...e.items]), ...ITEM_COUNTERS.map((e) => e.item)])
+    if (items[x]?.source !== "shop") bad.push(`${x} is not a shop item`);
+  assert.deepEqual(bad, []);
+});
