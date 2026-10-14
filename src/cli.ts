@@ -21,6 +21,7 @@ const HELP = `Usage: npm start -- [hero ...] [options]
   --dry-run              with --install: show what would change, write nothing
   --guides-dir DIR       explicit Steam guides folder (needed with several accounts)
   --max-requests N       OpenDota network requests allowed this run (default 1500; free limit is 3000/day)
+  --max-tooltip N        cap each item/skill tooltip at N characters (drops trailing sections, counters first)
 
 Stats come from STRATZ (set STRATZ_TOKEN) and OpenDota (optional OPENDOTA_API_KEY).`;
 
@@ -33,7 +34,7 @@ async function main() {
   };
   if (flag("help") || !args.length) return console.log(HELP);
 
-  const valueFlags = new Set(["positions", "min-matches", "min-share", "patch", "out", "guides-dir", "max-requests"]);
+  const valueFlags = new Set(["positions", "min-matches", "min-share", "patch", "out", "guides-dir", "max-requests", "max-tooltip"]);
   const heroQueries: string[] = [];
   for (let i = 0; i < args.length; i++) {
     if (args[i].startsWith("--")) {
@@ -99,7 +100,8 @@ async function main() {
   await mkdir(outDir, { recursive: true });
   const guides: Guide[] = [];
   for (const s of chosen) {
-    const g = buildGuide(c, s, 0, patch, defaultOptions);
+    const g = buildGuide(c, s, 0, patch, { ...defaultOptions, maxTooltipChars: val("max-tooltip") ? +val("max-tooltip")! : undefined });
+    if (g.dropped?.length) console.log(`  ${c.hero(s.heroId).localized_name} pos ${s.position}: overview over Steam's 8000-byte limit, left out: ${g.dropped.join(", ")}`);
     const gone = g.itemCategories.flatMap((cat) => cat.items).filter((i) => !c.isCurrent(i) && !i.startsWith("item_enhancement_"));
     if (gone.length) console.warn(`  warning: ${g.hero} pos ${s.position} lists items not in the current game: ${gone.join(", ")}`);
     if (s.carriedOver?.length) console.log(`  ${c.hero(s.heroId).localized_name} pos ${s.position}: kept last pull's ${s.carriedOver.join(", ")} (too few new games)`);

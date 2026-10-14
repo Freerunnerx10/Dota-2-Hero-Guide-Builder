@@ -472,6 +472,9 @@ export const ABILITY_COUNTERS: { hero: string; ability: string; how: CounterHow;
   { hero: "undying", ability: "Decay", how: "area_damage", reason: "Damages every enemy hero in the area and steals strength." },
   { hero: "clinkz", ability: "Burning Barrage", how: "multi_hit", needs: "Shard", reason: "Arrows hit every enemy in a line." },
   { hero: "furion", ability: "Wrath of Nature", how: "multi_hit", reason: "Bounces between enemies." },
+  { hero: "chen", ability: "Hand of God", how: "debuff_immune", needs: "Scepter", reason: "While channeled, nearby allies are debuff immune." },
+  { hero: "chen", ability: "Hand of God", how: "magic_resist", needs: "Scepter", reason: "While channeled, nearby allies get 60% magic resistance." },
+  { hero: "phantom_lancer", ability: "Spirit Lance", how: "multi_hit", needs: "Scepter", reason: "Bounces once to another enemy." },
   // illusions and summons
   { hero: "lion", ability: "Hex", how: "kills_illusions", reason: "Destroys an illusion instantly." },
   { hero: "shadow_shaman", ability: "Hex", how: "kills_illusions", reason: "Destroys an illusion instantly." },

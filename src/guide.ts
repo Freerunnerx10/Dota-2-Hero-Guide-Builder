@@ -25,6 +25,8 @@ export interface Guide {
   itemTooltips: Map<string, string>;
   abilityTooltips: Map<string, string>;
   id: number; // stable per hero+position+slot so reinstalling overwrites in place
+  /** Overview sections left out to stay under Steam's description limit (see limits.ts). */
+  dropped?: string[];
 }
 
 const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"');

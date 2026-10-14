@@ -52,9 +52,14 @@ export const KIND_KEYS: Record<EffectKind, string[]> = {
   summons: ["summon_duration"],
 };
 
-/** Flat regeneration below this is too small to be worth countering (e.g. a Bracer). */
-const SMALL_REGEN = 5;
-const FLAT_REGEN = new Set(["bonus_health_regen", "health_regen", "bonus_regen", "hp_regen", "bonus_hp_regen", "aura_health_regen"]);
+/** Small flat bonuses aren't worth a counter line (a Bracer's regen, Phase Boots' armor, plain boots' speed).
+ *  Values below these minimums don't count. Percent-based and active effects count at any size. */
+const MINIMUM: Record<string, number> = {
+  ...Object.fromEntries(["bonus_health_regen", "health_regen", "bonus_regen", "hp_regen", "bonus_hp_regen", "aura_health_regen"].map((k) => [k, 5])),
+  ...Object.fromEntries(["bonus_armor", "armor"].map((k) => [k, 5])),
+  ...Object.fromEntries(["bonus_movement_speed", "bonus_movement", "movement_speed", "movespeed", "bonus_movespeed"].map((k) => [k, 60])),
+};
+const FLAT_REGEN = new Set(Object.keys(MINIMUM));
 
 /** Effects the values don't show by name, tagged from the item's own description. */
 const EXTRA_KINDS: Record<string, EffectKind[]> = {
@@ -150,7 +155,7 @@ function levels(v: string | KV | undefined): number[] {
   return raw.split(/\s+/).map(Number).filter((x) => !Number.isNaN(x));
 }
 const nonZero = (v: string | KV | undefined) => levels(v).some((x) => x !== 0);
-const positive = (key: string, v: string | KV | undefined) => Math.max(0, ...levels(v)) >= (FLAT_REGEN.has(key) ? SMALL_REGEN : Number.MIN_VALUE);
+const positive = (key: string, v: string | KV | undefined) => Math.max(0, ...levels(v)) >= (MINIMUM[key] ?? Number.MIN_VALUE);
 
 /** The effects an item gives its owner, in display order. */
 export function itemEffects(item: string): EffectKind[] {

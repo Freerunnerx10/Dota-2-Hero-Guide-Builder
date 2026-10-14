@@ -1,0 +1,664 @@
+"guidedata"
+{
+	"Hero"		"axe"
+	"Title"		"Axe Offlane · Pos 3 · 49% WR"
+	"Role"		"#DOTA_HeroGuide_Role_OffLane"
+	"GameplayVersion"		"7.41f"
+	"Overview"		"Axe Offlane · Pos 3 · 49% WR
+SOURCE: SAMPLE DATA — most played build in SAMPLE DATA (not a real stats pull) pubs, last 8 days. 9419 matches · 49% win rate.
+
+HOW TO READ
+- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+
+YOUR JOB (Pos 3 Offlane)
+- Pressure the enemy carry in lane. Surviving and denying them farm matters more than your own last hits.
+- You usually start fights and take hits first: buy items that let you go in and survive.
+- Push towers when the enemy carry is farming elsewhere.
+
+PLAYSTYLE
+- Berserker's Call forces nearby enemies to attack you while you gain armour, and Counter Helix spins each time you're hit. Blink in, Call as many enemies as you can, and let them hit you.
+- Culling Blade instantly kills an enemy below a health threshold. Killing a hero resets its cooldown and speeds up your team, so look for the next low target.
+
+LANING
+- Battle Hunger damages and slows an enemy over time; keep it on the enemy carry to stop them farming freely.
+
+SKILL ORDER
+1. Battle Hunger | 2. Counter Helix | 3. Counter Helix | 4. Berserker's Call | 5. Counter Helix | 6. Culling Blade | 7. Counter Helix | 8. Berserker's Call | 9. Berserker's Call | 11. Berserker's Call | 12. Culling Blade | 13. Battle Hunger | 14. Battle Hunger | 16. Battle Hunger | 18. Culling Blade
+ALTERNATIVE ORDER (7% of games, 52% WR): Battle Hunger | Counter Helix | Berserker's Call | Counter Helix | Counter Helix | Culling Blade | Counter Helix | Berserker's Call | Berserker's Call | Berserker's Call. It matches the main order until level 3, where it takes Berserker's Call instead of Counter Helix. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +8% Movement Speed per active Battle Hunger — 84% picked, 49% WR. Other option: +3s Culling Blade Kill Buff Bonus Duration (16% picked, 48% WR)
+Level 15: +8 Battle Hunger Damage Per Second — 82% picked, 53% WR. Other option: +10 Berserker's Call Armor (18% picked, 46% WR)
+Level 20: +40 Counter Helix Damage — 58% picked, 58% WR. Other option: +15 Strength (42% picked, 59% WR)
+Level 25: +85 Berserker's Call AoE — 81% picked, 62% WR. Other option: +150 Culling Blade Damage (19% picked, 70% WR)
+
+NEUTRAL ITEMS (per tier: trinket + enhancement)
+Tier 1 (0:00): Chipped Vest (40%, 52% WR) + Brawny (60%, 53% WR)
+Tier 2 (15:00): Poor Man's Shield (45%, 51% WR) + Tough (50%, 52% WR)
+Tier 3 (25:00): Cloak of Flames (35%, 50% WR)
+Tier 4 (35:00): Conjurer's Catalyst (30%, 51% WR)
+Tier 5 (60:00): Dezun Bloodrite (30%, 52% WR)
+
+COUNTERED BY (items enemies may buy against you)
+- Berserker's Call (big disable): Black King Bar
+- Counter Helix (passive): Silver Edge
+
+MATCHUPS (from what each hero's skills do, not win rates)
+\"X answers Y\" means that skill stops, reveals or weakens it.
+Strong against:
+- Phantom Lancer: your Counter Helix answers their Juxtapose and Doppelganger
+- Enigma: your Berserker's Call answers their Black Hole; your Counter Helix answers their Demonic Summoning
+- Meepo: your Berserker's Call answers their Poof; your Counter Helix answers their Divided We Stand
+- Shadow Shaman: your Berserker's Call answers their Shackles; your Counter Helix answers their Mass Serpent Ward
+- Warlock: your Berserker's Call answers their Upheaval; your Counter Helix answers their Chaotic Offering
+Weak against:
+- Hoodwink: their Sharpshooter answers your Counter Helix
+- Viper: their Viper Strike answers your Counter Helix
+- Doom: their Doom (with Aghanim's Scepter) answers your Counter Helix
+- Naga Siren: their Ensnare (with Aghanim's Scepter) answers your Counter Helix
+- Phantom Assassin: their Fan of Knives (with Aghanim's Scepter) answers your Counter Helix
+
+Guide and data updated: 14/10/2026 05:53 UTC"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006ACF18DF"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_ring_of_protection"
+				"item"		"item_gauntlets"
+				"item"		"item_gauntlets"
+				"item"		"item_branches"
+				"item"		"item_tango"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_phase_boots"
+			}
+			"Early Game — Situational"
+			{
+				"item"		"item_soul_ring"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_blade_mail"
+				"item"		"item_blink"
+				"item"		"item_aghanims_shard"
+				"item"		"item_black_king_bar"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_ultimate_scepter"
+				"item"		"item_lotus_orb"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_overwhelming_blink"
+				"item"		"item_ultimate_scepter_2"
+				"item"		"item_moon_shard"
+			}
+			"Top Neutral Items"
+			{
+				"item"		"item_chipped_vest"
+				"item"		"item_polliwog_charm"
+				"item"		"item_poor_mans_shield"
+				"item"		"item_cloak_of_flames"
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_rattlecage"
+				"item"		"item_dezun_bloodrite"
+				"item"		"item_minotaur_horn"
+			}
+			"Neutral Enhancements"
+			{
+				"item"		"item_enhancement_brawny"
+				"item"		"item_enhancement_tough"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_ring_of_protection"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +2 Armor
+
+USE IT FOR
+Armor.
+
+BUILDS INTO
+Buckler, Urn of Shadows, Soul Ring, Pavise
+
+COUNTERED BY
+No direct counter: it only gives attributes or health."
+			"item_gauntlets"		"STARTING · in 60% of starting inventories
+
+WHAT IT DOES
+Stats: +3 Strength
+
+USE IT FOR
+Cheap strength.
+
+BUILDS INTO
+Bracer, Soul Ring
+
+COUNTERED BY
+No direct counter: it only gives attributes or health."
+			"item_branches"		"STARTING · standard start
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand
+
+COUNTERED BY
+No direct counter."
+			"item_tango"		"STARTING · standard start
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration."
+			"item_magic_wand"		"CORE · 62% picked · 50% WR · avg min 6
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration."
+			"item_phase_boots"		"CORE · 96% picked · 49% WR · avg min 7
+
+WHAT IT DOES
+Stats: +50 Movement Speed, +18 Damage (MELEE), +12 Damage (RANGED), +4 Armor
+ACTIVE - Phase: Gives 20% increased movement speed on melee heroes, and 10% on ranged heroes, and lets you move through units and turn more quickly for 3 seconds.
+
+USE IT FOR
+Move speed, damage, and phase to chase or escape.
+
+ON AXE
+Move speed to run onto targets without a Blink.
+
+PAIRS WITH
+- Blink Dagger: Phase to close in, then Blink on cooldown to start the fight.
+
+COUNTERED BY
+- Movement speed: Rod of Atos, Gleipnir, Eye of Skadi, Diffusal Blade, Scythe of Vyse; heroes: Crystal Maiden (Frostbite), Meepo (Earthbind), Naga Siren (Ensnare) and 15 more. Slows, roots and Hex keep a fast hero in place."
+			"item_soul_ring"		"SITUATIONAL · 30% picked · 50% WR · avg min 9
+
+WHAT IT DOES
+Stats: +6 Strength, +2 Armor
+ACTIVE - Sacrifice: Consume %abilityhealthcost% health to temporarily gain 170 mana.  Lasts 10 seconds.
+
+USE IT FOR
+Sacrifice health for mana.
+
+BUY IT WHEN
+Buy on spell casters that cast frequently in lane.
+
+ON AXE
+Mana for Berserker's Call and Battle Hunger.
+
+PAIRS WITH
+- Spell casters with cheap spells: convert health into mana for an extra cast.
+
+COUNTERED BY
+No direct counter."
+			"item_blade_mail"		"CORE · 58% picked · 50% WR · avg min 16
+
+WHAT IT DOES
+Stats: +15 Damage, +7 Armor
+ACTIVE - Damage Return: For 5. 5 seconds, return all incoming damage, increasing the percentage by 85%.
+PASSIVE - Damage Return: Everytime you are attacked, you return 10 damage plus 15% of the attack damage dealt to you.
+
+USE IT FOR
+Reflects damage back to attackers.
+
+ON AXE
+Berserker's Call forces enemies to attack you, and Blade Mail reflects the damage back.
+
+GOOD AGAINST
+- Physical damage: Alchemist, Anti-Mage, Bloodseeker, Broodmother, Chaos Knight, Clinkz, Dragon Knight, Drow Ranger and 28 more. Returns damage to attackers, punishing heroes who focus you.
+
+COUNTERED BY
+Stop attacking the Blade Mail holder while it's active, or you take your own damage back.
+- Armor: Orb of Blight, Orb of Corrosion, Desolator, Assault Cuirass, Stygian Desolator; heroes: Slardar (Corrosive Haze), Dazzle (Weave), Templar Assassin (Meld). Armor reduction lowers it; magic damage ignores armor.
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_blink"		"CORE · 80% picked · 51% WR · avg min 17
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+ON AXE
+Blink in first, then cast Berserker's Call. You can't Blink for a few seconds after taking hero damage.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink
+
+COUNTERED BY
+- Items: Rod of Atos, Scythe of Vyse, Abyssal Blade
+- Heroes: Crystal Maiden (Frostbite), Meepo (Earthbind), Naga Siren (Ensnare), Treant Protector (Overgrowth), Underlord (Pit of Malice), Medusa (Gorgon's Grasp) and 12 more
+Damage puts Blink on a short cooldown; roots, hex and stuns stop it.
+- Escape: Scythe of Vyse, Nullifier; heroes: Lion (Hex), Shadow Shaman (Hex). Hex and Nullifier stop item use."
+			"item_aghanims_shard"		"CORE · 55% picked · 52% WR · avg min 21
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+ON AXE
+- Berserker's Call: Berserker's Call applies Battle Hunger to affected units.
+- Battle Hunger: Multiple instances of Battle Hunger can stack on a single target.
+
+COUNTERED BY
+No direct counter."
+			"item_black_king_bar"		"CORE · 50% picked · 53% WR · avg min 26
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+ON AXE
+Use BKB just before you jump in so you can finish the Call and keep fighting.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival.
+
+GOOD AGAINST
+- Magic damage: Ancient Apparition, Arc Warden, Crystal Maiden, Gyrocopter, Huskar, Invoker, Jakiro, Keeper of the Light and 25 more. Spell immunity and magic resistance block most magic damage.
+- Big disable: Beastmaster, Centaur Warrunner, Clockwerk, Dark Seer, Dark Willow, Death Prophet, Disruptor, Earthshaker and 23 more. Spell immunity stops most stuns and disables during the fight.
+
+COUNTERED BY
+- Items: Abyssal Blade
+Physical attacks still hurt, and some stuns (like Abyssal Blade's) go through debuff immunity. Wait it out before using your disables.
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_ultimate_scepter"		"SITUATIONAL · 25% picked · 54% WR · avg min 30
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON AXE
+- Counter Helix: Counter Helix now applies a stacking debuff to enemies hit by it that causes them to deal less total attack damage to Axe. Counter Helix no longer has a cooldown and its counter advances when Axe attacks.
+
+BUILDS INTO
+Aghanim's Blessing
+
+COUNTERED BY
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mana Burn, Mind Flare). Mana burn drains the extra mana."
+			"item_lotus_orb"		"SITUATIONAL · 20% picked · 55% WR · avg min 24
+
+WHAT IT DOES
+Stats: +10 Armor, +6.5 Health Regeneration, +4.0 Mana Regeneration, +250 Mana
+ACTIVE - Echo Shell: Applies a shield to the target unit for 5 seconds which re-casts most targeted spells back to their caster.  The shielded unit will still take damage from the spell.
+
+USE IT FOR
+Reflects targeted spells and dispels.
+
+BUY IT WHEN
+Buy vs targeted disables and single-target nukes (Doom, Bane, Lion, Lina).
+
+ON AXE
+Reflects targeted spells while you are the center of the fight.
+
+PAIRS WITH
+- Pipe: Lotus reflects targeted spells and Pipe blocks magic burst.
+
+GOOD AGAINST
+- Targeted disable: Alchemist, Ancient Apparition, Bane, Batrider, Bloodseeker, Chaos Knight, Crystal Maiden, Dark Willow and 26 more. Reflects targeted spells and applies a basic dispel.
+
+COUNTERED BY
+- Items: Nullifier
+- Heroes: Doom (Doom), Shadow Demon (Demonic Purge), Oracle (Fortune's End), Enchantress (Enchant), Winter Wyvern (Winter's Curse), Troll Warlord (Whirling Axes (Ranged) with Aghanim's Scepter) and 2 more
+Targeted spells cast on the shielded hero are sent back at you (the hero still takes them too): use area spells or wait it out.
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration.
+- Armor: Orb of Blight, Orb of Corrosion, Desolator, Assault Cuirass, Stygian Desolator; heroes: Slardar (Corrosive Haze), Dazzle (Weave), Templar Assassin (Meld). Armor reduction lowers it; magic damage ignores armor.
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mana Burn, Mind Flare). Mana burn drains the extra mana."
+			"item_overwhelming_blink"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +25 Strength
+ACTIVE - Overwhelming Blink: Teleport to a target point up to 1200 units away.  After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 5…
+
+USE IT FOR
+Tankier blink with an AoE slow.
+
+BUY IT WHEN
+Buy as a strength initiator blink.
+
+ON AXE
+Tankier blink for engaging; its slow helps your team follow up.
+
+PAIRS WITH
+- Heart / Shiva's Guard: strength blink for a front-line initiator.
+
+COUNTERED BY
+- Items: Rod of Atos, Scythe of Vyse, Abyssal Blade
+- Heroes: Crystal Maiden (Frostbite), Meepo (Earthbind), Naga Siren (Ensnare), Treant Protector (Overgrowth), Underlord (Pit of Malice), Medusa (Gorgon's Grasp) and 12 more
+Damage puts Blink on a short cooldown; roots, hex and stuns stop it.
+- Escape: Scythe of Vyse, Nullifier; heroes: Lion (Hex), Shadow Shaman (Hex). Hex and Nullifier stop item use."
+			"item_ultimate_scepter_2"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON AXE
+- Counter Helix: Counter Helix now applies a stacking debuff to enemies hit by it that causes them to deal less total attack damage to Axe. Counter Helix no longer has a cooldown and its counter advances when Axe attacks.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink.
+
+COUNTERED BY
+No direct counter."
+			"item_moon_shard"		"STAPLE · super-late pickup, rarely reached in pubs
+
+WHAT IT DOES
+Stats: +140 Attack Speed, +400 Bonus Night Vision
+USE - Consume: Consume the Moon Shard to permanently gain 60 attack speed and 200 bonus night vision.  Max 1 use.
+PASSIVE - Shade Sight: Grants bonus night vision.
+
+USE IT FOR
+Permanent attack speed that you consume; also gives night vision.
+
+BUY IT WHEN
+Buy at full inventory to turn it into stats.
+
+PAIRS WITH
+- Butterfly: both give attack speed; stack them on a fast carry.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_chipped_vest"		"NEUTRAL · Tier 1 · 40% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Chipper: Every time you are attacked, you return 30 damage to heroes and 15 damage to creeps.
+
+USE IT FOR
+T1. Returns damage to every attacker.
+
+COUNTERED BY
+Only attacks trigger it: spells avoid the returned damage."
+			"item_polliwog_charm"		"NEUTRAL · Tier 1 · 20% picked · 50% WR
+
+WHAT IT DOES
+ACTIVE - Ribbit: Increases the health regeneration of a target ally by 8 for 14 seconds.  While standing in water, the blessed unit also moves 10% faster.
+
+USE IT FOR
+T1. Health regen for an ally; faster in water.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration."
+			"item_enhancement_brawny"		"NEUTRAL · Tier 1 enhancement · 60% picked · 53% WR
+
+WHAT IT DOES
+Stats: +110 / 150 / 190 / 230 Health, +0 / 3 / 6 / 9 Health Regeneration, +0 / 0 / 0 / 25% Slow Resistance
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration."
+			"item_poor_mans_shield"		"NEUTRAL · Tier 2 · 45% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Damage Block: Gives a 100% chance to block 30 damage from incoming attacks on melee heroes, and 20 damage on ranged.  Has a 50% chance to block damage from creeps.
+
+USE IT FOR
+T2. Blocks damage from every attack.
+
+COUNTERED BY
+- Armor: Orb of Blight, Orb of Corrosion, Desolator, Assault Cuirass, Stygian Desolator; heroes: Slardar (Corrosive Haze), Dazzle (Weave), Templar Assassin (Meld). Armor reduction lowers it; magic damage ignores armor."
+			"item_enhancement_tough"		"NEUTRAL · Tier 2 enhancement · 50% picked · 52% WR
+
+WHAT IT DOES
+Stats: +7 / 10 / 13 / 16 Damage, +0 / 4 / 6 / 8 Armor, +0 / 0 / 0 / 40% Knockback Resistance
+
+COUNTERED BY
+- Armor: Orb of Blight, Orb of Corrosion, Desolator, Assault Cuirass, Stygian Desolator; heroes: Slardar (Corrosive Haze), Dazzle (Weave), Templar Assassin (Meld). Armor reduction lowers it; magic damage ignores armor.
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_cloak_of_flames"		"NEUTRAL · Tier 3 · 35% picked · 50% WR
+
+WHAT IT DOES
+PASSIVE - Immolate: Burns enemy units in a 375 unit radius for 40 damage per second.  Illusions deal 25 damage per second.
+
+USE IT FOR
+T3. Aura that burns nearby enemies.
+
+COUNTERED BY
+- Magic damage: Black King Bar, Pipe of Insight, Glimmer Cape, Mage Slayer; heroes: Oracle (Fate's Edict), Anti-Mage (Counterspell), Lifestealer (Rage) and 4 more. Magic resistance and barriers soak magic damage; Mage Slayer also lowers the attacked hero's spell damage."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 3 · 30% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T3. Big splash attack damage.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 30% picked · 51% WR
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies.
+
+COUNTERED BY
+- Magic damage: Black King Bar, Pipe of Insight, Glimmer Cape, Mage Slayer; heroes: Oracle (Fate's Edict), Anti-Mage (Counterspell), Lifestealer (Rage) and 4 more. Magic resistance and barriers soak magic damage; Mage Slayer also lowers the attacked hero's spell damage."
+			"item_rattlecage"		"NEUTRAL · Tier 4 · 28% picked · 53% WR
+
+WHAT IT DOES
+PASSIVE - Reverberate: After taking 220 damage from any source, the wearer fires a projectile at up to 2 random enemies in a 600 radius, prioritizing heroes, that deal 110 physical damage and slow the targets mov…
+
+USE IT FOR
+T4. Fires projectiles when you take damage.
+
+COUNTERED BY
+- Area effect: Black King Bar; heroes: Lifestealer (Rage), Juggernaut (Blade Fury), Omniknight (Repel) and 1 more. Black King Bar makes you immune to its slow or stun."
+			"item_dezun_bloodrite"		"NEUTRAL · Tier 5 · 30% picked · 52% WR
+
+WHAT IT DOES
+PASSIVE - Blood Invocation: Spells have a 16% larger Area of Effect, but now additionally cost health equal to 35% of their mana cost.
+
+USE IT FOR
+T5. Larger spell area at a health cost.
+
+COUNTERED BY
+No direct counter."
+			"item_minotaur_horn"		"NEUTRAL · Tier 5 · 25% picked · 55% WR
+
+WHAT IT DOES
+ACTIVE - Lesser Avatar: Applies a basic dispel.  Grants 50% magic resistance and immunity to reflected and pure damage for 2s.
+
+USE IT FOR
+T5. Short BKB-like spell immunity.
+
+COUNTERED BY
+- Magic resistance: Bloodstone, Parasma. Physical damage ignores it; these lower magic resistance."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"axe_battle_hunger"
+			"2"		"axe_counter_helix"
+			"3"		"axe_counter_helix"
+			"4"		"axe_berserkers_call"
+			"5"		"axe_counter_helix"
+			"6"		"axe_culling_blade"
+			"7"		"axe_counter_helix"
+			"8"		"axe_berserkers_call"
+			"9"		"axe_berserkers_call"
+			"10"		"special_bonus_unique_axe_8"
+			"11"		"axe_berserkers_call"
+			"12"		"axe_culling_blade"
+			"13"		"axe_battle_hunger"
+			"14"		"axe_battle_hunger"
+			"15"		"special_bonus_unique_axe"
+			"16"		"axe_battle_hunger"
+			"18"		"axe_culling_blade"
+			"20"		"special_bonus_unique_axe_4"
+			"25"		"special_bonus_unique_axe_2"
+		}
+		"AbilityTooltips"
+		{
+			"axe_battle_hunger"		"ABILITY · skill it at levels 1, 13, 14, 16
+
+WHAT IT DOES
+Enrages an enemy unit, causing it to take damage over time until it kills another unit or the duration ends.  The enemy is slowed as long as they are facing away from Axe.
+Cooldown: 20 / 15 / 10 / 5s
+Mana: 50 / 60 / 70 / 80
+Pierces BKB: No
+
+USE IT FOR
+Damage over time and slow until the target kills a unit. Use it to harass in lane, slow a runner or farm creeps.
+
+GOOD TO KNOW
+- The target is only slowed while it faces away from you.
+- Destroying a building also removes it.
+
+AGHANIM'S SHARD
+Multiple instances of Battle Hunger can stack on a single target."
+			"axe_counter_helix"		"ABILITY · skill it at levels 2, 3, 5, 7
+
+WHAT IT DOES
+After a set number of attacks, Axe will perform a helix counter attack, dealing pure damage to all nearby enemies.
+Cooldown: 0.3s
+Pierces BKB: Yes
+
+USE IT FOR
+Passive spin that damages nearby enemies when you are attacked. Fights near you are costly for the enemy, and it also clears creep waves while you farm.
+
+GOOD TO KNOW
+- It triggers after a set number of hits, and deals Pure damage.
+
+AGHANIM'S SCEPTER
+Counter Helix now applies a stacking debuff to enemies hit by it that causes them to deal less total attack damage to Axe. Counter Helix no longer has a cooldown and its counter advances when Axe attacks.
+
+COUNTERS
+- Illusions: Chaos Knight, Dark Seer, Naga Siren, Phantom Lancer, Spectre, Terrorblade. Pure damage to all enemies around Axe.
+- Summons: Beastmaster, Brewmaster, Broodmother, Chen, Clinkz, Enchantress, Enigma, Lone Druid and 8 more. Pure damage to all enemies around Axe.
+
+COUNTERED BY
+- Silver Edge: Applies Break, turning off the target's passive abilities.
+- Heroes: Hoodwink (Sharpshooter), Doom (Doom with Aghanim's Scepter), Naga Siren (Ensnare with Aghanim's Scepter), Shadow Demon (Demonic Purge with Aghanim's Scepter), Phantom Assassin (Fan of Knives with Aghanim's Scepter), Viper (Viper Strike)"
+			"axe_berserkers_call"		"ABILITY · skill it at levels 4, 8, 9, 11
+
+WHAT IT DOES
+Axe taunts nearby enemy units, forcing them to attack him while he gains bonus armor during the duration.
+Cooldown: 18 / 16 / 14 / 12s
+Mana: 90 / 100 / 110 / 120
+Pierces BKB: Yes
+
+USE IT FOR
+Taunts nearby enemies and gives you armor. Your initiation: blink in and cast it so enemies must attack you, which sets up your team.
+
+AGHANIM'S SHARD
+Berserker's Call applies Battle Hunger to affected units.
+
+COUNTERS
+- Channeled spell: Bane, Crystal Maiden, Dawnbreaker, Drow Ranger, Elder Titan, Enigma, Keeper of the Light, Lich and 13 more. Taunts nearby enemies into attacking Axe.
+
+COUNTERED BY
+- Black King Bar: Spell immunity stops most stuns and disables during the fight.
+- Heroes: Abaddon (Aphotic Shield, Borrowed Time), Oracle (False Promise), Legion Commander (Press The Attack), Ursa (Enrage), Slark (Dark Pact), Weaver (Time Lapse) and 4 more"
+			"axe_culling_blade"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Axe spots a weakness and strikes, dealing pure damage.  When an enemy hero is killed with Culling Blade, its cooldown is reset, and all nearby allied units gain bonus movement speed and armor.  Axe permanently drenches his blade every time he kills an enemy Hero with Culling Blade, gaining bonus armor for each stack.
+Cooldown: 80 / 75 / 70s
+Mana: 100 / 125 / 150
+Pierces BKB: Yes
+
+USE IT FOR
+Instant kill on low-health enemies; kills reset its cooldown and speed up allies. Use it to finish heroes and then jump to the next.
+
+GOOD TO KNOW
+- Saves like Shallow Grave do not stop it.
+- Killing a hero resets the cooldown and gives nearby allies speed and armor."
+			"special_bonus_unique_axe_8"		"TALENT · level 10 · 84% picked · 49% WR
+
+WHAT IT DOES
++8% Movement Speed per active Battle Hunger
+
+OTHER OPTION
++3s Culling Blade Kill Buff Bonus Duration (16% picked, 48% WR)"
+			"special_bonus_unique_axe"		"TALENT · level 15 · 82% picked · 53% WR
+
+WHAT IT DOES
++8 Battle Hunger Damage Per Second
+
+OTHER OPTION
++10 Berserker's Call Armor (18% picked, 46% WR)"
+			"special_bonus_unique_axe_4"		"TALENT · level 20 · 58% picked · 58% WR
+
+WHAT IT DOES
++40 Counter Helix Damage
+
+OTHER OPTION
++15 Strength (42% picked, 59% WR)"
+			"special_bonus_unique_axe_2"		"TALENT · level 25 · 81% picked · 62% WR
+
+WHAT IT DOES
++85 Berserker's Call AoE
+
+OTHER OPTION
++150 Culling Blade Damage (19% picked, 70% WR)"
+		}
+	}
+}
