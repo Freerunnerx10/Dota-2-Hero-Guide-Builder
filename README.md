@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> · <a href="#installation">Installation</a> · <a href="#usage">Usage</a> · <a href="#notes">Notes</a>
+  <a href="#features">Features</a> · <a href="#installation">Installation</a> · <a href="#usage">Usage</a> · <a href="#notes">Notes</a> · <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 ---
@@ -39,12 +39,18 @@ Dota 2 Guide Builder creates and updates in‑game hero guide files (.build) for
 - Hero build statistics from STRATZ (items, talents, win rates by rank bracket and position) and OpenDota (skill order, neutral trinkets and enhancements, starting items, Spirit Bear items)
 - Updates guides in place: keeps each guide's Workshop ID, bumps its revision, and leaves guides alone when only the date would change
 - Generate guides for any hero and position (Carry, Mid, Offlane, Soft Support, Hard Support), or just the ones you already have
-- Item categories: Starting, Early / Mid / Late Game, Situational, Super Late & Turbo, Top Neutral Items, Neutral Enhancements
+- Item categories: Starting, Early / Mid / Late Game with a Situational group for each, Super Late & Turbo (plus Situational), Top Neutral Items, Neutral Enhancements
+- Role item groups for each position (e.g. "Offlane Items — Laning" and "— Mid Game"): picked from the hero's own stats, or by primary attribute and melee/ranged when data is thin; build‑defining items like Battle Fury or Midas only appear when players of that hero really buy them
 - Lone Druid: items that usually end up on the Spirit Bear get their own categories
 - Neutral enhancements limited to the ones each hero can actually be offered
 - Beginner notes: what each position does, how to play each hero, and which items enemies may buy against them
-- Tooltips for items and abilities, including what an item is good against and hero‑specific tips
+- Counters everywhere:
+  - every skill tooltip says what it counters and what counters it (items and hero abilities)
+  - every item, neutral trinket and enhancement tooltip has a COUNTERED BY section, worked out from the item's own game values
+- Matchups in every overview: the heroes each hero is strong and weak against, and which skill answers which (based on what the skills do, not win rates)
 - Recent changes for each hero from Valve's own patch notes, and a report of what changed after each game update
+- Stays within Steam's limits: the overview (published as the Workshop description) is kept under 8,000 bytes by leaving out the lowest‑priority sections
+- HTML preview of any guide, laid out like the in‑game guide with every tooltip, plus a sample Axe guide to try it without a stats pull
 - One double‑click update on Windows (`Update-Guides.bat`)
 
 ## Installation
@@ -80,7 +86,9 @@ Then open Dota 2 > Guides and click **Publish All**. `Preview-Guide-Changes.bat`
 4. Add `--install` to update the guides in your Steam guides folder in place; add `--dry-run` to only show what would change.
 5. Use `--no-pull` to rebuild from the last pulled stats (`knowledge/stats/latest.json`) without contacting STRATZ or OpenDota.
 6. The tool writes `<hero>_<id>.build` files to the `output/guides` folder, and with `--install` updates `Steam/userdata/<id>/570/remote/guides/`.
-7. Run `npm test` to check the notes, stats and installer.
+7. Preview a guide in your browser before publishing: `npm run preview -- output/guides/axe_1600002300.build` writes an `.html` file next to it. `npm run sample-guide` builds a sample Axe guide (marked SAMPLE DATA) and its preview in `output/sample/`.
+8. If long tooltips turn out to be cut off in game, add `--max-tooltip 1000` (or another length) to drop the last sections of long tooltips, counters first.
+9. Run `npm test` to check the notes, counters, stats and installer.
 
 ## Notes
 
@@ -90,4 +98,8 @@ Then open Dota 2 > Guides and click **Publish All**. `Preview-Guide-Changes.bat`
 - **Rank bracket:** STRATZ data uses the Divine/Immortal bracket; OpenDota's match feed filters by average match rank, down to Divine 5.
 - **Dota2ProTracker** is no longer used: its terms of service forbid automated access and reuse of its data.
 - Notes and counter tags are written for patch 7.41f; `npm test` flags any that name an ability a hero no longer has.
+- **Counters and matchups** only use what the 7.41f ability and item text says. A skill that needs Aghanim's Scepter or Shard says so. Matchups rank heroes by how their skills answer each other; they are not win rates.
+- **Role items** are common picks for each position, listed in `src/role-items.ts` and easy to edit. With enough stats a role item only shows when that hero's players buy it in at least 2% of games.
+- **Size limits:** Dota publishes the guide overview as the Workshop description, which Steam caps at 8,000 bytes (titles at 128). If an overview would be longer, the update leaves out the lowest‑priority sections (recent changes first) and says which. No limit is documented for tooltips.
+- **Changes** are listed in [CHANGELOG.md](CHANGELOG.md).
 - Keep your `output/guides` folder backed up; backups of every guide changed in your Steam folder go to `backups/`.

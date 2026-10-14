@@ -72,6 +72,17 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
 - The overview is built from prioritised blocks. Low-priority ones are dropped to stay under 7,800 bytes: recent changes first, then matchups, counters and so on. The CLI prints what was dropped.
 - No limit is documented for tooltips. `--max-tooltip N` (`maxTooltipChars`) drops trailing tooltip sections (counters first) if a cap is ever needed.
 
+## Changelog (required)
+Every change must be recorded in `CHANGELOG.md`, in the same commit as the change.
+- Add a line under `## [Unreleased]`, in the right group: **Added**, **Changed**, **Fixed** or **Removed**. Create the group if it's missing.
+- Write it for the guide owner:
+  - say what changed in the guides or the tool, not which function changed
+  - end the line with the date in UTC as `(DD/MM/YYYY)`
+- Removing a feature or data source goes under **Removed** with the reason.
+- Fixing wrong game information goes under **Fixed** and names the item or ability.
+- When a version is released, rename `[Unreleased]` to `[x.y.z] - DD/MM/YYYY` and start a new empty `[Unreleased]` above it.
+- If the change affects how the tool is used, update `README.md` too (keep its layout, logo and UTF-8 BOM).
+
 ## Rules for changes
 - **Accuracy:** anything a guide states about an ability or item must match the current game text in `knowledge/game/heroes.json` / `items.json`.
   - If an ability needs Aghanim's Scepter or Shard, say so.
@@ -88,12 +99,12 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
   - **Do not use Dota2ProTracker.** Its terms forbid automated access.
 - Don't delete user files in the Steam folder; the installer only updates or creates.
 - Keep the README layout and logo. The README has a UTF-8 BOM; preserve it.
-- Run `npm test` and `npx tsc --noEmit -p .` before committing.
+- Run `npm test` and `npx tsc --noEmit -p .` before committing, and add the change to `CHANGELOG.md`.
 
 ## Known gaps / unverified
 - **STRATZ:** the query fields are unverified against the live schema (the dev sandbox can't reach api.stratz.com). Run `npm run check-sources` on the user's PC.
 - **Unchecked in the Dota client:**
   - whether the "Neutral Enhancements" item category displays
-  - whether long tooltips or the ~2,800-character overview get cut off
+  - whether long tooltips get cut off (the overview is protected by the 8,000-byte limit in `src/limits.ts`)
 - **OpenDota:** the parse rate limits skill-order and neutral data. Combos with too few parsed matches carry the previous data forward or omit the section.
 - `meta.config.json` (`patch`, `mmr` label) is a fallback only; the patch normally comes from `knowledge/game/patch.json`.
