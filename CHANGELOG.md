@@ -7,6 +7,12 @@ Dates are UTC (DD/MM/YYYY).
 ## [Unreleased]
 
 ### Added
+- **Game updates refresh all game text at once.** When the update sees a new game version, it re‑fetches the hero ability text (dota2.com) and the item and ability descriptions (OpenDota) straight away, instead of waiting up to a week for the caches to expire. If a source is down, the previous copy is kept and the update carries on with a warning. (14/10/2026)
+- **Notes check in every update** (`npm run check-notes`, step 4 of the update). It reports hand‑written notes, counters and item lists that no longer match the game, and what to fix:
+  - abilities a patch removed or renamed, including names mentioned in note text
+  - Aghanim's requirements that changed
+  - items no longer in the shop
+  - new heroes without notes (14/10/2026)
 - **Automatic test runs on GitHub** (`.github/workflows/ci.yml`). Every push and pull request runs:
   - the TypeScript check and all tests, using game constants from a pinned `dotaconstants` package so no OpenDota calls are made
   - a sample guide build, uploaded as a downloadable preview
@@ -46,6 +52,7 @@ Dates are UTC (DD/MM/YYYY).
   - Recent changes from Valve's patch notes.
 
 ### Changed
+- Guides now skip counter tags and ability counters for abilities the hero no longer has, so counters and matchups never name a removed ability. The notes check lists what was skipped. (14/10/2026)
 - README updated for role items, counters, matchups, size limits, preview and the changelog. (14/10/2026)
 - Small flat bonuses (under 5 armor, 5 health regen or 60 movement speed) no longer get COUNTERED BY lines. (14/10/2026)
 - Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)

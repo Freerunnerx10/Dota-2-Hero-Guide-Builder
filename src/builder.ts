@@ -9,7 +9,7 @@ import { fitsHero, ITEM_FIT, ROLE_ITEMS } from "./role-items.js";
 import { buildItemFilter } from "./stats/collect.js";
 import { fitOverview, fitTooltip, type OverviewBlock } from "./limits.js";
 import { counterItemsFor, itemEffects, KIND_COUNTERS, onlyStats } from "./item-effects.js";
-import { ABILITY_COUNTERS, HERO_TAGS, ITEM_COUNTERED_BY, ITEM_COUNTERS, TAG_ANSWERS, TAG_LABEL, type CounterHow } from "./counters.js";
+import { ABILITY_COUNTERS as ALL_ABILITY_COUNTERS, HERO_TAGS as ALL_HERO_TAGS, ITEM_COUNTERED_BY, ITEM_COUNTERS, TAG_ANSWERS, TAG_LABEL, type CounterHow } from "./counters.js";
 import { enhancementOptions } from "./stats/aggregate.js";
 import { contextFor } from "./stats/collect.js";
 import type { BuildStats, ItemStat } from "./stats/types.js";
@@ -29,6 +29,32 @@ const SUPER_BLINKS: Record<string, string> = {
   agi: "item_swift_blink",
   int: "item_arcane_blink",
 };
+/**
+ * Counter data limited to abilities the hero still has in the current game data, so a guide never names an ability
+ * a patch removed or renamed (and never claims a removed Aghanim's upgrade). scripts/check-notes.ts reports what was
+ * dropped so the data can be fixed. Set once per loaded game data by liveData(c).
+ */
+let HERO_TAGS: typeof ALL_HERO_TAGS = ALL_HERO_TAGS;
+let ABILITY_COUNTERS: typeof ALL_ABILITY_COUNTERS = ALL_ABILITY_COUNTERS;
+let liveFor: Constants | undefined;
+function liveData(c: Constants) {
+  if (liveFor === c) return;
+  liveFor = c;
+  const ability = (hero: string, title: string) => c.heroFeed(hero)?.abilities.find((a) => a.title === title);
+  const hasFeed = (hero: string) => !!c.heroFeed(hero);
+  HERO_TAGS = Object.fromEntries(
+    Object.entries(ALL_HERO_TAGS).map(([h, tags]) => [h, tags.filter((t) => !t.ability || !hasFeed(h) || !!ability(h, t.ability))]),
+  );
+  ABILITY_COUNTERS = ALL_ABILITY_COUNTERS.filter((a) => {
+    if (!hasFeed(a.hero)) return true;
+    const ab = ability(a.hero, a.ability);
+    if (!ab) return false;
+    const granted = ab.grantedByScepter ? "Scepter" : ab.grantedByShard ? "Shard" : undefined;
+    if (granted) return a.needs === granted;
+    return a.needs === "Scepter" ? !!ab.scepter : a.needs === "Shard" ? !!ab.shard : true;
+  });
+}
+
 export const POSITION_LABELS: Record<number, string> = { 1: "Carry", 2: "Mid", 3: "Offlane", 4: "Soft Support", 5: "Hard Support" };
 const ROLE_FOR: Record<number, string> = { 1: ROLE.core, 2: ROLE.core, 3: ROLE.offlane, 4: ROLE.support, 5: ROLE.support };
 const SOURCE_DETAIL: Record<string, string> = {
@@ -82,6 +108,7 @@ export function footerLine(when = new Date()): string {
 }
 
 export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch: string, opt: BuilderOptions = defaultOptions, now = new Date()): Guide {
+  liveData(c);
   const heroId = stats.heroId;
   const heroName = c.hero(heroId).localized_name;
   const posLabel = POSITION_LABELS[stats.position] ?? `Pos ${stats.position}`;
@@ -193,6 +220,7 @@ function describe(e: MatchEdge[], who: "your" | "their"): string {
 
 /** Heroes this hero is strong / weak against, from the counter data (skills only, not items or win rates). */
 export function matchups(c: Constants, hero: string): { strong: string[]; weak: string[] } {
+  liveData(c);
   const others = Object.keys(HERO_TAGS).filter((h) => h !== hero);
   const rank = (pairs: [string, MatchEdge[]][], who: "your" | "their") =>
     pairs
@@ -224,6 +252,7 @@ function matchupLines(c: Constants, hero: string): string[] {
 
 /** "- Cloak and Dagger (invisibility): Dust of Appearance, Sentry Ward, Gem of True Sight" */
 export function counteredBy(c: Constants, hero: string): string[] {
+  liveData(c);
   const tags = HERO_TAGS[hero] ?? [];
   const lines: string[] = [];
   for (const tag of [...new Set(tags.map((t) => t.tag))]) {
@@ -238,6 +267,7 @@ export function counteredBy(c: Constants, hero: string): string[] {
 
 /** GOOD AGAINST section for an item tooltip: the heroes whose tags this item answers. */
 export function goodAgainst(c: Constants, item: string, ownHero: string): string {
+  liveData(c);
   const lines: string[] = [];
   for (const counter of ITEM_COUNTERS.filter((x) => x.item === item)) {
     const heroes = Object.entries(HERO_TAGS)
@@ -272,6 +302,7 @@ function counterAbilities(c: Constants, how: CounterHow[], ownHero: string): str
 
 /** COUNTERED BY section for one of the hero's abilities: items (with reasons) and enemy hero abilities that answer it. */
 export function abilityCounteredBy(c: Constants, hero: string, abilityTitle: string): string {
+  liveData(c);
   const tags = [...new Set((HERO_TAGS[hero] ?? []).filter((t) => t.ability === abilityTitle).map((t) => t.tag))];
   const lines: string[] = [];
   const seenItems = new Set<string>();
@@ -287,6 +318,7 @@ export function abilityCounteredBy(c: Constants, hero: string, abilityTitle: str
 
 /** COUNTERS section for one of the hero's abilities: which enemy heroes it answers, and why. */
 export function abilityCounters(c: Constants, hero: string, abilityTitle: string): string {
+  liveData(c);
   const lines: string[] = [];
   for (const a of ABILITY_COUNTERS.filter((x) => x.hero === hero && x.ability === abilityTitle)) {
     const tags = (Object.keys(TAG_ANSWERS) as (keyof typeof TAG_ANSWERS)[]).filter((t) => TAG_ANSWERS[t].includes(a.how));
@@ -305,6 +337,7 @@ export function abilityCounters(c: Constants, hero: string, abilityTitle: string
 /** COUNTERED BY section for an item tooltip: the hand-written entry for the item (if any), then what answers
  *  each effect the item gives, read from its game values. Every shop item, neutral trinket and enhancement gets one. */
 export function itemCounteredBy(c: Constants, item: string, ownHero: string): string {
+  liveData(c);
   const inGame = (i: string) => {
     const src = c.game?.items?.[i]?.source;
     return (src === "shop" || src === "neutral") && !c.game?.items?.[i]?.obsolete;

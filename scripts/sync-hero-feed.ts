@@ -4,10 +4,12 @@ import { getJson, getText } from "../src/http.js";
 // Official hero data from dota2.com (the same feed the hero pages use): current abilities with resolved numbers,
 // notes, Shard/Scepter text and talents for every hero, including new ones. Output: knowledge/game/heroes.json.
 const FEED = "https://www.dota2.com/datafeed/herodata?language=english&hero_id=";
+/** --force: ignore cached copies (used by the update after a game update). */
+const FORCE = process.argv.includes("--force");
 const headers = { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" };
 
 const od = await getJson<Record<string, { id: number; name: string; localized_name: string }>>("https://api.opendota.com/api/constants/heroes", "od_heroes", {
-  ttlMs: 7 * 24 * 3600 * 1000,
+  ttlMs: FORCE ? 0 : 7 * 24 * 3600 * 1000,
   delayMs: 0,
 });
 
@@ -34,7 +36,7 @@ const resolve = (text: string, specials: any[], pref?: "shard" | "scepter") =>
 const heroes: Record<string, unknown> = {};
 let unresolved = 0;
 for (const h of Object.values(od)) {
-  const body = await getText(`${FEED}${h.id}`, `feed_${h.id}`, { ttlMs: 12 * 3600 * 1000, delayMs: 800, headers }, "json");
+  const body = await getText(`${FEED}${h.id}`, `feed_${h.id}`, { ttlMs: FORCE ? 0 : 12 * 3600 * 1000, delayMs: 800, headers }, "json");
   const data = JSON.parse(body).result?.data?.heroes?.[0];
   if (!data) continue;
   const key = h.name.replace("npc_dota_hero_", "");

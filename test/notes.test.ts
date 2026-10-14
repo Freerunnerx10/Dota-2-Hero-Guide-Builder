@@ -82,3 +82,12 @@ test("role item lists are shop items", async () => {
   const bad = Object.values(ROLE_ITEMS).flatMap((r) => [...r.laning, ...r.mid, ...r.late]).filter((i) => items[i]?.source !== "shop" || items[i]?.obsolete);
   assert.deepEqual(bad, []);
 });
+
+test("the update-time check passes on the current data, and catches a patch that removes an ability", async () => {
+  const { checkData, allProblems } = await import("../src/validate.js");
+  assert.deepEqual(allProblems(checkData()), []);
+  const patched = { ...feed, axe: { ...feed.axe, abilities: feed.axe.abilities.filter((a) => a.title !== "Berserker's Call") } };
+  const r = checkData(patched);
+  assert.ok(r.counters.some((l) => l.includes('"Berserker\'s Call"')), "counter tag flagged");
+  assert.ok(r.notes.some((l) => l.startsWith("axe:")), "Axe's notes that name it are flagged");
+});
