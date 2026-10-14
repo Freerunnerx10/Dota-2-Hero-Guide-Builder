@@ -89,3 +89,27 @@ test("contentKey ignores timestamps, ids and the footer", () => {
   const b = '\t"TimeUpdated"\t\t"0x2"\n\t"Title"\t\t"x"\nGuide and data updated: 14/10/2026 05:00 UTC"';
   assert.equal(contentKey(a), contentKey(b));
 });
+
+test("preview page lists every guide with its status from the run", async () => {
+  const { mkdtemp, readFile: rf, readdir } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { join: j } = await import("node:path");
+  const { Constants } = await import("../src/constants.js");
+  const { buildGuide } = await import("../src/builder.js");
+  const { renderGuide } = await import("../src/guide.js");
+  const { writePreviewSite } = await import("../src/preview.js");
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const c = await Constants.load();
+  const g = buildGuide(c, SAMPLE_AXE, 0, "7.41f");
+  const out = await mkdtemp(j(tmpdir(), "preview-"));
+  const index = await writePreviewSite(c, [
+    { file: "axe_1600002300.build", text: renderGuide(g), status: "updated" },
+    { file: "axe_new.build", text: renderGuide(g), status: "would-create", dropped: ["recent changes"] },
+  ], out, "Guide Previews", "test");
+  const html = await rf(index, "utf8");
+  assert.match(html, /Updated \(1\)/);
+  assert.match(html, /Would create \(1\)/);
+  assert.match(html, /Left out to fit: recent changes/);
+  assert.match(html, /href="guides\/axe_1600002300\.html"/);
+  assert.deepEqual((await readdir(j(out, "guides"))).sort(), ["axe_1600002300.html", "axe_new.html"]);
+});

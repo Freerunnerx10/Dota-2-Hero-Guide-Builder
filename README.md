@@ -76,7 +76,7 @@ Close Dota 2, then double‑click **Update-Guides.bat** (or run `npm run update`
 3. pulls fresh stats for every guide in your Steam guides folder,
 4. updates the guides whose content changed, in place.
 
-Then open Dota 2 > Guides and click **Publish All**. `Preview-Guide-Changes.bat` shows what would change without writing anything.
+When it finishes, the preview page opens in your browser so you can check the guides. Then open Dota 2 > Guides and click **Publish All**. `Preview-Guide-Changes.bat` shows what would change without writing anything.
 
 ## Usage
 
@@ -86,7 +86,7 @@ Then open Dota 2 > Guides and click **Publish All**. `Preview-Guide-Changes.bat`
 4. Add `--install` to update the guides in your Steam guides folder in place; add `--dry-run` to only show what would change.
 5. Use `--no-pull` to rebuild from the last pulled stats (`knowledge/stats/latest.json`) without contacting STRATZ or OpenDota.
 6. The tool writes `<hero>_<id>.build` files to the `output/guides` folder, and with `--install` updates `Steam/userdata/<id>/570/remote/guides/`.
-7. Preview a guide in your browser before publishing: `npm run preview -- output/guides/axe_1600002300.build` writes an `.html` file next to it. `npm run sample-guide` builds a sample Axe guide (marked SAMPLE DATA) and its preview in `output/sample/`.
+7. Every run writes a preview page, `output/preview/index.html`, listing every guide with what changed and its size; click a guide to see it as it looks in game. The `.bat` launchers open it when they finish. `npm run preview` previews your whole Steam guides folder, `npm run preview -- <file.build>` a single guide, and `npm run sample-guide` builds a sample Axe guide (marked SAMPLE DATA) in `output/sample/`.
 8. If long tooltips turn out to be cut off in game, add `--max-tooltip 1000` (or another length) to drop the last sections of long tooltips, counters first.
 9. Run `npm test` to check the notes, counters, stats and installer.
 
@@ -101,5 +101,5 @@ Then open Dota 2 > Guides and click **Publish All**. `Preview-Guide-Changes.bat`
 - **Counters and matchups** only use what the 7.41f ability and item text says. A skill that needs Aghanim's Scepter or Shard says so. Matchups rank heroes by how their skills answer each other; they are not win rates.
 - **Role items** are common picks for each position, listed in `src/role-items.ts` and easy to edit. With enough stats a role item only shows when that hero's players buy it in at least 2% of games.
 - **Size limits:** Dota publishes the guide overview as the Workshop description, which Steam caps at 8,000 bytes (titles at 128). If an overview would be longer, the update leaves out the lowest‑priority sections (recent changes first) and says which. No limit is documented for tooltips.
-- **Changes** are listed in [CHANGELOG.md](CHANGELOG.md).
+- **Tests** run automatically on GitHub for every push and pull request. They also check that [CHANGELOG.md](CHANGELOG.md) lists every change.
 - Keep your `output/guides` folder backed up; backups of every guide changed in your Steam folder go to `backups/`.

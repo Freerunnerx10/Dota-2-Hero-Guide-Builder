@@ -1,7 +1,8 @@
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { buildGuide, defaultOptions, POSITION_LABELS } from "./builder.js";
+import { buildGuide, defaultOptions, footerLine, POSITION_LABELS } from "./builder.js";
+import { writePreviewSite, type PreviewEntry } from "./preview.js";
 import { Constants } from "./constants.js";
 import { guideFilename, renderGuide, type Guide } from "./guide.js";
 import { installGuides, scanInstalled, steamGuidesDir } from "./install.js";
@@ -109,6 +110,8 @@ async function main() {
     guides.push(g);
   }
   console.log(`Built ${guides.length} guides in ${outDir} (patch ${patch}).`);
+  const dropped = new Map(guides.map((g) => [g, g.dropped ?? []]));
+  let preview: PreviewEntry[] = guides.map((g) => ({ file: guideFilename(g), text: renderGuide(g), status: "built", dropped: dropped.get(g) }));
 
   if (flag("install")) {
     if (!guidesDir) throw new Error("Could not auto-detect the Steam guides folder; pass --guides-dir.");
@@ -125,6 +128,24 @@ async function main() {
     );
     if (!flag("dry-run") && count("updated") + count("new") > 0)
       console.log('Next: open Dota 2 > Guides and click "Publish All" (it turns yellow when guides have local changes).');
+    // Preview what is (or, in a dry run, would be) in the Steam folder: the installed file keeps its Workshop id.
+    preview = await Promise.all(
+      results.map(async (r) => ({
+        file: r.file,
+        text: flag("dry-run") || !existsSync(join(guidesDir, r.file)) ? renderGuide(r.guide) : await readFile(join(guidesDir, r.file), "utf8"),
+        status: r.status,
+        dropped: dropped.get(r.guide),
+      })),
+    );
+  }
+
+  if (preview.length) {
+    const when = footerLine().replace("Guide and data updated: ", "");
+    const note = flag("install")
+      ? `${flag("dry-run") ? "Dry run (nothing written)" : "Last update"}: ${when}. Click a guide to see it as it looks in game.`
+      : `Built ${when} into ${outDir}. Click a guide to see it as it looks in game.`;
+    const index = await writePreviewSite(c, preview, "output/preview", "Guide Previews", note);
+    console.log(`Preview of every guide: ${index}`);
   }
 }
 

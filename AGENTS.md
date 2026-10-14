@@ -19,7 +19,7 @@ Owner runs it on a Windows PC with Steam + Dota 2 installed. Current patch: 7.41
 | `npm run check-sources` | Validate the STRATZ token/query fields and what OpenDota returns. Run before a big pull. |
 | `npm run patch-watch` | After a game update: what changed and which guides it affects. |
 | `npm run sample-guide` | Build a sample Axe guide from SAMPLE DATA (no stats pull) to `output/sample/`, plus an HTML preview. |
-| `npm run preview -- <file.build>` | Render any guide as an HTML page laid out like the in-game viewer, with size checks. |
+| `npm run preview [-- <file.build or folder>]` | One guide → an `.html` next to it. A folder (default: the Steam guides folder) → `output/preview/index.html`. Every CLI run also writes that index (`src/preview.ts`, `writePreviewSite`) with each guide's status from the run. |
 | `npm test` | Unit tests (offline). `npx tsc --noEmit -p .` must also pass. |
 
 After an install, the user opens Dota 2 → Guides → **Publish All**.
@@ -71,6 +71,16 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
 - Steam's documented limits are 8,000 bytes for a description and 128 bytes for a title (Steamworks ISteamRemoteStorage).
 - The overview is built from prioritised blocks. Low-priority ones are dropped to stay under 7,800 bytes: recent changes first, then matchups, counters and so on. The CLI prints what was dropped.
 - No limit is documented for tooltips. `--max-tooltip N` (`maxTooltipChars`) drops trailing tooltip sections (counters first) if a cap is ever needed.
+
+## Automatic tests (GitHub Actions)
+- `.github/workflows/ci.yml` runs on every push and pull request:
+  - seeds the OpenDota constants cache from `dotaconstants` (`scripts/ci/seed-constants.sh`, pinned version) so no API calls are made
+  - runs `tsc --noEmit` and `npm test`
+  - builds the sample guide (uploaded as an artifact)
+  - runs `scripts/ci/check-changelog.sh`
+- The changelog check fails when files other than Markdown or `output/` changed without a `CHANGELOG.md` change. Put `[skip changelog]` in a commit message only for changes with nothing to report (e.g. regenerated guides).
+- When bumping the `dotaconstants` version in the workflow, run the tests locally with a fresh cache first.
+- Scripts that run directly must check `import.meta.url === pathToFileURL(process.argv[1]).href`. A plain `file://${argv[1]}` comparison never matches Windows paths.
 
 ## Changelog (required)
 Every change must be recorded in `CHANGELOG.md`, in the same commit as the change.
