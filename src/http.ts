@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { existsSync } from "node:fs";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { promisify } from "node:util";
 import { homedir } from "node:os";
@@ -10,9 +11,10 @@ export const CACHE_DIR = join(homedir(), ".cache", "dota-meta-guides");
 export class BlockedError extends Error {}
 
 // Cloudflare 403s Node's fetch (TLS fingerprint) but accepts curl.
-async function curl(url: string, headers: Record<string, string>) {
-  const args = ["-sS", "--compressed", "-L", "--max-time", "30", "-w", "\n%{http_code}"];
+async function curl(url: string, headers: Record<string, string>, body?: string) {
+  const args = ["-sS", "--compressed", "-L", "--max-time", "60", "-w", "\n%{http_code}"];
   for (const [k, v] of Object.entries(headers)) args.push("-H", `${k}: ${v}`);
+  if (body !== undefined) args.push("-X", "POST", "--data-binary", body);
   args.push(url);
   const { stdout } = await run("curl", args, { maxBuffer: 256 * 1024 * 1024 });
   const i = stdout.lastIndexOf("\n");
@@ -49,3 +51,16 @@ export async function getText(url: string, cacheName: string, opts: FetchOpts, e
 export async function getJson<T>(url: string, cacheName: string, opts: FetchOpts): Promise<T> {
   return JSON.parse(await getText(url, cacheName, opts, "json"));
 }
+
+/** Rate-limited POST returning parsed JSON (not cached). Used for STRATZ's GraphQL API. */
+export async function postJson<T>(url: string, body: unknown, headers: Record<string, string>, delayMs = 1000): Promise<T> {
+  const wait = delayMs - (Date.now() - lastRequest);
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  const res = await curl(url, { "Content-Type": "application/json", ...headers }, JSON.stringify(body));
+  lastRequest = Date.now();
+  if (res.status < 200 || res.status >= 300) throw new Error(`${url} -> HTTP ${res.status}: ${res.body.slice(0, 300)}`);
+  return JSON.parse(res.body) as T;
+}
+
+/** True if this cache entry exists (used to count only real network requests against a budget). */
+export const isCached = (cacheName: string, ext = "json") => existsSync(join(CACHE_DIR, `${cacheName}.${ext}`));

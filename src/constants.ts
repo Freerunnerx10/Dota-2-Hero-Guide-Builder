@@ -1,4 +1,4 @@
-import { isCurrentItem, loadGameData } from "./game-data.js";
+import { isCurrentItem, loadGameData, loadIds, loadNeutrals, loadPatch, loadTalents, type Talent } from "./game-data.js";
 import { loadHeroFeed, type FeedAbility, type FeedHero } from "./hero-feed.js";
 import { getJson } from "./http.js";
 
@@ -58,6 +58,21 @@ export class Constants {
 
   readonly game = loadGameData();
   readonly feed = loadHeroFeed();
+  readonly neutrals = loadNeutrals();
+  readonly ids = loadIds();
+  readonly patch = loadPatch();
+  readonly talentData = loadTalents();
+
+  /** The hero's talents (short hero name) with level and resolved name. */
+  talents(shortName: string): Talent[] {
+    return this.talentData[shortName] ?? [];
+  }
+  talent(name: string): Talent | undefined {
+    for (const list of Object.values(this.talentData)) {
+      const t = list.find((x) => x.name === name);
+      if (t) return t;
+    }
+  }
 
   private feedByAbility?: Map<string, FeedAbility>;
   /** Official (dota2.com) data for an ability, including new heroes OpenDota lacks. */
@@ -123,15 +138,20 @@ export class Constants {
   }
   itemName(id: number): string | undefined {
     const n = this.itemIds[String(id)];
-    return n ? `item_${n}` : undefined;
+    return n ? `item_${n}` : this.ids.items[String(id)];
   }
   abilityName(id: number): string | undefined {
-    return this.abilityIds[String(id)];
+    return this.ids.abilities[String(id)] ?? this.abilityIds[String(id)];
   }
   abilityDisplay(internal: string): string {
     return this.abilities[internal]?.dname ?? internal;
   }
+  /** Newest patch, from the game's own patch notes (includes letter patches), else OpenDota. */
   latestPatch(): string {
-    return this.patches.at(-1)?.name ?? "";
+    return this.patch?.current || this.patches.at(-1)?.name || "";
+  }
+  /** Primary attribute pool name used by neutral enhancements. */
+  attributePool(id: number): string {
+    return ({ str: "strength", agi: "agility", int: "intelligence", all: "universal" } as Record<string, string>)[this.primaryAttr(id)] ?? "universal";
   }
 }

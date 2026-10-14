@@ -1,0 +1,66 @@
+// Source-neutral build statistics for one hero at one position. Filled from STRATZ and OpenDota
+// (see collect.ts) and turned into a guide by builder.ts.
+
+export type Unit = "hero" | "spirit_bear";
+
+export interface ItemStat {
+  item: string; // internal name, e.g. item_blink
+  pr: number; // share of matches it was bought in (0..1)
+  winRate: number;
+  avgMinute?: number; // typical purchase time
+  unit: Unit; // Lone Druid: whether it usually ends up on the Spirit Bear
+}
+
+export interface SkillOrder {
+  sequence: string[]; // ability names in the order skill points go in (talents excluded)
+  pr: number;
+  winRate: number;
+}
+
+export interface TalentStat {
+  name: string;
+  level: number;
+  pr: number;
+  winRate: number;
+}
+
+export interface NeutralStat {
+  tier: number;
+  kind: "trinket" | "enhancement";
+  item: string;
+  pr: number;
+  winRate: number;
+}
+
+export interface BuildStats {
+  heroId: number;
+  position: number; // 1..5
+  sources: string[]; // e.g. ["STRATZ", "OpenDota"]
+  bracketLabel: string; // e.g. "Divine/Immortal"
+  windowDays: number;
+  pulledAt: string; // ISO time
+  matches: number;
+  winRate: number;
+  startingInventory: string[]; // most common full starting inventory
+  startingItems: { item: string; pr: number; winRate: number }[];
+  items: ItemStat[];
+  skillOrders: SkillOrder[];
+  talents: TalentStat[];
+  neutrals: NeutralStat[];
+  samples: { stratzMatches: number; openDotaMatches: number; parsedMatches: number };
+  carriedOver?: string[]; // sections reused from the previous pull because this one had too little data
+}
+
+/** One hero's data from one OpenDota match. */
+export interface MatchRecord {
+  matchId: number;
+  startTime: number;
+  win: boolean;
+  parsed: boolean;
+  position: number;
+  purchases: { time: number; item: string }[] | null; // purchase_log (parsed matches)
+  skillPoints: number[] | null; // ability_upgrades_arr (parsed matches)
+  neutralHistory: { time: number; trinket?: string; enhancement?: string }[] | null;
+  heroItems: number[]; // final inventory item ids
+  bearItems: number[] | null; // Spirit Bear's final inventory (Lone Druid)
+}

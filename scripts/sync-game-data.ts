@@ -1,16 +1,21 @@
 import { mkdir, writeFile } from "node:fs/promises";
-import { getText } from "../src/http.js";
+import { getJson, getText } from "../src/http.js";
 import { parseKV, type KV } from "../src/kv.js";
 
-// Pulls the current game files (items.txt, neutral_items.txt, steam.inf) from the dotabuff/d2vpkr mirror,
-// which tracks each client build, and writes knowledge/game/items.json with what is actually in the game.
+// Pulls the current game files from the dotabuff/d2vpkr mirror, which tracks each client build, and writes:
+//   knowledge/game/items.json      items actually in the game (shop / neutral / other)
+//   knowledge/game/neutrals.json   neutral tiers: trinkets and the enhancement pools per primary attribute
+//   knowledge/game/ids.json        Valve numeric ids for abilities and items (used by STRATZ and OpenDota)
+//   knowledge/game/patch.json      current patch name and Valve's patch notes for recent patches
 const BASE = "https://raw.githubusercontent.com/dotabuff/d2vpkr/master/dota";
 const opts = { ttlMs: 0, delayMs: 300 };
 
-const [itemsTxt, neutralTxt, inf] = await Promise.all([
+const [itemsTxt, neutralTxt, inf, idsTxt, notesTxt] = await Promise.all([
   getText(`${BASE}/scripts/npc/items.txt`, "game_items", opts),
   getText(`${BASE}/scripts/npc/neutral_items.txt`, "game_neutral", opts),
   getText(`${BASE}/steam.inf`, "game_steam_inf", opts),
+  getText(`${BASE}/scripts/npc/npc_ability_ids.txt`, "game_ability_ids", opts),
+  getText(`${BASE}/resource/localization/patchnotes/patchnotes_english.txt`, "game_patchnotes", opts),
 ]);
 
 const info = Object.fromEntries(inf.split(/\r?\n/).map((l) => l.split("=")).filter((p) => p.length === 2));
@@ -69,3 +74,88 @@ await writeFile("knowledge/game/items.json", JSON.stringify(summary, null, 1));
 const count = (s: Source) => Object.values(out).filter((i) => i.source === s).length;
 console.log(`Client ${info.ClientVersion} (${info.VersionDate}): ${count("shop")} shop, ${count("neutral")} neutral, ${count("other")} not obtainable normally.`);
 console.log("iron_talon ->", out.item_iron_talon?.source, "| quelling_blade builds into:", Object.entries(out).filter(([, v]) => v.source !== "other" && v.components?.includes("item_quelling_blade")).map(([k]) => k).join(", "));
+
+// ---------------------------------------------------------------------------
+// Neutral tiers: trinkets you can pick, and the enhancement pool for each primary attribute.
+// A hero is offered enhancements from "global" plus its own attribute's pool, at the listed level.
+const neutralOut = Object.entries(tiers)
+  .map(([tier, raw]) => {
+    const def = raw as KV;
+    const enh: Record<string, Record<string, number>> = {};
+    for (const [pool, entries] of Object.entries((def.enhancements ?? {}) as KV))
+      enh[pool] = Object.fromEntries(Object.entries(entries as KV).map(([k, v]) => [k, Number(v)]));
+    return {
+      tier: Number(tier),
+      startTime: str(def.start_time) ?? "",
+      trinketOptions: Number(str(def.trinket_options) ?? 0),
+      enhancementOptions: Number(str(def.enhancement_options) ?? 0),
+      trinkets: Object.keys((def.items ?? {}) as KV),
+      enhancements: enh,
+    };
+  })
+  .sort((a, b) => a.tier - b.tier);
+await writeFile("knowledge/game/neutrals.json", JSON.stringify({ clientVersion: info.ClientVersion, tiers: neutralOut }, null, 1));
+console.log(`Neutral tiers: ${neutralOut.map((t) => `T${t.tier} ${t.trinkets.length} trinkets`).join(", ")}`);
+
+// Numeric ids (abilities and items) as the game assigns them.
+const idRoot = (parseKV(idsTxt).DOTAAbilityIDs ?? {}) as KV;
+const abilityIds: Record<string, string> = {};
+const itemIds: Record<string, string> = {};
+for (const section of Object.values(idRoot)) {
+  if (typeof section === "string") continue;
+  for (const group of Object.values(section)) {
+    if (typeof group === "string") continue;
+    for (const [name, id] of Object.entries(group)) {
+      if (typeof id !== "string" || !/^\d+$/.test(id)) continue;
+      (name.startsWith("item_") ? itemIds : abilityIds)[id] = name;
+    }
+  }
+}
+await writeFile("knowledge/game/ids.json", JSON.stringify({ clientVersion: info.ClientVersion, abilities: abilityIds, items: itemIds }));
+console.log(`Ids: ${Object.keys(abilityIds).length} abilities, ${Object.keys(itemIds).length} items.`);
+
+// Patch notes: the newest patch name, and per-hero / per-item notes for the most recent patches.
+const KEEP_PATCHES = 3;
+const od = await getJson<Record<string, { name: string }>>("https://api.opendota.com/api/constants/heroes", "od_heroes", {
+  ttlMs: 7 * 24 * 3600 * 1000,
+  delayMs: 0,
+});
+const heroNames = Object.values(od)
+  .map((h) => h.name.replace("npc_dota_hero_", ""))
+  .sort((a, b) => b.length - a.length);
+const patchRe = /^DOTA_Patch_(\d+)_(\d+)([a-z]?)_(.+)$/;
+const sortKey = (p: string) => {
+  const m = /^(\d+)\.(\d+)([a-z]*)$/.exec(p)!;
+  return [Number(m[1]), Number(m[2]), m[3]] as const;
+};
+const byPatch = new Map<string, { kind: "hero" | "item" | "general"; owner: string; sub: string; seq: number; text: string }[]>();
+const tokens = (parseKV(notesTxt).patch ?? {}) as KV;
+for (const [key, value] of Object.entries(tokens)) {
+  const m = patchRe.exec(key);
+  if (!m || typeof value !== "string") continue;
+  const text = value.replace(/<[^>]+>/g, "").trim();
+  if (!text) continue;
+  const patch = `${m[1]}.${m[2]}${m[3]}`;
+  const seqMatch = /^(.*?)_(\d+)$/.exec(m[4]);
+  const [name, seq] = seqMatch ? [seqMatch[1], Number(seqMatch[2])] : [m[4], 0];
+  const list = byPatch.get(patch) ?? byPatch.set(patch, []).get(patch)!;
+  if (name.startsWith("item_")) {
+    list.push({ kind: "item", owner: name.slice(5), sub: "", seq, text });
+    continue;
+  }
+  const hero = heroNames.find((h) => name === h || name.startsWith(`${h}_`));
+  if (hero) list.push({ kind: "hero", owner: hero, sub: name === hero ? "hero" : name.slice(hero.length + 1), seq, text });
+  else list.push({ kind: "general", owner: "", sub: name, seq, text });
+}
+const ordered = [...byPatch.keys()].sort((a, b) => {
+  const [x, y] = [sortKey(a), sortKey(b)];
+  return x[0] - y[0] || x[1] - y[1] || x[2].localeCompare(y[2]);
+});
+const recent = ordered.slice(-KEEP_PATCHES);
+const patchOut = {
+  current: ordered.at(-1) ?? "",
+  clientVersion: info.ClientVersion,
+  patches: Object.fromEntries(recent.map((p) => [p, byPatch.get(p)!.sort((a, b) => a.owner.localeCompare(b.owner) || a.sub.localeCompare(b.sub) || a.seq - b.seq)])),
+};
+await writeFile("knowledge/game/patch.json", JSON.stringify(patchOut, null, 1));
+console.log(`Current patch: ${patchOut.current} (notes kept for ${recent.join(", ")}).`);

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Generate Dota 2 in-game hero guides (.build) from Dota2ProTracker meta data",
+  "description": "Generate and update Dota 2 in-game hero guides (.build) from STRATZ and OpenDota stats",
   "scripts": {
     "build": "tsc",
     "start": "tsx src/cli.ts",
@@ -14,7 +14,11 @@
     "sync-abilities": "tsx scripts/sync-abilities.ts",
     "sync-wiki-heroes": "tsx scripts/sync-wiki-heroes.ts",
     "ability-report": "tsx scripts/ability-report.ts",
-    "sync-hero-feed": "tsx scripts/sync-hero-feed.ts"
+    "sync-hero-feed": "tsx scripts/sync-hero-feed.ts",
+    "update": "tsx scripts/update.ts",
+    "sync-talents": "tsx scripts/sync-talents.ts",
+    "patch-watch": "tsx scripts/patch-watch.ts",
+    "check-sources": "tsx scripts/check-sources.ts"
   },
   "engines": {
     "node": ">=18.17"

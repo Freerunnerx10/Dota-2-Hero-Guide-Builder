@@ -1,0 +1,98 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { aggregate, enhancementOptions, skillOrders, type AggContext } from "../src/stats/aggregate.js";
+import { estimatePositions } from "../src/stats/positions.js";
+import type { MatchRecord } from "../src/stats/types.js";
+
+const ITEMS: Record<number, string> = { 1: "item_blink", 2: "item_tango", 3: "item_phase_boots", 4: "item_ogre_axe", 5: "item_black_king_bar", 6: "item_maelstrom", 7: "item_quelling_blade" };
+const ABIL: Record<number, string> = { 10: "axe_battle_hunger", 11: "axe_counter_helix", 12: "axe_berserkers_call", 13: "axe_culling_blade", 20: "special_bonus_unique_axe_8", 21: "special_bonus_unique_axe_culling_blade_speed_duration" };
+const ctx = (over: Partial<AggContext> = {}): AggContext => ({
+  itemName: (id) => ITEMS[id],
+  abilityName: (id) => ABIL[id],
+  isBuildItem: (i) => !["item_tango", "item_ogre_axe"].includes(i),
+  talents: [
+    { name: "special_bonus_unique_axe_culling_blade_speed_duration", level: 10, title: "+3s" },
+    { name: "special_bonus_unique_axe_8", level: 10, title: "+8%" },
+  ],
+  neutralTiers: [
+    { tier: 1, startTime: "0:00", trinketOptions: 4, enhancementOptions: 4, trinkets: ["item_occult_bracelet"], enhancements: { global: { item_enhancement_vital: 1 }, strength: { item_enhancement_brawny: 1 }, intelligence: { item_enhancement_mystical: 1 } } },
+    { tier: 2, startTime: "15:00", trinketOptions: 5, enhancementOptions: 5, trinkets: ["item_essence_ring"], enhancements: { global: {}, strength: { item_enhancement_tough: 2 } } },
+  ],
+  pool: "strength",
+  hasSpiritBear: false,
+  ...over,
+});
+const meta = { heroId: 2, position: 3, bracketLabel: "Divine/Immortal", windowDays: 8, pulledAt: "2026-10-14T00:00:00Z" };
+
+const MAIN = [10, 11, 11, 12, 11, 13, 11, 12, 12, 20, 12, 13, 10];
+const ALT = [10, 11, 12, 11, 11, 13, 11, 12, 12, 20, 12, 13, 10];
+function rec(i: number, over: Partial<MatchRecord> = {}): MatchRecord {
+  return {
+    matchId: i, startTime: 0, win: i % 2 === 0, parsed: true, position: 3,
+    purchases: [{ time: -60, item: "item_tango" }, { time: -50, item: "item_quelling_blade" }, { time: 400, item: "item_phase_boots" }, { time: 900, item: "item_ogre_axe" }, { time: 1000, item: "item_blink" }],
+    skillPoints: i < 3 ? ALT : MAIN,
+    neutralHistory: [{ time: 60, trinket: "item_occult_bracelet", enhancement: "item_enhancement_brawny" }, { time: 920, trinket: "item_essence_ring", enhancement: "item_enhancement_mystical" }],
+    heroItems: [1, 3], bearItems: null,
+    ...over,
+  };
+}
+
+test("OpenDota-only: items, starting inventory, skill orders, talents, neutrals", () => {
+  const s = aggregate(meta, undefined, Array.from({ length: 12 }, (_, i) => rec(i)), ctx())!;
+  assert.deepEqual(s.sources, ["OpenDota"]);
+  assert.equal(s.matches, 12);
+  assert.deepEqual(s.startingInventory, ["item_tango", "item_quelling_blade"]);
+  assert.deepEqual(s.items.map((i) => i.item).sort(), ["item_blink", "item_phase_boots"], "consumables and basic parts dropped");
+  assert.equal(Math.round(s.items.find((i) => i.item === "item_blink")!.avgMinute!), 17);
+  assert.equal(s.skillOrders.length, 2);
+  assert.equal(s.skillOrders[0].sequence.slice(0, 3).join(","), "axe_battle_hunger,axe_counter_helix,axe_counter_helix");
+  assert.equal(s.skillOrders[1].pr, 3 / 12);
+  assert.ok(!s.skillOrders[0].sequence.some((x) => x.startsWith("special_bonus")), "talents not in skill order");
+  assert.deepEqual(s.talents.map((t) => [t.name, t.pr]), [["special_bonus_unique_axe_8", 1]]);
+  const t1 = s.neutrals.filter((n) => n.tier === 1).map((n) => n.item).sort();
+  assert.deepEqual(t1, ["item_enhancement_brawny", "item_occult_bracelet"]);
+  assert.ok(!s.neutrals.some((n) => n.item === "item_enhancement_mystical"), "an enhancement Axe can't be offered is never counted");
+});
+
+test("STRATZ takes over matches, items and talents when present", () => {
+  const stratz = {
+    matchCount: 1000, winCount: 520,
+    starting: [{ itemId: 2, matchCount: 900, winCount: 470 }, { itemId: 7, matchCount: 600, winCount: 300 }],
+    purchases: [{ itemId: 1, time: 14, matchCount: 700, winCount: 400 }, { itemId: 5, time: 22, matchCount: 300, winCount: 170 }, { itemId: 4, time: 18, matchCount: 500, winCount: 250 }],
+    talents: [{ abilityId: 20, matchCount: 840, winCount: 410 }, { abilityId: 21, matchCount: 160, winCount: 77 }],
+    neutrals: [],
+  };
+  const s = aggregate(meta, stratz, [], ctx())!;
+  assert.deepEqual(s.sources, ["STRATZ"]);
+  assert.equal(s.winRate, 0.52);
+  assert.deepEqual(s.items.map((i) => [i.item, i.pr, i.avgMinute]), [["item_blink", 0.7, 14], ["item_black_king_bar", 0.3, 22]]);
+  assert.deepEqual(s.talents.map((t) => [t.name, t.pr]), [["special_bonus_unique_axe_8", 0.84], ["special_bonus_unique_axe_culling_blade_speed_duration", 0.16]]);
+  assert.deepEqual(s.startingInventory, ["item_tango", "item_quelling_blade"]);
+});
+
+test("STRATZ purchase times in seconds are converted to minutes", () => {
+  const stratz = { matchCount: 10, winCount: 5, starting: [], talents: [], neutrals: [], purchases: [{ itemId: 1, time: 840, matchCount: 7, winCount: 4 }] };
+  assert.equal(aggregate(meta, stratz, [], ctx())!.items[0].avgMinute, 14);
+});
+
+test("Lone Druid: items that end up on the bear are marked as Spirit Bear items", () => {
+  const records = Array.from({ length: 8 }, (_, i) => rec(i, { heroItems: [3], bearItems: [6, 7] }));
+  const s = aggregate({ ...meta, heroId: 80, position: 1 }, undefined, records, ctx({ hasSpiritBear: true }))!;
+  const unit = (i: string) => s.items.find((x) => x.item === i)?.unit;
+  assert.equal(unit("item_phase_boots"), "hero");
+  assert.equal(unit("item_maelstrom"), "spirit_bear");
+});
+
+test("too few parsed matches gives no skill order rather than a guess", () => {
+  assert.deepEqual(skillOrders([rec(1), rec(2)], ctx()), []);
+});
+
+test("enhancement options follow the hero's attribute pool", () => {
+  assert.deepEqual([...enhancementOptions(ctx(), 1)].sort(), ["item_enhancement_brawny", "item_enhancement_vital"]);
+});
+
+test("positions from lanes: richer hero in a lane is the core", () => {
+  const p = (hero_id: number, lane_role: number, net_worth: number) => ({ hero_id, lane_role, net_worth });
+  const pos = estimatePositions([p(1, 1, 20000), p(5, 1, 6000), p(2, 2, 15000), p(3, 3, 12000), p(4, 3, 7000)]);
+  assert.deepEqual([1, 2, 3, 4, 5].map((h) => pos.get(h)), [1, 2, 3, 4, 5]);
+});
