@@ -5,6 +5,7 @@ import { recentChangeLines } from "./patch-notes.js";
 import { abilityTooltip, itemTooltip, pct, statLine } from "./describe.js";
 import { HERO_NOTES, ROLE_NOTES } from "./hero-notes.js";
 import { HERO_ITEM_NOTES } from "./item-pairs.js";
+import { counterItemsFor, itemEffects, KIND_COUNTERS, onlyStats } from "./item-effects.js";
 import { ABILITY_COUNTERS, HERO_TAGS, ITEM_COUNTERED_BY, ITEM_COUNTERS, TAG_ANSWERS, TAG_LABEL, type CounterHow } from "./counters.js";
 import { enhancementOptions } from "./stats/aggregate.js";
 import { contextFor } from "./stats/collect.js";
@@ -32,6 +33,9 @@ const SOURCE_DETAIL: Record<string, string> = {
 };
 const MAX_GOOD_AGAINST = 8;
 const MAX_COUNTER_HEROES = 6;
+const MAX_EFFECT_KINDS = 3;
+const MAX_KIND_ITEMS = 5;
+const MAX_KIND_HEROES = 3;
 
 export interface BuilderOptions {
   coreThreshold: number;
@@ -200,15 +204,32 @@ export function abilityCounters(c: Constants, hero: string, abilityTitle: string
   return lines.length ? `COUNTERS\n${lines.join("\n")}` : "";
 }
 
-/** COUNTERED BY section for an item tooltip: items and hero abilities that beat it. */
+/** COUNTERED BY section for an item tooltip: the hand-written entry for the item (if any), then what answers
+ *  each effect the item gives, read from its game values. Every shop item, neutral trinket and enhancement gets one. */
 export function itemCounteredBy(c: Constants, item: string, ownHero: string): string {
-  const entry = ITEM_COUNTERED_BY.find((x) => x.item === item);
-  if (!entry) return "";
+  const inGame = (i: string) => {
+    const src = c.game?.items?.[i]?.source;
+    return (src === "shop" || src === "neutral") && !c.game?.items?.[i]?.obsolete;
+  };
+  const name = (i: string) => c.item(i)?.dname ?? i;
   const lines: string[] = [];
-  if (entry.items.length) lines.push(`- Items: ${entry.items.map((i) => c.item(i)?.dname ?? i).join(", ")}`);
-  const heroes = counterAbilities(c, entry.how, ownHero);
-  if (heroes.length) lines.push(`- Heroes: ${listMore(heroes, MAX_COUNTER_HEROES)}`);
-  lines.push(entry.reason);
+  const shown = new Set<string>();
+  const entry = ITEM_COUNTERED_BY.find((x) => x.item === item);
+  if (entry) {
+    entry.items.forEach((i) => shown.add(i));
+    const parts = [entry.items.length ? `Items: ${entry.items.map(name).join(", ")}` : "", counterAbilities(c, entry.how, ownHero).length ? `Heroes: ${listMore(counterAbilities(c, entry.how, ownHero), MAX_COUNTER_HEROES)}` : ""].filter(Boolean);
+    lines.push(...parts.map((p) => `- ${p}`), entry.reason);
+  }
+  for (const kind of itemEffects(item).slice(0, MAX_EFFECT_KINDS)) {
+    const k = KIND_COUNTERS[kind];
+    const items = counterItemsFor(kind, inGame, (i) => c.game?.items?.[i]?.source === "neutral", (i) => c.game?.items?.[i]?.cost ?? 0).filter((i) => i !== item);
+    if (items.length && items.every((i) => shown.has(i))) continue; // already covered by the hand-written entry
+    items.forEach((i) => shown.add(i));
+    const heroes = counterAbilities(c, k.how, ownHero);
+    const what = [items.length ? items.slice(0, MAX_KIND_ITEMS).map(name).join(", ") : "", heroes.length ? `heroes: ${listMore(heroes, MAX_KIND_HEROES)}` : ""].filter(Boolean).join("; ");
+    lines.push(`- ${k.label}: ${what ? `${what}. ` : ""}${k.reason}`);
+  }
+  if (!lines.length) lines.push(onlyStats(item) ? "No direct counter: it only gives attributes or health." : "No direct counter.");
   return `COUNTERED BY\n${lines.join("\n")}`;
 }
 

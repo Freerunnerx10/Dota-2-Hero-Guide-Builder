@@ -56,6 +56,22 @@ test("ability counters name abilities the hero has, and say when Aghanim's is ne
     else if ((mine.get(a.ability) || undefined) !== a.needs && mine.get(a.ability)) bad.push(`${a.hero}: "${a.ability}" needs Aghanim's ${mine.get(a.ability)}`);
   }
   for (const x of [...ITEM_COUNTERED_BY.flatMap((e) => [e.item, ...e.items]), ...ITEM_COUNTERS.map((e) => e.item)])
-    if (items[x]?.source !== "shop") bad.push(`${x} is not a shop item`);
+    if (items[x]?.source !== "shop" && items[x]?.source !== "neutral") bad.push(`${x} is not in the game`);
   assert.deepEqual(bad, []);
+});
+
+test("item effects come from the game values", async () => {
+  const { itemEffects, counterItemsFor, KIND_COUNTERS, onlyStats } = await import("../src/item-effects.js");
+  const items = (await import("../knowledge/game/items.json", { with: { type: "json" } })).default.items as Record<string, { source: string; cost: number }>;
+  const inGame = (i: string) => items[i]?.source === "shop" || items[i]?.source === "neutral";
+  const heal = counterItemsFor("healing", inGame, (i) => items[i]?.source === "neutral", (i) => items[i]?.cost ?? 0);
+  assert.ok(heal.includes("item_spirit_vessel") && heal.includes("item_skadi"));
+  assert.ok(!heal.includes("item_shivas_guard"), "Shiva's Guard has no healing reduction in the game values");
+  assert.ok(heal.indexOf("item_spirit_vessel") < heal.indexOf("item_crippling_crossbow"), "shop items before neutral items");
+  assert.deepEqual(itemEffects("item_butterfly").slice(0, 2), ["evasion", "attack"]);
+  assert.ok(!itemEffects("item_enhancement_vast").includes("armor"), "a negative value is a penalty, not an effect");
+  assert.ok(!itemEffects("item_bracer").includes("healing"), "small regen isn't worth countering");
+  assert.ok(onlyStats("item_ultimate_orb"));
+  const missing = Object.values(KIND_COUNTERS).flatMap((k) => k.items).filter((i) => !inGame(i));
+  assert.deepEqual(missing, []);
 });

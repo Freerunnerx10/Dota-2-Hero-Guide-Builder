@@ -116,3 +116,14 @@ test("skill and item tooltips show what they counter and what counters them", ()
   assert.match(lotus, /GOOD AGAINST/);
   assert.match(lotus, /COUNTERED BY/);
 });
+
+test("every shop item, neutral trinket and enhancement gets a COUNTERED BY section", async () => {
+  const { itemCounteredBy } = await import("../src/builder.js");
+  const neut = c.neutrals.flatMap((t) => [...t.trinkets, ...Object.values(t.enhancements).flatMap((p) => Object.keys(p))]);
+  const all = [...new Set([...Object.entries(c.game!.items).filter(([, m]) => m.source === "shop" && !m.obsolete).map(([k]) => k), ...neut])];
+  const plain = all.filter((i) => /No direct counter\.$/.test(itemCounteredBy(c, i, "axe")));
+  for (const i of all) assert.match(itemCounteredBy(c, i, "axe"), /^COUNTERED BY\n/);
+  assert.ok(plain.length < all.length * 0.1, `too many items without a counter: ${plain.join(", ")}`);
+  assert.match(itemCounteredBy(c, "item_satanic", "axe"), /- Healing: .*Spirit Vessel/);
+  assert.match(itemCounteredBy(c, "item_rod_of_atos", "axe"), /Linken's Sphere/);
+});
