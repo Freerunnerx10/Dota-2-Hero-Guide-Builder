@@ -16,7 +16,7 @@ interface OdHero {
 
 interface OdItem {
   dname?: string;
-  attrib?: { display?: string; value?: string }[];
+  attrib?: { key: string; display?: string; value?: string }[];
   abilities?: { type: string; title: string; description: string }[];
   notes?: string;
   tier?: number;

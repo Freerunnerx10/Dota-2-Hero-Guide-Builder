@@ -55,6 +55,12 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
     - With thin stats, `ITEM_FIT` decides by primary attribute and melee/ranged.
     - `build: true` items (Battle Fury, Midas, Radiance, Blink…) are never guessed; they need the hero's stats.
     - Items the stats pipeline doesn't record (consumables like wards and Dust, basic parts like Ring of Health) are always judged by `ITEM_FIT`.
+- **Neutral items** (`addNeutrals` in builder.ts):
+  - One group per tier: "Neutral Tier N (start time)".
+  - Enhancements come from `enhancementOptions` (global pool + the hero's attribute pool, from `knowledge/game/neutrals.json`).
+  - With no pick data for a tier, all of the hero's options for that tier are listed.
+  - `enhancementTip` shows the values at the level each tier offers (`valuesAtLevel`).
+- **Item text:** `itemWhat` in describe.ts takes stat numbers from the game files (`gameValue` in item-effects.ts) and descriptions from `knowledge/game/item-text.json` (built by `sync-game-data` from the game's localisation plus values). OpenDota constants supply only the stat labels and a fallback.
 - `src/hero-notes.ts`: `ROLE_NOTES` (Pos 1–5) and `HERO_NOTES` (every hero; `section` = playstyle/laning/item/ability).
 - `src/item-notes.ts`, `item-pairs.ts`, `situational.ts`, `knowledge.ts`, `ability-notes.ts`: hand-written item/skill guidance.
 - `src/patch-notes.ts`: RECENT CHANGES from Valve's patch notes.
@@ -135,7 +141,7 @@ Every change must be recorded in `CHANGELOG.md`, in the same commit as the chang
 ## Known gaps / unverified
 - **STRATZ:** the query fields are unverified against the live schema (the dev sandbox can't reach api.stratz.com). Run `npm run check-sources` on the user's PC.
 - **Unchecked in the Dota client:**
-  - whether the "Neutral Enhancements" item category displays
+  - whether enhancement items display inside the "Neutral Tier N" item groups
   - whether long tooltips get cut off (the overview is protected by the 8,000-byte limit in `src/limits.ts`)
 - **OpenDota:** the parse rate limits skill-order and neutral data. Combos with too few parsed matches carry the previous data forward or omit the section.
 - `meta.config.json` (`patch`, `mmr` label) is a fallback only; the patch normally comes from `knowledge/game/patch.json`.

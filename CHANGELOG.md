@@ -7,6 +7,10 @@ Dates are UTC (DD/MM/YYYY).
 ## [Unreleased]
 
 ### Added
+- **One item group per neutral tier**, e.g. "Neutral Tier 2 (15:00)", holding that tier's top trinkets and enhancement (replaces the separate "Top Neutral Items" and "Neutral Enhancements" groups). (14/10/2026)
+  - **No pick data for a tier:** the guide lists the hero's actual enhancement options for that tier from the game files (its attribute's pool plus the general one), in the group and in the overview. Tier 5 always includes the hero's attribute‑specific enhancement (e.g. Hulking for strength heroes).
+  - **Enhancement tooltips** show the values at each tier the enhancement is listed at (e.g. "At Tier 1 (level 1): +110 Health"), and which tiers offer stronger versions, instead of every level at once.
+- **Item descriptions from the game's own text** (`knowledge/game/item-text.json`, made by the game data sync). Numbers are filled in from the current game values; OpenDota's copy is only a fallback. (14/10/2026)
 - **Guides stay steady between daily updates** (`src/stability.ts`). (14/10/2026)
   - **Buffer around the lines:**
     - An item already core stays core until it drops below 45%; a new item needs 55% to become core.
@@ -70,6 +74,11 @@ Dates are UTC (DD/MM/YYYY).
 - Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
 
 ### Fixed
+- Item tooltip numbers that were out of date because they came from OpenDota's copy (14/10/2026):
+  - Shiva's Guard's Arctic Blast deals 225 damage (was shown as 260) and its aura slows attack speed by 40 (was 45).
+  - Enhancement values, e.g. Crude, now match 7.41f.
+  - Stat numbers now come from the game files for every item.
+- Penalty stats on enhancements read "- -9% Intelligence"; they now read "-9% Intelligence". Stats that are zero are left out. (14/10/2026)
 - `npm run sample-guide` and `npm run preview` did nothing on Windows (the "run directly" check never matched Windows paths). (14/10/2026)
 - Counter and "buy it when" text corrected against 7.41f item descriptions (14/10/2026):
   - Shiva's Guard has no healing reduction.

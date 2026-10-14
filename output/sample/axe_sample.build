@@ -37,9 +37,9 @@ Level 25: +85 Berserker's Call AoE — 81% picked, 62% WR. Other option: +150 Cu
 NEUTRAL ITEMS (per tier: trinket + enhancement)
 Tier 1 (0:00): Chipped Vest (40%, 52% WR) + Brawny (60%, 53% WR)
 Tier 2 (15:00): Poor Man's Shield (45%, 51% WR) + Tough (50%, 52% WR)
-Tier 3 (25:00): Cloak of Flames (35%, 50% WR)
-Tier 4 (35:00): Conjurer's Catalyst (30%, 51% WR)
-Tier 5 (60:00): Dezun Bloodrite (30%, 52% WR)
+Tier 3 (25:00): Cloak of Flames (35%, 50% WR) + enhancement options: Brawny, Tough, Crude, Quickened, Greedy
+Tier 4 (35:00): Conjurer's Catalyst (30%, 51% WR) + enhancement options: Brawny, Tough, Crude, Quickened, Timeless
+Tier 5 (60:00): Dezun Bloodrite (30%, 52% WR) + enhancement options: Hulking, Timeless, Evolved, Fleetfooted, Vampiric
 
 COUNTERED BY (items enemies may buy against you)
 - Berserker's Call (big disable): Black King Bar
@@ -60,12 +60,12 @@ Weak against:
 - Naga Siren: their Ensnare (with Aghanim's Scepter) answers your Counter Helix
 - Phantom Assassin: their Fan of Knives (with Aghanim's Scepter) answers your Counter Helix
 
-Guide and data updated: 14/10/2026 18:57 UTC"
+Guide and data updated: 14/10/2026 19:31 UTC"
 	"GuideRevision"		"1"
 	"AssociatedWorkshopItemID"		"0x0000000000000000"
 	"OriginalCreatorID"		"0x0000000000000000"
 	"GuideFormatVersion"		"2"
-	"TimeUpdated"		"0x000000006ACFD0B3"
+	"TimeUpdated"		"0x000000006ACFD89C"
 	"TimePublished"		"0x0000000000000000"
 	"ItemBuild"
 	{
@@ -131,22 +131,46 @@ Guide and data updated: 14/10/2026 18:57 UTC"
 			{
 				"item"		"item_refresher"
 			}
-			"Top Neutral Items"
+			"Neutral Tier 1 (0:00)"
 			{
 				"item"		"item_chipped_vest"
 				"item"		"item_polliwog_charm"
+				"item"		"item_enhancement_brawny"
+			}
+			"Neutral Tier 2 (15:00)"
+			{
 				"item"		"item_poor_mans_shield"
+				"item"		"item_enhancement_tough"
+			}
+			"Neutral Tier 3 (25:00)"
+			{
 				"item"		"item_cloak_of_flames"
 				"item"		"item_gunpowder_gauntlets"
-				"item"		"item_conjurers_catalyst"
-				"item"		"item_rattlecage"
-				"item"		"item_dezun_bloodrite"
-				"item"		"item_minotaur_horn"
-			}
-			"Neutral Enhancements"
-			{
 				"item"		"item_enhancement_brawny"
 				"item"		"item_enhancement_tough"
+				"item"		"item_enhancement_crude"
+				"item"		"item_enhancement_quickened"
+				"item"		"item_enhancement_greedy"
+			}
+			"Neutral Tier 4 (35:00)"
+			{
+				"item"		"item_conjurers_catalyst"
+				"item"		"item_rattlecage"
+				"item"		"item_enhancement_brawny"
+				"item"		"item_enhancement_tough"
+				"item"		"item_enhancement_crude"
+				"item"		"item_enhancement_quickened"
+				"item"		"item_enhancement_timeless"
+			}
+			"Neutral Tier 5 (60:00)"
+			{
+				"item"		"item_dezun_bloodrite"
+				"item"		"item_minotaur_horn"
+				"item"		"item_enhancement_hulking"
+				"item"		"item_enhancement_timeless"
+				"item"		"item_enhancement_evolved"
+				"item"		"item_enhancement_fleetfooted"
+				"item"		"item_enhancement_vampiric"
 			}
 		}
 		"ItemTooltips"
@@ -229,7 +253,7 @@ COUNTERED BY
 
 WHAT IT DOES
 Stats: +50 Movement Speed, +18 Damage (MELEE), +12 Damage (RANGED), +4 Armor
-ACTIVE - Phase: Gives 20% increased movement speed on melee heroes, and 10% on ranged heroes, and lets you move through units and turn more quickly for 3 seconds.
+ACTIVE - Phase: Gives 20% increased movement speed on melee heroes, and 10% on ranged heroes, and lets you move through units and turn more quickly for 3 seconds.  Movement speed bonuses from multiple pair…
 
 USE IT FOR
 Move speed, damage, and phase to chase or escape.
@@ -246,7 +270,7 @@ COUNTERED BY
 
 WHAT IT DOES
 Stats: +6 Strength, +2 Armor
-ACTIVE - Sacrifice: Consume %abilityhealthcost% health to temporarily gain 170 mana.  Lasts 10 seconds.
+ACTIVE - Sacrifice: Consume %AbilityHealthCost% health to temporarily gain 170 mana.  Lasts 10 seconds.
 
 USE IT FOR
 Sacrifice health for mana.
@@ -393,9 +417,9 @@ Targeted spells cast on the shielded hero are sent back at you (the hero still t
 			"item_shivas_guard"		"SITUATIONAL · 14% picked · 56% WR · avg min 38
 
 WHAT IT DOES
-Stats: +0 Health Regeneration, +17 Armor, +75 Area of Effect
-ACTIVE - Arctic Blast: Emits a freezing wave that deals 260 magical damage to enemies and slows their movement by -40% for 4 seconds.
-PASSIVE - Freezing Aura: Reduces the attack speed of all enemies by -45.
+Stats: +17 Armor, +75 Area of Effect
+ACTIVE - Arctic Blast: Emits a freezing wave that deals 225 magical damage to enemies and slows their movement by -40% for 4 seconds.
+PASSIVE - Freezing Aura: Reduces the attack speed of all enemies by -40.
 
 USE IT FOR
 Aura that slows attack speed and gives a nova.
@@ -479,7 +503,7 @@ No direct counter: it only gives attributes or health."
 
 WHAT IT DOES
 Stats: +7 Agility
-PASSIVE - Corrosion: Your attacks reduce the target's armor by -2, slows their movement by -16% (-8% against melee targets), and reduces Health Restoration by 16%.  Lasts for 3 seconds.
+PASSIVE - Corrosion: Your attacks reduce the target's armor by -2, slows their movement by -16% (-8% against melee targets), and reduces Health Restoration by 18%.  Lasts for 3 seconds.
 
 USE IT FOR
 Armor reduction, slow and healing reduction on attack.
@@ -569,7 +593,7 @@ COUNTERED BY
 			"item_heavens_halberd"		"ROLE · Offlane option · 4% picked · 56% WR · avg min 27
 
 WHAT IT DOES
-Stats: +9 Armor, +6 Health Regeneration, +25% Evasion
+Stats: +9 Armor, +6.5 Health Regeneration, +25% Evasion
 ACTIVE - Disarm: Prevents a target from attacking for 3. 5 seconds.
 
 USE IT FOR
@@ -588,7 +612,7 @@ COUNTERED BY
 			"item_spirit_vessel"		"ROLE · Offlane option · 3% picked · 53% WR · avg min 20
 
 WHAT IT DOES
-Stats: +1.75 Mana Regeneration, +10 All Attributes, +2 Armor, +0 Health
+Stats: +1.75 Mana Regeneration, +10 All Attributes, +2 Armor
 ACTIVE - Soul Release: When used against enemies, it reduces health by 4% of current health per second, and reduces Health Restoration by 70%.  Deals 25 damage per second.
 
 USE IT FOR
@@ -671,7 +695,7 @@ COUNTERED BY
 			"item_refresher"		"ROLE · Offlane option · 5% picked · 58% WR · avg min 46
 
 WHAT IT DOES
-Stats: +14 Health Regeneration, +7.0 Mana Regeneration, +0 Damage
+Stats: +14 Health Regeneration, +7.0 Mana Regeneration
 ACTIVE - Reset Cooldowns: Resets the cooldowns of all your abilities.  Shares a cooldown with Refresher Shard.
 
 USE IT FOR
@@ -706,13 +730,6 @@ T1. Health regen for an ally; faster in water.
 
 COUNTERED BY
 - Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration."
-			"item_enhancement_brawny"		"NEUTRAL · Tier 1 enhancement · 60% picked · 53% WR
-
-WHAT IT DOES
-Stats: +110 / 150 / 190 / 230 Health, +0 / 3 / 6 / 9 Health Regeneration, +0 / 0 / 0 / 25% Slow Resistance
-
-COUNTERED BY
-- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration."
 			"item_poor_mans_shield"		"NEUTRAL · Tier 2 · 45% picked · 51% WR
 
 WHAT IT DOES
@@ -723,14 +740,6 @@ T2. Blocks damage from every attack.
 
 COUNTERED BY
 - Armor: Orb of Blight, Orb of Corrosion, Desolator, Assault Cuirass, Stygian Desolator; heroes: Slardar (Corrosive Haze), Dazzle (Weave), Templar Assassin (Meld). Armor reduction lowers it; magic damage ignores armor."
-			"item_enhancement_tough"		"NEUTRAL · Tier 2 enhancement · 50% picked · 52% WR
-
-WHAT IT DOES
-Stats: +7 / 10 / 13 / 16 Damage, +0 / 4 / 6 / 8 Armor, +0 / 0 / 0 / 40% Knockback Resistance
-
-COUNTERED BY
-- Armor: Orb of Blight, Orb of Corrosion, Desolator, Assault Cuirass, Stygian Desolator; heroes: Slardar (Corrosive Haze), Dazzle (Weave), Templar Assassin (Meld). Armor reduction lowers it; magic damage ignores armor.
-- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
 			"item_cloak_of_flames"		"NEUTRAL · Tier 3 · 35% picked · 50% WR
 
 WHAT IT DOES
@@ -754,7 +763,7 @@ COUNTERED BY
 			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · 30% picked · 51% WR
 
 WHAT IT DOES
-PASSIVE - Spellover: Dealing 100 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 40 damage to their allies, other targets deal 15 damage.
+PASSIVE - Spellover: Dealing 200 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 80 damage to their allies, other targets deal 20 damage.
 
 USE IT FOR
 T4. Spell damage splashes to nearby enemies.
@@ -764,7 +773,7 @@ COUNTERED BY
 			"item_rattlecage"		"NEUTRAL · Tier 4 · 28% picked · 53% WR
 
 WHAT IT DOES
-PASSIVE - Reverberate: After taking 220 damage from any source, the wearer fires a projectile at up to 2 random enemies in a 600 radius, prioritizing heroes, that deal 110 physical damage and slow the targets mov…
+PASSIVE - Reverberate: After taking 220 damage from any source, the wearer fires a projectile at up to 2 random enemies in a 600 radius, prioritizing heroes, that deal 90 physical damage and slow the targets move…
 
 USE IT FOR
 T4. Fires projectiles when you take damage.
@@ -774,7 +783,7 @@ COUNTERED BY
 			"item_dezun_bloodrite"		"NEUTRAL · Tier 5 · 30% picked · 52% WR
 
 WHAT IT DOES
-PASSIVE - Blood Invocation: Spells have a 16% larger Area of Effect, but now additionally cost health equal to 35% of their mana cost.
+PASSIVE - Blood Invocation: Spells have a 20% larger Area of Effect, but now additionally cost health equal to 35% of their mana cost.
 
 USE IT FOR
 T5. Larger spell area at a health cost.
@@ -784,13 +793,116 @@ No direct counter."
 			"item_minotaur_horn"		"NEUTRAL · Tier 5 · 25% picked · 55% WR
 
 WHAT IT DOES
-ACTIVE - Lesser Avatar: Applies a basic dispel.  Grants 50% magic resistance and immunity to reflected and pure damage for 2s.
+ACTIVE - Lesser Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage for 2s.
 
 USE IT FOR
 T5. Short BKB-like spell immunity.
 
 COUNTERED BY
 - Magic resistance: Bloodstone, Parasma. Physical damage ignores it; these lower magic resistance."
+			"item_enhancement_brawny"		"NEUTRAL · Tier 1 enhancement · 60% picked · 53% WR
+
+WHAT IT DOES
+At Tier 1 (level 1):
+Stats: +110 Health
+At Tier 3 (level 3):
+Stats: +190 Health, +6 Health Regeneration
+At Tier 4 (level 4):
+Stats: +230 Health, +9 Health Regeneration, +25% Slow Resistance
+Offered at Tier 1 (level 1), Tier 2 (level 2), Tier 3 (level 3), Tier 4 (level 4): later tiers offer stronger versions.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration."
+			"item_enhancement_tough"		"NEUTRAL · Tier 2 enhancement · 50% picked · 52% WR
+
+WHAT IT DOES
+At Tier 2 (level 2):
+Stats: +9 Damage, +4 Armor
+At Tier 3 (level 3):
+Stats: +12 Damage, +6 Armor
+At Tier 4 (level 4):
+Stats: +15 Damage, +8 Armor, +40% Knockback Resistance
+Offered at Tier 1 (level 1), Tier 2 (level 2), Tier 3 (level 3), Tier 4 (level 4): later tiers offer stronger versions.
+
+COUNTERED BY
+- Armor: Orb of Blight, Orb of Corrosion, Desolator, Assault Cuirass, Stygian Desolator; heroes: Slardar (Corrosive Haze), Dazzle (Weave), Templar Assassin (Meld). Armor reduction lowers it; magic damage ignores armor.
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_enhancement_crude"		"NEUTRAL · Tier 3 enhancement option (no pick data yet)
+
+WHAT IT DOES
+At Tier 3 (level 2):
+Stats: +12% Health Restoration, -9% Base Attack Time, -9% Intelligence
+At Tier 4 (level 3):
+Stats: +15% Health Restoration, -12% Base Attack Time, -9% Intelligence
+Offered at Tier 2 (level 1), Tier 3 (level 2), Tier 4 (level 3): later tiers offer stronger versions.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration.
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_enhancement_quickened"		"NEUTRAL · Tier 3 enhancement option (no pick data yet)
+
+WHAT IT DOES
+At Tier 3 (level 3):
+Stats: +25 Movement Speed, +160 Mana
+At Tier 4 (level 4):
+Stats: +30 Movement Speed, +220 Mana, +15% Evasion
+Offered at Tier 1 (level 1), Tier 2 (level 2), Tier 3 (level 3), Tier 4 (level 4): later tiers offer stronger versions.
+
+COUNTERED BY
+- Evasion: Monkey King Bar, Bloodthorn; heroes: Tusk (Walrus PUNCH!), Monkey King (Boundless Strike), Mars (God's Rebuke) and 1 more. These give attacks a chance to pierce evasion (Bloodthorn: always, against the silenced target).
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mana Burn, Mind Flare). Mana burn drains the extra mana."
+			"item_enhancement_greedy"		"NEUTRAL · Tier 3 enhancement option (no pick data yet)
+
+WHAT IT DOES
+At Tier 3 (level 2):
+Stats: +GPM BONUS 90, +200 Mana, -70 Attack Damage
+Offered at Tier 2 (level 1), Tier 3 (level 2): later tiers offer stronger versions.
+
+COUNTERED BY
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mana Burn, Mind Flare). Mana burn drains the extra mana."
+			"item_enhancement_timeless"		"NEUTRAL · Tier 4 enhancement option (no pick data yet)
+
+WHAT IT DOES
+At Tier 4 (level 1):
+Stats: +8% Debuff Duration, +5% Spell Amplification
+At Tier 5 (level 2):
+Stats: +15% Debuff Duration, +12% Spell Amplification
+Offered at Tier 4 (level 1), Tier 5 (level 2): later tiers offer stronger versions.
+
+COUNTERED BY
+- Magic damage: Black King Bar, Pipe of Insight, Glimmer Cape, Mage Slayer; heroes: Oracle (Fate's Edict), Anti-Mage (Counterspell), Lifestealer (Rage) and 4 more. Magic resistance and barriers soak magic damage; Mage Slayer also lowers the attacked hero's spell damage."
+			"item_enhancement_hulking"		"NEUTRAL · Tier 5 enhancement option (no pick data yet)
+
+WHAT IT DOES
+At Tier 5 (level 1):
+Stats: +5% Health, +1.5% Max Health Regen, -30% Attack Speed
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration."
+			"item_enhancement_evolved"		"NEUTRAL · Tier 5 enhancement option (no pick data yet)
+
+WHAT IT DOES
+At Tier 5 (level 1):
+Stats: +40 Primary Attribute
+
+COUNTERED BY
+No direct counter: it only gives attributes or health."
+			"item_enhancement_fleetfooted"		"NEUTRAL · Tier 5 enhancement option (no pick data yet)
+
+WHAT IT DOES
+At Tier 5 (level 1):
+Stats: +115 Movement Speed
+
+COUNTERED BY
+- Movement speed: Rod of Atos, Gleipnir, Eye of Skadi, Diffusal Blade, Scythe of Vyse; heroes: Crystal Maiden (Frostbite), Meepo (Earthbind), Naga Siren (Ensnare) and 15 more. Slows, roots and Hex keep a fast hero in place."
+			"item_enhancement_vampiric"		"NEUTRAL · Tier 5 enhancement option (no pick data yet)
+
+WHAT IT DOES
+At Tier 5 (level 1):
+Stats: +30% Lifesteal, +20% Spell Lifesteal, +300 Night Vision
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration."
 		}
 	}
 	"AbilityBuild"

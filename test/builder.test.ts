@@ -70,7 +70,7 @@ test("item groups, talents in the ability order, and tooltips", () => {
   assert.deepEqual(cats["Early Game (0-12 min)"], ["item_magic_wand", "item_phase_boots"]);
   assert.deepEqual(cats["Mid Game (12-35 min)"], ["item_blade_mail", "item_blink"]);
   assert.deepEqual(cats["Mid Game — Situational"], ["item_lotus_orb"]);
-  assert.deepEqual(cats["Neutral Enhancements"], ["item_enhancement_brawny"]);
+  assert.ok(cats["Neutral Tier 1 (0:00)"]?.includes("item_enhancement_brawny"));
   assert.equal(g.abilityOrder.get(10), "special_bonus_unique_axe_8");
   assert.equal(g.abilityOrder.get(25), "special_bonus_unique_axe_2");
   assert.ok(g.itemTooltips.get("item_blink")!.includes("ON AXE"), "hero item note");
@@ -204,4 +204,39 @@ test("guides skip counters for abilities a patch removed", async () => {
   assert.ok(!matchups(patched, "axe").strong.join("\n").includes("Berserker's Call"));
   assert.equal(abilityCounters(patched, "axe", "Berserker's Call"), "");
   assert.ok(matchups(c, "axe").strong.join("\n").includes("Berserker's Call"), "the real data is untouched");
+});
+
+test("neutral items: one group per tier, the hero's enhancement options, values at each tier", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const { valuesAtLevel } = await import("../src/builder.js");
+  const g = buildGuide(c, SAMPLE_AXE, 0, "7.41f");
+  const cats = Object.fromEntries(g.itemCategories.map((x) => [x.title, x.items]));
+  assert.deepEqual(Object.keys(cats).filter((t) => t.startsWith("Neutral Tier")), [
+    "Neutral Tier 1 (0:00)", "Neutral Tier 2 (15:00)", "Neutral Tier 3 (25:00)", "Neutral Tier 4 (35:00)", "Neutral Tier 5 (60:00)",
+  ]);
+  // Tier 3 has no enhancement pick data in the sample: Axe (strength) gets his own options, never Mystical.
+  assert.ok(cats["Neutral Tier 3 (25:00)"].includes("item_enhancement_crude"));
+  assert.ok(!cats["Neutral Tier 3 (25:00)"].includes("item_enhancement_mystical"));
+  // Tier 5: the strength-only enhancement, not the agility one.
+  assert.ok(cats["Neutral Tier 5 (60:00)"].includes("item_enhancement_hulking"));
+  assert.ok(!cats["Neutral Tier 5 (60:00)"].includes("item_enhancement_audacious"));
+  assert.match(g.overview, /Tier 3 \(25:00\): .*enhancement options: Brawny, Tough, Crude/);
+  // Tooltip: the value at the tier shown, not every level at once.
+  const brawny = g.itemTooltips.get("item_enhancement_brawny")!;
+  assert.match(brawny, /At Tier 1 \(level 1\):\nStats: \+110 Health\n/);
+  assert.match(brawny, /later tiers offer stronger versions/);
+  assert.equal(valuesAtLevel("Stats: +9 / 12 / 15% Health Restoration, -6 / 9 / 12% Base Attack Time", 2), "Stats: +12% Health Restoration, -9% Base Attack Time");
+  assert.equal(valuesAtLevel("Stats: +110 / 150 Health, +0 / 3 Health Regeneration", 1), "Stats: +110 Health");
+});
+
+test("item numbers come from the current game files, not OpenDota's copy", async () => {
+  const { formatStat } = await import("../src/describe.js");
+  assert.equal(formatStat("- {value}% Intelligence", ["-9"]), "-9% Intelligence");
+  assert.equal(formatStat("+ {value} Health", ["110", "150"]), "+110 / 150 Health");
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const g = buildGuide(c, { ...SAMPLE_AXE, items: [...SAMPLE_AXE.items] }, 0, "7.41f");
+  // Shiva's Guard: 225 damage / -40 attack speed in the 7.41f game files (OpenDota's copy said 260 / -45).
+  const shiva = g.itemTooltips.get("item_shivas_guard")!;
+  assert.match(shiva, /deals 225 magical damage/);
+  assert.match(shiva, /attack speed of all enemies by -40/);
 });
