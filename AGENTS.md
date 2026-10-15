@@ -106,7 +106,8 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
 - No limit is documented for tooltips. `--max-tooltip N` (`maxTooltipChars`) drops trailing tooltip sections (counters first) if a cap is ever needed.
 
 ## Daily cloud build (`.github/workflows/daily-build.yml`)
-- **Schedule:** daily at 05:17 UTC, plus manual runs. Scheduled and manual runs only work from the default branch (`master`). A `push` trigger on `merge-stats-and-install` runs it when the workflow file changes there.
+- **Schedule:** daily at 05:17 UTC, plus manual runs ("Run workflow" on the Actions tab). Scheduled and manual runs only work from the default branch (`master`).
+- **Branches:** work goes on `master`. The only other branch is `data`, which the daily build writes and replaces each day.
 - **Steps:**
   1. Seeds and refreshes the constants, syncs game data, runs check-notes.
   2. Restores yesterday's `cloud/guides` and stats from the `data` branch (for stability buffers and carry-over).

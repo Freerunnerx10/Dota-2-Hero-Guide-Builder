@@ -10,10 +10,6 @@ on:
   schedule:
     - cron: "17 5 * * *" # 05:17 UTC every day
   workflow_dispatch:
-  # Trial runs before this workflow is on the default branch: runs when this file changes on that branch.
-  push:
-    branches: [merge-stats-and-install]
-    paths: [".github/workflows/daily-build.yml"]
 
 permissions:
   contents: write
