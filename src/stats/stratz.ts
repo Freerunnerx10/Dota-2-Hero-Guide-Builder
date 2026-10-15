@@ -1,5 +1,7 @@
 // STRATZ GraphQL: match count and win rate, starting items, item purchase timings, talents and neutral
 // trinkets for one hero at one position and rank bracket. Free token from stratz.com/api (2,000 requests/hour).
+// A token may be used from at most 2 IP addresses every 15 minutes (HTTP 403 otherwise). Each GitHub Actions run has
+// a new IP, so several runs close together (e.g. repeated check runs) hit this; one daily build plus the PC is fine.
 //
 // The query was written without access to the live API. `npm run check-sources` compares every field and
 // argument used here with STRATZ's live schema and lists what it actually offers if anything differs.
