@@ -240,3 +240,37 @@ test("item numbers come from the current game files, not OpenDota's copy", async
   assert.match(shiva, /deals 225 magical damage/);
   assert.match(shiva, /attack speed of all enemies by -40/);
 });
+
+test("Invoker: build name, spell recipes, and spells that suit the build", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const { buildName } = await import("../src/invoker.js");
+  const Q = "invoker_quas", W = "invoker_wex", E = "invoker_exort", I = "invoker_invoke";
+  const qe = [E, Q, E, Q, E, Q, E, Q, E, Q, E, Q, E, Q, I];
+  const qw = [Q, W, Q, W, Q, W, Q, W, Q, W, Q, W, Q, W, I];
+  assert.equal(buildName(qe), "Quas-Exort");
+  assert.equal(buildName(qw), "Quas-Wex");
+  const g = buildGuide(c, { ...SAMPLE_AXE, heroId: 74, position: 2, skillOrders: [{ sequence: qe, pr: 0.7, winRate: 0.52 }, { sequence: qw, pr: 0.2, winRate: 0.5 }], talents: [] }, 0, "7.41f");
+  assert.match(g.overview, /Build: Quas-Exort \(most skill points go into Exort, then Quas\)\. Other common build: Quas-Wex \(20% of games\)\./);
+  assert.match(g.overview, /Best spells for this build: Cold Snap \(Q Q Q\), Ice Wall \(Q Q E\), Sun Strike \(E E E\), Forge Spirit \(E E Q\)\./);
+  assert.match(g.abilityTooltips.get(I)!, /SPELLS \(Q = Quas, W = Wex, E = Exort\)\n- Cold Snap: Q Q Q/);
+  assert.match(g.abilityTooltips.get(Q)!, /SPELLS USING QUAS\n- Cold Snap \(Q Q Q\)/);
+  // Other heroes get no Invoker section.
+  assert.ok(!buildGuide(c, SAMPLE_AXE, 0, "7.41f").overview.includes("INVOKER"));
+});
+
+test("Lone Druid: Spirit Bear tooltips and overview, from Summon Spirit Bear's own text", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const it = (item: string, pr: number, unit: "hero" | "spirit_bear", m = 15) => ({ item, pr, winRate: 0.52, avgMinute: m, unit });
+  const s = { ...SAMPLE_AXE, heroId: 80, position: 1, skillOrders: [], talents: [], items: [
+    it("item_magic_wand", 0.6, "hero", 6), it("item_maelstrom", 0.7, "spirit_bear", 14),
+    it("item_ultimate_scepter", 0.3, "spirit_bear", 28), it("item_magic_wand", 0.2, "spirit_bear", 9) ] };
+  const g = buildGuide(c, s, 0, "7.41f");
+  assert.match(g.itemTooltips.get("item_maelstrom")!, /^SPIRIT BEAR · CORE · 70% picked/);
+  assert.match(g.itemTooltips.get("item_maelstrom")!, /can't attack while it is more than 1100 away from Lone Druid/);
+  assert.match(g.itemTooltips.get("item_ultimate_scepter")!, /its own Aghanim's Scepter and Shard upgrades/);
+  // On both: Lone Druid's tooltip, plus the bear's part.
+  const wand = g.itemTooltips.get("item_magic_wand")!;
+  assert.match(wand, /^CORE · 60% picked/);
+  assert.match(wand, /ON THE SPIRIT BEAR\nSituational on the Spirit Bear · 20% picked/);
+  assert.match(g.overview, /SPIRIT BEAR\nMost items go on the Spirit Bear[\s\S]*Lone Druid loses 20% of his max health/);
+});

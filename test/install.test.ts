@@ -113,3 +113,16 @@ test("preview page lists every guide with its status from the run", async () => 
   assert.match(html, /href="guides\/axe_1600002300\.html"/);
   assert.deepEqual((await readdir(j(out, "guides"))).sort(), ["axe_1600002300.html", "axe_new.html"]);
 });
+
+test("release: next version, changelog sections", async () => {
+  const { nextVersion, releaseChangelog, changelogSection } = await import("../scripts/release.js");
+  assert.equal(nextVersion("0.9.3", "patch"), "0.9.4");
+  assert.equal(nextVersion("0.9.3", "minor"), "0.10.0");
+  assert.equal(nextVersion("0.9.3", "major"), "1.0.0");
+  assert.equal(nextVersion("0.9.3", "1.0.0"), "1.0.0");
+  const log = "# Changelog\n\n## [Unreleased]\n\n### Added\n- Thing (15/10/2026)\n\n## [0.9.0] - 01/10/2026\n\n### Added\n- Old\n";
+  const out = releaseChangelog(log, "1.0.0", new Date("2026-10-15T12:00:00Z"));
+  assert.match(out, /## \[Unreleased\]\n\n## \[1\.0\.0\] - 15\/10\/2026\n\n### Added\n- Thing/);
+  assert.equal(changelogSection(out, "1.0.0"), "### Added\n- Thing (15/10/2026)");
+  assert.throws(() => releaseChangelog("## [Unreleased]\n\n## [0.9.0] - x\n", "1.0.0", new Date()), /Nothing under/);
+});

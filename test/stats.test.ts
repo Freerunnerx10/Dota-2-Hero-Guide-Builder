@@ -96,3 +96,14 @@ test("positions from lanes: richer hero in a lane is the core", () => {
   const pos = estimatePositions([p(1, 1, 20000), p(5, 1, 6000), p(2, 2, 15000), p(3, 3, 12000), p(4, 3, 7000)]);
   assert.deepEqual([1, 2, 3, 4, 5].map((h) => pos.get(h)), [1, 2, 3, 4, 5]);
 });
+
+test("positions: new ones worth a guide, and fading ones", async () => {
+  const { positionReport } = await import("../src/position-report.js");
+  const { statsKey } = await import("../src/stats/collect.js");
+  const mk = (heroId: number, position: number, matches: number) => [statsKey(heroId, position), { heroId, position, matches, sources: ["STRATZ"] } as never] as const;
+  // Pudge: guides for Pos 3 and Pos 2; now played mostly at 3, a lot at 4, hardly at 2.
+  const stats = new Map([mk(14, 3, 600), mk(14, 4, 250), mk(14, 2, 30), mk(14, 5, 120)]);
+  const r = positionReport([{ heroId: 14, position: 3 }, { heroId: 14, position: 2 }], stats, () => 30);
+  assert.deepEqual(r.newPositions.map((n) => n.position), [4], "Pos 4 is 25%; Pos 5 at 12% is under the 15% bar");
+  assert.deepEqual(r.fading.map((n) => n.position), [2], "Pos 2 is 3% of games");
+});

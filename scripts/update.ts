@@ -1,9 +1,11 @@
 // One command to bring every guide in your Steam guides folder up to date. Close Dota 2 first.
 //   npm run update                 full run
 //   npm run update -- --dry-run    show what would change, write nothing
-//   options: --no-pull (reuse last stats), --skip-sync (don't refresh game data), --allow-dota-running
+//   options: --no-pull (reuse last stats), --skip-sync (don't refresh game data), --allow-dota-running,
+//            --add-new-positions, --force-update, --min-change N (passed to the guide builder),
+//            --cloud (use the stats from the daily cloud build instead of pulling them here)
 import { spawnSync, execSync } from "node:child_process";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 
 const args = process.argv.slice(2);
 const has = (f: string) => args.includes(`--${f}`);
@@ -12,6 +14,21 @@ const run = (script: string, extra: string[] = []) => {
   const r = spawnSync("npx", ["tsx", script, ...extra], { stdio: "inherit", shell: process.platform === "win32" });
   if (r.status !== 0) throw new Error(`${script} failed (exit ${r.status}).`);
 };
+
+/** Copies knowledge/stats/latest.json from the "data" branch written by the daily cloud build. */
+function useCloudStats() {
+  const git = (...a: string[]) => spawnSync("git", a, { encoding: "utf8", shell: process.platform === "win32" });
+  const fetched = git("fetch", "--depth", "1", "origin", "data");
+  if (fetched.status !== 0) throw new Error(`Could not fetch the cloud build (git fetch origin data): ${fetched.stderr.trim() || "is git installed and the repo cloned?"}`);
+  const shown = git("show", "FETCH_HEAD:knowledge/stats/latest.json");
+  if (shown.status !== 0) throw new Error("The cloud build has no stats yet. Run the daily build once from GitHub's Actions tab.");
+  mkdirSync("knowledge/stats", { recursive: true });
+  writeFileSync("knowledge/stats/latest.json", shown.stdout);
+  const pulled = Object.values<{ pulledAt?: string }>(JSON.parse(shown.stdout).stats ?? {}).map((s) => s.pulledAt).filter(Boolean).sort().at(-1);
+  const ageDays = pulled ? (Date.now() - Date.parse(pulled)) / 86400000 : Infinity;
+  console.log(`Using the cloud build's stats${pulled ? ` from ${pulled.slice(0, 16).replace("T", " ")} UTC` : ""}.`);
+  if (ageDays > 2) console.warn("  warning: those stats are over 2 days old. Check the daily build on GitHub's Actions tab.");
+}
 
 function dotaRunning(): boolean {
   try {
@@ -42,6 +59,7 @@ const clientVersion = () => {
   }
 };
 
+console.log(`Dota 2 Guide Builder v${JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version}`);
 try {
   step(1, "Checking Dota 2 is closed");
   if (dotaRunning() && !has("allow-dota-running") && !has("dry-run")) throw new Error("Dota 2 is running. Close it and run this again.");
@@ -69,7 +87,17 @@ try {
   run("scripts/check-notes.ts");
 
   step(5, "Stats and guides");
-  run("src/cli.ts", ["--installed", "--install", ...(has("dry-run") ? ["--dry-run"] : []), ...(has("no-pull") ? ["--no-pull"] : [])]);
+  // --cloud: take today's stats from the daily build on GitHub (the "data" branch) instead of pulling them here.
+  if (has("cloud")) {
+    useCloudStats();
+    if (!has("no-pull")) args.push("--no-pull");
+  }
+
+  // Options passed through to the guide builder (see npm start -- --help).
+  const passOn = ["dry-run", "no-pull", "add-new-positions", "force-update"].filter(has).map((f) => `--${f}`);
+  const minChange = args.indexOf("--min-change");
+  if (minChange >= 0 && args[minChange + 1]) passOn.push("--min-change", args[minChange + 1]);
+  run("src/cli.ts", ["--installed", "--install", ...passOn]);
 } catch (e) {
   console.error(`\nStopped: ${e instanceof Error ? e.message : e}`);
   process.exit(1);
