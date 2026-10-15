@@ -75,6 +75,39 @@ export async function checkSchema(token: string): Promise<string[]> {
     }
     for (const a of args) if (!f.args.some((x) => x.name === a)) problems.push(`heroStats.${field} has no argument "${a}". It takes: ${f.args.map((x) => x.name).join(", ")}`);
   }
-  if (!problems.length) await fetchHero(token, 2, 3, "DIVINE_IMMORTAL"); // checks the selected sub-fields too
+  if (problems.length) return problems;
+  try {
+    await fetchHero(token, 2, 3, "DIVINE_IMMORTAL"); // checks the selected sub-fields too
+  } catch (e) {
+    // Show what each used field really returns, so the query can be corrected without guessing.
+    return [e instanceof Error ? e.message : String(e), ...(await describeFields(token, Object.keys(USED_FIELDS)))];
+  }
   return problems;
+}
+
+const TYPE_REF = "name kind ofType { name kind ofType { name kind ofType { name kind } } }";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+const named = (t: any): string | undefined => (t ? t.name ?? named(t.ofType) : undefined);
+
+/** "heroStats.itemFullPurchase returns HeroItemPurchaseType: heroId, time, ..." with one level of nested object types. */
+export async function describeFields(token: string, used: string[]): Promise<string[]> {
+  const typeOf = async (n: string) => (await gql(token, `query($n: String!) { __type(name: $n) { kind fields { name type { ${TYPE_REF} } } } }`, { n })).__type;
+  const root = await gql(token, `{ __schema { queryType { fields { name type { ${TYPE_REF} } } } } }`);
+  const hs = await typeOf(named(root.__schema.queryType.fields.find((f: any) => f.name === "heroStats").type)!);
+  const out: string[] = [];
+  for (const field of used) {
+    const f = hs.fields.find((x: any) => x.name === field);
+    const tn = f && named(f.type);
+    if (!tn) continue;
+    const t = await typeOf(tn);
+    const list = (t?.fields ?? []).map((x: any) => `${x.name}: ${named(x.type)}`);
+    out.push(`heroStats.${field} returns ${tn} { ${list.join(", ")} }`);
+    for (const x of t?.fields ?? []) {
+      const sub = named(x.type);
+      if (!sub || /^(Int|Short|Long|Byte|Float|Boolean|String|ID|Decimal|DateTime)$/.test(sub)) continue;
+      const st = await typeOf(sub);
+      if (st?.fields) out.push(`  ${tn}.${x.name} is ${sub} { ${st.fields.map((y: any) => `${y.name}: ${named(y.type)}`).join(", ")} }`);
+    }
+  }
+  return out;
 }
