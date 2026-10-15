@@ -10,7 +10,7 @@ Dates are UTC (DD/MM/YYYY).
 - **Daily cloud build** (`.github/workflows/daily-build.yml`). Once a day GitHub pulls fresh stats, builds every hero/position guide and writes a plain‑English summary of what changed (shown on the run's page, readable on a phone). (15/10/2026)
   - Results go to the `data` branch, replaced each day.
   - On the PC, **Update-Guides-From-Cloud.bat** (`npm run update -- --cloud`) installs them without pulling stats locally.
-  - Needs the `STRATZ_TOKEN` repository secret.
+  - Needs the `STRATZ_TOKEN` repository secret. The summary says how many games the stats rest on and warns when STRATZ data is missing (a trial run with OpenDota only gave a median of 12 games per hero/position).
   - Scheduled runs start once the workflow is on the default branch.
 - **New and fading positions.** The update now also checks each of your heroes' other positions. (15/10/2026)
   - It lists positions now in 15%+ of the hero's games that have no guide, and guides whose position is under 5%.

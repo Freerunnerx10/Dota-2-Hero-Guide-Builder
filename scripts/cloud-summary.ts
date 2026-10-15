@@ -42,6 +42,20 @@ export function describeChange(c: Constants, before: string, after: string): str
   return lines;
 }
 
+/** One line about how much data the stats rest on, so a thin day (e.g. no STRATZ) is obvious. */
+export function dataLine(statsFile = "knowledge/stats/latest.json"): string {
+  if (!existsSync(statsFile)) return "";
+  const stats = Object.values<{ matches: number; sources: string[] }>(JSON.parse(readFileSync(statsFile, "utf8")).stats ?? {});
+  if (!stats.length) return "";
+  const m = stats.map((x) => x.matches).sort((a, b) => a - b);
+  const median = m[Math.floor(m.length / 2)];
+  const stratz = stats.some((x) => x.sources.includes("STRATZ"));
+  const line = `Data: ${stats.length} hero/positions, a median of ${median.toLocaleString("en-GB")} games each, from ${stratz ? "STRATZ and OpenDota" : "OpenDota only"}.`;
+  return stratz
+    ? line
+    : `${line}\n\n> **Warning:** no STRATZ data (is the \`STRATZ_TOKEN\` secret set, and can GitHub reach STRATZ?). Guides built from this few games are rough; don't publish them until STRATZ data comes through.`;
+}
+
 export async function summarise(prevDir: string, newDir: string): Promise<string> {
   const c = await Constants.load();
   const list = (d: string) => (existsSync(d) ? readdirSync(d).filter((f) => f.endsWith(".build")) : []);
@@ -70,6 +84,7 @@ export async function summarise(prevDir: string, newDir: string): Promise<string
     `## Daily guide build, ${date}`,
     "",
     `${after.length} guide${after.length === 1 ? "" : "s"} built: **${changed.length} changed**, ${added.length} new, ${same} unchanged${removed.length ? `, ${removed.length} no longer built` : ""}.`,
+    dataLine(),
     before.size ? "" : "_First run: nothing to compare with yet._",
     ...(changed.length ? ["", "### Changed", ...changed] : []),
     ...(added.length && before.size ? ["", "### New guides (a hero is now played in this position)", ...added] : []),
