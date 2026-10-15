@@ -93,6 +93,7 @@ Dates are UTC (DD/MM/YYYY).
 - Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
 
 ### Fixed
+- **STRATZ stats were never used:** the query asked for item purchase times in a shape STRATZ doesn't have, so every STRATZ request was rejected and guides fell back to OpenDota's few games. Second copies of an item (e.g. two Gauntlets of Strength) no longer count a game twice. (15/10/2026)
 - If a download failed outright (e.g. network refused), the error message could include the STRATZ token. Errors now show only the address and curl's own message. (15/10/2026)
 - Item tooltip numbers that were out of date because they came from OpenDota's copy (14/10/2026):
   - Shiva's Guard's Arctic Blast deals 225 damage (was shown as 260) and its aura slows attack speed by 40 (was 45).

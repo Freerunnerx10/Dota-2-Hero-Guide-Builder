@@ -1,6 +1,6 @@
 // Checks the stats sources before a big pull: the STRATZ token and query fields, and what OpenDota returns.
 import { getJson } from "../src/http.js";
-import { checkSchema } from "../src/stats/stratz.js";
+import { checkSchema, sampleHero } from "../src/stats/stratz.js";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** Prints a result; on GitHub Actions also as an annotation, which shows on the run's page. */
@@ -18,7 +18,10 @@ else {
   try {
     const problems = await checkSchema(token);
     if (problems.length) report("STRATZ", `the query in src/stats/stratz.ts needs changing:\n- ${problems.join("\n- ")}`, false);
-    else report("STRATZ", "token works and every field used exists (test query for Axe Pos 3 succeeded).", true);
+    else {
+      report("STRATZ", "token works and every field used exists (test query for Axe Pos 3 succeeded).", true);
+      report("STRATZ sample", (await sampleHero(token)).join("\n"), true);
+    }
   } catch (e) {
     report("STRATZ", e instanceof Error ? e.message : String(e), false);
   }

@@ -174,7 +174,7 @@ function startingInventory(parsed: MatchRecord[], s: StratzHero | undefined, ctx
 function startingItems(parsed: MatchRecord[], s: StratzHero | undefined, ctx: AggContext) {
   if (s?.matchCount && s.starting.length)
     return s.starting
-      .filter((x) => !x.wasGiven && x.matchCount)
+      .filter((x) => !x.wasGiven && x.matchCount && (x.instance ?? 1) <= 1)
       .map((x) => ({ item: ctx.itemName(x.itemId) ?? "", pr: Math.min(1, x.matchCount / s.matchCount), winRate: x.winCount / x.matchCount }))
       .filter((x) => x.item);
   const withLog = parsed.filter((r) => r.purchases);

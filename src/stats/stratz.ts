@@ -21,8 +21,8 @@ const HERO_QUERY = `
 query HeroBuild($heroId: Short!, $brackets: [RankBracketBasicEnum], $positions: [MatchPlayerPositionType]) {
   heroStats {
     stats(heroIds: [$heroId], bracketBasicIds: $brackets, positionIds: $positions) { matchCount winCount }
-    itemStartingPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId matchCount winCount wasGiven }
-    itemFullPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { events { itemId time matchCount winCount } }
+    itemStartingPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId instance matchCount winCount wasGiven }
+    itemFullPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId instance time matchCount winCount }
     talent(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { abilityId matchCount winCount }
     itemNeutral(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId equippedMatchCount equippedMatchWinCount }
   }
@@ -31,7 +31,9 @@ query HeroBuild($heroId: Short!, $brackets: [RankBracketBasicEnum], $positions: 
 export interface StratzHero {
   matchCount: number;
   winCount: number;
-  starting: { itemId: number; matchCount: number; winCount: number; wasGiven?: boolean }[];
+  /** One row per copy: instance 2 is a second copy of the same item (e.g. two Gauntlets of Strength). */
+  starting: { itemId: number; instance?: number; matchCount: number; winCount: number; wasGiven?: boolean }[];
+  /** First purchase of each item only (rows per item and purchase time). */
   purchases: { itemId: number; time: number; matchCount: number; winCount: number }[];
   talents: { abilityId: number; matchCount: number; winCount: number }[];
   neutrals: { itemId: number; matchCount: number; winCount: number }[];
@@ -47,8 +49,9 @@ async function gql(token: string, query: string, variables: Record<string, unkno
 export async function fetchHero(token: string, heroId: number, position: number, bracket: string): Promise<StratzHero> {
   const hs = (await gql(token, HERO_QUERY, { heroId, brackets: [bracket], positions: [`POSITION_${position}`] })).heroStats;
   const totals = (hs.stats ?? []).reduce((a: any, s: any) => ({ m: a.m + (s.matchCount ?? 0), w: a.w + (s.winCount ?? 0) }), { m: 0, w: 0 });
-  const full = hs.itemFullPurchase;
-  const events = Array.isArray(full) ? full.flatMap((x: any) => x.events ?? []) : (full?.events ?? []);
+  // A flat list of rows (item, purchase time, games, wins). Later copies of an item (instance 2+) are left out so
+  // they don't count the same game twice.
+  const events = (hs.itemFullPurchase ?? []).filter((x: any) => (x.instance ?? 1) <= 1);
   return {
     matchCount: totals.m,
     winCount: totals.w,
@@ -110,4 +113,26 @@ export async function describeFields(token: string, used: string[]): Promise<str
     }
   }
   return out;
+}
+
+/** A few real rows for Axe Pos 3, to check how STRATZ splits its numbers (rows per week/time, item copies). */
+export async function sampleHero(token: string): Promise<string[]> {
+  const q = `query($b: [RankBracketBasicEnum], $p: [MatchPlayerPositionType]) { heroStats {
+    stats(heroIds: [2], bracketBasicIds: $b, positionIds: $p) { week time position matchCount winCount }
+    itemStartingPurchase(heroId: 2, bracketBasicIds: $b, positionIds: $p) { itemId instance wasGiven matchCount winCount }
+    itemFullPurchase(heroId: 2, bracketBasicIds: $b, positionIds: $p) { itemId instance time matchCount winCount }
+    talent(heroId: 2, bracketBasicIds: $b, positionIds: $p) { abilityId time matchCount winCount }
+    itemNeutral(heroId: 2, bracketBasicIds: $b, positionIds: $p) { itemId matchCount equippedMatchCount equippedMatchWinCount }
+  } }`;
+  const hs = (await gql(token, q, { b: ["DIVINE_IMMORTAL"], p: ["POSITION_3"] })).heroStats;
+  const rows = (name: string, list: any[], n = 6) => `${name}: ${list.length} rows; ${JSON.stringify(list.slice(0, n))}`;
+  const blink = (hs.itemFullPurchase ?? []).filter((x: any) => x.itemId === 1);
+  const instances = [...new Set((hs.itemFullPurchase ?? []).map((x: any) => x.instance))].sort();
+  return [
+    rows("stats", hs.stats ?? []),
+    rows("itemStartingPurchase", hs.itemStartingPurchase ?? [], 10),
+    `itemFullPurchase: ${(hs.itemFullPurchase ?? []).length} rows; instances seen ${JSON.stringify(instances)}; Blink Dagger rows ${JSON.stringify(blink.slice(0, 12))}`,
+    rows("talent", hs.talent ?? [], 8),
+    rows("itemNeutral", hs.itemNeutral ?? [], 6),
+  ];
 }
