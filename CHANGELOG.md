@@ -83,6 +83,7 @@ Dates are UTC (DD/MM/YYYY).
   - Recent changes from Valve's patch notes.
 
 ### Changed
+- The trial trigger that ran the daily cloud build from the development branch is removed; it now runs on its schedule from `master` (and by hand from the Actions tab). (15/10/2026)
 - Guides now skip counter tags and ability counters for abilities the hero no longer has, so counters and matchups never name a removed ability. The notes check lists what was skipped. (14/10/2026)
 - README updated for role items, counters, matchups, size limits, preview and the changelog. (14/10/2026)
 - Small flat bonuses (under 5 armor, 5 health regen or 60 movement speed) no longer get COUNTERED BY lines. (14/10/2026)
