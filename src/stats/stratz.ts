@@ -130,7 +130,25 @@ export async function sampleHero(token: string): Promise<string[]> {
   const rows = (name: string, list: any[], n = 6) => `${name}: ${list.length} rows; ${JSON.stringify(list.slice(0, n))}`;
   const blink = (hs.itemFullPurchase ?? []).filter((x: any) => x.itemId === 1);
   const instances = [...new Set((hs.itemFullPurchase ?? []).map((x: any) => x.instance))].sort();
+  // Totals under different filters, to see which window and positions each query really covers.
+  const sum = (l: any[] | undefined, f: (x: any) => boolean = () => true) => (l ?? []).filter(f).reduce((a, x) => a + (x.matchCount ?? 0), 0);
+  const totals: string[] = [];
+  for (const [label, p] of [["pos 3", ["POSITION_3"]], ["pos 2", ["POSITION_2"]], ["no position", null]] as const) {
+    const t = (await gql(token, `query($b: [RankBracketBasicEnum], $p: [MatchPlayerPositionType]) { heroStats {
+      stats(heroIds: [2], bracketBasicIds: $b, positionIds: $p) { matchCount }
+      itemStartingPurchase(heroId: 2, bracketBasicIds: $b, positionIds: $p) { itemId instance matchCount }
+      itemFullPurchase(heroId: 2, bracketBasicIds: $b, positionIds: $p) { itemId instance matchCount }
+      talent(heroId: 2, bracketBasicIds: $b, positionIds: $p) { matchCount }
+    } }`, { b: ["DIVINE_IMMORTAL"], p })).heroStats;
+    totals.push(`${label}: stats ${sum(t.stats)}, Tango first copy ${sum(t.itemStartingPurchase, (x) => x.itemId === 44 && x.instance === 0)}, Blink first copy ${sum(t.itemFullPurchase, (x) => x.itemId === 1 && x.instance === 0)}, Phase Boots first copy ${sum(t.itemFullPurchase, (x) => x.itemId === 50 && x.instance === 0)}, all talents ${sum(t.talent)}`);
+  }
+  const args = (await gql(token, `{ __type(name: "HeroStatsQuery") { fields { name args { name type { name ofType { name } } defaultValue } } } }`)).__type;
+  const argLines = (args?.fields ?? [])
+    .filter((f: any) => f.name in USED_FIELDS)
+    .map((f: any) => `${f.name}(${f.args.map((a: any) => `${a.name}${a.defaultValue ? `=${a.defaultValue}` : ""}`).join(", ")})`);
   return [
+    ...totals,
+    ...(argLines.length ? argLines : ["(heroStats type not named HeroStatsQuery; arguments not listed)"]),
     rows("stats", hs.stats ?? []),
     rows("itemStartingPurchase", hs.itemStartingPurchase ?? [], 10),
     `itemFullPurchase: ${(hs.itemFullPurchase ?? []).length} rows; instances seen ${JSON.stringify(instances)}; Blink Dagger rows ${JSON.stringify(blink.slice(0, 12))}`,
