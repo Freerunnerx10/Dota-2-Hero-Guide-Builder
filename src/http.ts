@@ -16,7 +16,14 @@ async function curl(url: string, headers: Record<string, string>, body?: string)
   for (const [k, v] of Object.entries(headers)) args.push("-H", `${k}: ${v}`);
   if (body !== undefined) args.push("-X", "POST", "--data-binary", body);
   args.push(url);
-  const { stdout } = await run("curl", args, { maxBuffer: 256 * 1024 * 1024 });
+  let stdout: string;
+  try {
+    ({ stdout } = await run("curl", args, { maxBuffer: 256 * 1024 * 1024 }));
+  } catch (e) {
+    // Node's message repeats the whole command line, headers (and so tokens) included: report curl's own error only.
+    const err = e as { stderr?: string; code?: number };
+    throw new Error(`${url} -> ${(err.stderr ?? "").trim() || `curl failed (exit ${err.code ?? "?"})`}`);
+  }
   const i = stdout.lastIndexOf("\n");
   return { status: Number(stdout.slice(i + 1)), body: stdout.slice(0, i) };
 }

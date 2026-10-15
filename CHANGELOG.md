@@ -7,6 +7,8 @@ Dates are UTC (DD/MM/YYYY).
 ## [Unreleased]
 
 ### Added
+- **Stats sources check on GitHub** (`.github/workflows/stratz-check.yml`): a one-minute run that tests STRATZ and OpenDota from GitHub's servers with your secrets and shows the result on the run's page. It runs when the stats code changes, or by hand from the Actions tab. (15/10/2026)
+- **The daily summary says why STRATZ data is missing**: how many STRATZ requests worked and the first error. (15/10/2026)
 - **Daily cloud build** (`.github/workflows/daily-build.yml`). Once a day GitHub pulls fresh stats, builds every hero/position guide and writes a plain‑English summary of what changed (shown on the run's page, readable on a phone). (15/10/2026)
   - Results go to the `data` branch, replaced each day.
   - On the PC, **Update-Guides-From-Cloud.bat** (`npm run update -- --cloud`) installs them without pulling stats locally.
@@ -83,6 +85,7 @@ Dates are UTC (DD/MM/YYYY).
   - Recent changes from Valve's patch notes.
 
 ### Changed
+- A stats pull stops asking STRATZ after its first 10 requests all fail, instead of spending about 20 minutes on requests that won't work. (15/10/2026)
 - The trial trigger that ran the daily cloud build from the development branch is removed; it now runs on its schedule from `master` (and by hand from the Actions tab). (15/10/2026)
 - Guides now skip counter tags and ability counters for abilities the hero no longer has, so counters and matchups never name a removed ability. The notes check lists what was skipped. (14/10/2026)
 - README updated for role items, counters, matchups, size limits, preview and the changelog. (14/10/2026)
@@ -90,6 +93,7 @@ Dates are UTC (DD/MM/YYYY).
 - Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
 
 ### Fixed
+- If a download failed outright (e.g. network refused), the error message could include the STRATZ token. Errors now show only the address and curl's own message. (15/10/2026)
 - Item tooltip numbers that were out of date because they came from OpenDota's copy (14/10/2026):
   - Shiva's Guard's Arctic Blast deals 225 damage (was shown as 260) and its aura slows attack speed by 40 (was 45).
   - Enhancement values, e.g. Crude, now match 7.41f.

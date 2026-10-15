@@ -1,0 +1,39 @@
+name: Stats sources check
+
+# Quick check (about a minute) that STRATZ and OpenDota answer from GitHub's servers: runs `npm run check-sources`
+# with the repository secrets. Results show as notes/warnings on the run's page.
+# Runs when the stats code changes on master, and by hand from the Actions tab ("Run workflow").
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "src/stats/stratz.ts"
+      - "src/http.ts"
+      - "scripts/check-sources.ts"
+      - ".github/workflows/stratz-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Check STRATZ and OpenDota
+        env:
+          STRATZ_TOKEN: ${{ secrets.STRATZ_TOKEN }}
+          OPENDOTA_API_KEY: ${{ secrets.OPENDOTA_API_KEY }}
+        run: npx tsx scripts/check-sources.ts

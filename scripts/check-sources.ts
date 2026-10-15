@@ -3,14 +3,24 @@ import { getJson } from "../src/http.js";
 import { checkSchema } from "../src/stats/stratz.js";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
+/** Prints a result; on GitHub Actions also as an annotation, which shows on the run's page. */
+function report(source: string, text: string, ok: boolean) {
+  console.log(`${source}: ${text}`);
+  if (process.env.GITHUB_ACTIONS) {
+    const esc = (s: string) => s.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+    console.log(`::${ok ? "notice" : "warning"} title=${source}::${esc(text)}`);
+  }
+}
+
 const token = process.env.STRATZ_TOKEN;
-if (!token) console.log("STRATZ: STRATZ_TOKEN is not set (log in at stratz.com, copy the token from stratz.com/api).");
+if (!token) report("STRATZ", "STRATZ_TOKEN is not set (log in at stratz.com, copy the token from stratz.com/api).", false);
 else {
   try {
     const problems = await checkSchema(token);
-    console.log(problems.length ? `STRATZ: the query in src/stats/stratz.ts needs changing:\n- ${problems.join("\n- ")}` : "STRATZ: token works and every field used exists (test query for Axe Pos 3 succeeded).");
+    if (problems.length) report("STRATZ", `the query in src/stats/stratz.ts needs changing:\n- ${problems.join("\n- ")}`, false);
+    else report("STRATZ", "token works and every field used exists (test query for Axe Pos 3 succeeded).", true);
   } catch (e) {
-    console.log(`STRATZ: ${e instanceof Error ? e.message : e}`);
+    report("STRATZ", e instanceof Error ? e.message : String(e), false);
   }
 }
 
@@ -26,7 +36,7 @@ try {
     if (m.version != null) parsed++;
     console.log(`  match ${r.match_id}: parsed ${m.version != null}, purchase_log ${Array.isArray(p.purchase_log)}, skill points ${Array.isArray(p.ability_upgrades_arr)}, neutral history ${Array.isArray(p.neutral_item_history)}, lane_role ${p.lane_role ?? "-"}`);
   }
-  console.log(`OpenDota: ${parsed}/${sample.length} sampled matches parsed (only parsed matches give skill order and neutral picks).`);
+  report("OpenDota", `feed OK; ${parsed}/${sample.length} sampled matches parsed (only parsed matches give skill order and neutral picks).`, true);
 } catch (e) {
-  console.log(`OpenDota: ${e instanceof Error ? e.message : e}`);
+  report("OpenDota", e instanceof Error ? e.message : String(e), false);
 }

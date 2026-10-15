@@ -107,3 +107,18 @@ test("positions: new ones worth a guide, and fading ones", async () => {
   assert.deepEqual(r.newPositions.map((n) => n.position), [4], "Pos 4 is 25%; Pos 5 at 12% is under the 15% bar");
   assert.deepEqual(r.fading.map((n) => n.position), [2], "Pos 2 is 3% of games");
 });
+
+test("daily summary says why STRATZ data is missing", async () => {
+  const { dataLine } = await import("../scripts/cloud-summary.js");
+  const { mkdtempSync, writeFileSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const file = join(mkdtempSync(join(tmpdir(), "stats-")), "latest.json");
+  const stats = { "2:3": { matches: 12, sources: ["OpenDota"] } };
+  writeFileSync(file, JSON.stringify({ stratz: { tried: 10, ok: 0, failed: 10, error: "HTTP 403: blocked" }, stats }));
+  const line = dataLine(file);
+  assert.match(line, /no STRATZ data/);
+  assert.match(line, /0 of 10 requests worked\. First error: `HTTP 403: blocked`/);
+  writeFileSync(file, JSON.stringify({ stats }));
+  assert.match(dataLine(file), /Is the `STRATZ_TOKEN` secret set/, "older stats files without the outcome still get the hint");
+});

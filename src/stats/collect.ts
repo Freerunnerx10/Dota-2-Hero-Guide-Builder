@@ -77,16 +77,30 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
   const pulledAt = new Date().toISOString();
   const stratz = new Map<string, StratzHero>();
 
+  const outcome: StratzOutcome = { tried: 0, ok: 0, failed: 0 };
   if (opt.stratzToken) {
     log(`STRATZ: ${targets.length} hero/position pulls (about ${Math.ceil((targets.length * 2) / 60)} min).`);
     for (const t of targets) {
+      outcome.tried++;
       try {
         stratz.set(statsKey(t.heroId, t.position), await fetchHero(opt.stratzToken, t.heroId, t.position, opt.stratzBracket));
+        outcome.ok++;
       } catch (e) {
-        log(`  STRATZ ${c.hero(t.heroId)?.localized_name} pos ${t.position}: ${e instanceof Error ? e.message : e}`);
+        const msg = e instanceof Error ? e.message : String(e);
+        outcome.failed++;
+        outcome.error ??= msg;
+        log(`  STRATZ ${c.hero(t.heroId)?.localized_name} pos ${t.position}: ${msg}`);
+        // Every request so far failed: STRATZ is unreachable or the query is wrong. Don't spend 20 minutes on it.
+        if (!outcome.ok && outcome.failed >= STRATZ_GIVE_UP) {
+          log(`STRATZ: the first ${STRATZ_GIVE_UP} requests all failed; skipping STRATZ for this run. First error: ${outcome.error}`);
+          break;
+        }
       }
     }
-  } else log("STRATZ_TOKEN not set: using OpenDota only (smaller samples).");
+  } else {
+    outcome.error = "STRATZ_TOKEN not set";
+    log("STRATZ_TOKEN not set: using OpenDota only (smaller samples).");
+  }
 
   const wanted = new Map<number, Set<number>>();
   for (const t of targets) wanted.set(t.heroId, (wanted.get(t.heroId) ?? new Set()).add(t.position));
@@ -112,9 +126,20 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
     );
     if (s) out.set(statsKey(t.heroId, t.position), carryOver(s, previous.get(statsKey(t.heroId, t.position))));
   }
-  await saveStats(out);
+  await saveStats(out, STATS_FILE, outcome);
   return out;
 }
+
+/** How the STRATZ part of a pull went; saved with the stats so the daily summary can say why STRATZ is missing. */
+export interface StratzOutcome {
+  tried: number;
+  ok: number;
+  failed: number;
+  /** The first error message, if any request failed. */
+  error?: string;
+}
+/** Consecutive failures (with no success) after which a pull stops asking STRATZ. */
+export const STRATZ_GIVE_UP = 10;
 
 /** If this pull had too few parsed matches for a section, keep that section from the last pull rather than
  *  emptying it in the guide. The sections reused are listed in carriedOver. */
@@ -131,11 +156,11 @@ export function carryOver(s: BuildStats, old: BuildStats | undefined): BuildStat
 }
 
 /** Merges new stats into the saved file (other heroes' stats are kept). */
-export async function saveStats(stats: Map<string, BuildStats>, file = STATS_FILE) {
+export async function saveStats(stats: Map<string, BuildStats>, file = STATS_FILE, stratz?: StratzOutcome) {
   const all = loadStats(file);
   for (const [k, v] of stats) all.set(k, v);
   await mkdir(file.replace(/\/[^/]+$/, ""), { recursive: true });
-  await writeFile(file, JSON.stringify({ savedAt: new Date().toISOString(), stats: Object.fromEntries(all) }));
+  await writeFile(file, JSON.stringify({ savedAt: new Date().toISOString(), ...(stratz ? { stratz } : {}), stats: Object.fromEntries(all) }));
 }
 
 export function loadStats(file = STATS_FILE): Map<string, BuildStats> {
