@@ -1,0 +1,110 @@
+# Changelog
+
+All notable changes to this project are listed here, newest first.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each change goes under **Added**, **Changed**, **Fixed** or **Removed**.
+Dates are UTC (DD/MM/YYYY).
+
+## [Unreleased]
+
+### Added
+- **Daily cloud build** (`.github/workflows/daily-build.yml`). Once a day GitHub pulls fresh stats, builds every hero/position guide and writes a plain‑English summary of what changed (shown on the run's page, readable on a phone). (15/10/2026)
+  - Results go to the `data` branch, replaced each day.
+  - On the PC, **Update-Guides-From-Cloud.bat** (`npm run update -- --cloud`) installs them without pulling stats locally.
+  - Needs the `STRATZ_TOKEN` repository secret. The summary says how many games the stats rest on and warns when STRATZ data is missing (a trial run with OpenDota only gave a median of 12 games per hero/position).
+  - Scheduled runs start once the workflow is on the default branch.
+- **New and fading positions.** The update now also checks each of your heroes' other positions. (15/10/2026)
+  - It lists positions now in 15%+ of the hero's games that have no guide, and guides whose position is under 5%.
+  - `--add-new-positions` builds the new ones.
+  - The preview page mentions them too.
+- **Invoker: build and spells.** An overview section names the orb build (e.g. "Quas-Exort", with the other common build), explains how to invoke, and lists the spells that suit the build with their orb recipes. The Invoke and orb tooltips list the recipes. Each recipe is checked against the spell's own description. (15/10/2026)
+- **Lone Druid: Spirit Bear tooltips and overview.** (15/10/2026)
+  - Bear items have their own tooltips (marked SPIRIT BEAR).
+  - Items both carry explain both.
+  - A SPIRIT BEAR overview section covers the leash range, backlash damage, attributes, its own Aghanim's upgrades and the neutral item copy, all read from Summon Spirit Bear's current text.
+- **Version numbers and releases:** `npm run release -- <x.y.z|patch|minor|major>` updates `package.json` and this changelog and tags the release. Pushing the tag publishes a GitHub release with that version's notes. `npm start -- --version` and the update show the version. (15/10/2026)
+- **One item group per neutral tier**, e.g. "Neutral Tier 2 (15:00)", holding that tier's top trinkets and enhancement (replaces the separate "Top Neutral Items" and "Neutral Enhancements" groups). (14/10/2026)
+  - **No pick data for a tier:** the guide lists the hero's actual enhancement options for that tier from the game files (its attribute's pool plus the general one), in the group and in the overview. Tier 5 always includes the hero's attribute‑specific enhancement (e.g. Hulking for strength heroes).
+  - **Enhancement tooltips** show the values at each tier the enhancement is listed at (e.g. "At Tier 1 (level 1): +110 Health"), and which tiers offer stronger versions, instead of every level at once.
+- **Item descriptions from the game's own text** (`knowledge/game/item-text.json`, made by the game data sync). Numbers are filled in from the current game values; OpenDota's copy is only a fallback. (14/10/2026)
+- **Guides stay steady between daily updates** (`src/stability.ts`). (14/10/2026)
+  - **Buffer around the lines:**
+    - An item already core stays core until it drops below 45%; a new item needs 55% to become core.
+    - The same buffer applies to the situational floor (±3 points) and the 2% role‑item bar.
+    - The installed main skill order is kept while it's within 5 points of the most popular one, and each talent pick while it's within 10.
+  - **Only real changes update a guide:** a guide is rewritten only when its advice changes:
+    - items, groups or order
+    - skill order or talents
+    - any text or game value
+    - a pick or win rate moving 5+ points
+  - Smaller drift and new match counts leave it as it is, so Publish All only resends guides that really changed.
+  - `--min-change N` sets the points; `--force-update` rewrites everything and ignores the buffers (e.g. after a big patch).
+- **Game updates refresh all game text at once.** When the update sees a new game version, it re‑fetches the hero ability text (dota2.com) and the item and ability descriptions (OpenDota) straight away, instead of waiting up to a week for the caches to expire. If a source is down, the previous copy is kept and the update carries on with a warning. (14/10/2026)
+- **Notes check in every update** (`npm run check-notes`, step 4 of the update). It reports hand‑written notes, counters and item lists that no longer match the game, and what to fix:
+  - abilities a patch removed or renamed, including names mentioned in note text
+  - Aghanim's requirements that changed
+  - items no longer in the shop
+  - new heroes without notes (14/10/2026)
+- **Automatic test runs on GitHub** (`.github/workflows/ci.yml`). Every push and pull request runs:
+  - the TypeScript check and all tests, using game constants from a pinned `dotaconstants` package so no OpenDota calls are made
+  - a sample guide build, uploaded as a downloadable preview
+  - a check that `CHANGELOG.md` was updated when code or data changed (14/10/2026)
+- **Preview page for all guides** (`output/preview/index.html`), written by every update, install, dry run or build. (14/10/2026)
+  - Lists each guide with what the run did (updated, new, unchanged, would update), whether it's published, overview size against Steam's limit and its longest tooltip.
+  - Flags any guide that had sections left out to fit, with filters and search.
+  - Each guide links to its in‑game‑style preview.
+  - `Update-Guides.bat` and `Preview-Guide-Changes.bat` open it when they finish.
+  - `npm run preview` with no file previews your whole Steam guides folder.
+- **Changelog** (this file). AGENTS.md now requires every change to be recorded here. (14/10/2026)
+- **Role item groups** for each position, e.g. "Offlane Items — Laning" and "Offlane Items — Mid Game" (`src/role-items.ts`). (14/10/2026)
+  - Items come from the hero's own stats when there are enough games: an item shows only if that hero's players buy it in 2%+ of games.
+  - With thin stats, items are matched by primary attribute and melee/ranged.
+  - Build‑defining items (Battle Fury, Midas, Radiance, Echo Sabre, Blink…) are never guessed.
+- **Late Game — Situational** and **Super Late & Turbo — Situational** item groups. (14/10/2026)
+- **Guide size limits** (`src/limits.ts`). (14/10/2026)
+  - Overview kept under Steam's 8,000‑byte Workshop description limit by leaving out the lowest‑priority sections; the update says which.
+  - Title checked against the 128‑byte limit.
+  - Optional `--max-tooltip N` cap.
+- **HTML guide preview**: `npm run preview -- <file.build>`, laid out like the in‑game guide with every tooltip and size checks. (14/10/2026)
+- **Sample guide**: `npm run sample-guide` builds a sample Axe guide (marked SAMPLE DATA) and its preview. (14/10/2026)
+- **MATCHUPS** section in every overview: top 5 heroes each hero is strong and weak against, and which skill answers which. Based on what the skills do, not win rates. (14/10/2026)
+- **Skill counters for all 127 heroes.** (14/10/2026)
+  - New "channeled spell" tag, answered by stuns, silences and hex.
+  - New answers: making attacks miss or weaker, damage reduction, area damage.
+  - Scepter/Shard‑only counters marked.
+- **COUNTERED BY on every item, neutral trinket and enhancement**, worked out from the item's own game values (`src/item-effects.ts`). (14/10/2026)
+- **COUNTERS and COUNTERED BY on skill tooltips**, and COUNTERED BY on item tooltips. (14/10/2026)
+- **AGENTS.md** (and CLAUDE.md, which imports it): context for AI agents working on the repo. (14/10/2026)
+- **Core stats and install pipeline** (14/10/2026):
+  - Stats from STRATZ and OpenDota.
+  - In‑place guide updates that keep Workshop IDs.
+  - One‑click `Update-Guides.bat` / `Preview-Guide-Changes.bat`.
+  - Patch watch, talents sync, neutral tiers and enhancements, Lone Druid Spirit Bear items.
+  - Beginner notes for every hero and position.
+  - Recent changes from Valve's patch notes.
+
+### Changed
+- The trial trigger that ran the daily cloud build from the development branch is removed; it now runs on its schedule from `master` (and by hand from the Actions tab). (15/10/2026)
+- Guides now skip counter tags and ability counters for abilities the hero no longer has, so counters and matchups never name a removed ability. The notes check lists what was skipped. (14/10/2026)
+- README updated for role items, counters, matchups, size limits, preview and the changelog. (14/10/2026)
+- Small flat bonuses (under 5 armor, 5 health regen or 60 movement speed) no longer get COUNTERED BY lines. (14/10/2026)
+- Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
+
+### Fixed
+- Item tooltip numbers that were out of date because they came from OpenDota's copy (14/10/2026):
+  - Shiva's Guard's Arctic Blast deals 225 damage (was shown as 260) and its aura slows attack speed by 40 (was 45).
+  - Enhancement values, e.g. Crude, now match 7.41f.
+  - Stat numbers now come from the game files for every item.
+- Penalty stats on enhancements read "- -9% Intelligence"; they now read "-9% Intelligence". Stats that are zero are left out. (14/10/2026)
+- `npm run sample-guide` and `npm run preview` did nothing on Windows (the "run directly" check never matched Windows paths). (14/10/2026)
+- Counter and "buy it when" text corrected against 7.41f item descriptions (14/10/2026):
+  - Shiva's Guard has no healing reduction.
+  - Monkey King Bar pierces evasion on most attacks, not all.
+  - Solar Crest no longer makes enemy attacks miss.
+  - Glimmer Cape gives a magic‑damage barrier, not magic resistance.
+  - Battle Fury cleave is melee‑only.
+  - Bloodthorn no longer guarantees crits.
+  - Hood of Defiance is no longer in the shop.
+- Duplicate Workshop guides: installing no longer copies files over published guides, so "Publish All" updates the existing guides. (14/10/2026)
+
+### Removed
+- Dota2ProTracker as a data source (its terms forbid automated access). (14/10/2026)

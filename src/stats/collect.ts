@@ -1,0 +1,144 @@
+// Pulls stats for a set of hero+position targets from STRATZ (per target) and OpenDota (shared across
+// targets), and aggregates them into BuildStats. Saves the result to knowledge/stats/latest.json so guides
+// can be rebuilt later without pulling again.
+
+import { existsSync, readFileSync } from "node:fs";
+import { mkdir, writeFile } from "node:fs/promises";
+import type { Constants } from "../constants.js";
+import { aggregate, type AggContext } from "./aggregate.js";
+import { collectOpenDota } from "./opendota.js";
+import { fetchHero, type StratzHero } from "./stratz.js";
+import type { BuildStats } from "./types.js";
+
+export const STATS_FILE = "knowledge/stats/latest.json";
+export const statsKey = (heroId: number, position: number) => `${heroId}:${position}`;
+
+export interface CollectOptions {
+  stratzToken?: string;
+  openDotaKey?: string;
+  stratzBracket: string;
+  bracketLabel: string;
+  windowDays: number;
+  perHero: number;
+  maxRequests: number;
+  maxFeedPages: number;
+  minRank: number;
+  log: (s: string) => void;
+}
+
+export const defaultCollectOptions: CollectOptions = {
+  stratzToken: process.env.STRATZ_TOKEN,
+  openDotaKey: process.env.OPENDOTA_API_KEY,
+  stratzBracket: "DIVINE_IMMORTAL",
+  bracketLabel: "Divine/Immortal",
+  windowDays: 8,
+  perHero: 25,
+  maxRequests: 1500,
+  maxFeedPages: 60,
+  minRank: 75,
+  log: console.log,
+};
+
+const CONSUMABLES = new Set([
+  "item_tango", "item_flask", "item_clarity", "item_faerie_fire", "item_enchanted_mango", "item_smoke_of_deceit", "item_dust",
+  "item_ward_observer", "item_ward_sentry", "item_ward_dispenser", "item_tpscroll", "item_tome_of_knowledge", "item_blood_grenade",
+  "item_cheese", "item_aegis", "item_refresher_shard", "item_courier", "item_famango", "item_great_famango", "item_greater_famango",
+]);
+// Basic parts that players still buy and keep as items in their own right.
+const KEEP_BASIC = new Set(["item_boots", "item_blink", "item_quelling_blade", "item_magic_stick", "item_wind_lace", "item_infused_raindrop", "item_orb_of_venom", "item_blight_stone"]);
+
+export function buildItemFilter(c: Constants): (item: string) => boolean {
+  const items = c.game?.items;
+  if (!items) return (i) => !CONSUMABLES.has(i) && !i.startsWith("item_recipe_");
+  const isPart = new Set<string>();
+  for (const v of Object.values(items)) if (v.source === "shop" && !v.obsolete) for (const p of v.components ?? []) isPart.add(p);
+  return (item) => {
+    const g = items[item];
+    if (!g || g.source !== "shop" || CONSUMABLES.has(item)) return false;
+    const basicPart = !g.components?.length && isPart.has(item);
+    return !basicPart || KEEP_BASIC.has(item);
+  };
+}
+
+export function contextFor(c: Constants, heroId: number): AggContext {
+  return {
+    itemName: (id) => c.itemName(id),
+    abilityName: (id) => c.abilityName(id),
+    isBuildItem: buildItemFilter(c),
+    talents: c.talents(c.heroShortName(heroId)),
+    neutralTiers: c.neutrals,
+    pool: c.attributePool(heroId),
+    hasSpiritBear: c.heroShortName(heroId) === "lone_druid",
+  };
+}
+
+export async function collectStats(c: Constants, targets: { heroId: number; position: number }[], opt: CollectOptions = defaultCollectOptions) {
+  const log = opt.log;
+  const pulledAt = new Date().toISOString();
+  const stratz = new Map<string, StratzHero>();
+
+  if (opt.stratzToken) {
+    log(`STRATZ: ${targets.length} hero/position pulls (about ${Math.ceil((targets.length * 2) / 60)} min).`);
+    for (const t of targets) {
+      try {
+        stratz.set(statsKey(t.heroId, t.position), await fetchHero(opt.stratzToken, t.heroId, t.position, opt.stratzBracket));
+      } catch (e) {
+        log(`  STRATZ ${c.hero(t.heroId)?.localized_name} pos ${t.position}: ${e instanceof Error ? e.message : e}`);
+      }
+    }
+  } else log("STRATZ_TOKEN not set: using OpenDota only (smaller samples).");
+
+  const wanted = new Map<number, Set<number>>();
+  for (const t of targets) wanted.set(t.heroId, (wanted.get(t.heroId) ?? new Set()).add(t.position));
+  const od = await collectOpenDota(wanted, {
+    perHero: opt.perHero,
+    sinceUnix: Math.floor(Date.now() / 1000) - opt.windowDays * 86400,
+    minRank: opt.minRank,
+    maxRequests: opt.maxRequests,
+    maxFeedPages: opt.maxFeedPages,
+    apiKey: opt.openDotaKey,
+    log,
+  });
+
+  const previous = loadStats();
+  const out = new Map<string, BuildStats>();
+  for (const t of targets) {
+    const records = (od.records.get(t.heroId) ?? []).filter((r) => r.position === t.position);
+    const s = aggregate(
+      { heroId: t.heroId, position: t.position, bracketLabel: opt.bracketLabel, windowDays: opt.windowDays, pulledAt },
+      stratz.get(statsKey(t.heroId, t.position)),
+      records,
+      contextFor(c, t.heroId),
+    );
+    if (s) out.set(statsKey(t.heroId, t.position), carryOver(s, previous.get(statsKey(t.heroId, t.position))));
+  }
+  await saveStats(out);
+  return out;
+}
+
+/** If this pull had too few parsed matches for a section, keep that section from the last pull rather than
+ *  emptying it in the guide. The sections reused are listed in carriedOver. */
+export function carryOver(s: BuildStats, old: BuildStats | undefined): BuildStats {
+  if (!old) return s;
+  const kept: string[] = [];
+  const out = { ...s };
+  if (!s.skillOrders.length && old.skillOrders.length) (out.skillOrders = old.skillOrders), kept.push("skill order");
+  if (!s.talents.length && old.talents.length) (out.talents = old.talents), kept.push("talents");
+  if (!s.neutrals.length && old.neutrals.length) (out.neutrals = old.neutrals), kept.push("neutral items");
+  if (!s.startingInventory.length && old.startingInventory.length) (out.startingInventory = old.startingInventory), kept.push("starting items");
+  if (!s.items.length && old.items.length) (out.items = old.items), kept.push("items");
+  return kept.length ? { ...out, carriedOver: kept } : out;
+}
+
+/** Merges new stats into the saved file (other heroes' stats are kept). */
+export async function saveStats(stats: Map<string, BuildStats>, file = STATS_FILE) {
+  const all = loadStats(file);
+  for (const [k, v] of stats) all.set(k, v);
+  await mkdir(file.replace(/\/[^/]+$/, ""), { recursive: true });
+  await writeFile(file, JSON.stringify({ savedAt: new Date().toISOString(), stats: Object.fromEntries(all) }));
+}
+
+export function loadStats(file = STATS_FILE): Map<string, BuildStats> {
+  if (!existsSync(file)) return new Map();
+  return new Map(Object.entries(JSON.parse(readFileSync(file, "utf8")).stats as Record<string, BuildStats>));
+}

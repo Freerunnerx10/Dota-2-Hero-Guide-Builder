@@ -1,9 +1,20 @@
 import type { Constants } from "./constants.js";
-import { POSITION_LABELS, type D2PTBuild } from "./d2pt.js";
 import { CAT_STARTING, ROLE, type Guide, type ItemCategory } from "./guide.js";
 import { HERO_OVERVIEW } from "./ability-notes.js";
-import { recentChangeLines } from "./liquipedia.js";
+import { recentChangeLines } from "./patch-notes.js";
 import { abilityTooltip, itemTooltip, pct, statLine } from "./describe.js";
+import { HERO_NOTES, ROLE_NOTES } from "./hero-notes.js";
+import { HERO_ITEM_NOTES } from "./item-pairs.js";
+import { fitsHero, ITEM_FIT, ROLE_ITEMS } from "./role-items.js";
+import { buildItemFilter } from "./stats/collect.js";
+import { bar, DEFAULT_BUFFERS, type Buffers, type PreviousGuide } from "./stability.js";
+import { INVOKER_RECIPES, invokerOverview, ORB_NAME, spellsUsing, type Orb } from "./invoker.js";
+import { fitOverview, fitTooltip, type OverviewBlock } from "./limits.js";
+import { counterItemsFor, gameValue, itemEffects, KIND_COUNTERS, onlyStats } from "./item-effects.js";
+import { ABILITY_COUNTERS as ALL_ABILITY_COUNTERS, HERO_TAGS as ALL_HERO_TAGS, ITEM_COUNTERED_BY, ITEM_COUNTERS, TAG_ANSWERS, TAG_LABEL, type CounterHow } from "./counters.js";
+import { enhancementOptions } from "./stats/aggregate.js";
+import { contextFor } from "./stats/collect.js";
+import type { BuildStats, ItemStat } from "./stats/types.js";
 
 interface Notes {
   main: string;
@@ -11,7 +22,6 @@ interface Notes {
   talents: string[];
 }
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 const ABILITY_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18];
 const TALENT_LEVELS = [10, 15, 20, 25];
 const EARLY_END = 12;
@@ -21,13 +31,42 @@ const SUPER_BLINKS: Record<string, string> = {
   agi: "item_swift_blink",
   int: "item_arcane_blink",
 };
-const ROLE_FOR: Record<string, string> = {
-  "pos 1": ROLE.core,
-  "pos 2": ROLE.core,
-  "pos 3": ROLE.offlane,
-  "pos 4": ROLE.support,
-  "pos 5": ROLE.support,
+/**
+ * Counter data limited to abilities the hero still has in the current game data, so a guide never names an ability
+ * a patch removed or renamed (and never claims a removed Aghanim's upgrade). scripts/check-notes.ts reports what was
+ * dropped so the data can be fixed. Set once per loaded game data by liveData(c).
+ */
+let HERO_TAGS: typeof ALL_HERO_TAGS = ALL_HERO_TAGS;
+let ABILITY_COUNTERS: typeof ALL_ABILITY_COUNTERS = ALL_ABILITY_COUNTERS;
+let liveFor: Constants | undefined;
+function liveData(c: Constants) {
+  if (liveFor === c) return;
+  liveFor = c;
+  const ability = (hero: string, title: string) => c.heroFeed(hero)?.abilities.find((a) => a.title === title);
+  const hasFeed = (hero: string) => !!c.heroFeed(hero);
+  HERO_TAGS = Object.fromEntries(
+    Object.entries(ALL_HERO_TAGS).map(([h, tags]) => [h, tags.filter((t) => !t.ability || !hasFeed(h) || !!ability(h, t.ability))]),
+  );
+  ABILITY_COUNTERS = ALL_ABILITY_COUNTERS.filter((a) => {
+    if (!hasFeed(a.hero)) return true;
+    const ab = ability(a.hero, a.ability);
+    if (!ab) return false;
+    const granted = ab.grantedByScepter ? "Scepter" : ab.grantedByShard ? "Shard" : undefined;
+    if (granted) return a.needs === granted;
+    return a.needs === "Scepter" ? !!ab.scepter : a.needs === "Shard" ? !!ab.shard : true;
+  });
+}
+
+export const POSITION_LABELS: Record<number, string> = { 1: "Carry", 2: "Mid", 3: "Offlane", 4: "Soft Support", 5: "Hard Support" };
+const ROLE_FOR: Record<number, string> = { 1: ROLE.core, 2: ROLE.core, 3: ROLE.offlane, 4: ROLE.support, 5: ROLE.support };
+const SOURCE_DETAIL: Record<string, string> = {
+  "STRATZ+OpenDota": "STRATZ (items, talents) and OpenDota (skill order, neutral items)",
 };
+const MAX_GOOD_AGAINST = 8;
+const MAX_COUNTER_HEROES = 6;
+const MAX_EFFECT_KINDS = 3;
+const MAX_KIND_ITEMS = 5;
+const MAX_KIND_HEROES = 3;
 
 export interface BuilderOptions {
   coreThreshold: number;
@@ -35,7 +74,20 @@ export interface BuilderOptions {
   maxSituational: number;
   neutralsPerTier: number;
   lateStaples: boolean;
-  mmr: string;
+  /** Show the COUNTERED BY section in the overview (items enemies may buy against this hero). */
+  countersInOverview: boolean;
+  /** Show the MATCHUPS section in the overview (strong/weak against, from the counter data). */
+  matchupsInOverview: boolean;
+  /** Fewer games reach the late game, so late items qualify as situational at a lower pick rate. */
+  lateSituationalFloor: number;
+  /** Items per role group ("Offlane Items — Laning" etc.) and in "Super Late & Turbo — Situational". */
+  roleItemsPerGroup: number;
+  /** What the installed guide shows now; with it, the buffers below keep items and picks from flipping daily. */
+  previous?: PreviousGuide;
+  /** Margins around the lines (core 50%, situational floor, role 2%, skill order, talents). */
+  buffers: Buffers;
+  /** Optional cap on tooltip length; trailing sections (counters first) are dropped to fit. Unset = no cap. */
+  maxTooltipChars?: number;
 }
 export const defaultOptions: BuilderOptions = {
   coreThreshold: 0.5,
@@ -43,135 +95,462 @@ export const defaultOptions: BuilderOptions = {
   maxSituational: 8,
   neutralsPerTier: 2,
   lateStaples: true,
-  mmr: "10,000+",
+  countersInOverview: true,
+  matchupsInOverview: true,
+  lateSituationalFloor: 0.08,
+  roleItemsPerGroup: 6,
+  buffers: DEFAULT_BUFFERS,
 };
-
-interface PoolEntry {
-  name: string;
-  pr: number;
-  winRate: number;
-  avgMinute: number;
-}
-
-const winRate = (b: D2PTBuild) =>
-  b.win_rate ?? (b.num_matches ? (b.num_wins ?? 0) / b.num_matches : 0);
+const MAX_MATCHUPS = 5;
 
 // Plausible unix-timestamp-like id, unique per hero+position+slot.
-function stableId(heroId: number, position: string, slot: number): number {
-  return 1_600_000_000 + heroId * 1000 + Number(position.split(" ")[1]) * 100 + slot;
+function stableId(heroId: number, position: number, slot: number): number {
+  return 1_600_000_000 + heroId * 1000 + position * 100 + slot;
 }
 
-export function buildGuide(
-  c: Constants,
-  build: D2PTBuild,
-  slot: number,
-  patch: string,
-  opt: BuilderOptions = defaultOptions,
-): Guide {
-  const bd = build.build_data;
-  const heroName = c.hero(build.hero_id).localized_name;
-  const posLabel = POSITION_LABELS[build.position] ?? build.position;
+/** "Guide and data updated: 14/10/2026 05:12 UTC" */
+export function footerLine(when = new Date()): string {
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `Guide and data updated: ${p(when.getUTCDate())}/${p(when.getUTCMonth() + 1)}/${when.getUTCFullYear()} ${p(when.getUTCHours())}:${p(when.getUTCMinutes())} UTC`;
+}
+
+export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch: string, opt: BuilderOptions = defaultOptions, now = new Date()): Guide {
+  liveData(c);
+  const heroId = stats.heroId;
+  const heroName = c.hero(heroId).localized_name;
+  const posLabel = POSITION_LABELS[stats.position] ?? `Pos ${stats.position}`;
   const notes: Notes = { main: "", alt: "", talents: [] };
-  const title = `${heroName} ${posLabel} · Pos ${build.position.split(" ")[1]} · ${pct(winRate(build))} WR`;
+  const title = `${heroName} ${posLabel} · Pos ${stats.position} · ${pct(stats.winRate)} WR`;
 
   const g: Guide = {
-    hero: c.heroShortName(build.hero_id),
+    hero: c.heroShortName(heroId),
     title,
     overview: "",
-    role: ROLE_FOR[build.position] ?? "",
+    role: ROLE_FOR[stats.position] ?? "",
     gameplayVersion: patch,
     itemCategories: [],
     abilityOrder: new Map(),
     itemTooltips: new Map(),
     abilityTooltips: new Map(),
-    id: stableId(build.hero_id, build.position, slot),
+    id: stableId(heroId, stats.position, slot),
   };
 
-  addItems(c, g, bd, build.hero_id, opt);
-  addNeutrals(c, g, bd, opt);
-  addAbilities(c, g, bd, notes);
+  addItems(c, g, stats, opt);
+  const neutralLines = addNeutrals(c, g, stats, opt);
+  addAbilities(c, g, stats, notes, opt);
+  addNoteTooltips(c, g);
+  addCounterTooltips(c, g);
+  const invokerLines = g.hero === "invoker" ? addInvoker(c, g, stats) : [];
 
-  g.overview = [
-    title,
-    `SOURCE: Dota2ProTracker — most played build in ${opt.mmr} MMR pubs, last 8 days. ${build.num_matches ?? "?"} matches · ${pct(winRate(build))} win rate.`,
-    "",
-    "HOW TO READ",
-    "- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.",
-    "- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.",
-    "",
-    "SKILL ORDER",
-    notes.main,
-    notes.alt,
-    HERO_OVERVIEW[g.hero] ?? "",
-    "",
-    "TALENTS (the pick most players take, and the other option)",
-    ...notes.talents,
-    ...(recentChangeLines(g.hero, patch).length ? ["", ...recentChangeLines(g.hero, patch)] : []),
-    build.updated_at ? `\nData updated: ${build.updated_at.slice(0, 10)}` : "",
-  ].join("\n");
+  const source = SOURCE_DETAIL[stats.sources.join("+")] ?? stats.sources.join(" and ");
+  const section = (heading: string, lines: string[]) => (lines.length ? ["", heading, ...lines] : []);
+  // Priority: Infinity = never dropped; otherwise lower numbers are dropped first if the overview is over Steam's limit.
+  const blocks: OverviewBlock[] = [
+    { name: "header", priority: Infinity, lines: [
+      title,
+      `SOURCE: ${source} — most played build in ${stats.bracketLabel} pubs, last ${stats.windowDays} days. ${stats.matches} matches · ${pct(stats.winRate)} win rate.`,
+    ] },
+    { name: "how to read", priority: 4, lines: [
+      "",
+      "HOW TO READ",
+      "- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.",
+      "- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.",
+      `- '${ROLE_ITEMS[stats.position]?.name ?? "Role"} Items' groups are common picks for this position: choose by matchup.`,
+    ] },
+    { name: "your job", priority: 9, lines: section(`YOUR JOB (Pos ${stats.position} ${posLabel})`, (ROLE_NOTES[stats.position] ?? []).map((l) => `- ${l}`)) },
+    { name: "playstyle", priority: 10, lines: section("PLAYSTYLE", heroNoteLines(g.hero, "playstyle")) },
+    { name: "laning", priority: 8, lines: section("LANING", heroNoteLines(g.hero, "laning")) },
+    { name: "item notes", priority: 6, lines: section("ITEMS", heroNoteLines(g.hero, "item")) },
+    { name: "skill order", priority: Infinity, lines: [
+      "",
+      "SKILL ORDER",
+      notes.main || "Not enough recent games to call a skill order yet.",
+      ...(notes.alt ? [notes.alt] : []),
+      ...(HERO_OVERVIEW[g.hero] ? [HERO_OVERVIEW[g.hero]] : []),
+    ] },
+    { name: "invoker", priority: 8, lines: section("INVOKER: BUILD AND SPELLS", invokerLines) },
+    { name: "spirit bear", priority: 8, lines: g.hero === "lone_druid" ? section("SPIRIT BEAR", bearOverview(c)) : [] },
+    { name: "talents", priority: 7, lines: section("TALENTS (the pick most players take, and the other option)", notes.talents) },
+    { name: "neutral items", priority: 5, lines: section("NEUTRAL ITEMS (per tier: trinket + enhancement)", neutralLines) },
+    { name: "countered by", priority: 3, lines: opt.countersInOverview ? section("COUNTERED BY (items enemies may buy against you)", counteredBy(c, g.hero)) : [] },
+    { name: "matchups", priority: 2, lines: opt.matchupsInOverview ? section("MATCHUPS (from what each hero's skills do, not win rates)", matchupLines(c, g.hero)) : [] },
+    { name: "recent changes", priority: 1, lines: recentChangeLines(c, g.hero, patch).length ? ["", ...recentChangeLines(c, g.hero, patch)] : [] },
+    { name: "footer", priority: Infinity, lines: ["", footerLine(now)] },
+  ];
+  const fitted = fitOverview(blocks);
+  g.overview = fitted.text;
+  g.dropped = fitted.dropped;
+  if (opt.maxTooltipChars) {
+    for (const m of [g.itemTooltips, g.abilityTooltips]) for (const [k, v] of m) m.set(k, fitTooltip(v, opt.maxTooltipChars));
+  }
   return g;
 }
 
-function itemName(c: Constants, id: number) {
-  return c.itemName(id);
+function heroNoteLines(hero: string, section: string): string[] {
+  return (HERO_NOTES[hero] ?? []).filter((n) => n.section === section && !n.ref).map((n) => `- ${n.text}`);
 }
 
-function addItems(c: Constants, g: Guide, bd: any, heroId: number, opt: BuilderOptions) {
-  const starting = startingInventory(c, bd);
+interface MatchEdge { answer: string; target: string; weight: number }
+
+/** How decisive an answer is: hard counters (true sight vs invisibility, Break vs passives) rank above general ones. */
+const HOW_WEIGHT: Partial<Record<CounterHow, number>> = {
+  true_sight: 3, kills_illusions: 3, break: 2.5, heal_cut: 2.5, true_strike: 2.5, dispel_enemy: 2, spell_reflect: 2,
+  hex: 2, silence: 1.5, root: 1.5, leash: 1.5, stun: 1.5, debuff_immune: 1.5, dispel_ally: 1.5, dispel_self: 1.5,
+};
+const TAG_WEIGHT: Partial<Record<keyof typeof TAG_ANSWERS, number>> = {
+  invisibility: 2, illusions: 2, heavy_healing: 2, evasion: 2, strong_passive: 2, channeling: 1.5, mobility: 1.5, big_disable: 1.5,
+};
+
+/** Every way one hero's skills answer another's: attacker's ability vs the defender's tagged ability or trait. */
+function edges(attacker: string, defender: string): MatchEdge[] {
+  const out: MatchEdge[] = [];
+  for (const a of ABILITY_COUNTERS.filter((x) => x.hero === attacker))
+    for (const t of HERO_TAGS[defender] ?? [])
+      if (TAG_ANSWERS[t.tag].includes(a.how)) {
+        const answer = `${a.ability}${a.needs ? ` (with Aghanim's ${a.needs})` : ""}`;
+        const target = t.ability ?? TAG_LABEL[t.tag];
+        const weight = (HOW_WEIGHT[a.how] ?? 1) * (TAG_WEIGHT[t.tag] ?? 1) * (t.ability ? 1 : 0.5) * (a.needs ? 0.5 : 1);
+        const same = out.find((e) => e.answer === answer && e.target === target);
+        if (same) same.weight = Math.max(same.weight, weight);
+        else out.push({ answer, target, weight });
+      }
+  return out;
+}
+
+/** "your Smoke Screen answers their physical damage and Blink" — up to two of the strongest answers. */
+function describe(e: MatchEdge[], who: "your" | "their"): string {
+  const byAnswer = new Map<string, MatchEdge[]>();
+  for (const x of [...e].sort((a, b) => b.weight - a.weight)) byAnswer.set(x.answer, [...(byAnswer.get(x.answer) ?? []), x]);
+  const other = who === "your" ? "their" : "your";
+  return [...byAnswer]
+    .slice(0, 2)
+    .map(([answer, xs]) => `${who} ${answer} answers ${other} ${xs.slice(0, 2).map((x) => x.target).join(" and ")}`)
+    .join("; ");
+}
+
+/** Heroes this hero is strong / weak against, from the counter data (skills only, not items or win rates). */
+export function matchups(c: Constants, hero: string): { strong: string[]; weak: string[] } {
+  liveData(c);
+  const others = Object.keys(HERO_TAGS).filter((h) => h !== hero);
+  const rank = (pairs: [string, MatchEdge[]][], who: "your" | "their") =>
+    pairs
+      .filter(([, e]) => e.length)
+      .map(([h, e]) => {
+        const best = new Map<string, number>(); // strongest answer to each of the defender's targets
+        for (const x of e) best.set(x.target, Math.max(best.get(x.target) ?? 0, x.weight));
+        return { h, e, score: [...best.values()].reduce((n, w) => n + w, 0) };
+      })
+      .sort((a, b) => b.score - a.score || heroTitle(c, a.h).localeCompare(heroTitle(c, b.h)))
+      .slice(0, MAX_MATCHUPS)
+      .map(({ h, e }) => `- ${heroTitle(c, h)}: ${describe(e, who)}`);
+  return {
+    strong: rank(others.map((h) => [h, edges(hero, h)]), "your"),
+    weak: rank(others.map((h) => [h, edges(h, hero)]), "their"),
+  };
+}
+
+function matchupLines(c: Constants, hero: string): string[] {
+  const { strong, weak } = matchups(c, hero);
+  return [
+    '"X answers Y" means that skill stops, reveals or weakens it.',
+    "Strong against:",
+    ...(strong.length ? strong : ["- No clear edge from your skills alone; items decide these matchups."]),
+    "Weak against:",
+    ...(weak.length ? weak : ["- No hero's skills directly answer yours; watch for the items in COUNTERED BY."]),
+  ];
+}
+
+/** "- Cloak and Dagger (invisibility): Dust of Appearance, Sentry Ward, Gem of True Sight" */
+export function counteredBy(c: Constants, hero: string): string[] {
+  liveData(c);
+  const tags = HERO_TAGS[hero] ?? [];
+  const lines: string[] = [];
+  for (const tag of [...new Set(tags.map((t) => t.tag))]) {
+    const items = [...new Set(ITEM_COUNTERS.filter((x) => x.tag === tag).map((x) => c.item(x.item)?.dname ?? x.item))];
+    if (!items.length) continue;
+    const abilities = tags.filter((t) => t.tag === tag && t.ability).map((t) => t.ability);
+    const what = abilities.length ? `${abilities.join(", ")} (${TAG_LABEL[tag]})` : TAG_LABEL[tag].replace(/^./, (x) => x.toUpperCase());
+    lines.push(`- ${what}: ${items.join(", ")}`);
+  }
+  return lines;
+}
+
+/** GOOD AGAINST section for an item tooltip: the heroes whose tags this item answers. */
+export function goodAgainst(c: Constants, item: string, ownHero: string): string {
+  liveData(c);
+  const lines: string[] = [];
+  for (const counter of ITEM_COUNTERS.filter((x) => x.item === item)) {
+    const heroes = Object.entries(HERO_TAGS)
+      .filter(([h, tags]) => h !== ownHero && tags.some((t) => t.tag === counter.tag))
+      .map(([h]) => c.heroFeed(h)?.title ?? h)
+      .sort();
+    if (!heroes.length) continue;
+    const more = heroes.length - MAX_GOOD_AGAINST;
+    lines.push(`- ${TAG_LABEL[counter.tag].replace(/^./, (x) => x.toUpperCase())}: ${heroes.slice(0, MAX_GOOD_AGAINST).join(", ")}${more > 0 ? ` and ${more} more` : ""}. ${counter.reason}`);
+  }
+  return lines.length ? `GOOD AGAINST\n${lines.join("\n")}` : "";
+}
+
+const cap = (s: string) => s.replace(/^./, (x) => x.toUpperCase());
+const heroTitle = (c: Constants, h: string) => c.heroFeed(h)?.title ?? h;
+function listMore(names: string[], max: number): string {
+  const more = names.length - max;
+  return `${names.slice(0, max).join(", ")}${more > 0 ? ` and ${more} more` : ""}`;
+}
+
+/** "Zeus (Lightning Bolt), Pudge (Rot, Aghanim's Scepter)" for hero abilities of these kinds. */
+function counterAbilities(c: Constants, how: CounterHow[], ownHero: string): string[] {
+  const byHero = new Map<string, string[]>();
+  for (const a of ABILITY_COUNTERS) {
+    if (!how.includes(a.how) || a.hero === ownHero) continue;
+    const label = `${a.ability}${a.needs ? ` with Aghanim's ${a.needs}` : ""}`;
+    const list = byHero.get(a.hero) ?? byHero.set(a.hero, []).get(a.hero)!;
+    if (!list.includes(label)) list.push(label);
+  }
+  return [...byHero].map(([h, abilities]) => `${heroTitle(c, h)} (${abilities.join(", ")})`);
+}
+
+/** COUNTERED BY section for one of the hero's abilities: items (with reasons) and enemy hero abilities that answer it. */
+export function abilityCounteredBy(c: Constants, hero: string, abilityTitle: string): string {
+  liveData(c);
+  const tags = [...new Set((HERO_TAGS[hero] ?? []).filter((t) => t.ability === abilityTitle).map((t) => t.tag))];
+  const lines: string[] = [];
+  const seenItems = new Set<string>();
+  for (const tag of tags)
+    for (const x of ITEM_COUNTERS.filter((i) => i.tag === tag && !seenItems.has(i.item))) {
+      seenItems.add(x.item);
+      lines.push(`- ${c.item(x.item)?.dname ?? x.item}: ${x.reason}`);
+    }
+  const heroes = counterAbilities(c, [...new Set(tags.flatMap((t) => TAG_ANSWERS[t]))], hero);
+  if (heroes.length) lines.push(`- Heroes: ${listMore(heroes, MAX_COUNTER_HEROES)}`);
+  return lines.length ? `COUNTERED BY\n${lines.join("\n")}` : "";
+}
+
+/** COUNTERS section for one of the hero's abilities: which enemy heroes it answers, and why. */
+export function abilityCounters(c: Constants, hero: string, abilityTitle: string): string {
+  liveData(c);
+  const lines: string[] = [];
+  for (const a of ABILITY_COUNTERS.filter((x) => x.hero === hero && x.ability === abilityTitle)) {
+    const tags = (Object.keys(TAG_ANSWERS) as (keyof typeof TAG_ANSWERS)[]).filter((t) => TAG_ANSWERS[t].includes(a.how));
+    for (const tag of tags) {
+      const enemies = Object.entries(HERO_TAGS)
+        .filter(([h, ts]) => h !== hero && ts.some((t) => t.tag === tag))
+        .map(([h]) => heroTitle(c, h))
+        .sort();
+      if (!enemies.length) continue;
+      lines.push(`- ${cap(TAG_LABEL[tag])}: ${listMore(enemies, MAX_GOOD_AGAINST)}.${a.needs ? ` Needs Aghanim's ${a.needs}.` : ""} ${a.reason}`);
+    }
+  }
+  return lines.length ? `COUNTERS\n${lines.join("\n")}` : "";
+}
+
+/** COUNTERED BY section for an item tooltip: the hand-written entry for the item (if any), then what answers
+ *  each effect the item gives, read from its game values. Every shop item, neutral trinket and enhancement gets one. */
+export function itemCounteredBy(c: Constants, item: string, ownHero: string): string {
+  liveData(c);
+  const inGame = (i: string) => {
+    const src = c.game?.items?.[i]?.source;
+    return (src === "shop" || src === "neutral") && !c.game?.items?.[i]?.obsolete;
+  };
+  const name = (i: string) => c.item(i)?.dname ?? i;
+  const lines: string[] = [];
+  const shown = new Set<string>();
+  const entry = ITEM_COUNTERED_BY.find((x) => x.item === item);
+  if (entry) {
+    entry.items.forEach((i) => shown.add(i));
+    const parts = [entry.items.length ? `Items: ${entry.items.map(name).join(", ")}` : "", counterAbilities(c, entry.how, ownHero).length ? `Heroes: ${listMore(counterAbilities(c, entry.how, ownHero), MAX_COUNTER_HEROES)}` : ""].filter(Boolean);
+    lines.push(...parts.map((p) => `- ${p}`), entry.reason);
+  }
+  for (const kind of itemEffects(item).slice(0, MAX_EFFECT_KINDS)) {
+    const k = KIND_COUNTERS[kind];
+    const items = counterItemsFor(kind, inGame, (i) => c.game?.items?.[i]?.source === "neutral", (i) => c.game?.items?.[i]?.cost ?? 0).filter((i) => i !== item);
+    if (items.length && items.every((i) => shown.has(i))) continue; // already covered by the hand-written entry
+    items.forEach((i) => shown.add(i));
+    const heroes = counterAbilities(c, k.how, ownHero);
+    const what = [items.length ? items.slice(0, MAX_KIND_ITEMS).map(name).join(", ") : "", heroes.length ? `heroes: ${listMore(heroes, MAX_KIND_HEROES)}` : ""].filter(Boolean).join("; ");
+    lines.push(`- ${k.label}: ${what ? `${what}. ` : ""}${k.reason}`);
+  }
+  if (!lines.length) lines.push(onlyStats(item) ? "No direct counter: it only gives attributes or health." : "No direct counter.");
+  return `COUNTERED BY\n${lines.join("\n")}`;
+}
+
+function tip(c: Constants, g: Guide, name: string, kind: Parameters<typeof itemTooltip>[3], statText: string) {
+  const key = name.replace(/^item_/, "");
+  const sections = [itemTooltip(c, g.hero, name, kind, statText)];
+  const heroTip = (HERO_NOTES[g.hero] ?? []).find((n) => n.section === "item" && n.ref === key);
+  if (heroTip && !HERO_ITEM_NOTES[g.hero]?.[key]) sections.push(`ON ${g.hero.replace(/_/g, " ").toUpperCase()}\n${heroTip.text}`);
+  const extra = goodAgainst(c, name, g.hero);
+  if (extra) sections.push(extra);
+  const beatenBy = itemCounteredBy(c, name, g.hero);
+  if (beatenBy) sections.push(beatenBy);
+  g.itemTooltips.set(name, sections.join("\n\n"));
+}
+
+function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions) {
+  const starting = stats.startingInventory;
   if (starting.length) g.itemCategories.push({ title: CAT_STARTING, items: starting });
-  for (const e of bd.starting_items ?? []) {
-    const n = itemName(c, e.raw_item_id);
-    if (n && starting.includes(n))
-      g.itemTooltips.set(n, itemTooltip(c, g.hero, n, "STARTING", e.pr >= 0.005 ? `in ${pct(e.pr)} of starting inventories` : "standard start"));
+  for (const name of new Set(starting)) {
+    const e = stats.startingItems.find((x) => x.item === name);
+    tip(c, g, name, "STARTING", e && e.pr >= 0.005 ? `in ${pct(e.pr)} of starting inventories` : "standard start");
   }
 
-  const pool = progressionPool(c, bd);
+  const pool = stats.items.filter((e) => e.unit === "hero" && e.avgMinute != null);
   const phases: [string, (m: number) => boolean][] = [
     [`Early Game (0-${EARLY_END} min)`, (m) => m < EARLY_END],
     [`Mid Game (${EARLY_END}-${MID_END} min)`, (m) => m >= EARLY_END && m < MID_END],
     [`Late Game (${MID_END}+ min)`, (m) => m >= MID_END],
   ];
   for (const [label, inPhase] of phases) {
-    const entries = pool.filter((e) => inPhase(e.avgMinute));
-    const core = entries.filter((e) => e.pr >= opt.coreThreshold).sort((a, b) => a.avgMinute - b.avgMinute);
+    const entries = pool.filter((e) => inPhase(e.avgMinute!));
+    const floor = label.startsWith("Late") ? opt.lateSituationalFloor : opt.situationalFloor;
+    // With an installed guide, items keep their group unless they clearly cross the line (see stability.ts).
+    const prev = opt.previous;
+    const coreBar = (item: string) => bar(opt.coreThreshold, opt.buffers.core, prev && prev.core.has(item));
+    const sitBar = (item: string) => bar(floor, opt.buffers.situational, prev && prev.shown.has(item));
+    const core = entries.filter((e) => e.pr >= coreBar(e.item)).sort((a, b) => a.avgMinute! - b.avgMinute!);
     const sit = entries
-      .filter((e) => e.pr >= opt.situationalFloor && e.pr < opt.coreThreshold)
+      .filter((e) => e.pr >= sitBar(e.item) && e.pr < coreBar(e.item))
       .sort((a, b) => b.pr - a.pr)
       .slice(0, opt.maxSituational);
-    if (core.length) g.itemCategories.push({ title: label, items: core.map((e) => e.name) });
-    if (sit.length)
-      g.itemCategories.push({ title: `${label.split(" (")[0]} — Situational`, items: sit.map((e) => e.name) });
-    for (const e of core) g.itemTooltips.set(e.name, itemTooltip(c, g.hero, e.name, "CORE", statLine(e)));
-    for (const e of sit) g.itemTooltips.set(e.name, itemTooltip(c, g.hero, e.name, "SITUATIONAL", statLine(e)));
+    if (core.length) g.itemCategories.push({ title: label, items: core.map((e) => e.item) });
+    if (sit.length) g.itemCategories.push({ title: `${label.split(" (")[0]} — Situational`, items: sit.map((e) => e.item) });
+    for (const e of core) tip(c, g, e.item, "CORE", statLine(e));
+    for (const e of sit) tip(c, g, e.item, "SITUATIONAL", statLine(e));
   }
 
-  for (const n of starting) if (!g.itemTooltips.has(n)) g.itemTooltips.set(n, itemTooltip(c, g.hero, n, "STARTING", "standard start"));
+  addSpiritBear(c, g, stats, opt);
   ensureBoots(c, g, pool);
-  if (opt.lateStaples) addLateStaples(c, g, pool, heroId);
+  addRoleItems(c, g, stats, pool, opt);
+  if (opt.lateStaples) addLateStaples(c, g, pool, stats.heroId);
+  addSuperLateSituational(c, g, stats, pool, opt);
 }
 
-function startingInventory(c: Constants, bd: any): string[] {
-  const inv = bd.starting_items_new ?? [];
-  const names: (string | undefined)[] = inv.length
-    ? (inv[0][0] as number[]).map((i) => itemName(c, i))
-    : (bd.starting_items ?? []).filter((e: any) => (e.pr ?? 0) >= 0.4).map((e: any) => itemName(c, e.raw_item_id));
-  return names.filter((n): n is string => !!n);
+/** A hero buys an item "regularly" at this share of games; below it, the stats say the hero skips it. */
+const ROLE_MIN_PR = 0.02;
+/** Enough games and items in the stats to trust "not bought" as a real signal. */
+const trustStats = (stats: BuildStats, pool: ItemStat[]) => stats.matches >= 200 && pool.length >= 10;
+
+/**
+ * Role options that suit this hero, best first.
+ * - Good stats: only items this hero actually buys (>= 2% of games), by pick rate. The role list just limits which
+ *   items count as options for the position, so Battle Fury shows on Sven only if Sven players really buy it.
+ * - Thin stats: items that suit the hero's attribute and attack type; build-defining items (Battle Fury, Midas,
+ *   Radiance...) only if the stats show them.
+ * - Items the stats never record (wards, Dust, Smoke and other consumables, basic parts like Ring of Health) are
+ *   always judged by attribute and attack type.
+ */
+function rolePicks(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[], candidates: string[], max: number, opt: BuilderOptions = defaultOptions): string[] {
+  const present = new Set(g.itemCategories.flatMap((cat) => cat.items));
+  const pr = new Map(pool.map((e) => [e.item, e.pr]));
+  const trusted = trustStats(stats, pool);
+  const attr = c.primaryAttr(stats.heroId);
+  const melee = c.isMelee(stats.heroId);
+  const recorded = buildItemFilter(c);
+  return candidates
+    .filter((i) => !present.has(i) && c.isCurrent(i))
+    .filter((i) => {
+      const bought = (pr.get(i) ?? 0) >= bar(ROLE_MIN_PR, opt.buffers.role, opt.previous && opt.previous.shown.has(i));
+      if (bought) return true;
+      if (trusted && recorded(i)) return false; // the stats see this item and the hero rarely buys it
+      return !ITEM_FIT[i]?.build && fitsHero(i, attr, melee);
+    })
+    .map((i, idx) => ({ i, idx, pr: pr.get(i) ?? 0 }))
+    .sort((a, b) => b.pr - a.pr || a.idx - b.idx)
+    .slice(0, max)
+    .map((x) => x.i);
 }
 
-function progressionPool(c: Constants, bd: any): PoolEntry[] {
-  const merged = new Map<number, any>();
-  for (const key of ["anchor_items", "anchor_items2", "items_mid_late"])
-    for (const e of bd[key] ?? []) {
-      const cur = merged.get(e.raw_item_id);
-      if (!cur || (e.count ?? 0) > (cur.count ?? 0)) merged.set(e.raw_item_id, e);
-    }
-  const pool: PoolEntry[] = [];
-  for (const [id, e] of merged) {
-    const name = itemName(c, id);
-    if (!name || e.avg_minute == null) continue;
-    pool.push({ name, pr: e.pr ?? 0, winRate: e.win_rate ?? 0, avgMinute: e.avg_minute });
+function roleTip(c: Constants, g: Guide, item: string, role: string, pool: ItemStat[]) {
+  const e = pool.find((x) => x.item === item);
+  tip(c, g, item, "ROLE", e ? `${role} option · ${statLine(e)}` : `${role} option · a common pick for this role`);
+}
+
+/** "Offlane Items — Laning" / "— Mid Game": what a player in this position usually picks from, by matchup. */
+function addRoleItems(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[], opt: BuilderOptions) {
+  const role = ROLE_ITEMS[stats.position];
+  if (!role) return;
+  for (const [phase, list] of [["Laning", role.laning], ["Mid Game", role.mid]] as const) {
+    const items = rolePicks(c, g, stats, pool, list, opt.roleItemsPerGroup, opt);
+    if (!items.length) continue;
+    g.itemCategories.push({ title: `${role.name} Items — ${phase}`, items });
+    for (const i of items) roleTip(c, g, i, role.name, pool);
   }
-  return pool;
+}
+
+/** Late luxury and answer items for very long or Turbo games: late items this hero buys now and then, then role picks. */
+function addSuperLateSituational(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[], opt: BuilderOptions) {
+  const role = ROLE_ITEMS[stats.position];
+  const fromStats = pool
+    .filter((e) => (e.avgMinute ?? 0) >= EARLY_END * 2 && e.pr >= 0.03 && e.pr < opt.coreThreshold)
+    .sort((a, b) => b.pr - a.pr)
+    .map((e) => e.item);
+  const items = rolePicks(c, g, stats, pool, [...new Set([...fromStats, ...(role?.late ?? [])])], opt.roleItemsPerGroup, opt);
+  if (!items.length) return;
+  g.itemCategories.push({ title: "Super Late & Turbo — Situational", items });
+  for (const i of items) roleTip(c, g, i, role?.name ?? "Late", pool);
+}
+
+/** Lone Druid: items that usually end up on the Spirit Bear get their own categories. */
+function addSpiritBear(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions) {
+  const bear = stats.items.filter((e) => e.unit === "spirit_bear" && e.pr >= opt.situationalFloor);
+  if (!bear.length) return;
+  const order = (a: ItemStat, b: ItemStat) => (a.avgMinute ?? 99) - (b.avgMinute ?? 99) || b.pr - a.pr;
+  const core = bear.filter((e) => e.pr >= opt.coreThreshold).sort(order);
+  const sit = bear.filter((e) => e.pr < opt.coreThreshold).sort((a, b) => b.pr - a.pr).slice(0, opt.maxSituational);
+  if (core.length) g.itemCategories.push({ title: "Spirit Bear — Core", items: core.map((e) => e.item) });
+  if (sit.length) g.itemCategories.push({ title: "Spirit Bear — Situational", items: sit.map((e) => e.item) });
+  for (const e of core) bearTip(c, g, e, "CORE");
+  for (const e of sit) bearTip(c, g, e, "SITUATIONAL");
+}
+
+/** Facts about the Spirit Bear from Summon Spirit Bear's own description and notes (current game data). */
+function bearFacts(c: Constants) {
+  const ab = c.heroFeed("lone_druid")?.abilities.find((a) => a.name === "lone_druid_spirit_bear");
+  const text = [ab?.desc ?? "", ...(ab?.notes ?? [])].join(" ");
+  return {
+    leash: /moves (\d+) distance away/.exec(text)?.[1],
+    universal: /as they would for Universal heroes/i.test(text),
+    ownAghanims: /own Aghanim's Scepter and Shard/i.test(text),
+    neutralCopy: /copy of Lone Druid's Neutral Item/i.test(text),
+    backlash: /suffers (\d+%) of his max health/.exec(text)?.[1],
+  };
+}
+
+const ATTRIBUTE_KEYS = ["bonus_strength", "bonus_agility", "bonus_intellect", "bonus_all_stats", "bonus_str", "bonus_agi", "bonus_int"];
+
+/** Tooltip for an item on the Spirit Bear. If Lone Druid also carries it, both are explained in one tooltip. */
+function bearTip(c: Constants, g: Guide, e: ItemStat, kind: "CORE" | "SITUATIONAL") {
+  const f = bearFacts(c);
+  const lines = [`${kind === "CORE" ? "Core" : "Situational"} on the Spirit Bear · ${statLine(e)}`];
+  if (ATTRIBUTE_KEYS.some((k) => gameValue(e.item, k)) && f.universal)
+    lines.push("Attributes from this item count for the bear the way they do for Universal heroes, so all of them add to its damage.");
+  if ((e.item === "item_ultimate_scepter" || e.item === "item_aghanims_shard") && f.ownAghanims)
+    lines.push("The Spirit Bear has its own Aghanim's Scepter and Shard upgrades, so it gets them when it carries this.");
+  if (f.leash) lines.push(`The bear can't attack while it is more than ${f.leash} away from Lone Druid, so keep them together.`);
+  const existing = g.itemTooltips.get(e.item);
+  if (existing && !existing.startsWith("SPIRIT BEAR")) {
+    // Lone Druid buys it too: keep his tooltip and add the bear's part.
+    g.itemTooltips.set(e.item, `${existing}\n\nON THE SPIRIT BEAR\n${lines.join("\n")}`);
+    return;
+  }
+  // Bear-only item: the header says it's for the bear; the facts go first, before WHAT IT DOES.
+  tip(c, g, e.item, kind, statLine(e));
+  const t = g.itemTooltips.get(e.item)!;
+  const facts = lines.slice(1);
+  g.itemTooltips.set(e.item, `SPIRIT BEAR · ${t}`.replace(/\n\n(WHAT IT DOES)/, facts.length ? `\n\nON THE SPIRIT BEAR\n${facts.join("\n")}\n\n$1` : "\n\n$1"));
+}
+
+/** Overview lines about the Spirit Bear for Lone Druid. */
+function bearOverview(c: Constants): string[] {
+  const f = bearFacts(c);
+  return [
+    "Most items go on the Spirit Bear: it carries its own inventory and does most of the fighting. Its items are in the \"Spirit Bear\" groups.",
+    ...(f.leash ? [`The bear can't attack while it is more than ${f.leash} away from Lone Druid.`] : []),
+    ...(f.backlash ? [`If the bear dies, Lone Druid loses ${f.backlash} of his max health.`] : []),
+    ...(f.universal ? ["Attributes from items count for the bear the way they do for Universal heroes."] : []),
+    ...(f.ownAghanims ? ["The bear has its own Aghanim's Scepter and Shard upgrades."] : []),
+    ...(f.neutralCopy ? ["The bear gets a copy of Lone Druid's neutral item (with its own cooldown)."] : []),
+  ];
 }
 
 const BOOTS = new Set([
@@ -179,23 +558,20 @@ const BOOTS = new Set([
   "item_guardian_greaves", "item_boots_of_bearing", "item_travel_boots", "item_travel_boots_2", "item_wraith_pact",
 ]);
 
-function ensureBoots(c: Constants, g: Guide, pool: PoolEntry[]) {
+function ensureBoots(c: Constants, g: Guide, pool: ItemStat[]) {
   if (g.itemCategories.some((cat) => cat.items.some((i) => BOOTS.has(i)))) return;
-  const ranked = pool.filter((e) => BOOTS.has(e.name)).sort((a, b) => b.pr - a.pr).slice(0, 2);
-  const items = ranked.map((e) => e.name);
-  for (const e of ranked) g.itemTooltips.set(e.name, itemTooltip(c, g.hero, e.name, "BOOTS", `usually skipped · ${statLine(e)}`));
+  const ranked = pool.filter((e) => BOOTS.has(e.item)).sort((a, b) => b.pr - a.pr).slice(0, 2);
+  const items = ranked.map((e) => e.item);
+  for (const e of ranked) tip(c, g, e.item, "BOOTS", `usually skipped · ${statLine(e)}`);
   if (!items.length) {
     items.push("item_boots");
-    g.itemTooltips.set("item_boots", itemTooltip(c, g.hero, "item_boots", "BOOTS", "rarely bought on this build"));
+    tip(c, g, "item_boots", "BOOTS", "rarely bought on this build");
   }
-  g.itemCategories.splice(g.itemCategories[0]?.title === CAT_STARTING ? 1 : 0, 0, {
-    title: "Boots (usually skipped)",
-    items,
-  });
+  g.itemCategories.splice(g.itemCategories[0]?.title === CAT_STARTING ? 1 : 0, 0, { title: "Boots (usually skipped)", items });
 }
 
-function addLateStaples(c: Constants, g: Guide, pool: PoolEntry[], heroId: number) {
-  const byName = new Map(pool.map((e) => [e.name, e]));
+function addLateStaples(c: Constants, g: Guide, pool: ItemStat[], heroId: number) {
+  const byName = new Map(pool.map((e) => [e.item, e]));
   const wanted = new Set(Object.values(SUPER_BLINKS).filter((b) => byName.has(b)));
   const attr = c.primaryAttr(heroId);
   if (attr in SUPER_BLINKS) wanted.add(SUPER_BLINKS[attr]);
@@ -214,110 +590,214 @@ function addLateStaples(c: Constants, g: Guide, pool: PoolEntry[], heroId: numbe
     if (present.has(name)) continue;
     items.push(name);
     const e = byName.get(name);
-    g.itemTooltips.set(name, itemTooltip(c, g.hero, name, "STAPLE", e ? statLine(e) : "super-late pickup, rarely reached in pubs"));
+    tip(c, g, name, "STAPLE", e ? statLine(e) : "super-late pickup, rarely reached in pubs");
   }
   if (items.length) g.itemCategories.push({ title: "Super Late & Turbo", items });
 }
 
-function addNeutrals(c: Constants, g: Guide, bd: any, opt: BuilderOptions) {
-  const tiers = bd.neutral_stats ?? {};
-  const items: string[] = [];
-  for (const tier of Object.keys(tiers).sort((a, b) => +a - +b)) {
-    const ranked = Object.entries<any>(tiers[tier]).sort((a, b) => (b[1].count ?? 0) - (a[1].count ?? 0));
-    for (const [id, e] of ranked.slice(0, opt.neutralsPerTier)) {
-      const name = e.shortName ? `item_${e.shortName}` : itemName(c, +id);
-      if (!name) continue;
-      items.push(name);
-      g.itemTooltips.set(name, itemTooltip(c, g.hero, name, "NEUTRAL", `Tier ${+tier + 1} · ${pct(e.pick_rate)} picked · ${pct(e.win_rate)} WR`));
-    }
+/**
+ * Neutral items, one item group per tier: "Neutral Tier 2 (15:00)" with the most-picked trinkets and enhancement.
+ * Enhancements are limited to the ones this hero can be offered (the global pool plus its attribute's pool). A tier with
+ * no enhancement pick data lists the hero's options from the game files instead. Returns the overview lines.
+ */
+function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions): string[] {
+  const ctx = contextFor(c, stats.heroId);
+  const pool = c.attributePool(stats.heroId);
+  const lines: string[] = [];
+  const name = (i: string) => c.item(i)?.dname ?? i.replace(/^item_(enhancement_)?/, "").replace(/_/g, " ").replace(/\b\w/g, (x) => x.toUpperCase());
+  /** enhancement -> tiers it is shown at, with pick data if any */
+  const shownEnh = new Map<string, { tier: number; pr?: number; winRate?: number }[]>();
+  for (const t of [...c.neutrals].sort((a, b) => a.tier - b.tier)) {
+    const tier = t.tier;
+    const options = enhancementOptions(ctx, tier);
+    const ranked = (kind: "trinket" | "enhancement") =>
+      stats.neutrals.filter((n) => n.tier === tier && n.kind === kind && (kind === "trinket" || options.has(n.item))).sort((a, b) => b.pr - a.pr);
+    const trinkets = ranked("trinket").slice(0, opt.neutralsPerTier);
+    const enh = ranked("enhancement").slice(0, 1);
+    // No pick data: the hero's own options for this tier, attribute pool first (it holds the attribute-specific ones).
+    const fallback = enh.length ? [] : [...Object.keys(t.enhancements[pool] ?? {}), ...Object.keys(t.enhancements.global ?? {})].filter((i, k, a) => a.indexOf(i) === k);
+    for (const n of trinkets) tip(c, g, n.item, "NEUTRAL", `Tier ${tier} · ${pct(n.pr)} picked · ${pct(n.winRate)} WR`);
+    for (const n of enh) shownEnh.set(n.item, [...(shownEnh.get(n.item) ?? []), { tier, pr: n.pr, winRate: n.winRate }]);
+    for (const i of fallback) shownEnh.set(i, [...(shownEnh.get(i) ?? []), { tier }]);
+    const items = [...trinkets.map((n) => n.item), ...enh.map((n) => n.item), ...fallback];
+    if (items.length) g.itemCategories.push({ title: `Neutral Tier ${tier}${t.startTime ? ` (${t.startTime})` : ""}`, items } satisfies ItemCategory);
+    const parts = [
+      ...[trinkets[0]].filter(Boolean).map((n) => `${name(n!.item)} (${pct(n!.pr)}, ${pct(n!.winRate)} WR)`),
+      ...enh.map((n) => `${name(n.item)} (${pct(n.pr)}, ${pct(n.winRate)} WR)`),
+      ...(fallback.length ? [`enhancement options: ${fallback.map(name).join(", ")}`] : []),
+    ];
+    if (parts.length) lines.push(`Tier ${tier}${t.startTime ? ` (${t.startTime})` : ""}: ${parts.join(" + ")}`);
   }
-  if (items.length) g.itemCategories.push({ title: "Top Neutral Items", items } satisfies ItemCategory);
+  for (const [item, tiers] of shownEnh) enhancementTip(c, g, item, tiers, pool);
+  return lines;
 }
 
-function addAbilities(c: Constants, g: Guide, bd: any, notes: Notes) {
-  const orders: [number[], any][] = bd.abilities_new ?? [];
-  if (!orders.length) return;
-  const names = new Map<number, string>((bd.abilities ?? []).filter((a: any) => a.name).map((a: any) => [a.ability_id, a.name]));
-  const nameOf = (id: number) => names.get(id) ?? c.abilityName(id);
-
-  const [prefix] = orders[0];
-  const points = new Map<number, number>();
-  const firstSeen = new Map<number, number>();
-  prefix.forEach((aid, i) => {
-    const level = ABILITY_LEVELS[i];
-    if (level === undefined) return;
-    const n = nameOf(aid);
-    if (n) g.abilityOrder.set(level, n);
-    points.set(aid, (points.get(aid) ?? 0) + 1);
-    if (!firstSeen.has(aid)) firstSeen.set(aid, level);
-  });
-
-  let ult: number | undefined = prefix[5];
-  if (ult !== undefined && (points.get(ult) ?? 0) > 3) ult = undefined;
-
-  const priority = [...points.keys()].sort((a, b) => points.get(b)! - points.get(a)! || firstSeen.get(a)! - firstSeen.get(b)!);
-  for (const a of bd.abilities ?? [])
-    if (a.ability_id != null && !points.has(a.ability_id) && !a.isTalent && !a.isInnate) {
-      priority.push(a.ability_id);
-      points.set(a.ability_id, 0);
-    }
-
-  for (const level of ABILITY_LEVELS.filter((l) => !g.abilityOrder.has(l))) {
-    let pick: number | undefined;
-    if (ult !== undefined) {
-      const have = points.get(ult) ?? 0;
-      if ((have === 1 && level >= 12) || (have === 2 && level >= 18)) pick = ult;
-    }
-    pick ??= priority.find((a) => a !== ult && (points.get(a) ?? 0) < 4);
-    if (pick === undefined) continue;
-    const n = nameOf(pick);
-    if (n) g.abilityOrder.set(level, n);
-    points.set(pick, (points.get(pick) ?? 0) + 1);
-  }
-
-  const display = (internal: string) => c.abilityDisplay(internal);
-  const levelsOf = new Map<string, number[]>();
-  for (const [lvl, ab] of [...g.abilityOrder].sort((a, b) => a[0] - b[0]))
-    if (ABILITY_LEVELS.includes(lvl)) levelsOf.set(ab, [...(levelsOf.get(ab) ?? []), lvl]);
-  for (const [ab, lvls] of levelsOf)
-    g.abilityTooltips.set(ab, abilityTooltip(c, ab, `ABILITY · skill it at levels ${lvls.join(", ")}`));
-
-  notes.main = ABILITY_LEVELS.filter((l) => g.abilityOrder.has(l))
-    .map((l) => `${l}. ${display(g.abilityOrder.get(l)!)}`)
-    .join(" | ");
-
-  addTalents(g, bd, notes);
-
-  if (orders.length > 1) {
-    const [alt, stats] = orders[1];
-    const altNames = alt.map((a) => display(nameOf(a) ?? ""));
-    const mainNames = prefix.map((a) => display(nameOf(a) ?? ""));
-    const i = altNames.findIndex((n, k) => n !== mainNames[k]);
-    const diverge =
-      i < 0
-        ? "It follows the same opening as the main order."
-        : `It matches the main order until level ${ABILITY_LEVELS[i]}, where it takes ${altNames[i]} instead of ${mainNames[i]}.`;
-    notes.alt = `ALTERNATIVE ORDER (${pct(stats?.pr)} of games, ${pct(stats?.win_rate)} WR): ${altNames.join(" | ")}. ${diverge} Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.`;
-  }
+/** The level of an enhancement offered at a tier, for this hero's pools (global or attribute). */
+function enhancementLevel(c: Constants, item: string, tier: number, pool: string): number | undefined {
+  const t = c.neutrals.find((x) => x.tier === tier);
+  return t?.enhancements[pool]?.[item] ?? t?.enhancements.global?.[item];
 }
 
-function addTalents(g: Guide, bd: any, notes: Notes) {
-  for (const tier of bd.talents ?? []) {
-    if (!TALENT_LEVELS.includes(tier.lvl)) continue;
-    const { left, right } = tier;
-    if (!left && !right) continue;
-    let chosen = left ?? right;
-    let other = left && right ? right : undefined;
-    if (left && right) {
-      const pickRight = tier.choice === "rt" || (tier.choice !== "lt" && (right.pick_rate ?? 0) > (left.pick_rate ?? 0));
-      [chosen, other] = pickRight ? [right, left] : [left, right];
+/** Picks one level's value out of "a / b / c / d" lists, and drops stats that are zero at that level. */
+export function valuesAtLevel(what: string, level: number): string {
+  return what
+    .split("\n")
+    .map((line) => {
+      const picked = line.replace(/([+-]?[\d.]+%?)((?: \/ [+-]?[\d.]+%?)+)/g, (m) => {
+        const vals = m.split(" / ");
+        let v = vals[Math.min(level, vals.length) - 1];
+        if (!/^[+-]/.test(v) && /^[+-]/.test(vals[0])) v = vals[0][0] + v; // keep the sign written on the first value
+        if (vals.at(-1)!.endsWith("%") && !v.endsWith("%")) v += "%"; // "9 / 12 / 15%" -> "12%"
+        return v;
+      });
+      // "Stats: +110 Health, +0 Health Regeneration" -> drop the zero parts
+      const m = /^(Stats: )(.*)$/.exec(picked);
+      if (!m) return picked;
+      const kept = m[2].split(", ").filter((p) => !/^[+-]?0(\.0+)?%?\s/.test(p));
+      return kept.length ? m[1] + kept.join(", ") : "";
+    })
+    .filter(Boolean)
+    .join("\n");
+}
+
+/** Enhancement tooltip: the values at each tier it's shown at, and the tiers that offer stronger versions. */
+function enhancementTip(c: Constants, g: Guide, item: string, shown: { tier: number; pr?: number; winRate?: number }[], pool: string) {
+  const first = shown[0];
+  const header = first.pr != null ? `Tier ${first.tier} enhancement · ${pct(first.pr)} picked · ${pct(first.winRate)} WR` : `Tier ${first.tier} enhancement option (no pick data yet)`;
+  tip(c, g, item, "NEUTRAL", header);
+  const base = g.itemTooltips.get(item)!;
+  const m = /WHAT IT DOES\n([\s\S]*?)(\n\n|$)/.exec(base);
+  if (!m) return;
+  const offered = c.neutrals
+    .map((t) => ({ tier: t.tier, level: enhancementLevel(c, item, t.tier, pool) }))
+    .filter((x): x is { tier: number; level: number } => x.level != null)
+    .sort((a, b) => a.tier - b.tier);
+  const perTier = shown
+    .map(({ tier }) => ({ tier, level: enhancementLevel(c, item, tier, pool) }))
+    .filter((x): x is { tier: number; level: number } => x.level != null)
+    .map(({ tier, level }) => `At Tier ${tier} (level ${level}):\n${valuesAtLevel(m[1], level)}`);
+  const later = offered.length > 1 ? `\nOffered at ${offered.map((o) => `Tier ${o.tier} (level ${o.level})`).join(", ")}: later tiers offer stronger versions.` : "";
+  g.itemTooltips.set(item, base.replace(m[0], `WHAT IT DOES\n${perTier.join("\n") || m[1]}${later}${m[2]}`));
+}
+
+function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt: BuilderOptions = defaultOptions) {
+  let [main, alt] = stats.skillOrders;
+  // Keep the installed main order while it is still close to the most popular one.
+  const prevOrder = opt.previous?.abilityOrder;
+  if (main && alt && prevOrder) {
+    const follows = (seq: string[]) => seq.length > 0 && seq.every((ab, i) => prevOrder.get(ABILITY_LEVELS[i]) === ab);
+    if (!follows(main.sequence) && follows(alt.sequence) && alt.pr >= main.pr - opt.buffers.skillOrder) [main, alt] = [alt, main];
+  }
+  if (main?.sequence.length) {
+    const prefix = main.sequence;
+    const points = new Map<string, number>();
+    const firstSeen = new Map<string, number>();
+    prefix.forEach((ab, i) => {
+      const level = ABILITY_LEVELS[i];
+      if (level === undefined) return;
+      g.abilityOrder.set(level, ab);
+      points.set(ab, (points.get(ab) ?? 0) + 1);
+      if (!firstSeen.has(ab)) firstSeen.set(ab, level);
+    });
+
+    let ult: string | undefined = prefix[5];
+    if (ult !== undefined && (points.get(ult) ?? 0) > 3) ult = undefined;
+    const priority = [...points.keys()].sort((a, b) => points.get(b)! - points.get(a)! || firstSeen.get(a)! - firstSeen.get(b)!);
+    for (const a of c.heroFeed(g.hero)?.abilities ?? [])
+      if (!points.has(a.name) && !a.innate && !a.grantedByShard && !a.grantedByScepter && !a.name.startsWith("special_bonus")) {
+        priority.push(a.name);
+        points.set(a.name, 0);
+      }
+    for (const level of ABILITY_LEVELS.filter((l) => !g.abilityOrder.has(l))) {
+      let pick: string | undefined;
+      if (ult !== undefined) {
+        const have = points.get(ult) ?? 0;
+        if ((have === 1 && level >= 12) || (have === 2 && level >= 18)) pick = ult;
+      }
+      pick ??= priority.find((a) => a !== ult && (points.get(a) ?? 0) < 4);
+      if (pick === undefined) continue;
+      g.abilityOrder.set(level, pick);
+      points.set(pick, (points.get(pick) ?? 0) + 1);
     }
-    g.abilityOrder.set(tier.lvl, chosen.name);
-    const alt = other ? `${other.displayName ?? "?"} (${pct(other.pick_rate)} picked, ${pct(other.win_rate)} WR)` : "none";
+
+    const display = (internal: string) => c.feedAbility(internal)?.title ?? c.abilityDisplay(internal);
+    const levelsOf = new Map<string, number[]>();
+    for (const [lvl, ab] of [...g.abilityOrder].sort((a, b) => a[0] - b[0]))
+      if (ABILITY_LEVELS.includes(lvl)) levelsOf.set(ab, [...(levelsOf.get(ab) ?? []), lvl]);
+    for (const [ab, lvls] of levelsOf) g.abilityTooltips.set(ab, abilityTooltip(c, ab, `ABILITY · skill it at levels ${lvls.join(", ")}`));
+
+    notes.main = ABILITY_LEVELS.filter((l) => g.abilityOrder.has(l))
+      .map((l) => `${l}. ${display(g.abilityOrder.get(l)!)}`)
+      .join(" | ");
+
+    if (alt) {
+      const altNames = alt.sequence.slice(0, 10).map(display);
+      const mainNames = main.sequence.map(display);
+      const i = altNames.findIndex((n, k) => n !== mainNames[k]);
+      const diverge =
+        i < 0
+          ? "It follows the same opening as the main order."
+          : `It matches the main order until level ${ABILITY_LEVELS[i]}, where it takes ${altNames[i]} instead of ${mainNames[i]}.`;
+      notes.alt = `ALTERNATIVE ORDER (${pct(alt.pr)} of games, ${pct(alt.winRate)} WR): ${altNames.join(" | ")}. ${diverge} Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.`;
+    }
+  }
+  addTalents(c, g, stats, notes, opt);
+}
+
+function addTalents(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt: BuilderOptions = defaultOptions) {
+  const title = (name: string) => c.talent(name)?.title ?? c.abilityDisplay(name);
+  for (const level of TALENT_LEVELS) {
+    const opts = stats.talents.filter((t) => t.level === level).sort((a, b) => b.pr - a.pr);
+    if (!opts.length) continue;
+    // Keep the installed talent while it is still close to the most popular one.
+    const kept = opts.find((t) => t.name === opt.previous?.abilityOrder.get(level));
+    if (kept && kept !== opts[0] && kept.pr >= opts[0].pr - opt.buffers.talent) opts.splice(opts.indexOf(kept), 1), opts.unshift(kept);
+    const [chosen, other] = opts;
+    g.abilityOrder.set(level, chosen.name);
+    const alt = other ? `${title(other.name)} (${pct(other.pr)} picked, ${pct(other.winRate)} WR)` : "none";
     g.abilityTooltips.set(
       chosen.name,
-      `TALENT · level ${tier.lvl} · ${pct(chosen.pick_rate)} picked · ${pct(chosen.win_rate)} WR\n\nWHAT IT DOES\n${chosen.displayName ?? chosen.name}\n\nOTHER OPTION\n${alt}`,
+      `TALENT · level ${level} · ${pct(chosen.pr)} picked · ${pct(chosen.winRate)} WR\n\nWHAT IT DOES\n${title(chosen.name)}\n\nOTHER OPTION\n${alt}`,
     );
-    notes.talents.push(`Level ${tier.lvl}: ${chosen.displayName ?? chosen.name} — ${pct(chosen.pick_rate)} picked, ${pct(chosen.win_rate)} WR. Other option: ${alt}`);
+    notes.talents.push(`Level ${level}: ${title(chosen.name)} — ${pct(chosen.pr)} picked, ${pct(chosen.winRate)} WR. Other option: ${alt}`);
+  }
+}
+
+/** Invoker: name the orb build, list spell recipes in the overview and on the orb and Invoke tooltips. */
+function addInvoker(c: Constants, g: Guide, stats: BuildStats): string[] {
+  const available = new Set((c.heroFeed("invoker")?.abilities ?? []).map((a) => a.title).filter((t) => t in INVOKER_RECIPES));
+  const main = ABILITY_LEVELS.map((l) => g.abilityOrder.get(l)).filter((x): x is string => !!x);
+  const alt = stats.skillOrders.find((o) => o.sequence.some((ab, i) => ab !== main[i]));
+  for (const [ability, orb] of [["invoker_quas", "Q"], ["invoker_wex", "W"], ["invoker_exort", "E"]] as [string, Orb][]) {
+    const tip = g.abilityTooltips.get(ability);
+    if (tip) g.abilityTooltips.set(ability, `${tip}\n\nSPELLS USING ${ORB_NAME[orb].toUpperCase()}\n${spellsUsing(orb, available).map((x) => `- ${x}`).join("\n")}`);
+  }
+  const invoke = g.abilityTooltips.get("invoker_invoke");
+  if (invoke)
+    g.abilityTooltips.set(
+      "invoker_invoke",
+      `${invoke}\n\nSPELLS (Q = Quas, W = Wex, E = Exort)\n${Object.entries(INVOKER_RECIPES).filter(([s]) => available.has(s)).map(([s, r]) => `- ${s}: ${r.split("").join(" ")}`).join("\n")}`,
+    );
+  return invokerOverview(main, alt, available, pct);
+}
+
+/** Hero notes aimed at one skill go into that skill's tooltip. */
+function addNoteTooltips(c: Constants, g: Guide) {
+  for (const n of HERO_NOTES[g.hero] ?? []) {
+    if (n.section !== "ability" || !n.ref) continue;
+    const ability = c.heroFeed(g.hero)?.abilities.find((a) => a.title === n.ref)?.name;
+    if (!ability) continue;
+    const existing = g.abilityTooltips.get(ability);
+    if (existing) g.abilityTooltips.set(ability, `${existing}\n\nTIP\n${n.text}`);
+  }
+}
+
+/** COUNTERS and COUNTERED BY on each skill tooltip in the build. */
+function addCounterTooltips(c: Constants, g: Guide) {
+  for (const a of c.heroFeed(g.hero)?.abilities ?? []) {
+    const existing = g.abilityTooltips.get(a.name);
+    if (!existing) continue;
+    const extra = [abilityCounters(c, g.hero, a.title), abilityCounteredBy(c, g.hero, a.title)].filter(Boolean);
+    if (extra.length) g.abilityTooltips.set(a.name, [existing, ...extra].join("\n\n"));
   }
 }

@@ -1,0 +1,104 @@
+// One command to bring every guide in your Steam guides folder up to date. Close Dota 2 first.
+//   npm run update                 full run
+//   npm run update -- --dry-run    show what would change, write nothing
+//   options: --no-pull (reuse last stats), --skip-sync (don't refresh game data), --allow-dota-running,
+//            --add-new-positions, --force-update, --min-change N (passed to the guide builder),
+//            --cloud (use the stats from the daily cloud build instead of pulling them here)
+import { spawnSync, execSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+
+const args = process.argv.slice(2);
+const has = (f: string) => args.includes(`--${f}`);
+const step = (n: number, t: string) => console.log(`\n=== ${n}. ${t} ===`);
+const run = (script: string, extra: string[] = []) => {
+  const r = spawnSync("npx", ["tsx", script, ...extra], { stdio: "inherit", shell: process.platform === "win32" });
+  if (r.status !== 0) throw new Error(`${script} failed (exit ${r.status}).`);
+};
+
+/** Copies knowledge/stats/latest.json from the "data" branch written by the daily cloud build. */
+function useCloudStats() {
+  const git = (...a: string[]) => spawnSync("git", a, { encoding: "utf8", shell: process.platform === "win32" });
+  const fetched = git("fetch", "--depth", "1", "origin", "data");
+  if (fetched.status !== 0) throw new Error(`Could not fetch the cloud build (git fetch origin data): ${fetched.stderr.trim() || "is git installed and the repo cloned?"}`);
+  const shown = git("show", "FETCH_HEAD:knowledge/stats/latest.json");
+  if (shown.status !== 0) throw new Error("The cloud build has no stats yet. Run the daily build once from GitHub's Actions tab.");
+  mkdirSync("knowledge/stats", { recursive: true });
+  writeFileSync("knowledge/stats/latest.json", shown.stdout);
+  const pulled = Object.values<{ pulledAt?: string }>(JSON.parse(shown.stdout).stats ?? {}).map((s) => s.pulledAt).filter(Boolean).sort().at(-1);
+  const ageDays = pulled ? (Date.now() - Date.parse(pulled)) / 86400000 : Infinity;
+  console.log(`Using the cloud build's stats${pulled ? ` from ${pulled.slice(0, 16).replace("T", " ")} UTC` : ""}.`);
+  if (ageDays > 2) console.warn("  warning: those stats are over 2 days old. Check the daily build on GitHub's Actions tab.");
+}
+
+function dotaRunning(): boolean {
+  try {
+    if (process.platform === "win32") return execSync('tasklist /FI "IMAGENAME eq dota2.exe"').toString().toLowerCase().includes("dota2.exe");
+    return spawnSync("pgrep", ["-x", "dota2"]).status === 0;
+  } catch {
+    return false;
+  }
+}
+
+const stale = (file: string, days: number) => !existsSync(file) || Date.now() - statSync(file).mtimeMs > days * 86400000;
+/** Like run(), but a failure is a warning: the update carries on with the previous data. */
+const tryRun = (script: string, extra: string[] = []) => {
+  try {
+    run(script, extra);
+    return true;
+  } catch (e) {
+    console.warn(`  warning: ${e instanceof Error ? e.message : e} Carrying on with the previous data.`);
+    return false;
+  }
+};
+/** The game client version from the last game data refresh (changes with every game update). */
+const clientVersion = () => {
+  try {
+    return String(JSON.parse(readFileSync("knowledge/game/items.json", "utf8")).clientVersion ?? "");
+  } catch {
+    return "";
+  }
+};
+
+console.log(`Dota 2 Guide Builder v${JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version}`);
+try {
+  step(1, "Checking Dota 2 is closed");
+  if (dotaRunning() && !has("allow-dota-running") && !has("dry-run")) throw new Error("Dota 2 is running. Close it and run this again.");
+  console.log("OK");
+
+  step(2, "Game data");
+  if (has("skip-sync")) console.log("Skipped (--skip-sync).");
+  else {
+    const before = clientVersion();
+    run("scripts/sync-game-data.ts");
+    run("scripts/sync-talents.ts");
+    const after = clientVersion();
+    if (before && after && before !== after) {
+      // A game update: refresh all cached game text now rather than when the week-long caches expire.
+      console.log(`Game updated (client ${before} -> ${after}): refreshing hero ability text and item/ability descriptions.`);
+      tryRun("scripts/sync-hero-feed.ts", ["--force"]);
+      tryRun("scripts/refresh-game-text.ts");
+    } else if (stale("knowledge/game/heroes.json", 7)) tryRun("scripts/sync-hero-feed.ts");
+  }
+
+  step(3, "What changed in the game");
+  run("scripts/patch-watch.ts");
+
+  step(4, "Checking hand-written notes against the game");
+  run("scripts/check-notes.ts");
+
+  step(5, "Stats and guides");
+  // --cloud: take today's stats from the daily build on GitHub (the "data" branch) instead of pulling them here.
+  if (has("cloud")) {
+    useCloudStats();
+    if (!has("no-pull")) args.push("--no-pull");
+  }
+
+  // Options passed through to the guide builder (see npm start -- --help).
+  const passOn = ["dry-run", "no-pull", "add-new-positions", "force-update"].filter(has).map((f) => `--${f}`);
+  const minChange = args.indexOf("--min-change");
+  if (minChange >= 0 && args[minChange + 1]) passOn.push("--min-change", args[minChange + 1]);
+  run("src/cli.ts", ["--installed", "--install", ...passOn]);
+} catch (e) {
+  console.error(`\nStopped: ${e instanceof Error ? e.message : e}`);
+  process.exit(1);
+}

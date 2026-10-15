@@ -1,37 +1,40 @@
-import { existsSync, readdirSync } from "node:fs";
-import { copyFile, mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises";
+import { existsSync, readFileSync } from "node:fs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { buildGuide, defaultOptions } from "./builder.js";
+import { buildGuide, defaultOptions, footerLine, POSITION_LABELS } from "./builder.js";
+import { writePreviewSite, type PreviewEntry } from "./preview.js";
+import { DEFAULT_CHANGE_RULE, readPrevious } from "./stability.js";
+import { positionReport, type PositionNote } from "./position-report.js";
 import { Constants } from "./constants.js";
-import { heroBuilds, heroesList, POSITIONS } from "./d2pt.js";
-import { guideFilename, renderGuide } from "./guide.js";
+import { guideFilename, renderGuide, type Guide } from "./guide.js";
+import { installGuides, scanInstalled, steamGuidesDir } from "./install.js";
+import { collectStats, defaultCollectOptions, loadStats, statsKey } from "./stats/collect.js";
+import type { BuildStats } from "./stats/types.js";
 
-const HELP = `Usage: npm start -- [hero ...] [options]
+const VERSION: string = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
+const HELP = `Dota 2 Guide Builder v${VERSION}
+Usage: npm start -- [hero ...] [options]
   --all-heroes           generate every hero
+  --installed            generate the guides already in your Steam guides folder (same heroes and positions)
   --positions 1,2        positions to include (default: all the hero plays)
-  --top-builds N         guides per hero+position (default 1)
-  --min-matches N        skip combos with fewer recent matches (default 30)
+  --no-pull              use the stats from the last pull (knowledge/stats/latest.json) instead of pulling
+  --min-matches N        skip combos with fewer recent matches (default 30; 8 when only OpenDota data)
   --min-share F          skip positions below this share of the hero's games (default 0.1)
-  --patch 7.41f          patch label (default: meta.config.json, else OpenDota's newest)
+  --patch 7.41f          patch label (default: from the game files, else meta.config.json)
   --out DIR              output dir (default output/guides)
-  --install              copy into Steam userdata guides folder
+  --install              update the guides in your Steam guides folder in place (keeps Workshop IDs)
+  --dry-run              with --install: show what would change, write nothing
   --guides-dir DIR       explicit Steam guides folder (needed with several accounts)
-  --replace              with --install, remove previously generated guides first`;
+  --max-requests N       OpenDota network requests allowed this run (default 1500; free limit is 3000/day)
+  --max-tooltip N        cap each item/skill tooltip at N characters (drops trailing sections, counters first)
+  --min-change N         with --install: rewrite a guide only if a pick/win rate moved N+ points (default 5)
+                         or anything else changed (items, skills, talents, text, game values)
+  --add-new-positions    with --installed: also build guides for positions a hero is now played in (15%+ of its
+                         games) that you have no guide for. Without it they are only listed.
+  --force-update         with --install: rewrite every guide whose content changed at all, and ignore the
+                         buffers that keep items in their group (useful right after a big patch)
 
-function steamGuidesDir(): string | undefined {
-  const roots = [
-    "C:\\Program Files (x86)\\Steam",
-    "C:\\Program Files\\Steam",
-    join(process.env.HOME ?? "", ".steam/steam"),
-    join(process.env.HOME ?? "", "Library/Application Support/Steam"),
-  ];
-  for (const r of roots) {
-    const ud = join(r, "userdata");
-    if (!existsSync(ud)) continue;
-    const accounts = readdirSync(ud).filter((d) => /^\d+$/.test(d) && d !== "0");
-    if (accounts.length === 1) return join(ud, accounts[0], "570", "remote", "guides");
-  }
-}
+Stats come from STRATZ (set STRATZ_TOKEN) and OpenDota (optional OPENDOTA_API_KEY).`;
 
 async function main() {
   const args = process.argv.slice(2);
@@ -40,9 +43,10 @@ async function main() {
     const i = args.indexOf(`--${n}`);
     return i >= 0 ? args[i + 1] : undefined;
   };
+  if (flag("version")) return console.log(`Dota 2 Guide Builder v${VERSION}`);
   if (flag("help") || !args.length) return console.log(HELP);
 
-  const valueFlags = new Set(["positions", "top-builds", "min-matches", "min-share", "patch", "out", "guides-dir"]);
+  const valueFlags = new Set(["positions", "min-matches", "min-share", "patch", "out", "guides-dir", "max-requests", "max-tooltip", "min-change"]);
   const heroQueries: string[] = [];
   for (let i = 0; i < args.length; i++) {
     if (args[i].startsWith("--")) {
@@ -52,72 +56,147 @@ async function main() {
 
   const c = await Constants.load();
   const cfg = existsSync("meta.config.json") ? JSON.parse(await readFile("meta.config.json", "utf8")) : {};
-  const patch = val("patch") ?? cfg.patch ?? c.latestPatch();
-  const options = { ...defaultOptions, ...(cfg.mmr ? { mmr: cfg.mmr as string } : {}) };
-  const topBuilds = +(val("top-builds") ?? 1);
-  const minMatches = +(val("min-matches") ?? 30);
+  const patch = val("patch") ?? c.patch?.current ?? cfg.patch ?? c.latestPatch();
   const minShare = +(val("min-share") ?? 0.1);
-  const wantedPos = val("positions")?.split(",").map((p) => `pos ${p.trim()}`);
-  const positions = POSITIONS.filter((p) => !wantedPos || wantedPos.includes(p));
+  const wantedPos = val("positions")?.split(",").map((p) => +p.trim());
+  const positions = [1, 2, 3, 4, 5].filter((p) => !wantedPos || wantedPos.includes(p));
+  const guidesDir = val("guides-dir") ?? steamGuidesDir();
 
-  let heroIds: number[];
-  if (flag("all-heroes")) heroIds = c.allHeroIds();
-  else {
-    heroIds = heroQueries.map((q) => {
-      const h = c.heroByName(q);
-      if (!h) throw new Error(`Unknown hero: ${q}`);
-      return h.id;
-    });
+  // Which hero+position guides to make.
+  let targets: { heroId: number; position: number }[] = [];
+  const fromInstalled = flag("installed");
+  if (fromInstalled) {
+    if (!guidesDir) throw new Error("Could not auto-detect the Steam guides folder; pass --guides-dir.");
+    const byShort = new Map(c.allHeroIds().map((id) => [c.heroShortName(id), id]));
+    for (const g of await scanInstalled(guidesDir)) {
+      const heroId = byShort.get(g.hero);
+      if (heroId && g.position && positions.includes(g.position) && !targets.some((t) => t.heroId === heroId && t.position === g.position))
+        targets.push({ heroId, position: g.position });
+    }
+    console.log(`Found ${targets.length} hero/position guides in ${guidesDir}.`);
+  } else {
+    const heroIds = flag("all-heroes")
+      ? c.allHeroIds()
+      : heroQueries.map((q) => {
+          const h = c.heroByName(q);
+          if (!h) throw new Error(`Unknown hero: ${q}`);
+          return h.id;
+        });
+    targets = heroIds.flatMap((heroId) => positions.map((position) => ({ heroId, position })));
+  }
+  if (!targets.length) throw new Error("Nothing to build: name heroes, or use --all-heroes or --installed.");
+
+  // With --installed, also look at the other positions of the same heroes, to spot new or fading positions.
+  const installedTargets = fromInstalled ? [...targets] : [];
+  const pullTargets = fromInstalled
+    ? [...new Set(targets.map((t) => t.heroId))].flatMap((heroId) => positions.map((position) => ({ heroId, position })))
+    : targets;
+
+  // Stats.
+  const stats = flag("no-pull")
+    ? loadStats()
+    : await collectStats(c, pullTargets, { ...defaultCollectOptions, maxRequests: +(val("max-requests") ?? defaultCollectOptions.maxRequests) });
+  const minMatchesFor = (s: BuildStats) => +(val("min-matches") ?? (s.sources.includes("STRATZ") ? 30 : 8));
+  const report = fromInstalled ? positionReport(installedTargets, stats, minMatchesFor) : { newPositions: [], fading: [] };
+  const label = (n: PositionNote) => `${c.hero(n.heroId).localized_name} ${POSITION_LABELS[n.position]} (Pos ${n.position}, ${Math.round(n.share * 100)}% of its games)`;
+  if (report.newPositions.length) {
+    console.log(`\nPositions now worth a guide that you don't have (${report.newPositions.length}):`);
+    for (const n of report.newPositions) console.log(`  + ${label(n)}`);
+    if (flag("add-new-positions")) {
+      targets.push(...report.newPositions.map((n) => ({ heroId: n.heroId, position: n.position })));
+      console.log("  These are being built (--add-new-positions).");
+    } else console.log("  Add --add-new-positions to build them (Update-Guides.bat --add-new-positions).");
+  }
+  if (report.fading.length) {
+    console.log(`\nGuides for positions the hero is rarely played in now (${report.fading.length}); they are still updated, from fewer games:`);
+    for (const n of report.fading) console.log(`  - ${label(n)}`);
   }
 
+  // Keep positions the hero is really played in (not needed for guides you already have).
+  const chosen: BuildStats[] = [];
+  const missing: string[] = [];
+  for (const heroId of [...new Set(targets.map((t) => t.heroId))]) {
+    const mine = targets.filter((t) => t.heroId === heroId).map((t) => stats.get(statsKey(heroId, t.position))).filter((s): s is BuildStats => !!s);
+    const total = mine.reduce((sum, s) => sum + s.matches, 0);
+    for (const s of mine) {
+      const minMatches = minMatchesFor(s);
+      if (!fromInstalled && (s.matches < minMatches || (total && s.matches / total < minShare))) continue;
+      chosen.push(s);
+    }
+    for (const t of targets.filter((t) => t.heroId === heroId && !stats.has(statsKey(heroId, t.position))))
+      missing.push(`${c.hero(heroId).localized_name} ${POSITION_LABELS[t.position]}`);
+  }
+  if (missing.length)
+    console.warn(`No stats for ${missing.length} hero/positions, so those guides are left as they are: ${missing.slice(0, 8).join(", ")}${missing.length > 8 ? ", …" : ""}`);
+
+  // The installed copy of each guide, so the builder keeps items and picks steady between updates.
+  const installed = guidesDir && existsSync(guidesDir) && !flag("force-update") ? await scanInstalled(guidesDir) : [];
+  const previousOf = (hero: string, position: number) => {
+    const same = installed.filter((g) => g.hero === hero && g.position === position);
+    const pick = same.find((g) => !/^0x0+$/i.test(g.meta.workshopId)) ?? same[0];
+    return pick ? readPrevious(pick.text) : undefined;
+  };
   const outDir = val("out") ?? "output/guides";
   await mkdir(outDir, { recursive: true });
-  const written: string[] = [];
-  const known = new Set((await heroesList()).map((h) => h.hero_id));
-
-  for (const id of heroIds) {
-    if (!known.has(id)) continue;
-    const perPos: { pos: string; builds: Awaited<ReturnType<typeof heroBuilds>> }[] = [];
-    for (const pos of positions) {
-      try {
-        perPos.push({ pos, builds: await heroBuilds(id, pos) });
-      } catch (e) {
-        if (e instanceof Error && e.message.includes("403")) throw e;
-      }
-    }
-    // Skip off-meta positions: keep those with a real share of the hero's games.
-    const total = perPos.reduce((s, p) => s + (p.builds[0]?.num_matches ?? 0), 0);
-    for (const { pos, builds: all } of perPos) {
-      const share = total ? (all[0]?.num_matches ?? 0) / total : 0;
-      if (share < minShare) continue;
-      const builds = all.filter((b) => (b.num_matches ?? 0) >= minMatches).slice(0, topBuilds);
-      for (const [slot, b] of builds.entries()) {
-        const g = buildGuide(c, b, slot, patch, options);
-        const gone = g.itemCategories.flatMap((cat) => cat.items).filter((i) => !c.isCurrent(i));
-        if (gone.length) console.warn(`  warning: ${g.hero} ${pos} lists items not in the current game: ${gone.join(", ")}`);
-        const file = join(outDir, guideFilename(g));
-        await writeFile(file, renderGuide(g));
-        written.push(file);
-      }
-    }
-    console.log(`done: ${c.hero(id).localized_name}`);
+  const guides: Guide[] = [];
+  for (const s of chosen) {
+    const g = buildGuide(c, s, 0, patch, {
+      ...defaultOptions,
+      maxTooltipChars: val("max-tooltip") ? +val("max-tooltip")! : undefined,
+      previous: previousOf(c.heroShortName(s.heroId), s.position),
+    });
+    if (g.dropped?.length) console.log(`  ${c.hero(s.heroId).localized_name} pos ${s.position}: overview over Steam's 8000-byte limit, left out: ${g.dropped.join(", ")}`);
+    const gone = g.itemCategories.flatMap((cat) => cat.items).filter((i) => !c.isCurrent(i) && !i.startsWith("item_enhancement_"));
+    if (gone.length) console.warn(`  warning: ${g.hero} pos ${s.position} lists items not in the current game: ${gone.join(", ")}`);
+    if (s.carriedOver?.length) console.log(`  ${c.hero(s.heroId).localized_name} pos ${s.position}: kept last pull's ${s.carriedOver.join(", ")} (too few new games)`);
+    await writeFile(join(outDir, guideFilename(g)), renderGuide(g));
+    guides.push(g);
   }
-  console.log(`Wrote ${written.length} guides to ${outDir} (patch ${patch})`);
+  console.log(`Built ${guides.length} guides in ${outDir} (patch ${patch}).`);
+  const dropped = new Map(guides.map((g) => [g, g.dropped ?? []]));
+  let preview: PreviewEntry[] = guides.map((g) => ({ file: guideFilename(g), text: renderGuide(g), status: "built", dropped: dropped.get(g) }));
 
   if (flag("install")) {
-    const dest = val("guides-dir") ?? steamGuidesDir();
-    if (!dest) throw new Error("Could not auto-detect the Steam guides folder; pass --guides-dir.");
-    await mkdir(dest, { recursive: true });
-    if (flag("replace")) {
-      const prefixes = new Set(heroIds.map((i) => `${c.heroShortName(i)}_`));
-      for (const f of await readdir(dest)) {
-        if (!f.endsWith(".build") || ![...prefixes].some((p) => f.startsWith(p))) continue;
-        // Only remove guides this tool generated (Overview contains the Dota2ProTracker source line).
-        if ((await readFile(join(dest, f), "utf8")).includes("SOURCE: Dota2ProTracker")) await unlink(join(dest, f));
-      }
+    if (!guidesDir) throw new Error("Could not auto-detect the Steam guides folder; pass --guides-dir.");
+    const results = await installGuides(guides, guidesDir, {
+      dryRun: flag("dry-run"),
+      backupDir: "backups",
+      force: flag("force-update"),
+      changeRule: { ...DEFAULT_CHANGE_RULE, minPoints: +(val("min-change") ?? DEFAULT_CHANGE_RULE.minPoints) },
+    });
+    const count = (s: string) => results.filter((r) => r.status === s).length;
+    for (const r of results) {
+      if (r.status !== "unchanged") console.log(`  ${r.status.padEnd(12)} ${r.file}${/^0x0+$/i.test(r.workshopId) ? "" : `  (Workshop ${BigInt(r.workshopId)})`}`);
+      if (r.duplicates.length) console.log(`  note: ${r.file} also has copies ${r.duplicates.join(", ")} — left untouched`);
     }
-    for (const f of await readdir(outDir)) if (f.endsWith(".build")) await copyFile(join(outDir, f), join(dest, f));
-    console.log(`Installed to ${dest}. Close Dota 2 before installing; restart it to see the guides.`);
+    console.log(
+      flag("dry-run")
+        ? `Dry run: ${count("would-update")} would update, ${count("would-create")} would be new, ${count("unchanged")} unchanged. Nothing written.`
+        : `Updated ${count("updated")}, new ${count("new")}, unchanged ${count("unchanged")} in ${guidesDir}. Backups of changed files are in backups/.`,
+    );
+    if (!flag("dry-run") && count("updated") + count("new") > 0)
+      console.log('Next: open Dota 2 > Guides and click "Publish All" (it turns yellow when guides have local changes).');
+    // Preview what is (or, in a dry run, would be) in the Steam folder: the installed file keeps its Workshop id.
+    preview = await Promise.all(
+      results.map(async (r) => ({
+        file: r.file,
+        text: flag("dry-run") || !existsSync(join(guidesDir, r.file)) ? renderGuide(r.guide) : await readFile(join(guidesDir, r.file), "utf8"),
+        status: r.status,
+        dropped: dropped.get(r.guide),
+      })),
+    );
+  }
+
+  if (preview.length) {
+    const when = footerLine().replace("Guide and data updated: ", "");
+    const note = flag("install")
+      ? `${flag("dry-run") ? "Dry run (nothing written)" : "Last update"}: ${when}. Click a guide to see it as it looks in game.`
+      : `Built ${when} into ${outDir}. Click a guide to see it as it looks in game.`;
+    const extra = report.newPositions.length && !flag("add-new-positions")
+      ? ` New positions worth a guide: ${report.newPositions.map((n) => `${c.hero(n.heroId).localized_name} Pos ${n.position}`).join(", ")} (run with --add-new-positions).`
+      : "";
+    const index = await writePreviewSite(c, preview, "output/preview", "Guide Previews", note + extra);
+    console.log(`Preview of every guide: ${index}`);
   }
 }
 

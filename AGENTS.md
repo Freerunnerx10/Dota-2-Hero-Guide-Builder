@@ -1,0 +1,173 @@
+# AGENTS.md — context for AI agents
+
+Read this before changing anything. `README.md` is the user-facing doc; this file is for agents working on the code.
+
+## What this is
+A TypeScript tool that writes and updates **Dota 2 in-game hero guides** (`.build` files) from recent high-MMR match stats, then updates the copies in the user's Steam guides folder **in place** so "Publish All" in Dota pushes them to the existing Workshop items (no duplicates).
+
+Guides are written for beginners: plain-English item and skill tooltips, what each position (Pos 1–5) does, hero notes, counters, neutral items/enhancements, Lone Druid's Spirit Bear items, and recent patch changes.
+
+Owner runs it on a Windows PC with Steam + Dota 2 installed. Current patch: 7.41f.
+
+## How it's used
+| Command | What it does |
+|---|---|
+| `Update-Guides.bat` / `npm run update` | Full run: check Dota is closed, sync game data + talents, patch-watch, pull stats, rebuild and install every guide already in the Steam guides folder. |
+| `Preview-Guide-Changes.bat` / `npm run update -- --dry-run` | Same, writes nothing; lists what would change. |
+| `npm start -- axe --positions 3` | Build one hero's guides into `output/guides/`. `npm start -- --help` lists flags. |
+| `npm start -- --installed --install` | Rebuild the guides in the Steam folder and update them in place. Add `--dry-run` to preview. |
+| `npm run check-sources` | Validate the STRATZ token/query fields and what OpenDota returns. Run before a big pull. |
+| `npm run patch-watch` | After a game update: what changed and which guides it affects. |
+| `npm run check-notes` | Check hand-written notes, counters and item lists against the current game (`src/validate.ts`). Step 4 of every update. |
+| `npm run sample-guide` | Build a sample Axe guide from SAMPLE DATA (no stats pull) to `output/sample/`, plus an HTML preview. |
+| `npm run preview [-- <file.build or folder>]` | One guide → an `.html` next to it. A folder (default: the Steam guides folder) → `output/preview/index.html`. Every CLI run also writes that index (`src/preview.ts`, `writePreviewSite`) with each guide's status from the run. |
+| `Update-Guides-From-Cloud.bat` / `npm run update -- --cloud` | Install guides from the daily cloud build's stats (`data` branch) instead of pulling stats on the PC. |
+| `npm run release -- <x.y.z\|patch\|minor\|major>` | Bump `package.json`, turn `[Unreleased]` into the release in CHANGELOG.md, commit and tag. Pushing the tag publishes a GitHub release (`.github/workflows/release.yml`). |
+| `npm test` | Unit tests (offline). `npx tsc --noEmit -p .` must also pass. |
+
+After an install, the user opens Dota 2 → Guides → **Publish All**.
+
+Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API_KEY` (optional; without it the free limit is 60/min, 3,000/day).
+
+## Pipeline
+1. **Game data** (`scripts/sync-game-data.ts`, `sync-talents.ts`, `sync-hero-feed.ts`) → `knowledge/game/*.json`. Source: game files mirrored at `dotabuff/d2vpkr` (raw.githubusercontent.com) and the dota2.com hero feed. These are the source of truth for what exists in the current patch.
+   - When the client version in `items.json` changes, `update.ts` force-refreshes the hero feed (`sync-hero-feed --force`) and the OpenDota constants (`scripts/refresh-game-text.ts`, otherwise cached for a week).
+   - These refreshes are best-effort: a failure keeps the old copy and the update continues.
+   - Then `check-notes` runs (see Rules for changes).
+2. **Stats** (`src/stats/`): `stratz.ts` (GraphQL) + `opendota.ts` (parsed public matches, shared feed scan, 30-day cache, request budget) → `aggregate.ts` → `BuildStats` per hero/position, saved to `knowledge/stats/latest.json`. `collect.ts` carries the previous pull's sections forward when a new pull has too little data.
+3. **Build** (`src/builder.ts`): `buildGuide(constants, stats, slot, patch)` → `Guide` (items by category, item tooltips, skill order, skill/talent tooltips, overview text).
+4. **Render** (`src/guide.ts`): `renderGuide` → KeyValues text.
+5. **Install** (`src/install.ts`): finds the matching installed guide (published one first, then same file name), keeps its Workshop id, bumps `GuideRevision`, backs up the old file to `backups/`, never deletes. Skips files where only timestamps/footer would change.
+
+## Where things live
+- `src/describe.ts`: tooltip text (WHAT IT DOES, USE IT FOR, BUY IT WHEN, PAIRS WITH, BUILDS INTO; skill tooltips).
+- `src/counters.ts`: counter data.
+  - `HERO_TAGS`: what each hero brings, e.g. invisibility from a named ability.
+  - `ITEM_COUNTERS`: items that answer a tag.
+  - `ABILITY_COUNTERS`: hero abilities that answer something, with a `how`.
+  - `TAG_ANSWERS`: which `how` answers which tag.
+  - `ITEM_COUNTERED_BY`: what beats an item.
+  - These feed COUNTERS / COUNTERED BY / GOOD AGAINST in tooltips, and COUNTERED BY and MATCHUPS in the overview.
+  - MATCHUPS (`matchups()` in builder.ts) ranks heroes by how their skills answer each other (weights in `HOW_WEIGHT` / `TAG_WEIGHT`). It is not based on win rates, and the overview heading says so.
+  - Every `ABILITY_COUNTERS` entry must be supported by that ability's own description in `knowledge/game/heroes.json`. Don't add an entry from general knowledge if the text doesn't say it (e.g. a knockback interrupting channels).
+- `src/item-effects.ts`: what each item gives its owner, read from its game values, and what answers each effect. Drives COUNTERED BY for every item, neutral trinket and enhancement. Only positive values count; enhancements can have negative "penalty" values.
+- `src/role-items.ts`: `ROLE_ITEMS`, the item options for each position (laning / mid / late). They become the "<Role> Items — Laning" and "— Mid Game" groups and fill "Super Late & Turbo — Situational". The hero's own pick rates decide the order, and items already shown elsewhere are skipped.
+  - **Selection** (`rolePicks` in builder.ts):
+    - With enough stats (200+ games), a role item shows only if this hero buys it in 2%+ of games.
+    - With thin stats, `ITEM_FIT` decides by primary attribute and melee/ranged.
+    - `build: true` items (Battle Fury, Midas, Radiance, Blink…) are never guessed; they need the hero's stats.
+    - Items the stats pipeline doesn't record (consumables like wards and Dust, basic parts like Ring of Health) are always judged by `ITEM_FIT`.
+- **Neutral items** (`addNeutrals` in builder.ts):
+  - One group per tier: "Neutral Tier N (start time)".
+  - Enhancements come from `enhancementOptions` (global pool + the hero's attribute pool, from `knowledge/game/neutrals.json`).
+  - With no pick data for a tier, all of the hero's options for that tier are listed.
+  - `enhancementTip` shows the values at the level each tier offers (`valuesAtLevel`).
+- **Item text:** `itemWhat` in describe.ts takes stat numbers from the game files (`gameValue` in item-effects.ts) and descriptions from `knowledge/game/item-text.json` (built by `sync-game-data` from the game's localisation plus values). OpenDota constants supply only the stat labels and a fallback.
+- **Positions** (`src/position-report.ts`): with `--installed`, the CLI pulls stats for all five positions of each installed hero.
+  - It reports new positions (15%+ of the hero's games, no guide) and fading ones (under 5%).
+  - `--add-new-positions` builds the new ones.
+- **Invoker** (`src/invoker.ts`):
+  - `INVOKER_RECIPES` holds each spell's orb recipe. Recipes aren't in the game files; `validate.ts` checks every orb is named in the spell's description.
+  - `addInvoker` in builder.ts adds the overview section and recipe lists on the orb and Invoke tooltips.
+- **Lone Druid:** `bearTip`, `bearFacts` and `bearOverview` in builder.ts. Bear facts are parsed from Summon Spirit Bear's description and notes, so they follow patches.
+- `src/hero-notes.ts`: `ROLE_NOTES` (Pos 1–5) and `HERO_NOTES` (every hero; `section` = playstyle/laning/item/ability).
+- `src/item-notes.ts`, `item-pairs.ts`, `situational.ts`, `knowledge.ts`, `ability-notes.ts`: hand-written item/skill guidance.
+- `src/patch-notes.ts`: RECENT CHANGES from Valve's patch notes.
+- `src/constants.ts`: one object that loads all game data; use `Constants.load()`.
+- `knowledge/abilities/*.md`, `knowledge/ITEMS.md`: generated reference reports (game text + wiki notes) for writing notes.
+- `output/guides/`: generated guides. `knowledge/stats/`: last pull.
+- `resources/`: README logo. Keep it.
+
+## Guide file facts (`.build`, Valve KeyValues)
+- Root `guidedata`: `Hero` (short name, e.g. `axe`), `Title` (no patch prefix; Steam adds e.g. "7.41f (Offlane)"), `Role`, `GameplayVersion`, `Overview`, `GuideRevision`, `AssociatedWorkshopItemID` (hex), `OriginalCreatorID`, `GuideFormatVersion` 2, `TimeUpdated` (hex), `TimePublished`.
+- `ItemBuild { Items { <category> { item… } } ItemTooltips }`, `AbilityBuild { AbilityOrder { <level> <ability> } AbilityTooltips }`.
+- Installed at `Steam/userdata/<account>/570/remote/guides/<hero>_<id>.build`. New guide id = 1_600_000_000 + heroId*1000 + pos*100 + slot.
+- The overview ends with the footer `Guide and data updated: DD/MM/YYYY HH:MM UTC`. Keep this exact format.
+- **Never** copy a generated file over an installed one or reset `AssociatedWorkshopItemID`. Doing that created duplicate Workshop guides in the past.
+
+## Stability between updates (`src/stability.ts`)
+- The CLI reads each installed guide (`readPrevious`) and passes it to `buildGuide` as `opt.previous`.
+- `opt.buffers` (`DEFAULT_BUFFERS`) moves each line depending on whether the item or pick is already shown:
+  - core 50% ±5
+  - situational floor ±3
+  - role 2% ±0.5
+  - main skill order kept within 5 points
+  - talent kept within 10 points
+- With no installed guide the plain lines apply. `--force-update` skips the buffers.
+- `installGuides` rewrites a guide only if `adviceDiffers(old, new)`. It masks only labelled stat numbers ("N% picked", "N% WR", "N% win rate", "N% of games", "N% of starting inventories", "(N%, M% WR)", "N matches", "avg min N").
+  - Rates need a 5-point move (`--min-change`), minutes 3. Match counts are ignored.
+  - Every other difference counts: text, items, order, game values.
+- If you add a new stat format to guide text, add its label to `STAT_NUMBER` in stability.ts. Otherwise daily drift in it rewrites every guide.
+
+## Size limits (`src/limits.ts`)
+- Dota publishes the guide **Overview as the Workshop description**. This was checked against a published guide.
+- Steam's documented limits are 8,000 bytes for a description and 128 bytes for a title (Steamworks ISteamRemoteStorage).
+- The overview is built from prioritised blocks. Low-priority ones are dropped to stay under 7,800 bytes: recent changes first, then matchups, counters and so on. The CLI prints what was dropped.
+- No limit is documented for tooltips. `--max-tooltip N` (`maxTooltipChars`) drops trailing tooltip sections (counters first) if a cap is ever needed.
+
+## Daily cloud build (`.github/workflows/daily-build.yml`)
+- **Schedule:** daily at 05:17 UTC, plus manual runs ("Run workflow" on the Actions tab). Scheduled and manual runs only work from the default branch (`master`).
+- **Branches:** work goes on `master`. The only other branch is `data`, which the daily build writes and replaces each day.
+- **Steps:**
+  1. Seeds and refreshes the constants, syncs game data, runs check-notes.
+  2. Restores yesterday's `cloud/guides` and stats from the `data` branch (for stability buffers and carry-over).
+  3. Runs `src/cli.ts --all-heroes --out cloud/guides --guides-dir previous/cloud/guides`.
+  4. Writes `cloud/CHANGES.md` with `scripts/cloud-summary.ts` (also shown in the run summary).
+  5. Force-pushes a single-commit `data` branch: stats, guides, CHANGES.md.
+- **Secrets:** `STRATZ_TOKEN` is needed for STRATZ; `OPENDOTA_API_KEY` is optional.
+- **PC side:** `update.ts --cloud` copies `knowledge/stats/latest.json` from `origin/data` (`git fetch origin data`) and passes `--no-pull`.
+
+## Releases
+- `scripts/release.ts` holds the version bump, the CHANGELOG rename (`releaseChangelog`) and the notes extraction (`changelogSection`, used by release.yml).
+- Release from the default branch after merging. The working tree must be clean.
+
+## Automatic tests (GitHub Actions)
+- `.github/workflows/ci.yml` runs on every push and pull request:
+  - seeds the OpenDota constants cache from `dotaconstants` (`scripts/ci/seed-constants.sh`, pinned version) so no API calls are made
+  - runs `tsc --noEmit` and `npm test`
+  - builds the sample guide (uploaded as an artifact)
+  - runs `scripts/ci/check-changelog.sh`
+- The changelog check fails when files other than Markdown or `output/` changed without a `CHANGELOG.md` change. Put `[skip changelog]` in a commit message only for changes with nothing to report (e.g. regenerated guides).
+- When bumping the `dotaconstants` version in the workflow, run the tests locally with a fresh cache first.
+- Scripts that run directly must check `import.meta.url === pathToFileURL(process.argv[1]).href`. A plain `file://${argv[1]}` comparison never matches Windows paths.
+
+## Changelog (required)
+Every change must be recorded in `CHANGELOG.md`, in the same commit as the change.
+- Add a line under `## [Unreleased]`, in the right group: **Added**, **Changed**, **Fixed** or **Removed**. Create the group if it's missing.
+- Write it for the guide owner:
+  - say what changed in the guides or the tool, not which function changed
+  - end the line with the date in UTC as `(DD/MM/YYYY)`
+- Removing a feature or data source goes under **Removed** with the reason.
+- Fixing wrong game information goes under **Fixed** and names the item or ability.
+- When a version is released, rename `[Unreleased]` to `[x.y.z] - DD/MM/YYYY` and start a new empty `[Unreleased]` above it.
+- If the change affects how the tool is used, update `README.md` too (keep its layout, logo and UTF-8 BOM).
+
+## Rules for changes
+- **Accuracy:** anything a guide states about an ability or item must match the current game text in `knowledge/game/heroes.json` / `items.json`.
+  - If an ability needs Aghanim's Scepter or Shard, say so.
+  - `test/notes.test.ts` checks:
+    - every named ability exists on that hero
+    - notes don't name another hero's ability
+    - Scepter/Shard requirements are stated
+    - counter items are shop items
+  - Extend that test when adding data.
+  - The same checks live in `src/validate.ts` (`checkData`), which runs in `npm test` and in every update.
+    - When everything passes, `check-notes` saves each hero's ability names to `knowledge/game/notes-baseline.json`. A later patch that removes or renames an ability is then caught even inside note text. Commit that file.
+    - At build time, `liveData()` in builder.ts drops `HERO_TAGS` / `ABILITY_COUNTERS` entries whose ability no longer exists, or whose Aghanim's upgrade is gone. Notes are not dropped automatically: the check lists them for fixing.
+- Write for beginners: short sentences, no jargon without explanation, no numbers that go stale. "WHAT IT DOES" is generated from game values.
+- Data sources and terms:
+  - Allowed: STRATZ and OpenDota (within rate limits).
+  - Allowed: game files via d2vpkr, dota2.com feed, Fandom wiki API.
+  - **Do not use Dota2ProTracker.** Its terms forbid automated access.
+- Don't delete user files in the Steam folder; the installer only updates or creates.
+- Keep the README layout and logo. The README has a UTF-8 BOM; preserve it.
+- Run `npm test` and `npx tsc --noEmit -p .` before committing, and add the change to `CHANGELOG.md`.
+
+## Known gaps / unverified
+- **STRATZ:** the query fields are unverified against the live schema (the dev sandbox can't reach api.stratz.com). Run `npm run check-sources` on the user's PC.
+- **Unchecked in the Dota client:**
+  - whether enhancement items display inside the "Neutral Tier N" item groups
+  - whether long tooltips get cut off (the overview is protected by the 8,000-byte limit in `src/limits.ts`)
+- **Cloud build:** the first trial run (OpenDota only, no `STRATZ_TOKEN`) took about 45 minutes and built 312 guides from a median of 12 games per hero/position. It needs STRATZ, and STRATZ's reachability from GitHub's servers is unverified. OpenDota's analysed games do record enhancement picks.
+- **OpenDota:** the parse rate limits skill-order and neutral data. Combos with too few parsed matches carry the previous data forward or omit the section.
+- `meta.config.json` (`patch`, `mmr` label) is a fallback only; the patch normally comes from `knowledge/game/patch.json`.

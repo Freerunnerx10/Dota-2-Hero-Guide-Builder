@@ -1,0 +1,311 @@
+// Turns raw STRATZ and OpenDota data into BuildStats. Pure functions (no network), so they can be tested.
+
+import type { NeutralTier, Talent } from "../game-data.js";
+import type { StratzHero } from "./stratz.js";
+import type { BuildStats, ItemStat, MatchRecord, NeutralStat, SkillOrder, TalentStat, Unit } from "./types.js";
+
+export interface AggContext {
+  itemName(id: number): string | undefined;
+  abilityName(id: number): string | undefined;
+  isBuildItem(item: string): boolean;
+  talents: Talent[]; // this hero's talents
+  neutralTiers: NeutralTier[];
+  pool: string; // hero's enhancement pool: strength / agility / intelligence / universal
+  hasSpiritBear: boolean;
+}
+
+export interface AggMeta {
+  heroId: number;
+  position: number;
+  bracketLabel: string;
+  windowDays: number;
+  pulledAt: string;
+}
+
+const MIN_SAMPLES = 5; // fewer parsed matches than this = not enough to call a skill order or neutral pick
+const PREFIX = 10; // main vs alternative skill order compared on the first 10 skill points
+const MIN_ALT_SHARE = 0.05;
+const SECONDS_IF_ABOVE = 120; // STRATZ purchase "time": treated as seconds if values look like seconds
+
+const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
+const winShare = (rs: MatchRecord[]) => (rs.length ? rs.filter((r) => r.win).length / rs.length : 0);
+
+export function aggregate(meta: AggMeta, stratz: StratzHero | undefined, records: MatchRecord[], ctx: AggContext): BuildStats | undefined {
+  const useStratz = !!stratz && stratz.matchCount > 0;
+  if (!useStratz && !records.length) return undefined;
+  const parsed = records.filter((r) => r.parsed);
+  const matches = useStratz ? stratz!.matchCount : records.length;
+  const winRate = useStratz ? stratz!.winCount / stratz!.matchCount : winShare(records);
+  const bear = ctx.hasSpiritBear ? bearShares(records, ctx) : new Map<string, number>();
+  const unitOf = (item: string): Unit => ((bear.get(item) ?? 0) > 0.5 ? "spirit_bear" : "hero");
+
+  const items = useStratz ? itemsFromStratz(stratz!, ctx, unitOf) : itemsFromRecords(parsed, ctx, unitOf);
+  if (ctx.hasSpiritBear) addBearOnlyItems(items, records, ctx);
+
+  const sources = [useStratz ? "STRATZ" : "", records.length ? "OpenDota" : ""].filter(Boolean);
+  return {
+    heroId: meta.heroId,
+    position: meta.position,
+    sources,
+    bracketLabel: meta.bracketLabel,
+    windowDays: meta.windowDays,
+    pulledAt: meta.pulledAt,
+    matches,
+    winRate,
+    startingInventory: startingInventory(parsed, stratz, ctx),
+    startingItems: startingItems(parsed, stratz, ctx),
+    items,
+    skillOrders: skillOrders(parsed, ctx),
+    talents: useStratz && stratz!.talents.length ? talentsFromStratz(stratz!, ctx) : talentsFromRecords(parsed, ctx),
+    neutrals: neutralsFromRecords(parsed, ctx).length ? neutralsFromRecords(parsed, ctx) : neutralsFromStratz(stratz, ctx),
+    samples: { stratzMatches: useStratz ? stratz!.matchCount : 0, openDotaMatches: records.length, parsedMatches: parsed.length },
+  };
+}
+
+// --- Items ------------------------------------------------------------------------------------------------
+function itemsFromStratz(s: StratzHero, ctx: AggContext, unitOf: (i: string) => Unit): ItemStat[] {
+  const total = s.matchCount;
+  const seconds = s.purchases.some((e) => e.time > SECONDS_IF_ABOVE);
+  const by = new Map<string, { m: number; w: number; t: number }>();
+  for (const e of s.purchases) {
+    const item = ctx.itemName(e.itemId);
+    if (!item || !ctx.isBuildItem(item)) continue;
+    const cur = by.get(item) ?? { m: 0, w: 0, t: 0 };
+    cur.m += e.matchCount ?? 0;
+    cur.w += e.winCount ?? 0;
+    cur.t += (seconds ? e.time / 60 : e.time) * (e.matchCount ?? 0);
+    by.set(item, cur);
+  }
+  return [...by].filter(([, v]) => v.m > 0).map(([item, v]) => ({
+    item,
+    pr: Math.min(1, v.m / total),
+    winRate: v.w / v.m,
+    avgMinute: v.t / v.m,
+    unit: unitOf(item),
+  }));
+}
+
+function itemsFromRecords(parsed: MatchRecord[], ctx: AggContext, unitOf: (i: string) => Unit): ItemStat[] {
+  const withLog = parsed.filter((r) => r.purchases);
+  if (withLog.length < MIN_SAMPLES) return [];
+  const by = new Map<string, { times: number[]; wins: number }>();
+  for (const r of withLog) {
+    const first = new Map<string, number>();
+    for (const p of r.purchases!) if (p.time > 0 && ctx.isBuildItem(p.item) && !first.has(p.item)) first.set(p.item, p.time);
+    for (const [item, t] of first) {
+      const cur = by.get(item) ?? { times: [], wins: 0 };
+      cur.times.push(t / 60);
+      if (r.win) cur.wins++;
+      by.set(item, cur);
+    }
+  }
+  return [...by].map(([item, v]) => ({
+    item,
+    pr: v.times.length / withLog.length,
+    winRate: v.wins / v.times.length,
+    avgMinute: mean(v.times),
+    unit: unitOf(item),
+  }));
+}
+
+/** Lone Druid: share of each item's final copies that sat on the Spirit Bear rather than the hero. */
+export function bearShares(records: MatchRecord[], ctx: AggContext): Map<string, number> {
+  const bear = new Map<string, number>();
+  const hero = new Map<string, number>();
+  for (const r of records) {
+    if (!r.bearItems) continue;
+    for (const id of new Set(r.bearItems)) {
+      const n = ctx.itemName(id);
+      if (n) bear.set(n, (bear.get(n) ?? 0) + 1);
+    }
+    for (const id of new Set(r.heroItems)) {
+      const n = ctx.itemName(id);
+      if (n) hero.set(n, (hero.get(n) ?? 0) + 1);
+    }
+  }
+  const out = new Map<string, number>();
+  for (const n of new Set([...bear.keys(), ...hero.keys()])) out.set(n, (bear.get(n) ?? 0) / ((bear.get(n) ?? 0) + (hero.get(n) ?? 0)));
+  return out;
+}
+
+/** Items seen on the bear that no purchase data covers (bear purchases may not be logged against the player). */
+function addBearOnlyItems(items: ItemStat[], records: MatchRecord[], ctx: AggContext) {
+  const withBear = records.filter((r) => r.bearItems);
+  if (withBear.length < MIN_SAMPLES) return;
+  const have = new Set(items.map((i) => i.item));
+  const count = new Map<string, { n: number; w: number }>();
+  for (const r of withBear)
+    for (const id of new Set(r.bearItems!)) {
+      const n = ctx.itemName(id);
+      if (!n || have.has(n) || !ctx.isBuildItem(n)) continue;
+      const cur = count.get(n) ?? { n: 0, w: 0 };
+      cur.n++;
+      if (r.win) cur.w++;
+      count.set(n, cur);
+    }
+  for (const [item, v] of count) items.push({ item, pr: v.n / withBear.length, winRate: v.w / v.n, unit: "spirit_bear" });
+}
+
+// --- Starting items ---------------------------------------------------------------------------------------
+function startingInventory(parsed: MatchRecord[], s: StratzHero | undefined, ctx: AggContext): string[] {
+  const inventories = parsed
+    .filter((r) => r.purchases)
+    .map((r) => r.purchases!.filter((p) => p.time <= 0).map((p) => p.item))
+    .filter((inv) => inv.length);
+  if (inventories.length >= MIN_SAMPLES) {
+    const counts = new Map<string, { n: number; inv: string[] }>();
+    for (const inv of inventories) {
+      const key = [...inv].sort().join(",");
+      const cur = counts.get(key) ?? { n: 0, inv };
+      cur.n++;
+      counts.set(key, cur);
+    }
+    const best = [...counts.values()].sort((a, b) => b.n - a.n)[0];
+    if (best.n >= 2) return best.inv;
+  }
+  if (!s?.matchCount) return [];
+  return s.starting
+    .filter((x) => !x.wasGiven && x.matchCount / s.matchCount >= 0.4)
+    .sort((a, b) => b.matchCount - a.matchCount)
+    .map((x) => ctx.itemName(x.itemId))
+    .filter((n): n is string => !!n);
+}
+
+function startingItems(parsed: MatchRecord[], s: StratzHero | undefined, ctx: AggContext) {
+  if (s?.matchCount && s.starting.length)
+    return s.starting
+      .filter((x) => !x.wasGiven && x.matchCount)
+      .map((x) => ({ item: ctx.itemName(x.itemId) ?? "", pr: Math.min(1, x.matchCount / s.matchCount), winRate: x.winCount / x.matchCount }))
+      .filter((x) => x.item);
+  const withLog = parsed.filter((r) => r.purchases);
+  const by = new Map<string, { n: number; w: number }>();
+  for (const r of withLog)
+    for (const item of new Set(r.purchases!.filter((p) => p.time <= 0).map((p) => p.item))) {
+      const cur = by.get(item) ?? { n: 0, w: 0 };
+      cur.n++;
+      if (r.win) cur.w++;
+      by.set(item, cur);
+    }
+  return [...by].map(([item, v]) => ({ item, pr: v.n / Math.max(1, withLog.length), winRate: v.w / v.n }));
+}
+
+// --- Skills and talents -----------------------------------------------------------------------------------
+export function skillOrders(parsed: MatchRecord[], ctx: AggContext): SkillOrder[] {
+  const talentNames = new Set(ctx.talents.map((t) => t.name));
+  const seqs = parsed
+    .filter((r) => r.skillPoints?.length)
+    .map((r) => ({
+      skills: r.skillPoints!.map((id) => ctx.abilityName(id)).filter((n): n is string => !!n && !n.startsWith("special_bonus") && !talentNames.has(n)),
+      win: r.win,
+    }))
+    .filter((x) => x.skills.length >= PREFIX);
+  if (seqs.length < MIN_SAMPLES) return [];
+  const groups = new Map<string, typeof seqs>();
+  for (const s of seqs) {
+    const k = s.skills.slice(0, PREFIX).join("|");
+    groups.set(k, [...(groups.get(k) ?? []), s]);
+  }
+  const ranked = [...groups.values()].sort((a, b) => b.length - a.length).slice(0, 2);
+  const out: SkillOrder[] = [];
+  for (const [i, group] of ranked.entries()) {
+    if (i === 1 && group.length / seqs.length < MIN_ALT_SHARE) break;
+    const len = Math.max(...group.map((g) => g.skills.length));
+    const sequence: string[] = [];
+    for (let k = 0; k < len; k++) {
+      const votes = new Map<string, number>();
+      let reached = 0;
+      for (const g of group)
+        if (g.skills[k]) {
+          reached++;
+          votes.set(g.skills[k], (votes.get(g.skills[k]) ?? 0) + 1);
+        }
+      if (reached * 2 < group.length) break; // most games ended before this point
+      sequence.push([...votes].sort((a, b) => b[1] - a[1])[0][0]);
+    }
+    out.push({ sequence, pr: group.length / seqs.length, winRate: group.filter((g) => g.win).length / group.length });
+  }
+  return out;
+}
+
+function perTier(entries: { name: string; m: number; w: number }[], ctx: AggContext): TalentStat[] {
+  const level = new Map(ctx.talents.map((t) => [t.name, t.level]));
+  const tierTotal = new Map<number, number>();
+  for (const e of entries) if (level.has(e.name)) tierTotal.set(level.get(e.name)!, (tierTotal.get(level.get(e.name)!) ?? 0) + e.m);
+  return entries
+    .filter((e) => level.has(e.name) && e.m > 0)
+    .map((e) => ({ name: e.name, level: level.get(e.name)!, pr: e.m / tierTotal.get(level.get(e.name)!)!, winRate: e.w / e.m }))
+    .sort((a, b) => a.level - b.level || b.pr - a.pr);
+}
+
+function talentsFromStratz(s: StratzHero, ctx: AggContext): TalentStat[] {
+  return perTier(s.talents.map((t) => ({ name: ctx.abilityName(t.abilityId) ?? "", m: t.matchCount, w: t.winCount })), ctx);
+}
+
+function talentsFromRecords(parsed: MatchRecord[], ctx: AggContext): TalentStat[] {
+  const withSkills = parsed.filter((r) => r.skillPoints?.length);
+  if (withSkills.length < MIN_SAMPLES) return [];
+  const by = new Map<string, { m: number; w: number }>();
+  for (const r of withSkills)
+    for (const name of new Set(r.skillPoints!.map((id) => ctx.abilityName(id)).filter((n): n is string => !!n))) {
+      const cur = by.get(name) ?? { m: 0, w: 0 };
+      cur.m++;
+      if (r.win) cur.w++;
+      by.set(name, cur);
+    }
+  return perTier([...by].map(([name, v]) => ({ name, ...v })), ctx);
+}
+
+// --- Neutral items ----------------------------------------------------------------------------------------
+const seconds = (t: string) => {
+  const [m, s] = t.split(":").map(Number);
+  return (m || 0) * 60 + (s || 0);
+};
+
+/** Enhancements this hero can be offered at a tier (global pool + its attribute pool). */
+export function enhancementOptions(ctx: AggContext, tier: number): Set<string> {
+  const t = ctx.neutralTiers.find((x) => x.tier === tier);
+  return new Set([...Object.keys(t?.enhancements.global ?? {}), ...Object.keys(t?.enhancements[ctx.pool] ?? {})]);
+}
+
+function neutralsFromRecords(parsed: MatchRecord[], ctx: AggContext): NeutralStat[] {
+  const tiers = [...ctx.neutralTiers].sort((a, b) => a.tier - b.tier);
+  const tierAt = (sec: number) => [...tiers].reverse().find((t) => sec >= seconds(t.startTime))?.tier;
+  const withHistory = parsed.filter((r) => r.neutralHistory?.length);
+  if (withHistory.length < MIN_SAMPLES) return [];
+  const counts = new Map<string, { tier: number; kind: "trinket" | "enhancement"; item: string; n: number; w: number }>();
+  const seenTier = new Map<number, number>();
+  for (const r of withHistory) {
+    const picked = new Map<string, string>(); // "tier|kind" -> item
+    for (const h of [...r.neutralHistory!].sort((a, b) => a.time - b.time)) {
+      const at = tierAt(h.time);
+      for (const [kind, item] of [["trinket", h.trinket], ["enhancement", h.enhancement]] as const) {
+        if (!item) continue;
+        const valid = (tier: number) =>
+          kind === "trinket" ? !!tiers.find((t) => t.tier === tier)?.trinkets.includes(item) : enhancementOptions(ctx, tier).has(item);
+        const tier = at !== undefined && valid(at) ? at : tiers.find((t) => valid(t.tier))?.tier;
+        if (tier === undefined || picked.has(`${tier}|${kind}`)) continue;
+        picked.set(`${tier}|${kind}`, item);
+      }
+    }
+    for (const [k, item] of picked) {
+      const [tier, kind] = k.split("|") as [string, "trinket" | "enhancement"];
+      const key = `${k}|${item}`;
+      const cur = counts.get(key) ?? { tier: Number(tier), kind, item, n: 0, w: 0 };
+      cur.n++;
+      if (r.win) cur.w++;
+      counts.set(key, cur);
+    }
+    for (const tier of new Set([...picked.keys()].map((k) => Number(k.split("|")[0])))) seenTier.set(tier, (seenTier.get(tier) ?? 0) + 1);
+  }
+  return [...counts.values()].map((c) => ({ tier: c.tier, kind: c.kind, item: c.item, pr: c.n / Math.max(1, seenTier.get(c.tier) ?? 1), winRate: c.w / c.n }));
+}
+
+function neutralsFromStratz(s: StratzHero | undefined, ctx: AggContext): NeutralStat[] {
+  if (!s?.neutrals.length) return [];
+  const tierOf = new Map<string, number>();
+  for (const t of ctx.neutralTiers) for (const i of t.trinkets) tierOf.set(i, t.tier);
+  const rows = s.neutrals.map((n) => ({ item: ctx.itemName(n.itemId) ?? "", m: n.matchCount ?? 0, w: n.winCount ?? 0 })).filter((r) => tierOf.has(r.item) && r.m);
+  const tierTotal = new Map<number, number>();
+  for (const r of rows) tierTotal.set(tierOf.get(r.item)!, (tierTotal.get(tierOf.get(r.item)!) ?? 0) + r.m);
+  return rows.map((r) => ({ tier: tierOf.get(r.item)!, kind: "trinket", item: r.item, pr: r.m / tierTotal.get(tierOf.get(r.item)!)!, winRate: r.w / r.m }));
+}

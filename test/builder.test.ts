@@ -1,0 +1,276 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { buildGuide, footerLine } from "../src/builder.js";
+import { Constants } from "../src/constants.js";
+import { renderGuide } from "../src/guide.js";
+import { readGuide } from "../src/install.js";
+import type { BuildStats } from "../src/stats/types.js";
+
+const c = await Constants.load();
+const BH = "axe_battle_hunger", CH = "axe_counter_helix", BC = "axe_berserkers_call", CB = "axe_culling_blade";
+
+/** The numbers on the published Axe Pos 3 guide (output/guides/axe_1600002300.build). */
+const axe: BuildStats = {
+  heroId: 2, position: 3, sources: ["STRATZ", "OpenDota"], bracketLabel: "Divine/Immortal", windowDays: 8,
+  pulledAt: "2026-10-14T05:00:00Z", matches: 9419, winRate: 0.49,
+  startingInventory: ["item_ring_of_protection", "item_gauntlets", "item_gauntlets", "item_branches", "item_tango"],
+  startingItems: [{ item: "item_gauntlets", pr: 0.03, winRate: 0.5 }],
+  items: [
+    { item: "item_magic_wand", pr: 0.62, winRate: 0.5, avgMinute: 6, unit: "hero" },
+    { item: "item_phase_boots", pr: 0.96, winRate: 0.49, avgMinute: 7, unit: "hero" },
+    { item: "item_blade_mail", pr: 0.58, winRate: 0.5, avgMinute: 16, unit: "hero" },
+    { item: "item_blink", pr: 0.8, winRate: 0.51, avgMinute: 17, unit: "hero" },
+    { item: "item_lotus_orb", pr: 0.2, winRate: 0.55, avgMinute: 24, unit: "hero" },
+  ],
+  skillOrders: [
+    { sequence: [BH, CH, CH, BC, CH, CB, CH, BC, BC, BC, CB, BH, BH, BH, CB], pr: 0.8, winRate: 0.49 },
+    { sequence: [BH, CH, BC, CH, CH, CB, CH, BC, BC, BC], pr: 0.07, winRate: 0.52 },
+  ],
+  talents: [
+    { name: "special_bonus_unique_axe_8", level: 10, pr: 0.84, winRate: 0.49 },
+    { name: "special_bonus_unique_axe_culling_blade_speed_duration", level: 10, pr: 0.16, winRate: 0.48 },
+    { name: "special_bonus_unique_axe", level: 15, pr: 0.82, winRate: 0.53 },
+    { name: "special_bonus_unique_axe_7", level: 15, pr: 0.18, winRate: 0.46 },
+    { name: "special_bonus_unique_axe_4", level: 20, pr: 0.58, winRate: 0.58 },
+    { name: "special_bonus_strength_15", level: 20, pr: 0.42, winRate: 0.59 },
+    { name: "special_bonus_unique_axe_2", level: 25, pr: 0.81, winRate: 0.62 },
+    { name: "special_bonus_unique_axe_5", level: 25, pr: 0.19, winRate: 0.7 },
+  ],
+  neutrals: [
+    { tier: 1, kind: "trinket", item: "item_chipped_vest", pr: 0.4, winRate: 0.52 },
+    { tier: 1, kind: "enhancement", item: "item_enhancement_mystical", pr: 0.7, winRate: 0.5 }, // not offered to strength heroes
+    { tier: 1, kind: "enhancement", item: "item_enhancement_brawny", pr: 0.6, winRate: 0.53 },
+  ],
+  samples: { stratzMatches: 9419, openDotaMatches: 40, parsedMatches: 25 },
+};
+
+test("Axe overview keeps the published skill order and talent lines", async () => {
+  const published = readGuide("axe.build", await readFile("output/guides/axe_1600002300.build", "utf8"))!;
+  const g = buildGuide(c, axe, 0, "7.41f", undefined, new Date("2026-10-14T05:12:00Z"));
+  const lines = g.overview.split("\n");
+  const want = published.text.split("\n");
+  for (const prefix of ["1. Battle Hunger |", "ALTERNATIVE ORDER", "Level 10:", "Level 15:", "Level 20:", "Level 25:"]) {
+    const a = lines.find((l) => l.startsWith(prefix));
+    const b = want.find((l) => l.startsWith(prefix));
+    assert.equal(a, b, prefix);
+  }
+  assert.equal(g.title, published.title);
+  assert.equal(lines.at(-1), "Guide and data updated: 14/10/2026 05:12 UTC");
+  assert.ok(g.overview.includes("SOURCE: STRATZ (items, talents) and OpenDota (skill order, neutral items) — most played build in Divine/Immortal pubs, last 8 days. 9419 matches · 49% win rate."));
+  assert.ok(g.overview.includes("YOUR JOB (Pos 3 Offlane)"));
+  assert.ok(g.overview.includes("PLAYSTYLE\n- Berserker's Call forces nearby enemies"));
+  assert.ok(g.overview.includes("- Berserker's Call (big disable): Black King Bar"));
+  assert.ok(g.overview.includes("Tier 1 (0:00): Chipped Vest (40%, 52% WR) + Brawny (60%, 53% WR)"), "only enhancements Axe can get");
+});
+
+test("item groups, talents in the ability order, and tooltips", () => {
+  const g = buildGuide(c, axe, 0, "7.41f");
+  const cats = Object.fromEntries(g.itemCategories.map((x) => [x.title, x.items]));
+  assert.deepEqual(cats["Early Game (0-12 min)"], ["item_magic_wand", "item_phase_boots"]);
+  assert.deepEqual(cats["Mid Game (12-35 min)"], ["item_blade_mail", "item_blink"]);
+  assert.deepEqual(cats["Mid Game — Situational"], ["item_lotus_orb"]);
+  assert.ok(cats["Neutral Tier 1 (0:00)"]?.includes("item_enhancement_brawny"));
+  assert.equal(g.abilityOrder.get(10), "special_bonus_unique_axe_8");
+  assert.equal(g.abilityOrder.get(25), "special_bonus_unique_axe_2");
+  assert.ok(g.itemTooltips.get("item_blink")!.includes("ON AXE"), "hero item note");
+  assert.ok(g.itemTooltips.get("item_lotus_orb")!.includes("GOOD AGAINST"), "counter section");
+});
+
+test("Lone Druid gets Spirit Bear groups", () => {
+  const ld: BuildStats = { ...axe, heroId: 80, position: 1, talents: [], neutrals: [], skillOrders: [],
+    items: [
+      { item: "item_phase_boots", pr: 0.9, winRate: 0.5, avgMinute: 5, unit: "hero" },
+      { item: "item_maelstrom", pr: 0.7, winRate: 0.52, avgMinute: 13, unit: "spirit_bear" },
+      { item: "item_basher", pr: 0.3, winRate: 0.55, unit: "spirit_bear" },
+    ] };
+  const g = buildGuide(c, ld, 0, "7.41f");
+  const cats = Object.fromEntries(g.itemCategories.map((x) => [x.title, x.items]));
+  assert.deepEqual(cats["Spirit Bear — Core"], ["item_maelstrom"]);
+  assert.deepEqual(cats["Spirit Bear — Situational"], ["item_basher"]);
+  assert.ok(g.overview.includes("Not enough recent games to call a skill order yet."));
+});
+
+test("rendered guide reads back as the same hero and position", () => {
+  const g = buildGuide(c, axe, 0, "7.41f");
+  const back = readGuide("x", renderGuide(g))!;
+  assert.equal(back.hero, "axe");
+  assert.equal(back.position, 3);
+});
+
+test("footer uses UK date order", () => {
+  assert.equal(footerLine(new Date("2026-03-04T09:05:00Z")), "Guide and data updated: 04/03/2026 09:05 UTC");
+});
+
+test("skill and item tooltips show what they counter and what counters them", () => {
+  const g = buildGuide(c, axe, 0, "7.41f");
+  const call = g.abilityTooltips.get(BC)!;
+  assert.match(call, /COUNTERED BY\n- Black King Bar: /);
+  assert.match(call, /- Heroes: .*Ursa \(Enrage\)/);
+  const helix = g.abilityTooltips.get(CH)!;
+  assert.match(helix, /COUNTERS\n- Illusions: .*Phantom Lancer/);
+  assert.match(helix, /COUNTERED BY\n- Silver Edge: /);
+  const blink = g.itemTooltips.get("item_blink")!;
+  assert.match(blink, /COUNTERED BY\n- Items: Rod of Atos, Scythe of Vyse, Abyssal Blade\n- Heroes: /);
+  const lotus = g.itemTooltips.get("item_lotus_orb")!;
+  assert.match(lotus, /GOOD AGAINST/);
+  assert.match(lotus, /COUNTERED BY/);
+});
+
+test("every shop item, neutral trinket and enhancement gets a COUNTERED BY section", async () => {
+  const { itemCounteredBy } = await import("../src/builder.js");
+  const neut = c.neutrals.flatMap((t) => [...t.trinkets, ...Object.values(t.enhancements).flatMap((p) => Object.keys(p))]);
+  const all = [...new Set([...Object.entries(c.game!.items).filter(([, m]) => m.source === "shop" && !m.obsolete).map(([k]) => k), ...neut])];
+  const plain = all.filter((i) => /No direct counter\.$/.test(itemCounteredBy(c, i, "axe")));
+  for (const i of all) assert.match(itemCounteredBy(c, i, "axe"), /^COUNTERED BY\n/);
+  assert.ok(plain.length < all.length * 0.1, `too many items without a counter: ${plain.join(", ")}`);
+  assert.match(itemCounteredBy(c, "item_satanic", "axe"), /- Healing: .*Spirit Vessel/);
+  assert.match(itemCounteredBy(c, "item_rod_of_atos", "axe"), /Linken's Sphere/);
+});
+
+test("matchups for every hero, from what the skills do", async () => {
+  const { matchups } = await import("../src/builder.js");
+  const { HERO_TAGS } = await import("../src/counters.js");
+  const heroes = Object.keys(HERO_TAGS);
+  const all = heroes.map((h) => matchups(c, h));
+  assert.equal(all.filter((m) => !m.weak.length).length, 0, "every hero has someone whose skills answer theirs");
+  assert.ok(all.filter((m) => m.strong.length).length >= heroes.length - 3, "nearly every hero answers someone");
+  assert.match(matchups(c, "zuus").strong.join("\n"), /Riki: your Lightning Bolt answers their Cloak and Dagger/);
+  assert.match(matchups(c, "riki").weak.join("\n"), /Slardar: their Corrosive Haze answers your Cloak and Dagger/);
+  const g = buildGuide(c, axe, 0, "7.41f");
+  assert.match(g.overview, /MATCHUPS[^\n]*\n.*\nStrong against:\n- /);
+});
+
+test("overview stays under Steam's 8000-byte description limit by dropping low-priority sections", async () => {
+  const { fitOverview, fitTooltip, bytes, titleFits } = await import("../src/limits.js");
+  const big = (n: number) => ["x".repeat(n)];
+  const r = fitOverview([
+    { name: "header", priority: Infinity, lines: ["Title"] },
+    { name: "matchups", priority: 2, lines: big(5000) },
+    { name: "recent changes", priority: 1, lines: big(3000) },
+    { name: "playstyle", priority: 10, lines: big(1000) },
+    { name: "footer", priority: Infinity, lines: ["Guide and data updated: 14/10/2026 05:12 UTC"] },
+  ]);
+  assert.deepEqual(r.dropped, ["recent changes"]);
+  assert.ok(bytes(r.text) <= 7800 && r.text.endsWith("UTC"));
+  assert.equal(fitTooltip("WHAT IT DOES\nx\n\nGOOD AGAINST\ny\n\nCOUNTERED BY\nz", 30), "WHAT IT DOES\nx\n\nGOOD AGAINST\ny");
+  const g = buildGuide(c, axe, 0, "7.41f");
+  assert.ok(titleFits(g.title));
+  assert.ok(bytes(g.overview) <= 7800);
+});
+
+test("role item groups, late situational and super-late situational", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const g = buildGuide(c, SAMPLE_AXE, 0, "7.41f");
+  const cats = Object.fromEntries(g.itemCategories.map((x) => [x.title, x.items]));
+  assert.deepEqual(cats["Offlane Items — Laning"]?.slice(0, 2), ["item_bracer", "item_helm_of_iron_will"], "items Axe players buy, by pick rate");
+  assert.ok(cats["Offlane Items — Mid Game"]?.includes("item_crimson_guard"));
+  assert.deepEqual(cats["Late Game — Situational"]?.slice(0, 2), ["item_shivas_guard", "item_assault"], "late items at a lower pick-rate bar");
+  assert.ok(cats["Super Late & Turbo — Situational"]?.length);
+  const shown = g.itemCategories.filter((x) => !/Starting|Neutral/.test(x.title)).flatMap((x) => x.items);
+  assert.deepEqual(shown.filter((x, i) => shown.indexOf(x) !== i), [], "no item in two groups");
+  assert.match(g.itemTooltips.get("item_crimson_guard")!, /^ROLE · Offlane option/);
+  const support = buildGuide(c, { ...SAMPLE_AXE, heroId: 26, position: 5 }, 0, "7.41f");
+  assert.ok(support.itemCategories.find((x) => x.title === "Hard Support Items — Laning")?.items.includes("item_ward_observer"));
+});
+
+test("role items follow the hero's own stats, then attribute and attack type", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const carry = (heroId: number, extra: { item: string; pr: number }[], matches = 5000) =>
+    buildGuide(c, {
+      ...SAMPLE_AXE, heroId, position: 1, matches,
+      items: [...SAMPLE_AXE.items.filter((e) => e.item !== "item_bfury"), ...extra.map((e) => ({ ...e, winRate: 0.5, avgMinute: 15, unit: "hero" as const }))],
+    }, 0, "7.41f").itemCategories.flatMap((x) => x.items);
+  // Slark (agi melee): players don't buy Battle Fury, so it isn't offered; Sven players who do, get it.
+  assert.ok(!carry(93, []).includes("item_bfury"));
+  assert.ok(carry(18, [{ item: "item_bfury", pr: 0.12 }]).includes("item_bfury"));
+  assert.ok(!carry(18, [{ item: "item_bfury", pr: 0.01 }]).includes("item_bfury"), "under 2% of games is not an option");
+  // Thin stats: Drow (agi, ranged) gets agility picks, never Battle Fury, Echo Sabre, Vanguard or Bracer.
+  const thin = buildGuide(c, { ...SAMPLE_AXE, heroId: 6, position: 1, matches: 40, items: [] }, 0, "7.41f").itemCategories.flatMap((x) => x.items);
+  for (const no of ["item_bfury", "item_echo_sabre", "item_vanguard", "item_bracer", "item_hand_of_midas"]) assert.ok(!thin.includes(no), no);
+  assert.ok(thin.includes("item_wraith_band"));
+});
+
+test("guides skip counters for abilities a patch removed", async () => {
+  const { abilityCounters, counteredBy, matchups } = await import("../src/builder.js");
+  const patched = Object.create(c) as typeof c;
+  const orig = c.heroFeed.bind(c);
+  patched.heroFeed = (h: string) => {
+    const f = orig(h);
+    return h === "axe" && f ? { ...f, abilities: f.abilities.filter((a) => a.title !== "Berserker's Call") } : f;
+  };
+  assert.ok(counteredBy(c, "axe").join("\n").includes("Berserker's Call"));
+  assert.ok(!counteredBy(patched, "axe").join("\n").includes("Berserker's Call"));
+  assert.ok(!matchups(patched, "axe").strong.join("\n").includes("Berserker's Call"));
+  assert.equal(abilityCounters(patched, "axe", "Berserker's Call"), "");
+  assert.ok(matchups(c, "axe").strong.join("\n").includes("Berserker's Call"), "the real data is untouched");
+});
+
+test("neutral items: one group per tier, the hero's enhancement options, values at each tier", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const { valuesAtLevel } = await import("../src/builder.js");
+  const g = buildGuide(c, SAMPLE_AXE, 0, "7.41f");
+  const cats = Object.fromEntries(g.itemCategories.map((x) => [x.title, x.items]));
+  assert.deepEqual(Object.keys(cats).filter((t) => t.startsWith("Neutral Tier")), [
+    "Neutral Tier 1 (0:00)", "Neutral Tier 2 (15:00)", "Neutral Tier 3 (25:00)", "Neutral Tier 4 (35:00)", "Neutral Tier 5 (60:00)",
+  ]);
+  // Tier 3 has no enhancement pick data in the sample: Axe (strength) gets his own options, never Mystical.
+  assert.ok(cats["Neutral Tier 3 (25:00)"].includes("item_enhancement_crude"));
+  assert.ok(!cats["Neutral Tier 3 (25:00)"].includes("item_enhancement_mystical"));
+  // Tier 5: the strength-only enhancement, not the agility one.
+  assert.ok(cats["Neutral Tier 5 (60:00)"].includes("item_enhancement_hulking"));
+  assert.ok(!cats["Neutral Tier 5 (60:00)"].includes("item_enhancement_audacious"));
+  assert.match(g.overview, /Tier 3 \(25:00\): .*enhancement options: Brawny, Tough, Crude/);
+  // Tooltip: the value at the tier shown, not every level at once.
+  const brawny = g.itemTooltips.get("item_enhancement_brawny")!;
+  assert.match(brawny, /At Tier 1 \(level 1\):\nStats: \+110 Health\n/);
+  assert.match(brawny, /later tiers offer stronger versions/);
+  assert.equal(valuesAtLevel("Stats: +9 / 12 / 15% Health Restoration, -6 / 9 / 12% Base Attack Time", 2), "Stats: +12% Health Restoration, -9% Base Attack Time");
+  assert.equal(valuesAtLevel("Stats: +110 / 150 Health, +0 / 3 Health Regeneration", 1), "Stats: +110 Health");
+});
+
+test("item numbers come from the current game files, not OpenDota's copy", async () => {
+  const { formatStat } = await import("../src/describe.js");
+  assert.equal(formatStat("- {value}% Intelligence", ["-9"]), "-9% Intelligence");
+  assert.equal(formatStat("+ {value} Health", ["110", "150"]), "+110 / 150 Health");
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const g = buildGuide(c, { ...SAMPLE_AXE, items: [...SAMPLE_AXE.items] }, 0, "7.41f");
+  // Shiva's Guard: 225 damage / -40 attack speed in the 7.41f game files (OpenDota's copy said 260 / -45).
+  const shiva = g.itemTooltips.get("item_shivas_guard")!;
+  assert.match(shiva, /deals 225 magical damage/);
+  assert.match(shiva, /attack speed of all enemies by -40/);
+});
+
+test("Invoker: build name, spell recipes, and spells that suit the build", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const { buildName } = await import("../src/invoker.js");
+  const Q = "invoker_quas", W = "invoker_wex", E = "invoker_exort", I = "invoker_invoke";
+  const qe = [E, Q, E, Q, E, Q, E, Q, E, Q, E, Q, E, Q, I];
+  const qw = [Q, W, Q, W, Q, W, Q, W, Q, W, Q, W, Q, W, I];
+  assert.equal(buildName(qe), "Quas-Exort");
+  assert.equal(buildName(qw), "Quas-Wex");
+  const g = buildGuide(c, { ...SAMPLE_AXE, heroId: 74, position: 2, skillOrders: [{ sequence: qe, pr: 0.7, winRate: 0.52 }, { sequence: qw, pr: 0.2, winRate: 0.5 }], talents: [] }, 0, "7.41f");
+  assert.match(g.overview, /Build: Quas-Exort \(most skill points go into Exort, then Quas\)\. Other common build: Quas-Wex \(20% of games\)\./);
+  assert.match(g.overview, /Best spells for this build: Cold Snap \(Q Q Q\), Ice Wall \(Q Q E\), Sun Strike \(E E E\), Forge Spirit \(E E Q\)\./);
+  assert.match(g.abilityTooltips.get(I)!, /SPELLS \(Q = Quas, W = Wex, E = Exort\)\n- Cold Snap: Q Q Q/);
+  assert.match(g.abilityTooltips.get(Q)!, /SPELLS USING QUAS\n- Cold Snap \(Q Q Q\)/);
+  // Other heroes get no Invoker section.
+  assert.ok(!buildGuide(c, SAMPLE_AXE, 0, "7.41f").overview.includes("INVOKER"));
+});
+
+test("Lone Druid: Spirit Bear tooltips and overview, from Summon Spirit Bear's own text", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const it = (item: string, pr: number, unit: "hero" | "spirit_bear", m = 15) => ({ item, pr, winRate: 0.52, avgMinute: m, unit });
+  const s = { ...SAMPLE_AXE, heroId: 80, position: 1, skillOrders: [], talents: [], items: [
+    it("item_magic_wand", 0.6, "hero", 6), it("item_maelstrom", 0.7, "spirit_bear", 14),
+    it("item_ultimate_scepter", 0.3, "spirit_bear", 28), it("item_magic_wand", 0.2, "spirit_bear", 9) ] };
+  const g = buildGuide(c, s, 0, "7.41f");
+  assert.match(g.itemTooltips.get("item_maelstrom")!, /^SPIRIT BEAR · CORE · 70% picked/);
+  assert.match(g.itemTooltips.get("item_maelstrom")!, /can't attack while it is more than 1100 away from Lone Druid/);
+  assert.match(g.itemTooltips.get("item_ultimate_scepter")!, /its own Aghanim's Scepter and Shard upgrades/);
+  // On both: Lone Druid's tooltip, plus the bear's part.
+  const wand = g.itemTooltips.get("item_magic_wand")!;
+  assert.match(wand, /^CORE · 60% picked/);
+  assert.match(wand, /ON THE SPIRIT BEAR\nSituational on the Spirit Bear · 20% picked/);
+  assert.match(g.overview, /SPIRIT BEAR\nMost items go on the Spirit Bear[\s\S]*Lone Druid loses 20% of his max health/);
+});
