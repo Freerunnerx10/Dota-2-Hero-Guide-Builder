@@ -33,9 +33,10 @@ query HeroBuild($heroId: Short!, $brackets: [RankBracketBasicEnum], $positions: 
 export interface StratzHero {
   matchCount: number;
   winCount: number;
-  /** One row per copy: instance 2 is a second copy of the same item (e.g. two Gauntlets of Strength). */
+  /** One row per copy, numbered from 0: instance 1 is a second copy of the same item (e.g. two Gauntlets of Strength). */
   starting: { itemId: number; instance?: number; matchCount: number; winCount: number; wasGiven?: boolean }[];
-  /** First purchase of each item only (rows per item and purchase time). */
+  /** First copy of each item only, one row per item and purchase minute. Covers a limited set of items (no boots,
+   *  for example) and its counts run higher than matchCount, so aggregate.ts checks them against OpenDota. */
   purchases: { itemId: number; time: number; matchCount: number; winCount: number }[];
   talents: { abilityId: number; matchCount: number; winCount: number }[];
   neutrals: { itemId: number; matchCount: number; winCount: number }[];
@@ -51,9 +52,9 @@ async function gql(token: string, query: string, variables: Record<string, unkno
 export async function fetchHero(token: string, heroId: number, position: number, bracket: string): Promise<StratzHero> {
   const hs = (await gql(token, HERO_QUERY, { heroId, brackets: [bracket], positions: [`POSITION_${position}`] })).heroStats;
   const totals = (hs.stats ?? []).reduce((a: any, s: any) => ({ m: a.m + (s.matchCount ?? 0), w: a.w + (s.winCount ?? 0) }), { m: 0, w: 0 });
-  // A flat list of rows (item, purchase time, games, wins). Later copies of an item (instance 2+) are left out so
-  // they don't count the same game twice.
-  const events = (hs.itemFullPurchase ?? []).filter((x: any) => (x.instance ?? 1) <= 1);
+  // A flat list of rows (item, purchase minute, games, wins). Copies are numbered from 0; later copies of an item
+  // (instance 1+) are left out so they don't count the same game twice.
+  const events = (hs.itemFullPurchase ?? []).filter((x: any) => (x.instance ?? 0) === 0);
   return {
     matchCount: totals.m,
     winCount: totals.w,

@@ -39,7 +39,8 @@ export function aggregate(meta: AggMeta, stratz: StratzHero | undefined, records
   const bear = ctx.hasSpiritBear ? bearShares(records, ctx) : new Map<string, number>();
   const unitOf = (item: string): Unit => ((bear.get(item) ?? 0) > 0.5 ? "spirit_bear" : "hero");
 
-  const items = useStratz ? itemsFromStratz(stratz!, ctx, unitOf) : itemsFromRecords(parsed, ctx, unitOf);
+  const odItems = itemsFromRecords(parsed, ctx, unitOf);
+  const items = useStratz ? mergeItems(itemsFromStratz(stratz!, ctx, unitOf), odItems, parsed.filter((r) => r.purchases).length) : odItems;
   if (ctx.hasSpiritBear) addBearOnlyItems(items, records, ctx);
 
   const sources = [useStratz ? "STRATZ" : "", records.length ? "OpenDota" : ""].filter(Boolean);
@@ -78,11 +79,32 @@ function itemsFromStratz(s: StratzHero, ctx: AggContext, unitOf: (i: string) => 
   }
   return [...by].filter(([, v]) => v.m > 0).map(([item, v]) => ({
     item,
-    pr: Math.min(1, v.m / total),
+    pr: v.m / total, // may be over 1; mergeItems rescales
     winRate: v.w / v.m,
     avgMinute: v.t / v.m,
     unit: unitOf(item),
   }));
+}
+
+/**
+ * STRATZ's purchase table covers only a set of popular items (no boots, for example), and its counts run higher
+ * than its game count (about 1.4x for Axe Pos 3 in October 2026, reason unknown). So:
+ * - pick rates are rescaled by how STRATZ compares with OpenDota on the items both have (the median ratio), or,
+ *   with too little OpenDota data, just enough that no item goes over 100%;
+ * - items only OpenDota has are added from OpenDota.
+ * STRATZ's win rates and purchase minutes are kept as they are.
+ */
+export function mergeItems(stratz: ItemStat[], od: ItemStat[], odMatches: number): ItemStat[] {
+  const odBy = new Map(od.map((i) => [i.item, i]));
+  const ratios = stratz
+    .map((s) => ({ s, o: odBy.get(s.item) }))
+    .filter((x) => x.o && x.o.pr * odMatches >= MIN_SAMPLES)
+    .map((x) => x.s.pr / x.o!.pr)
+    .sort((a, b) => a - b);
+  const top = Math.max(1, ...stratz.map((s) => s.pr));
+  const scale = Math.max(top, ratios.length >= 3 ? ratios[Math.floor(ratios.length / 2)] : 1);
+  const have = new Set(stratz.map((s) => s.item));
+  return [...stratz.map((s) => ({ ...s, pr: s.pr / scale })), ...od.filter((o) => !have.has(o.item))];
 }
 
 function itemsFromRecords(parsed: MatchRecord[], ctx: AggContext, unitOf: (i: string) => Unit): ItemStat[] {
@@ -174,7 +196,7 @@ function startingInventory(parsed: MatchRecord[], s: StratzHero | undefined, ctx
 function startingItems(parsed: MatchRecord[], s: StratzHero | undefined, ctx: AggContext) {
   if (s?.matchCount && s.starting.length)
     return s.starting
-      .filter((x) => !x.wasGiven && x.matchCount && (x.instance ?? 1) <= 1)
+      .filter((x) => !x.wasGiven && x.matchCount && (x.instance ?? 0) === 0)
       .map((x) => ({ item: ctx.itemName(x.itemId) ?? "", pr: Math.min(1, x.matchCount / s.matchCount), winRate: x.winCount / x.matchCount }))
       .filter((x) => x.item);
   const withLog = parsed.filter((r) => r.purchases);

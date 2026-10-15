@@ -122,3 +122,19 @@ test("daily summary says why STRATZ data is missing", async () => {
   writeFileSync(file, JSON.stringify({ stats }));
   assert.match(dataLine(file), /Is the `STRATZ_TOKEN` secret set/, "older stats files without the outcome still get the hint");
 });
+
+test("STRATZ item pick rates are checked against OpenDota, and items STRATZ lacks come from OpenDota", async () => {
+  const { mergeItems } = await import("../src/stats/aggregate.js");
+  const it = (item: string, pr: number) => ({ item, pr, winRate: 0.5, avgMinute: 10, unit: "hero" as const });
+  // STRATZ counts run 1.5x high; OpenDota has 40 matches.
+  const stratz = [it("item_blink", 1.35), it("item_black_king_bar", 0.75), it("item_blade_mail", 0.6)];
+  const od = [it("item_blink", 0.9), it("item_black_king_bar", 0.5), it("item_blade_mail", 0.4), it("item_phase_boots", 0.95)];
+  const m = new Map(mergeItems(stratz, od, 40).map((i) => [i.item, i.pr]));
+  assert.ok(Math.abs(m.get("item_blink")! - 0.9) < 1e-9);
+  assert.ok(Math.abs(m.get("item_black_king_bar")! - 0.5) < 1e-9);
+  assert.equal(m.get("item_phase_boots"), 0.95, "boots aren't in STRATZ's purchase table");
+  // Too little OpenDota data to compare: only rescaled so nothing is over 100%.
+  const thin = new Map(mergeItems(stratz, [], 0).map((i) => [i.item, i.pr]));
+  assert.equal(thin.get("item_blink"), 1);
+  assert.ok(Math.abs(thin.get("item_black_king_bar")! - 0.75 / 1.35) < 1e-9);
+});

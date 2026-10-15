@@ -115,6 +115,7 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
   4. Writes `cloud/CHANGES.md` with `scripts/cloud-summary.ts` (also shown in the run summary).
   5. Force-pushes a single-commit `data` branch: stats, guides, CHANGES.md.
 - **Secrets:** `STRATZ_TOKEN` is needed for STRATZ; `OPENDOTA_API_KEY` is optional.
+- **STRATZ data shape (checked 15/10/2026):** `itemFullPurchase` is a flat list (itemId, instance, time in minutes, matchCount, winCount); `instance` counts from 0. It covers only popular items (no boots) and its counts run ~1.4x `stats.matchCount`, so `mergeItems` in aggregate.ts rescales against OpenDota and adds the missing items. `itemNeutral` returned nothing for the current neutral system. Talents and starting items match the game count.
 - **STRATZ IP limit:** a token may be used from at most 2 IP addresses per 15 minutes. Each Actions run has a new IP, so don't start several STRATZ runs close together.
 - **STRATZ failures:** a pull stops asking STRATZ after its first 10 requests all fail. The outcome (requests tried/worked, first error) is saved as `stratz` in `knowledge/stats/latest.json` and shown in `cloud/CHANGES.md`. Error messages must never include request headers (the token).
 - **PC side:** `update.ts --cloud` copies `knowledge/stats/latest.json` from `origin/data` (`git fetch origin data`) and passes `--no-pull`.
@@ -166,7 +167,7 @@ Every change must be recorded in `CHANGELOG.md`, in the same commit as the chang
 - Run `npm test` and `npx tsc --noEmit -p .` before committing, and add the change to `CHANGELOG.md`.
 
 ## Known gaps / unverified
-- **STRATZ:** the query fields are unverified against the live schema (the dev sandbox can't reach api.stratz.com). Run `npm run check-sources` on the user's PC, or the **Stats sources check** workflow (`.github/workflows/stratz-check.yml`), which runs it on GitHub and reports as run annotations (readable via `gh api .../check-runs/<job id>/annotations` even where job logs aren't).
+- **STRATZ:** the query works against the live API (checked 15/10/2026 from GitHub; the dev sandbox can't reach api.stratz.com). Run `npm run check-sources` on the user's PC, or the **Stats sources check** workflow (`.github/workflows/stratz-check.yml`), which runs it on GitHub and reports as run annotations (readable via `gh api .../check-runs/<job id>/annotations` even where job logs aren't).
 - **Unchecked in the Dota client:**
   - whether enhancement items display inside the "Neutral Tier N" item groups
   - whether long tooltips get cut off (the overview is protected by the 8,000-byte limit in `src/limits.ts`)
