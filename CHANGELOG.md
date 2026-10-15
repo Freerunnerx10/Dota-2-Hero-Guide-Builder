@@ -7,6 +7,21 @@ Dates are UTC (DD/MM/YYYY).
 ## [Unreleased]
 
 ### Added
+- **Daily cloud build** (`.github/workflows/daily-build.yml`). Once a day GitHub pulls fresh stats, builds every hero/position guide and writes a plain‑English summary of what changed (shown on the run's page, readable on a phone). (15/10/2026)
+  - Results go to the `data` branch, replaced each day.
+  - On the PC, **Update-Guides-From-Cloud.bat** (`npm run update -- --cloud`) installs them without pulling stats locally.
+  - Needs the `STRATZ_TOKEN` repository secret.
+  - Scheduled runs start once the workflow is on the default branch.
+- **New and fading positions.** The update now also checks each of your heroes' other positions. (15/10/2026)
+  - It lists positions now in 15%+ of the hero's games that have no guide, and guides whose position is under 5%.
+  - `--add-new-positions` builds the new ones.
+  - The preview page mentions them too.
+- **Invoker: build and spells.** An overview section names the orb build (e.g. "Quas-Exort", with the other common build), explains how to invoke, and lists the spells that suit the build with their orb recipes. The Invoke and orb tooltips list the recipes. Each recipe is checked against the spell's own description. (15/10/2026)
+- **Lone Druid: Spirit Bear tooltips and overview.** (15/10/2026)
+  - Bear items have their own tooltips (marked SPIRIT BEAR).
+  - Items both carry explain both.
+  - A SPIRIT BEAR overview section covers the leash range, backlash damage, attributes, its own Aghanim's upgrades and the neutral item copy, all read from Summon Spirit Bear's current text.
+- **Version numbers and releases:** `npm run release -- <x.y.z|patch|minor|major>` updates `package.json` and this changelog and tags the release. Pushing the tag publishes a GitHub release with that version's notes. `npm start -- --version` and the update show the version. (15/10/2026)
 - **One item group per neutral tier**, e.g. "Neutral Tier 2 (15:00)", holding that tier's top trinkets and enhancement (replaces the separate "Top Neutral Items" and "Neutral Enhancements" groups). (14/10/2026)
   - **No pick data for a tier:** the guide lists the hero's actual enhancement options for that tier from the game files (its attribute's pool plus the general one), in the group and in the overview. Tier 5 always includes the hero's attribute‑specific enhancement (e.g. Hulking for strength heroes).
   - **Enhancement tooltips** show the values at each tier the enhancement is listed at (e.g. "At Tier 1 (level 1): +110 Health"), and which tiers offer stronger versions, instead of every level at once.

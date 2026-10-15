@@ -8,8 +8,9 @@ import { HERO_ITEM_NOTES } from "./item-pairs.js";
 import { fitsHero, ITEM_FIT, ROLE_ITEMS } from "./role-items.js";
 import { buildItemFilter } from "./stats/collect.js";
 import { bar, DEFAULT_BUFFERS, type Buffers, type PreviousGuide } from "./stability.js";
+import { INVOKER_RECIPES, invokerOverview, ORB_NAME, spellsUsing, type Orb } from "./invoker.js";
 import { fitOverview, fitTooltip, type OverviewBlock } from "./limits.js";
-import { counterItemsFor, itemEffects, KIND_COUNTERS, onlyStats } from "./item-effects.js";
+import { counterItemsFor, gameValue, itemEffects, KIND_COUNTERS, onlyStats } from "./item-effects.js";
 import { ABILITY_COUNTERS as ALL_ABILITY_COUNTERS, HERO_TAGS as ALL_HERO_TAGS, ITEM_COUNTERED_BY, ITEM_COUNTERS, TAG_ANSWERS, TAG_LABEL, type CounterHow } from "./counters.js";
 import { enhancementOptions } from "./stats/aggregate.js";
 import { contextFor } from "./stats/collect.js";
@@ -139,6 +140,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
   addAbilities(c, g, stats, notes, opt);
   addNoteTooltips(c, g);
   addCounterTooltips(c, g);
+  const invokerLines = g.hero === "invoker" ? addInvoker(c, g, stats) : [];
 
   const source = SOURCE_DETAIL[stats.sources.join("+")] ?? stats.sources.join(" and ");
   const section = (heading: string, lines: string[]) => (lines.length ? ["", heading, ...lines] : []);
@@ -166,6 +168,8 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
       ...(notes.alt ? [notes.alt] : []),
       ...(HERO_OVERVIEW[g.hero] ? [HERO_OVERVIEW[g.hero]] : []),
     ] },
+    { name: "invoker", priority: 8, lines: section("INVOKER: BUILD AND SPELLS", invokerLines) },
+    { name: "spirit bear", priority: 8, lines: g.hero === "lone_druid" ? section("SPIRIT BEAR", bearOverview(c)) : [] },
     { name: "talents", priority: 7, lines: section("TALENTS (the pick most players take, and the other option)", notes.talents) },
     { name: "neutral items", priority: 5, lines: section("NEUTRAL ITEMS (per tier: trinket + enhancement)", neutralLines) },
     { name: "countered by", priority: 3, lines: opt.countersInOverview ? section("COUNTERED BY (items enemies may buy against you)", counteredBy(c, g.hero)) : [] },
@@ -495,8 +499,58 @@ function addSpiritBear(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOp
   const sit = bear.filter((e) => e.pr < opt.coreThreshold).sort((a, b) => b.pr - a.pr).slice(0, opt.maxSituational);
   if (core.length) g.itemCategories.push({ title: "Spirit Bear — Core", items: core.map((e) => e.item) });
   if (sit.length) g.itemCategories.push({ title: "Spirit Bear — Situational", items: sit.map((e) => e.item) });
-  for (const e of core) tip(c, g, e.item, "CORE", `on the Spirit Bear · ${statLine(e)}`);
-  for (const e of sit) tip(c, g, e.item, "SITUATIONAL", `on the Spirit Bear · ${statLine(e)}`);
+  for (const e of core) bearTip(c, g, e, "CORE");
+  for (const e of sit) bearTip(c, g, e, "SITUATIONAL");
+}
+
+/** Facts about the Spirit Bear from Summon Spirit Bear's own description and notes (current game data). */
+function bearFacts(c: Constants) {
+  const ab = c.heroFeed("lone_druid")?.abilities.find((a) => a.name === "lone_druid_spirit_bear");
+  const text = [ab?.desc ?? "", ...(ab?.notes ?? [])].join(" ");
+  return {
+    leash: /moves (\d+) distance away/.exec(text)?.[1],
+    universal: /as they would for Universal heroes/i.test(text),
+    ownAghanims: /own Aghanim's Scepter and Shard/i.test(text),
+    neutralCopy: /copy of Lone Druid's Neutral Item/i.test(text),
+    backlash: /suffers (\d+%) of his max health/.exec(text)?.[1],
+  };
+}
+
+const ATTRIBUTE_KEYS = ["bonus_strength", "bonus_agility", "bonus_intellect", "bonus_all_stats", "bonus_str", "bonus_agi", "bonus_int"];
+
+/** Tooltip for an item on the Spirit Bear. If Lone Druid also carries it, both are explained in one tooltip. */
+function bearTip(c: Constants, g: Guide, e: ItemStat, kind: "CORE" | "SITUATIONAL") {
+  const f = bearFacts(c);
+  const lines = [`${kind === "CORE" ? "Core" : "Situational"} on the Spirit Bear · ${statLine(e)}`];
+  if (ATTRIBUTE_KEYS.some((k) => gameValue(e.item, k)) && f.universal)
+    lines.push("Attributes from this item count for the bear the way they do for Universal heroes, so all of them add to its damage.");
+  if ((e.item === "item_ultimate_scepter" || e.item === "item_aghanims_shard") && f.ownAghanims)
+    lines.push("The Spirit Bear has its own Aghanim's Scepter and Shard upgrades, so it gets them when it carries this.");
+  if (f.leash) lines.push(`The bear can't attack while it is more than ${f.leash} away from Lone Druid, so keep them together.`);
+  const existing = g.itemTooltips.get(e.item);
+  if (existing && !existing.startsWith("SPIRIT BEAR")) {
+    // Lone Druid buys it too: keep his tooltip and add the bear's part.
+    g.itemTooltips.set(e.item, `${existing}\n\nON THE SPIRIT BEAR\n${lines.join("\n")}`);
+    return;
+  }
+  // Bear-only item: the header says it's for the bear; the facts go first, before WHAT IT DOES.
+  tip(c, g, e.item, kind, statLine(e));
+  const t = g.itemTooltips.get(e.item)!;
+  const facts = lines.slice(1);
+  g.itemTooltips.set(e.item, `SPIRIT BEAR · ${t}`.replace(/\n\n(WHAT IT DOES)/, facts.length ? `\n\nON THE SPIRIT BEAR\n${facts.join("\n")}\n\n$1` : "\n\n$1"));
+}
+
+/** Overview lines about the Spirit Bear for Lone Druid. */
+function bearOverview(c: Constants): string[] {
+  const f = bearFacts(c);
+  return [
+    "Most items go on the Spirit Bear: it carries its own inventory and does most of the fighting. Its items are in the \"Spirit Bear\" groups.",
+    ...(f.leash ? [`The bear can't attack while it is more than ${f.leash} away from Lone Druid.`] : []),
+    ...(f.backlash ? [`If the bear dies, Lone Druid loses ${f.backlash} of his max health.`] : []),
+    ...(f.universal ? ["Attributes from items count for the bear the way they do for Universal heroes."] : []),
+    ...(f.ownAghanims ? ["The bear has its own Aghanim's Scepter and Shard upgrades."] : []),
+    ...(f.neutralCopy ? ["The bear gets a copy of Lone Druid's neutral item (with its own cooldown)."] : []),
+  ];
 }
 
 const BOOTS = new Set([
@@ -707,6 +761,24 @@ function addTalents(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt
     );
     notes.talents.push(`Level ${level}: ${title(chosen.name)} — ${pct(chosen.pr)} picked, ${pct(chosen.winRate)} WR. Other option: ${alt}`);
   }
+}
+
+/** Invoker: name the orb build, list spell recipes in the overview and on the orb and Invoke tooltips. */
+function addInvoker(c: Constants, g: Guide, stats: BuildStats): string[] {
+  const available = new Set((c.heroFeed("invoker")?.abilities ?? []).map((a) => a.title).filter((t) => t in INVOKER_RECIPES));
+  const main = ABILITY_LEVELS.map((l) => g.abilityOrder.get(l)).filter((x): x is string => !!x);
+  const alt = stats.skillOrders.find((o) => o.sequence.some((ab, i) => ab !== main[i]));
+  for (const [ability, orb] of [["invoker_quas", "Q"], ["invoker_wex", "W"], ["invoker_exort", "E"]] as [string, Orb][]) {
+    const tip = g.abilityTooltips.get(ability);
+    if (tip) g.abilityTooltips.set(ability, `${tip}\n\nSPELLS USING ${ORB_NAME[orb].toUpperCase()}\n${spellsUsing(orb, available).map((x) => `- ${x}`).join("\n")}`);
+  }
+  const invoke = g.abilityTooltips.get("invoker_invoke");
+  if (invoke)
+    g.abilityTooltips.set(
+      "invoker_invoke",
+      `${invoke}\n\nSPELLS (Q = Quas, W = Wex, E = Exort)\n${Object.entries(INVOKER_RECIPES).filter(([s]) => available.has(s)).map(([s, r]) => `- ${s}: ${r.split("").join(" ")}`).join("\n")}`,
+    );
+  return invokerOverview(main, alt, available, pct);
 }
 
 /** Hero notes aimed at one skill go into that skill's tooltip. */

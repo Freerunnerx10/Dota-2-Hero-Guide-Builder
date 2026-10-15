@@ -1,16 +1,19 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { buildGuide, defaultOptions, footerLine, POSITION_LABELS } from "./builder.js";
 import { writePreviewSite, type PreviewEntry } from "./preview.js";
 import { DEFAULT_CHANGE_RULE, readPrevious } from "./stability.js";
+import { positionReport, type PositionNote } from "./position-report.js";
 import { Constants } from "./constants.js";
 import { guideFilename, renderGuide, type Guide } from "./guide.js";
 import { installGuides, scanInstalled, steamGuidesDir } from "./install.js";
 import { collectStats, defaultCollectOptions, loadStats, statsKey } from "./stats/collect.js";
 import type { BuildStats } from "./stats/types.js";
 
-const HELP = `Usage: npm start -- [hero ...] [options]
+const VERSION: string = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
+const HELP = `Dota 2 Guide Builder v${VERSION}
+Usage: npm start -- [hero ...] [options]
   --all-heroes           generate every hero
   --installed            generate the guides already in your Steam guides folder (same heroes and positions)
   --positions 1,2        positions to include (default: all the hero plays)
@@ -26,6 +29,8 @@ const HELP = `Usage: npm start -- [hero ...] [options]
   --max-tooltip N        cap each item/skill tooltip at N characters (drops trailing sections, counters first)
   --min-change N         with --install: rewrite a guide only if a pick/win rate moved N+ points (default 5)
                          or anything else changed (items, skills, talents, text, game values)
+  --add-new-positions    with --installed: also build guides for positions a hero is now played in (15%+ of its
+                         games) that you have no guide for. Without it they are only listed.
   --force-update         with --install: rewrite every guide whose content changed at all, and ignore the
                          buffers that keep items in their group (useful right after a big patch)
 
@@ -38,6 +43,7 @@ async function main() {
     const i = args.indexOf(`--${n}`);
     return i >= 0 ? args[i + 1] : undefined;
   };
+  if (flag("version")) return console.log(`Dota 2 Guide Builder v${VERSION}`);
   if (flag("help") || !args.length) return console.log(HELP);
 
   const valueFlags = new Set(["positions", "min-matches", "min-share", "patch", "out", "guides-dir", "max-requests", "max-tooltip", "min-change"]);
@@ -80,10 +86,31 @@ async function main() {
   }
   if (!targets.length) throw new Error("Nothing to build: name heroes, or use --all-heroes or --installed.");
 
+  // With --installed, also look at the other positions of the same heroes, to spot new or fading positions.
+  const installedTargets = fromInstalled ? [...targets] : [];
+  const pullTargets = fromInstalled
+    ? [...new Set(targets.map((t) => t.heroId))].flatMap((heroId) => positions.map((position) => ({ heroId, position })))
+    : targets;
+
   // Stats.
   const stats = flag("no-pull")
     ? loadStats()
-    : await collectStats(c, targets, { ...defaultCollectOptions, maxRequests: +(val("max-requests") ?? defaultCollectOptions.maxRequests) });
+    : await collectStats(c, pullTargets, { ...defaultCollectOptions, maxRequests: +(val("max-requests") ?? defaultCollectOptions.maxRequests) });
+  const minMatchesFor = (s: BuildStats) => +(val("min-matches") ?? (s.sources.includes("STRATZ") ? 30 : 8));
+  const report = fromInstalled ? positionReport(installedTargets, stats, minMatchesFor) : { newPositions: [], fading: [] };
+  const label = (n: PositionNote) => `${c.hero(n.heroId).localized_name} ${POSITION_LABELS[n.position]} (Pos ${n.position}, ${Math.round(n.share * 100)}% of its games)`;
+  if (report.newPositions.length) {
+    console.log(`\nPositions now worth a guide that you don't have (${report.newPositions.length}):`);
+    for (const n of report.newPositions) console.log(`  + ${label(n)}`);
+    if (flag("add-new-positions")) {
+      targets.push(...report.newPositions.map((n) => ({ heroId: n.heroId, position: n.position })));
+      console.log("  These are being built (--add-new-positions).");
+    } else console.log("  Add --add-new-positions to build them (Update-Guides.bat --add-new-positions).");
+  }
+  if (report.fading.length) {
+    console.log(`\nGuides for positions the hero is rarely played in now (${report.fading.length}); they are still updated, from fewer games:`);
+    for (const n of report.fading) console.log(`  - ${label(n)}`);
+  }
 
   // Keep positions the hero is really played in (not needed for guides you already have).
   const chosen: BuildStats[] = [];
@@ -92,7 +119,7 @@ async function main() {
     const mine = targets.filter((t) => t.heroId === heroId).map((t) => stats.get(statsKey(heroId, t.position))).filter((s): s is BuildStats => !!s);
     const total = mine.reduce((sum, s) => sum + s.matches, 0);
     for (const s of mine) {
-      const minMatches = +(val("min-matches") ?? (s.sources.includes("STRATZ") ? 30 : 8));
+      const minMatches = minMatchesFor(s);
       if (!fromInstalled && (s.matches < minMatches || (total && s.matches / total < minShare))) continue;
       chosen.push(s);
     }
@@ -165,7 +192,10 @@ async function main() {
     const note = flag("install")
       ? `${flag("dry-run") ? "Dry run (nothing written)" : "Last update"}: ${when}. Click a guide to see it as it looks in game.`
       : `Built ${when} into ${outDir}. Click a guide to see it as it looks in game.`;
-    const index = await writePreviewSite(c, preview, "output/preview", "Guide Previews", note);
+    const extra = report.newPositions.length && !flag("add-new-positions")
+      ? ` New positions worth a guide: ${report.newPositions.map((n) => `${c.hero(n.heroId).localized_name} Pos ${n.position}`).join(", ")} (run with --add-new-positions).`
+      : "";
+    const index = await writePreviewSite(c, preview, "output/preview", "Guide Previews", note + extra);
     console.log(`Preview of every guide: ${index}`);
   }
 }

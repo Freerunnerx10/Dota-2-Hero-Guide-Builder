@@ -1,0 +1,100 @@
+name: Daily guide build
+
+# Pulls fresh stats and builds every hero/position guide once a day, so you can see on your phone what changed.
+# Results go to the "data" branch (replaced each day, no history): stats, built guides, CHANGES.md.
+# On the PC, Update-Guides-From-Cloud.bat installs them into your Steam guides folder; then Publish All in Dota.
+# Needs the repository secret STRATZ_TOKEN (Settings > Secrets and variables > Actions). OPENDOTA_API_KEY is optional.
+# GitHub only runs scheduled workflows from the default branch; "Run workflow" on the Actions tab starts one by hand.
+
+on:
+  schedule:
+    - cron: "17 5 * * *" # 05:17 UTC every day
+  workflow_dispatch:
+  # Trial runs before this workflow is on the default branch: runs when this file changes on that branch.
+  push:
+    branches: [merge-stats-and-install]
+    paths: [".github/workflows/daily-build.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Game constants (live from OpenDota, packaged copy as a fallback)
+        run: |
+          scripts/ci/seed-constants.sh 10.8.0
+          npx tsx scripts/refresh-game-text.ts || echo "::warning::Could not refresh from OpenDota; using the packaged copy."
+
+      - name: Game data
+        run: |
+          npx tsx scripts/sync-game-data.ts
+          npx tsx scripts/sync-talents.ts
+          npx tsx scripts/sync-hero-feed.ts || echo "::warning::dota2.com hero feed not reachable; using the copy in the repo."
+          npx tsx scripts/patch-watch.ts
+
+      - name: Check hand-written notes against the game
+        run: npx tsx scripts/check-notes.ts
+
+      - name: Yesterday's build (for steady guides and the change summary)
+        run: |
+          mkdir -p previous
+          if git fetch --depth 1 origin data 2>/dev/null; then
+            git archive FETCH_HEAD cloud/guides | tar -x -C previous
+            mkdir -p knowledge/stats
+            git show FETCH_HEAD:knowledge/stats/latest.json > knowledge/stats/latest.json || true
+          else
+            echo "No previous build yet."
+          fi
+
+      - name: Pull stats and build guides
+        env:
+          STRATZ_TOKEN: ${{ secrets.STRATZ_TOKEN }}
+          OPENDOTA_API_KEY: ${{ secrets.OPENDOTA_API_KEY }}
+        run: |
+          if [ -z "$STRATZ_TOKEN" ]; then echo "::warning::STRATZ_TOKEN secret not set; stats come from OpenDota only."; fi
+          npx tsx src/cli.ts --all-heroes --out cloud/guides --guides-dir previous/cloud/guides
+
+      - name: What changed
+        run: |
+          npx tsx scripts/cloud-summary.ts previous/cloud/guides cloud/guides cloud/CHANGES.md > /dev/null
+          cat cloud/CHANGES.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Save to the data branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          rm -rf publish && mkdir -p publish/knowledge/stats
+          cp -r cloud publish/cloud
+          cp knowledge/stats/latest.json publish/knowledge/stats/latest.json
+          printf '# Daily build output\n\nWritten by .github/workflows/daily-build.yml and replaced every day. See cloud/CHANGES.md.\n' > publish/README.md
+          cd publish
+          git init -q -b data
+          git add -A
+          git -c user.name="daily-build" -c user.email="actions@users.noreply.github.com" commit -q -m "Daily build $(date -u +%F)"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+
+      - name: Upload the preview page
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-preview
+          path: output/preview/
+          retention-days: 14
+          if-no-files-found: ignore

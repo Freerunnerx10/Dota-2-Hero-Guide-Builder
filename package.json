@@ -21,7 +21,8 @@
     "check-sources": "tsx scripts/check-sources.ts",
     "sample-guide": "tsx scripts/sample-guide.ts",
     "preview": "tsx scripts/preview.ts",
-    "check-notes": "tsx scripts/check-notes.ts"
+    "check-notes": "tsx scripts/check-notes.ts",
+    "release": "tsx scripts/release.ts"
   },
   "engines": {
     "node": ">=18.17"

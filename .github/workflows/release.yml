@@ -1,0 +1,31 @@
+name: Release
+
+# Publishes a GitHub release when a version tag (v1.2.3) is pushed, using that version's section of CHANGELOG.md.
+# Tags are made by `npm run release -- <version>`.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Release notes from CHANGELOG.md
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          npx tsx -e "import { readFileSync } from 'node:fs'; import { changelogSection } from './scripts/release.ts'; process.stdout.write(changelogSection(readFileSync('CHANGELOG.md', 'utf8'), process.argv[1]) || 'See CHANGELOG.md.')" "$VERSION" > notes.md
+          cat notes.md
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag

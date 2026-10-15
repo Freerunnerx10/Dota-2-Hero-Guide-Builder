@@ -41,7 +41,8 @@ Dota 2 Guide Builder creates and updates in‑game hero guide files (.build) for
 - Generate guides for any hero and position (Carry, Mid, Offlane, Soft Support, Hard Support), or just the ones you already have
 - Item categories: Starting, Early / Mid / Late Game with a Situational group for each, Super Late & Turbo (plus Situational), and one group per neutral tier (trinkets + enhancement)
 - Role item groups for each position (e.g. "Offlane Items — Laning" and "— Mid Game"): picked from the hero's own stats, or by primary attribute and melee/ranged when data is thin; build‑defining items like Battle Fury or Midas only appear when players of that hero really buy them
-- Lone Druid: items that usually end up on the Spirit Bear get their own categories
+- Lone Druid: items that usually end up on the Spirit Bear get their own categories and tooltips, plus a Spirit Bear section in the overview
+- Invoker: the orb build (e.g. Quas‑Exort), how to invoke, and the spells that suit the build with their orb recipes
 - Neutral enhancements limited to the ones each hero can actually be offered, with the values at each tier; when there's no pick data for a tier, the guide lists the hero's options for it
 - Item descriptions and numbers taken from the game's own files, so they match the current patch
 - Beginner notes: what each position does, how to play each hero, and which items enemies may buy against them
@@ -80,6 +81,12 @@ Close Dota 2, then double‑click **Update-Guides.bat** (or run `npm run update`
 
 When it finishes, the preview page opens in your browser so you can check the guides. Then open Dota 2 > Guides and click **Publish All**. `Preview-Guide-Changes.bat` shows what would change without writing anything.
 
+## Daily Cloud Build
+
+Once a day GitHub pulls fresh stats and builds every guide, then writes a summary of what changed: open the latest **Daily guide build** run on the Actions tab (works on a phone). To install those guides, close Dota 2 on your PC and double‑click **Update-Guides-From-Cloud.bat** (or run `npm run update -- --cloud`), then click **Publish All**.
+
+Setup (once): add your STRATZ token as a repository secret named `STRATZ_TOKEN` (Settings > Secrets and variables > Actions). The daily schedule starts once the workflow is on the default branch; **Run workflow** on the Actions tab starts one by hand.
+
 ## Usage
 
 1. Launch the tool (`npm start -- <hero> [options]`, or `npm start -- --help` for all options).
@@ -90,8 +97,10 @@ When it finishes, the preview page opens in your browser so you can check the gu
 6. The tool writes `<hero>_<id>.build` files to the `output/guides` folder, and with `--install` updates `Steam/userdata/<id>/570/remote/guides/`.
 7. Every run writes a preview page, `output/preview/index.html`, listing every guide with what changed and its size; click a guide to see it as it looks in game. The `.bat` launchers open it when they finish. `npm run preview` previews your whole Steam guides folder, `npm run preview -- <file.build>` a single guide, and `npm run sample-guide` builds a sample Axe guide (marked SAMPLE DATA) in `output/sample/`.
 8. If long tooltips turn out to be cut off in game, add `--max-tooltip 1000` (or another length) to drop the last sections of long tooltips, counters first.
-9. Guides stay steady between updates: a guide is only rewritten when its advice changes, and items near the 50% core line keep their group until they clearly cross it. Use `--min-change 3` to react to smaller shifts, or `--force-update` to rewrite everything (e.g. after a big patch).
-10. Run `npm test` to check the notes, counters, stats and installer.
+9. The update also checks your heroes' other positions and lists any now played often enough to deserve a guide; add `--add-new-positions` (e.g. `Update-Guides.bat --add-new-positions`) to build them.
+10. Guides stay steady between updates: a guide is only rewritten when its advice changes, and items near the 50% core line keep their group until they clearly cross it. Use `--min-change 3` to react to smaller shifts, or `--force-update` to rewrite everything (e.g. after a big patch).
+11. Run `npm test` to check the notes, counters, stats and installer.
+12. `npm start -- --version` shows the version; `npm run release -- <version>` cuts a release (see [CHANGELOG.md](CHANGELOG.md)).
 
 ## Notes
 

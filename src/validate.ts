@@ -7,6 +7,7 @@ import { loadHeroFeed, type FeedHero } from "./hero-feed.js";
 import { HERO_NOTES } from "./hero-notes.js";
 import { KIND_COUNTERS } from "./item-effects.js";
 import { ROLE_ITEMS } from "./role-items.js";
+import { INVOKER_RECIPES, ORB_NAME, type Orb } from "./invoker.js";
 
 /** Ability names too generic to count as "another hero's ability" when they appear in a note. */
 const GENERIC = new Set(["Blink", "Stolen Spell", "Invoked Spell", "Devoured Ability", "Return", "Hex"]);
@@ -57,6 +58,15 @@ export function checkData(feed: Record<string, FeedHero> = loadHeroFeed() ?? {},
     if (!granted && a.needs === "Scepter" && !ab.scepter) counters.push(`${a.hero}: "${a.ability}" has no Aghanim's Scepter upgrade any more`);
     if (!granted && a.needs === "Shard" && !ab.shard) counters.push(`${a.hero}: "${a.ability}" has no Aghanim's Shard upgrade any more`);
   }
+
+  // Invoker recipes: each spell must exist, and every orb in its recipe must be named in its description.
+  const invoker = feed.invoker?.abilities ?? [];
+  if (invoker.length)
+    for (const [spell, recipe] of Object.entries(INVOKER_RECIPES)) {
+      const ab = invoker.find((a) => a.title === spell);
+      if (!ab) counters.push(`invoker: recipe for "${spell}", which Invoker doesn't have (src/invoker.ts)`);
+      else for (const o of new Set(recipe.split(""))) if (!ab.desc.includes(ORB_NAME[o as Orb])) counters.push(`invoker: "${spell}" recipe uses ${ORB_NAME[o as Orb]}, which its description doesn't mention`);
+    }
 
   const notes: string[] = [];
   const foreign = new Map<string, string[]>();

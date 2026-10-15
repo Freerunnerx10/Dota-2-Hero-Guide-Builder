@@ -21,6 +21,8 @@ Owner runs it on a Windows PC with Steam + Dota 2 installed. Current patch: 7.41
 | `npm run check-notes` | Check hand-written notes, counters and item lists against the current game (`src/validate.ts`). Step 4 of every update. |
 | `npm run sample-guide` | Build a sample Axe guide from SAMPLE DATA (no stats pull) to `output/sample/`, plus an HTML preview. |
 | `npm run preview [-- <file.build or folder>]` | One guide → an `.html` next to it. A folder (default: the Steam guides folder) → `output/preview/index.html`. Every CLI run also writes that index (`src/preview.ts`, `writePreviewSite`) with each guide's status from the run. |
+| `Update-Guides-From-Cloud.bat` / `npm run update -- --cloud` | Install guides from the daily cloud build's stats (`data` branch) instead of pulling stats on the PC. |
+| `npm run release -- <x.y.z\|patch\|minor\|major>` | Bump `package.json`, turn `[Unreleased]` into the release in CHANGELOG.md, commit and tag. Pushing the tag publishes a GitHub release (`.github/workflows/release.yml`). |
 | `npm test` | Unit tests (offline). `npx tsc --noEmit -p .` must also pass. |
 
 After an install, the user opens Dota 2 → Guides → **Publish All**.
@@ -61,6 +63,13 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
   - With no pick data for a tier, all of the hero's options for that tier are listed.
   - `enhancementTip` shows the values at the level each tier offers (`valuesAtLevel`).
 - **Item text:** `itemWhat` in describe.ts takes stat numbers from the game files (`gameValue` in item-effects.ts) and descriptions from `knowledge/game/item-text.json` (built by `sync-game-data` from the game's localisation plus values). OpenDota constants supply only the stat labels and a fallback.
+- **Positions** (`src/position-report.ts`): with `--installed`, the CLI pulls stats for all five positions of each installed hero.
+  - It reports new positions (15%+ of the hero's games, no guide) and fading ones (under 5%).
+  - `--add-new-positions` builds the new ones.
+- **Invoker** (`src/invoker.ts`):
+  - `INVOKER_RECIPES` holds each spell's orb recipe. Recipes aren't in the game files; `validate.ts` checks every orb is named in the spell's description.
+  - `addInvoker` in builder.ts adds the overview section and recipe lists on the orb and Invoke tooltips.
+- **Lone Druid:** `bearTip`, `bearFacts` and `bearOverview` in builder.ts. Bear facts are parsed from Summon Spirit Bear's description and notes, so they follow patches.
 - `src/hero-notes.ts`: `ROLE_NOTES` (Pos 1–5) and `HERO_NOTES` (every hero; `section` = playstyle/laning/item/ability).
 - `src/item-notes.ts`, `item-pairs.ts`, `situational.ts`, `knowledge.ts`, `ability-notes.ts`: hand-written item/skill guidance.
 - `src/patch-notes.ts`: RECENT CHANGES from Valve's patch notes.
@@ -95,6 +104,21 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
 - Steam's documented limits are 8,000 bytes for a description and 128 bytes for a title (Steamworks ISteamRemoteStorage).
 - The overview is built from prioritised blocks. Low-priority ones are dropped to stay under 7,800 bytes: recent changes first, then matchups, counters and so on. The CLI prints what was dropped.
 - No limit is documented for tooltips. `--max-tooltip N` (`maxTooltipChars`) drops trailing tooltip sections (counters first) if a cap is ever needed.
+
+## Daily cloud build (`.github/workflows/daily-build.yml`)
+- **Schedule:** daily at 05:17 UTC, plus manual runs. Scheduled and manual runs only work from the default branch (`master`). A `push` trigger on `merge-stats-and-install` runs it when the workflow file changes there.
+- **Steps:**
+  1. Seeds and refreshes the constants, syncs game data, runs check-notes.
+  2. Restores yesterday's `cloud/guides` and stats from the `data` branch (for stability buffers and carry-over).
+  3. Runs `src/cli.ts --all-heroes --out cloud/guides --guides-dir previous/cloud/guides`.
+  4. Writes `cloud/CHANGES.md` with `scripts/cloud-summary.ts` (also shown in the run summary).
+  5. Force-pushes a single-commit `data` branch: stats, guides, CHANGES.md.
+- **Secrets:** `STRATZ_TOKEN` is needed for STRATZ; `OPENDOTA_API_KEY` is optional.
+- **PC side:** `update.ts --cloud` copies `knowledge/stats/latest.json` from `origin/data` (`git fetch origin data`) and passes `--no-pull`.
+
+## Releases
+- `scripts/release.ts` holds the version bump, the CHANGELOG rename (`releaseChangelog`) and the notes extraction (`changelogSection`, used by release.yml).
+- Release from the default branch after merging. The working tree must be clean.
 
 ## Automatic tests (GitHub Actions)
 - `.github/workflows/ci.yml` runs on every push and pull request:
