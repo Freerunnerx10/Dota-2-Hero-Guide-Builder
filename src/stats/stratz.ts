@@ -142,10 +142,23 @@ export async function sampleHero(token: string): Promise<string[]> {
     } }`, { b: ["DIVINE_IMMORTAL"], p })).heroStats;
     totals.push(`${label}: stats ${sum(t.stats)}, Tango first copy ${sum(t.itemStartingPurchase, (x) => x.itemId === 44 && x.instance === 0)}, Blink first copy ${sum(t.itemFullPurchase, (x) => x.itemId === 1 && x.instance === 0)}, Phase Boots first copy ${sum(t.itemFullPurchase, (x) => x.itemId === 50 && x.instance === 0)}, all talents ${sum(t.talent)}`);
   }
-  const args = (await gql(token, `{ __type(name: "HeroStatsQuery") { fields { name args { name type { name ofType { name } } defaultValue } } } }`)).__type;
+  // Which weeks each query's rows come from (rows carry a week number), and their totals per week.
+  const w = (await gql(token, `query($b: [RankBracketBasicEnum], $p: [MatchPlayerPositionType]) { heroStats {
+    stats(heroIds: [2], bracketBasicIds: $b, positionIds: $p) { week matchCount }
+    itemStartingPurchase(heroId: 2, bracketBasicIds: $b, positionIds: $p) { week itemId instance matchCount }
+    itemFullPurchase(heroId: 2, bracketBasicIds: $b, positionIds: $p) { week itemId instance time matchCount }
+    talent(heroId: 2, bracketBasicIds: $b, positionIds: $p) { week matchCount }
+    itemNeutral(heroId: 2, bracketBasicIds: $b, positionIds: $p) { week matchCount }
+  } }`, { b: ["DIVINE_IMMORTAL"], p: ["POSITION_3"] })).heroStats;
+  const byWeek = (l: any[] = []) => JSON.stringify(Object.fromEntries([...new Set(l.map((x) => x.week))].sort().map((wk) => [wk, sum(l, (x) => x.week === wk)])));
+  totals.push(`weeks (total games per week): stats ${byWeek(w.stats)}; talents ${byWeek(w.talent)}; starting ${byWeek(w.itemStartingPurchase)}; full purchase ${byWeek(w.itemFullPurchase)}; neutral ${byWeek(w.itemNeutral)}`);
+  const ids = [...new Set((w.itemFullPurchase ?? []).map((x: any) => x.itemId))].sort((a: any, b: any) => a - b);
+  const times = (w.itemFullPurchase ?? []).map((x: any) => x.time);
+  totals.push(`full purchase: item ids ${JSON.stringify(ids)}; time range ${Math.min(...times)}..${Math.max(...times)}`);
+  const args = (await gql(token, `{ __type(name: "HeroStatsQuery") { fields { name args { name type { name kind ofType { name kind ofType { name } } } defaultValue } } } }`)).__type;
   const argLines = (args?.fields ?? [])
     .filter((f: any) => f.name in USED_FIELDS)
-    .map((f: any) => `${f.name}(${f.args.map((a: any) => `${a.name}${a.defaultValue ? `=${a.defaultValue}` : ""}`).join(", ")})`);
+    .map((f: any) => `${f.name}(${f.args.map((a: any) => `${a.name}: ${named(a.type)}${a.defaultValue ? `=${a.defaultValue}` : ""}`).join(", ")})`);
   return [
     ...totals,
     ...(argLines.length ? argLines : ["(heroStats type not named HeroStatsQuery; arguments not listed)"]),
