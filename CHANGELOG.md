@@ -85,6 +85,7 @@ Dates are UTC (DD/MM/YYYY).
   - Recent changes from Valve's patch notes.
 
 ### Changed
+- **Item data now comes almost entirely from STRATZ.** STRATZ's purchase list was returning only its ~16 most bought items per hero; it now returns every item bought (about 90 for Axe), so OpenDota only fills the rare gaps and checks the pick-rate scale. (16/10/2026)
 - A stats pull stops asking STRATZ after its first 10 requests all fail, instead of spending about 20 minutes on requests that won't work. (15/10/2026)
 - The trial trigger that ran the daily cloud build from the development branch is removed; it now runs on its schedule from `master` (and by hand from the Actions tab). (15/10/2026)
 - Guides now skip counter tags and ability counters for abilities the hero no longer has, so counters and matchups never name a removed ability. The notes check lists what was skipped. (14/10/2026)

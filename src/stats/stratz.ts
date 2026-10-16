@@ -25,7 +25,7 @@ query HeroBuild($heroId: Short!, $brackets: [RankBracketBasicEnum], $positions: 
   heroStats {
     stats(heroIds: [$heroId], bracketBasicIds: $brackets, positionIds: $positions) { matchCount winCount }
     itemStartingPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId instance matchCount winCount wasGiven }
-    itemFullPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId instance time matchCount winCount }
+    itemFullPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions, matchLimit: 1) { itemId instance time matchCount winCount }
     itemBootPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId instance timeAverage matchCount winCount }
     talent(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { abilityId matchCount winCount }
     itemNeutral(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId equippedMatchCount equippedMatchWinCount }
@@ -135,6 +135,15 @@ export async function sampleHero(token: string): Promise<string[]> {
   const total = (await hs(`stats(heroIds: [2], bracketBasicIds: [DIVINE_IMMORTAL], positionIds: [POSITION_3]) { week matchCount }`)).stats;
   out.push(`games: ${JSON.stringify(total)}`);
   const week = total?.[0]?.week;
+  // 3. Neutral items: default, with the current week, and without a bracket.
+  for (const [label, args] of [["default", F], [`week ${week}`, `${F}, week: ${week}`], ["no bracket", "heroId: 2, positionIds: [POSITION_3]"]] as const) {
+    try {
+      const r = (await hs(`itemNeutral(${args}) { itemId matchCount equippedMatchCount equippedMatchWinCount }`)).itemNeutral ?? [];
+      out.push(`itemNeutral ${label}: ${r.length} rows; ${JSON.stringify(r.slice(0, 8))}`);
+    } catch (e) {
+      out.push(`itemNeutral ${label}: ${e instanceof Error ? e.message : e}`);
+    }
+  }
   // 1. How many items itemFullPurchase returns with different matchLimit values.
   for (const ml of [undefined, 0, 1, 10, 50]) {
     try {
@@ -152,18 +161,9 @@ export async function sampleHero(token: string): Promise<string[]> {
       const type = named(all.find((f: any) => f.name === name).type)!;
       const fields = (await fieldsOf(type)).filter(scalar).map((f: any) => f.name);
       const r = (await hs(`${name}(${F}) { ${fields.join(" ")} }`))[name] ?? [];
-      out.push(`${name} (${type}: ${fields.join(", ")}): ${r.length} rows; ${JSON.stringify(r.slice(0, 15))}`);
+      out.push(`${name} (${type}: ${fields.join(", ")}): ${r.length} rows; ${JSON.stringify(r.slice(0, 4))}`);
     } catch (e) {
       out.push(`${name}: ${e instanceof Error ? e.message : e}`);
-    }
-  }
-  // 3. Neutral items: default, with the current week, and without a bracket.
-  for (const [label, args] of [["default", F], [`week ${week}`, `${F}, week: ${week}`], ["no bracket", "heroId: 2, positionIds: [POSITION_3]"]] as const) {
-    try {
-      const r = (await hs(`itemNeutral(${args}) { itemId matchCount equippedMatchCount equippedMatchWinCount }`)).itemNeutral ?? [];
-      out.push(`itemNeutral ${label}: ${r.length} rows; ${JSON.stringify(r.slice(0, 8))}`);
-    } catch (e) {
-      out.push(`itemNeutral ${label}: ${e instanceof Error ? e.message : e}`);
     }
   }
   return out;
