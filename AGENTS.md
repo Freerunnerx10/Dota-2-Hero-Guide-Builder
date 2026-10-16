@@ -94,7 +94,8 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
   - role 2% ±0.5
   - main skill order kept within 5 points
   - talent kept within 10 points
-- With no installed guide the plain lines apply. `--force-update` skips the buffers.
+- With no installed guide the plain lines apply. `--force-update` skips the buffers and rewrites every installed guide, changed or not.
+- **Generated game data files are committed**, so scripts write them with `writeIfChanged` (src/files.ts), which ignores `fetchedAt`/`checkedAt`/`savedAt`. Writing them on every run left local changes that blocked `git pull` on the PC.
 - `installGuides` rewrites a guide only if `adviceDiffers(old, new)`. It masks only labelled stat numbers ("N% picked", "N% WR", "N% win rate", "N% of games", "N% of starting inventories", "(N%, M% WR)", "N matches", "avg min N").
   - Rates need a 5-point move (`--min-change`), minutes 3. Match counts are ignored.
   - Every other difference counts: text, items, order, game values.

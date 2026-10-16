@@ -163,7 +163,7 @@ export function pickExisting(g: Guide, position: number, installed: InstalledGui
 
 export interface InstallOptions {
   dryRun?: boolean;
-  /** Rewrite guides even when only small stat drift changed (default: keep them, see stability.ts). */
+  /** Rewrite every guide, even unchanged ones (default: only guides whose advice changed, see stability.ts). */
   force?: boolean;
   /** What counts as a real change (default: rates move 5+ points, purchase times 3+ minutes). */
   changeRule?: ChangeRule;
@@ -193,7 +193,8 @@ export async function installGuides(guides: Guide[], dest: string, opt: InstallO
 
     const meta: GuideMeta = { ...target.meta, revision: target.meta.revision + 1 };
     const text = renderGuide(g, now, meta);
-    const same = opt.force ? contentKey(text) === contentKey(target.text) : !adviceDiffers(target.text, text, opt.changeRule);
+    // --force-update rewrites every guide, even one whose new text matches the old.
+    const same = !opt.force && !adviceDiffers(target.text, text, opt.changeRule);
     if (same) {
       results.push({ guide: g, file: target.file, status: "unchanged", workshopId: target.meta.workshopId, duplicates: dupNames });
       continue;

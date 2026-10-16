@@ -31,8 +31,8 @@ Usage: npm start -- [hero ...] [options]
                          or anything else changed (items, skills, talents, text, game values)
   --add-new-positions    with --installed: also build guides for positions a hero is now played in (15%+ of its
                          games) that you have no guide for. Without it they are only listed.
-  --force-update         with --install: rewrite every guide whose content changed at all, and ignore the
-                         buffers that keep items in their group (useful right after a big patch)
+  --force-update         with --install: rewrite every guide, even unchanged ones, and ignore the buffers
+                         that keep items in their group (useful right after a big patch or a tool fix)
 
 Stats come from STRATZ (set STRATZ_TOKEN) and OpenDota (optional OPENDOTA_API_KEY).`;
 

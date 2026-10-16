@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { getText } from "../src/http.js";
 import { parseKV, type KV } from "../src/kv.js";
+import { writeIfChanged } from "../src/files.js";
 
 // Talent names with their numbers filled in ("+8 Battle Hunger Damage Per Second"), straight from the game files
 // (hero files, npc_abilities.txt and the English localisation) via the dotabuff/d2vpkr mirror.
@@ -82,5 +83,5 @@ for (const file of files) {
   }
 }
 await mkdir("knowledge/game", { recursive: true });
-await writeFile("knowledge/game/talents.json", JSON.stringify({ fetchedAt: new Date().toISOString(), heroes: out }, null, 1));
+await writeIfChanged("knowledge/game/talents.json", JSON.stringify({ fetchedAt: new Date().toISOString(), heroes: out }, null, 1));
 console.log(`Talents for ${Object.keys(out).length} heroes. Unresolved placeholders: ${unresolved}.`);

@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { getJson, getText } from "../src/http.js";
+import { writeIfChanged } from "../src/files.js";
 
 // Official hero data from dota2.com (the same feed the hero pages use): current abilities with resolved numbers,
 // notes, Shard/Scepter text and talents for every hero, including new ones. Output: knowledge/game/heroes.json.
@@ -90,5 +91,5 @@ for (const [i, h] of list.entries()) {
 }
 
 await mkdir("knowledge/game", { recursive: true });
-await writeFile(OUT, JSON.stringify({ fetchedAt: new Date().toISOString(), source: "dota2.com datafeed", heroes }, null, 1));
+await writeIfChanged(OUT, JSON.stringify({ fetchedAt: new Date().toISOString(), source: "dota2.com datafeed", heroes }, null, 1));
 console.log(`Saved ${Object.keys(heroes).length} heroes${failed ? ` (${failed} kept from the last download)` : ""}. Descriptions with unresolved placeholders: ${unresolved}.`);

@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { getJson, getText } from "../src/http.js";
 import { parseKV, type KV } from "../src/kv.js";
+import { writeIfChanged } from "../src/files.js";
 
 // Pulls the current game files from the dotabuff/d2vpkr mirror, which tracks each client build, and writes:
 //   knowledge/game/items.json      items actually in the game (shop / neutral / other)
@@ -71,7 +72,7 @@ const summary = {
   items: out,
 };
 await mkdir("knowledge/game", { recursive: true });
-await writeFile("knowledge/game/items.json", JSON.stringify(summary, null, 1));
+await writeIfChanged("knowledge/game/items.json", JSON.stringify(summary, null, 1));
 const count = (s: Source) => Object.values(out).filter((i) => i.source === s).length;
 console.log(`Client ${info.ClientVersion} (${info.VersionDate}): ${count("shop")} shop, ${count("neutral")} neutral, ${count("other")} not obtainable normally.`);
 console.log("iron_talon ->", out.item_iron_talon?.source, "| quelling_blade builds into:", Object.entries(out).filter(([, v]) => v.source !== "other" && v.components?.includes("item_quelling_blade")).map(([k]) => k).join(", "));
@@ -95,7 +96,7 @@ const neutralOut = Object.entries(tiers)
     };
   })
   .sort((a, b) => a.tier - b.tier);
-await writeFile("knowledge/game/neutrals.json", JSON.stringify({ clientVersion: info.ClientVersion, tiers: neutralOut }, null, 1));
+await writeIfChanged("knowledge/game/neutrals.json", JSON.stringify({ clientVersion: info.ClientVersion, tiers: neutralOut }, null, 1));
 console.log(`Neutral tiers: ${neutralOut.map((t) => `T${t.tier} ${t.trinkets.length} trinkets`).join(", ")}`);
 
 // Item descriptions in the game's own words, with the numbers filled in from the current values
@@ -134,7 +135,7 @@ console.log(`Neutral tiers: ${neutralOut.map((t) => `T${t.tier} ${t.trinkets.len
     }
     itemText[key] = { name: tokens.get(`dota_tooltip_ability_${key}`) ?? key, sections };
   }
-  await writeFile("knowledge/game/item-text.json", JSON.stringify({ clientVersion: info.ClientVersion, items: itemText }, null, 1));
+  await writeIfChanged("knowledge/game/item-text.json", JSON.stringify({ clientVersion: info.ClientVersion, items: itemText }, null, 1));
   console.log(`Item descriptions: ${Object.keys(itemText).length} from the game's own text (${unresolved} placeholders without a value).`);
 }
 
@@ -152,7 +153,7 @@ for (const section of Object.values(idRoot)) {
     }
   }
 }
-await writeFile("knowledge/game/ids.json", JSON.stringify({ clientVersion: info.ClientVersion, abilities: abilityIds, items: itemIds }));
+await writeIfChanged("knowledge/game/ids.json", JSON.stringify({ clientVersion: info.ClientVersion, abilities: abilityIds, items: itemIds }));
 console.log(`Ids: ${Object.keys(abilityIds).length} abilities, ${Object.keys(itemIds).length} items.`);
 
 // Patch notes: the newest patch name, and per-hero / per-item notes for the most recent patches.
@@ -198,5 +199,5 @@ const patchOut = {
   clientVersion: info.ClientVersion,
   patches: Object.fromEntries(recent.map((p) => [p, byPatch.get(p)!.sort((a, b) => a.owner.localeCompare(b.owner) || a.sub.localeCompare(b.sub) || a.seq - b.seq)])),
 };
-await writeFile("knowledge/game/patch.json", JSON.stringify(patchOut, null, 1));
+await writeIfChanged("knowledge/game/patch.json", JSON.stringify(patchOut, null, 1));
 console.log(`Current patch: ${patchOut.current} (notes kept for ${recent.join(", ")}).`);

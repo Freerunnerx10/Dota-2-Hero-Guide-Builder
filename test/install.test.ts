@@ -68,6 +68,13 @@ test("leaves a guide alone when only the date would change", async () => {
   assert.equal(await readFile(join(dir, "axe_1712345678.build"), "utf8"), before);
 });
 
+test("--force-update rewrites a guide even when nothing changed", async () => {
+  const dir = await steamFolder();
+  await installGuides([axeGuide()], dir, { now: 1_800_000_000 });
+  const [r] = await installGuides([axeGuide()], dir, { now: 1_800_090_000, force: true });
+  assert.equal(r.status, "updated");
+});
+
 test("dry run writes nothing", async () => {
   const dir = await steamFolder();
   const before = await readFile(join(dir, "axe_1712345678.build"), "utf8");

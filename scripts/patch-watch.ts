@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { loadGameData, loadPatch, loadTalents } from "../src/game-data.js";
 import { loadHeroFeed } from "../src/hero-feed.js";
+import { writeIfChanged } from "../src/files.js";
 
 const FILE = "knowledge/game/fingerprint.json";
 const hash = (v: unknown) => createHash("sha1").update(JSON.stringify(v)).digest("hex").slice(0, 12);
@@ -23,7 +24,7 @@ for (const [hero, h] of Object.entries(feed)) {
 }
 
 const prev = existsSync(FILE) ? (JSON.parse(readFileSync(FILE, "utf8")) as { clientVersion: string; patch: string; entries: Record<string, string> }) : undefined;
-await writeFile(FILE, JSON.stringify({ clientVersion: game?.clientVersion ?? "", patch: patch?.current ?? "", entries }, null, 1));
+await writeIfChanged(FILE, JSON.stringify({ clientVersion: game?.clientVersion ?? "", patch: patch?.current ?? "", entries }, null, 1));
 
 console.log(`Patch ${patch?.current ?? "?"}, client ${game?.clientVersion ?? "?"}.`);
 if (!prev) {

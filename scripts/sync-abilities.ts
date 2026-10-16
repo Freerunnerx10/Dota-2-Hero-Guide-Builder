@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { getJson, getText } from "../src/http.js";
+import { writeIfChanged } from "../src/files.js";
 
 // Compares OpenDota's ability text with the game's own localization (current client) and stores the
 // game description plus the official notes for every hero ability: knowledge/game/abilities.json.
@@ -65,6 +66,6 @@ for (const hero of Object.values(heroAbilities))
   }
 
 await mkdir("knowledge/game", { recursive: true });
-await writeFile("knowledge/game/abilities.json", JSON.stringify({ fetchedAt: new Date().toISOString(), abilities: out }, null, 1));
+await writeIfChanged("knowledge/game/abilities.json", JSON.stringify({ fetchedAt: new Date().toISOString(), abilities: out }, null, 1));
 console.log(`Stored ${total} hero abilities from the game localization.`);
 console.log(`OpenDota text differs from the game text for ${stale.length}: ${stale.slice(0, 40).join(" ")}`);
