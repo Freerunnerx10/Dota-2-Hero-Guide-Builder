@@ -3,7 +3,7 @@
 //
 // Why: once a guide is published, Dota stores its Workshop link (AssociatedWorkshopItemID) in the local file.
 // Overwriting that file with a freshly generated one (Workshop ID 0) breaks the link, so the next publish
-// creates a NEW Workshop guide. Updating in place keeps the ID, so "Publish All" updates the same guide.
+// creates a NEW Workshop guide. Updating in place keeps the ID, so publishing from Dota updates the same guide.
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";

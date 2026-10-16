@@ -24,7 +24,7 @@
 
 ## Overview
 
-Dota 2 Guide Builder creates and updates in‑game hero guide files (.build) for Dota 2. It pulls high‑rank build statistics (items, skill order, talents, neutral items) from STRATZ and OpenDota, combines them with the current game data and hand‑written beginner notes, and updates the guides in your Steam guides folder **in place**, so one click on "Publish All" in Dota updates the same Workshop guides your subscribers already have.
+Dota 2 Guide Builder creates and updates in‑game hero guide files (.build) for Dota 2. It pulls high‑rank build statistics (items, skill order, talents, neutral items) from STRATZ and OpenDota, combines them with the current game data and hand‑written beginner notes, and updates the guides in your Steam guides folder **in place**, so publishing a guide from Dota updates the same Workshop guide your subscribers already have instead of creating a new one.
 
 ## Tech Stack
 
@@ -77,13 +77,13 @@ Close Dota 2, then double‑click **Update-Guides.bat** (or run `npm run update`
 2. reports what changed in the game since the last run,
 3. checks the hand‑written notes and counters against the game and lists anything a patch made out of date (guides skip counters for abilities that no longer exist),
 4. pulls fresh stats for every guide in your Steam guides folder,
-5. rewrites the guides whose content changed, in place: each keeps its Workshop ID, so Publish All updates the same Workshop guide. Edits made in Dota's guide editor are replaced, so make lasting changes in the tool's notes instead.
+5. rewrites the guides whose content changed, in place: each keeps its Workshop ID, so publishing it updates the same Workshop guide. Edits made in Dota's guide editor are replaced, so make lasting changes in the tool's notes instead.
 
-When it finishes, the preview page opens in your browser so you can check the guides. Then open Dota 2 > Guides and click **Publish All**. `Preview-Guide-Changes.bat` shows what would change without writing anything.
+When it finishes, the preview page opens in your browser so you can check the guides. Then **fully restart Steam** (exit it from the tray icon, not just Dota): Steam keeps its own copy of your guides and only reads the folder again when it starts. Open Dota 2 > Guides, check the guides, and publish the ones you want on the Workshop. Dota publishes guides one at a time; there is no "publish all". `Preview-Guide-Changes.bat` shows what would change without writing anything.
 
 ## Daily Cloud Build
 
-Once a day GitHub pulls fresh stats and builds every guide, then writes a summary of what changed: open the latest **Daily guide build** run on the Actions tab (works on a phone). To install those guides, close Dota 2 on your PC and double‑click **Update-Guides-From-Cloud.bat** (or run `npm run update -- --cloud`), then click **Publish All**.
+Once a day GitHub pulls fresh stats and builds every guide, then writes a summary of what changed: open the latest **Daily guide build** run on the Actions tab (works on a phone). To install those guides, close Dota 2 on your PC and double‑click **Update-Guides-From-Cloud.bat** (or run `npm run update -- --cloud`), fully restart Steam, then publish from Dota.
 
 Setup (once): add your STRATZ token as a repository secret named `STRATZ_TOKEN` (Settings > Secrets and variables > Actions). The daily schedule starts once the workflow is on the default branch; **Run workflow** on the Actions tab starts one by hand.
 
@@ -112,7 +112,7 @@ Setup (once): add your STRATZ token as a repository secret named `STRATZ_TOKEN` 
 - Notes and counter tags are written for patch 7.41f; `npm test` flags any that name an ability a hero no longer has.
 - **Counters and matchups** only use what the 7.41f ability and item text says. A skill that needs Aghanim's Scepter or Shard says so. Matchups rank heroes by how their skills answer each other; they are not win rates.
 - **Role items** are common picks for each position, listed in `src/role-items.ts` and easy to edit. With enough stats a role item only shows when that hero's players buy it in at least 2% of games.
-- **Daily updates:** each run uses the last 8 days of games, so the guides follow the meta gradually. Pick and win rates that move less than 5 points don't count as a change, so Publish All only resends guides whose advice really changed. The "Guide and data updated" date shows when a guide last changed.
+- **Daily updates:** each run uses the last 8 days of games, so the guides follow the meta gradually. Pick and win rates that move less than 5 points don't count as a change, so only guides whose advice really changed are rewritten (and need publishing again). The "Guide and data updated" date shows when a guide last changed.
 - **Size limits:** Dota publishes the guide overview as the Workshop description, which Steam caps at 8,000 bytes (titles at 128). If an overview would be longer, the update leaves out the lowest‑priority sections (recent changes first) and says which. No limit is documented for tooltips.
 - **Tests** run automatically on GitHub for every push and pull request. They also check that [CHANGELOG.md](CHANGELOG.md) lists every change.
 - Keep your `output/guides` folder backed up; backups of every guide changed in your Steam folder go to `backups/`.

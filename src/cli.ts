@@ -179,7 +179,7 @@ async function main() {
         : `Updated ${count("updated")}, new ${count("new")}, unchanged ${count("unchanged")} in ${guidesDir}. Backups of changed files are in backups/.`,
     );
     if (!flag("dry-run") && count("updated") + count("new") > 0)
-      console.log('Next: open Dota 2 > Guides and click "Publish All" (it turns yellow when guides have local changes).');
+      console.log("Next: fully restart Steam (exit it from the tray icon) so it reads the changed guides, then open Dota 2 > Guides and publish the guides you want on the Workshop.");
     // Preview what is (or, in a dry run, would be) in the Steam folder: the installed file keeps its Workshop id.
     preview = await Promise.all(
       results.map(async (r) => ({

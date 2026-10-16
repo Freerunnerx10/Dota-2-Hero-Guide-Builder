@@ -39,7 +39,7 @@ export function guideFilename(g: Guide): string {
 }
 
 /** Fields Steam/Dota write into an installed guide. Kept when a guide is updated in place, so it stays
- *  linked to its Workshop item and "Publish All" updates that item instead of creating a new one. */
+ *  linked to its Workshop item and publishing it updates that item instead of creating a new one. */
 export interface GuideMeta {
   workshopId: string; // hex, e.g. 0x000000003F8B2C1A; 0x0000000000000000 = never published
   creatorId: string;

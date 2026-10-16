@@ -92,7 +92,7 @@ export async function summarise(prevDir: string, newDir: string): Promise<string
     ...(added.length && before.size ? ["", "### New guides (a hero is now played in this position)", ...added] : []),
     ...(removed.length ? ["", "### No longer built (position played too little)", ...removed] : []),
     "",
-    "On your PC: close Dota 2, run **Update-Guides-From-Cloud.bat**, check the preview, then Publish All.",
+    "On your PC: close Dota 2, run **Update-Guides-From-Cloud.bat**, check the preview, fully restart Steam, then publish from Dota.",
   ].join("\n");
 }
 

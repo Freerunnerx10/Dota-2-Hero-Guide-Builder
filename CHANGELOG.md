@@ -93,6 +93,7 @@ Dates are UTC (DD/MM/YYYY).
 - Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
 
 ### Fixed
+- **Instructions said to click "Publish All" in Dota**, which doesn't exist: Dota publishes guides one at a time. The tool and README now say to fully restart Steam after an update (Steam keeps its own copy of the guides until it restarts), then publish from Dota. (16/10/2026)
 - **`git pull` failed with "Your local changes to knowledge/game/talents.json would be overwritten"**: every update rewrote the game data files just to change their date. They're now only rewritten when their content changes. (16/10/2026)
 - **`--force-update` skipped guides whose text hadn't changed**; it now rewrites every guide. (16/10/2026)
 - **Guides disappeared from Dota after an update.** The MATCHUPS section had a line with quote marks in it, written as `\"`, which Dota's guide reader doesn't understand: it cut the guide short and Dota hid it. Guide text now never contains double quotes or backslashes (they become ' and /). (16/10/2026)

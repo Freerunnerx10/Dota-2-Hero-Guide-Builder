@@ -3,7 +3,7 @@
 Read this before changing anything. `README.md` is the user-facing doc; this file is for agents working on the code.
 
 ## What this is
-A TypeScript tool that writes and updates **Dota 2 in-game hero guides** (`.build` files) from recent high-MMR match stats, then updates the copies in the user's Steam guides folder **in place** so "Publish All" in Dota pushes them to the existing Workshop items (no duplicates).
+A TypeScript tool that writes and updates **Dota 2 in-game hero guides** (`.build` files) from recent high-MMR match stats, then updates the copies in the user's Steam guides folder **in place** so publishing from Dota updates the existing Workshop items (no duplicates).
 
 Guides are written for beginners: plain-English item and skill tooltips, what each position (Pos 1–5) does, hero notes, counters, neutral items/enhancements, Lone Druid's Spirit Bear items, and recent patch changes.
 
@@ -25,7 +25,7 @@ Owner runs it on a Windows PC with Steam + Dota 2 installed. Current patch: 7.41
 | `npm run release -- <x.y.z\|patch\|minor\|major>` | Bump `package.json`, turn `[Unreleased]` into the release in CHANGELOG.md, commit and tag. Pushing the tag publishes a GitHub release (`.github/workflows/release.yml`). |
 | `npm test` | Unit tests (offline). `npx tsc --noEmit -p .` must also pass. |
 
-After an install, the user opens Dota 2 → Guides → **Publish All**.
+After an install the user **fully restarts Steam** (Steam caches the guides folder; only a full restart picks up changed files, checked 16/10/2026), then publishes from Dota 2 → Guides. Dota publishes one guide at a time: there is **no "Publish All"** (checked on the owner's PC 16/10/2026).
 
 Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API_KEY` (optional; without it the free limit is 60/min, 3,000/day).
 
