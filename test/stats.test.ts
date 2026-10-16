@@ -138,3 +138,20 @@ test("STRATZ item pick rates are checked against OpenDota, and items STRATZ lack
   assert.equal(thin.get("item_blink"), 1);
   assert.ok(Math.abs(thin.get("item_black_king_bar")! - 0.75 / 1.35) < 1e-9);
 });
+
+test("skill order from STRATZ first-skilled and maxed levels (Axe's usual build)", async () => {
+  const { skillOrderFromStratz } = await import("../src/stats/aggregate.js");
+  const NAMES: Record<number, string> = { 10: "axe_battle_hunger", 11: "axe_counter_helix", 12: "axe_berserkers_call", 13: "axe_culling_blade", 20: "special_bonus_unique_axe_8" };
+  const row = (abilityId: number, level: number, matchCount: number) => ({ abilityId, level, matchCount, winCount: matchCount / 2 });
+  const s = {
+    matchCount: 1000, winCount: 500, starting: [], purchases: [], talents: [], neutrals: [],
+    firstLevels: [row(10, 1, 900), row(11, 2, 800), row(11, 1, 150), row(12, 4, 700), row(12, 3, 250), row(13, 6, 990), row(20, 10, 800)],
+    maxLevels: [row(11, 7, 800), row(12, 11, 600), row(10, 14, 500), row(13, 18, 700)],
+  };
+  const order = skillOrderFromStratz(s, ctx({ abilityName: (id) => NAMES[id] }));
+  assert.ok(order?.fromStratz);
+  const [BH, CH, BC, CB] = ["axe_battle_hunger", "axe_counter_helix", "axe_berserkers_call", "axe_culling_blade"];
+  assert.deepEqual(order!.sequence, [BH, CH, CH, BC, CH, CB, CH, BC, BC, BC, CB, BH, BH, BH, CB]);
+  // Not the standard layout (e.g. only two basic abilities learned): no order rather than a wrong one.
+  assert.equal(skillOrderFromStratz({ ...s, firstLevels: s.firstLevels.filter((r) => r.abilityId !== 12) }, ctx({ abilityName: (id) => NAMES[id] })), undefined);
+});

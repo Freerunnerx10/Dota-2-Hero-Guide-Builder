@@ -142,7 +142,9 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
   addCounterTooltips(c, g);
   const invokerLines = g.hero === "invoker" ? addInvoker(c, g, stats) : [];
 
-  const source = SOURCE_DETAIL[stats.sources.join("+")] ?? stats.sources.join(" and ");
+  const source = stats.skillOrders[0]?.fromStratz && stats.sources.includes("STRATZ")
+    ? "STRATZ (items, talents, skill order) and OpenDota (neutral items)"
+    : SOURCE_DETAIL[stats.sources.join("+")] ?? stats.sources.join(" and ");
   const section = (heading: string, lines: string[]) => (lines.length ? ["", heading, ...lines] : []);
   // Priority: Infinity = never dropped; otherwise lower numbers are dropped first if the overview is over Steam's limit.
   const blocks: OverviewBlock[] = [
@@ -492,6 +494,10 @@ function addRoleItems(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[
   for (const [phase, list] of [["Laning", role.laning], ["Mid Game", role.mid]] as const) {
     const items = rolePicks(c, g, stats, pool, list, opt.roleItemsPerGroup, opt);
     if (!items.length) continue;
+    // Wards go together: show both kinds side by side, even if one is already in the starting items.
+    const WARDS = ["item_ward_observer", "item_ward_sentry"];
+    const ward = items.findIndex((i) => WARDS.includes(i));
+    if (ward >= 0) for (const w of WARDS) if (!items.includes(w)) items.splice(ward + 1, 0, w);
     g.itemCategories.push({ title: `${role.name} Items — ${phase}`, items });
     for (const i of items) roleTip(c, g, i, role.name, pool);
   }

@@ -23,6 +23,8 @@ export interface AggMeta {
 }
 
 const MIN_SAMPLES = 5; // fewer parsed matches than this = not enough to call a skill order or neutral pick
+/** Analysed OpenDota games needed before its real skill orders are preferred over STRATZ's reconstructed one. */
+const OD_SKILL_GAMES = 50;
 const PREFIX = 10; // main vs alternative skill order compared on the first 10 skill points
 const MIN_ALT_SHARE = 0.05;
 const SECONDS_IF_ABOVE = 120; // STRATZ purchase "time": treated as seconds if values look like seconds
@@ -56,7 +58,13 @@ export function aggregate(meta: AggMeta, stratz: StratzHero | undefined, records
     startingInventory: startingInventory(parsed, stratz, ctx),
     startingItems: startingItems(parsed, stratz, ctx),
     items,
-    skillOrders: skillOrders(parsed, ctx),
+    skillOrders: (() => {
+      // OpenDota's real orders when there are enough analysed games; otherwise STRATZ's order (thousands of games).
+      const od = skillOrders(parsed, ctx);
+      const st = useStratz ? skillOrderFromStratz(stratz!, ctx) : undefined;
+      if (st && (!od.length || parsed.length < OD_SKILL_GAMES)) return [st];
+      return od;
+    })(),
     talents: useStratz && stratz!.talents.length ? talentsFromStratz(stratz!, ctx) : talentsFromRecords(parsed, ctx),
     neutrals: neutralsFromRecords(parsed, ctx).length ? neutralsFromRecords(parsed, ctx) : neutralsFromStratz(stratz, ctx),
     samples: { stratzMatches: useStratz ? stratz!.matchCount : 0, openDotaMatches: records.length, parsedMatches: parsed.length },
@@ -170,6 +178,11 @@ function addBearOnlyItems(items: ItemStat[], records: MatchRecord[], ctx: AggCon
 
 // --- Starting items ---------------------------------------------------------------------------------------
 function startingInventory(parsed: MatchRecord[], s: StratzHero | undefined, ctx: AggContext): string[] {
+  // STRATZ (thousands of games) unless OpenDota has plenty of analysed games of its own.
+  if (s?.matchCount && s.starting.length && parsed.length < OD_SKILL_GAMES) {
+    const fromStratz = stratzStartingInventory(s, ctx);
+    if (fromStratz.length) return fromStratz;
+  }
   const inventories = parsed
     .filter((r) => r.purchases)
     .map((r) => r.purchases!.filter((p) => p.time <= 0).map((p) => p.item))
@@ -186,9 +199,14 @@ function startingInventory(parsed: MatchRecord[], s: StratzHero | undefined, ctx
     if (best.n >= 2) return best.inv;
   }
   if (!s?.matchCount) return [];
+  return stratzStartingInventory(s, ctx);
+}
+
+/** Items bought at the start in 40%+ of games; a second copy (instance 1) counts on its own, e.g. two Gauntlets. */
+function stratzStartingInventory(s: StratzHero, ctx: AggContext): string[] {
   return s.starting
     .filter((x) => !x.wasGiven && x.matchCount / s.matchCount >= 0.4)
-    .sort((a, b) => b.matchCount - a.matchCount)
+    .sort((a, b) => (a.instance ?? 0) - (b.instance ?? 0) || b.matchCount - a.matchCount)
     .map((x) => ctx.itemName(x.itemId))
     .filter((n): n is string => !!n);
 }
@@ -330,4 +348,55 @@ function neutralsFromStratz(s: StratzHero | undefined, ctx: AggContext): Neutral
   const tierTotal = new Map<number, number>();
   for (const r of rows) tierTotal.set(tierOf.get(r.item)!, (tierTotal.get(tierOf.get(r.item)!) ?? 0) + r.m);
   return rows.map((r) => ({ tier: tierOf.get(r.item)!, kind: "trinket", item: r.item, pr: r.m / tierTotal.get(tierOf.get(r.item)!)!, winRate: r.w / r.m }));
+}
+
+// --- Skill order from STRATZ ----------------------------------------------------------------------------------
+/** Hero levels that get a skill point in a guide's order (10, 15, 17, 19, 20 and up are talents or attributes). */
+const SKILL_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18];
+
+/**
+ * A typical skill order from STRATZ's per-ability data: the level each ability usually gets its first point and the
+ * level it's usually maxed at. For heroes with the standard layout (three basic abilities of 4 levels, an ultimate at
+ * 6/12/18). Each basic ability is first taken at its usual level; the rest of the points go to the ability players
+ * max first, within the rule that a skill's level can't exceed half the hero's level (rounded up).
+ * Returns undefined for other layouts (e.g. Invoker), which keep OpenDota's order or none.
+ */
+export function skillOrderFromStratz(s: StratzHero, ctx: AggContext): SkillOrder | undefined {
+  if (!s.firstLevels?.length || !s.matchCount) return undefined;
+  const talentNames = new Set(ctx.talents.map((t) => t.name));
+  type A = { name: string; games: number; first: number; maxAt: number; maxShare: number };
+  const by = new Map<string, A>();
+  const modal = (rows: { level: number; matchCount: number }[]) => rows.reduce((a, b) => (b.matchCount > a.matchCount ? b : a));
+  for (const id of new Set(s.firstLevels.map((r) => r.abilityId))) {
+    const name = ctx.abilityName(id);
+    if (!name || name.startsWith("special_bonus") || talentNames.has(name)) continue;
+    const rows = s.firstLevels.filter((r) => r.abilityId === id);
+    const games = rows.reduce((a, r) => a + r.matchCount, 0);
+    if (games < s.matchCount * 0.5) continue; // learned in under half the games: not a normal skill
+    const maxRows = (s.maxLevels ?? []).filter((r) => r.abilityId === id);
+    const m = maxRows.length ? modal(maxRows) : undefined;
+    by.set(name, { name, games, first: modal(rows).level, maxAt: m?.level ?? 99, maxShare: m ? m.matchCount / games : 0 });
+  }
+  const all = [...by.values()];
+  const ults = all.filter((a) => a.first >= 6);
+  const basics = all.filter((a) => a.first < 6);
+  if (ults.length !== 1 || basics.length !== 3) return undefined;
+  const ult = ults[0].name;
+  const points = new Map(basics.map((b) => [b.name, 0]));
+  const byFirst = [...basics].sort((a, b) => a.first - b.first);
+  const byMax = [...basics].sort((a, b) => a.maxAt - b.maxAt || a.first - b.first);
+  const sequence: string[] = [];
+  for (const level of SKILL_LEVELS) {
+    if (level === 6 || level === 12 || level === 18) {
+      sequence.push(ult);
+      continue;
+    }
+    const cap = Math.min(4, Math.ceil(level / 2));
+    const can = (n: string) => points.get(n)! < cap;
+    const pick = byFirst.find((b) => points.get(b.name) === 0 && b.first <= level && can(b.name)) ?? byMax.find((b) => can(b.name));
+    if (!pick) return undefined;
+    points.set(pick.name, points.get(pick.name)! + 1);
+    sequence.push(pick.name);
+  }
+  return { sequence, pr: byMax[0].maxShare, winRate: s.winCount / s.matchCount, fromStratz: true };
 }

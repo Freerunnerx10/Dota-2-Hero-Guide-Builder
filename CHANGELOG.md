@@ -85,6 +85,9 @@ Dates are UTC (DD/MM/YYYY).
   - Recent changes from Valve's patch notes.
 
 ### Changed
+- **Skill orders for every standard hero.** 364 of 635 hero/positions had no skill order (too few analysed OpenDota games), so those guides gave no level-up highlights in game. When OpenDota has fewer than 50 analysed games, the order is now built from STRATZ: the level each skill is usually first taken and the level it's usually maxed, across thousands of games. Heroes with unusual skill layouts (e.g. Invoker) keep OpenDota's order. (16/10/2026)
+- **Starting items from STRATZ** when OpenDota has fewer than 50 analysed games: items bought at the start in 40%+ of STRATZ's games, instead of the single most common kit among a handful of games. (16/10/2026)
+- **Wards go together in role groups:** a group that shows Observer Wards also shows Sentry Wards (and the other way round), even if one is in the starting items. (16/10/2026)
 - **Item data now comes almost entirely from STRATZ.** STRATZ's purchase list was returning only its ~16 most bought items per hero; it now returns every item bought (about 90 for Axe), so OpenDota only fills the rare gaps and checks the pick-rate scale. (16/10/2026)
 - A stats pull stops asking STRATZ after its first 10 requests all fail, instead of spending about 20 minutes on requests that won't work. (15/10/2026)
 - The trial trigger that ran the daily cloud build from the development branch is removed; it now runs on its schedule from `master` (and by hand from the Actions tab). (15/10/2026)

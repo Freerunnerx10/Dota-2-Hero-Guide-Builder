@@ -15,6 +15,8 @@ export interface SkillOrder {
   sequence: string[]; // ability names in the order skill points go in (talents excluded)
   pr: number;
   winRate: number;
+  /** Built from STRATZ's first-skilled / maxed levels (OpenDota had too few analysed games). */
+  fromStratz?: boolean;
 }
 
 export interface TalentStat {

@@ -17,6 +17,8 @@ export const USED_FIELDS: Record<string, string[]> = {
   itemFullPurchase: ["heroId", "bracketBasicIds", "positionIds"],
   itemBootPurchase: ["heroId", "bracketBasicIds", "positionIds"],
   talent: ["heroId", "bracketBasicIds", "positionIds"],
+  abilityMinLevel: ["heroId", "bracketBasicIds", "positionIds"],
+  abilityMaxLevel: ["heroId", "bracketBasicIds", "positionIds"],
   itemNeutral: ["heroId", "bracketBasicIds", "positionIds"],
 };
 
@@ -28,6 +30,8 @@ query HeroBuild($heroId: Short!, $brackets: [RankBracketBasicEnum], $positions: 
     itemFullPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions, matchLimit: 1) { itemId instance time matchCount winCount }
     itemBootPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId instance timeAverage matchCount winCount }
     talent(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { abilityId matchCount winCount }
+    abilityMinLevel(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { abilityId level matchCount winCount }
+    abilityMaxLevel(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { abilityId level matchCount winCount }
     itemNeutral(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId equippedMatchCount equippedMatchWinCount }
   }
 }`;
@@ -41,6 +45,10 @@ export interface StratzHero {
    *  for example) and its counts run higher than matchCount, so aggregate.ts checks them against OpenDota. */
   purchases: { itemId: number; time: number; matchCount: number; winCount: number }[];
   talents: { abilityId: number; matchCount: number; winCount: number }[];
+  /** Hero level at which each ability got its first point (one row per ability and level). */
+  firstLevels?: { abilityId: number; level: number; matchCount: number; winCount: number }[];
+  /** Hero level at which each ability was maxed. */
+  maxLevels?: { abilityId: number; level: number; matchCount: number; winCount: number }[];
   neutrals: { itemId: number; matchCount: number; winCount: number }[];
 }
 
@@ -67,6 +75,8 @@ export async function fetchHero(token: string, heroId: number, position: number,
     starting: hs.itemStartingPurchase ?? [],
     purchases: events,
     talents: hs.talent ?? [],
+    firstLevels: hs.abilityMinLevel ?? [],
+    maxLevels: hs.abilityMaxLevel ?? [],
     neutrals: (hs.itemNeutral ?? []).map((n: any) => ({ itemId: n.itemId, matchCount: n.equippedMatchCount, winCount: n.equippedMatchWinCount })),
   };
 }
