@@ -93,6 +93,7 @@ Dates are UTC (DD/MM/YYYY).
 - Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
 
 ### Fixed
+- **Guides said boots are "usually skipped"** (e.g. Abaddon) when there was simply no boots data: STRATZ keeps boots in a separate list the tool didn't read, and OpenDota often had too few analysed games. Boots now come from STRATZ's boots list, and a guide with no boots data at all says "Boots (no data yet)" instead. (16/10/2026)
 - **Instructions said to click "Publish All" in Dota**, which doesn't exist: Dota publishes guides one at a time. The tool and README now say to fully restart Steam after an update (Steam keeps its own copy of the guides until it restarts), then publish from Dota. (16/10/2026)
 - **`git pull` failed with "Your local changes to knowledge/game/talents.json would be overwritten"**: every update rewrote the game data files just to change their date. They're now only rewritten when their content changes. (16/10/2026)
 - **`--force-update` skipped guides whose text hadn't changed**; it now rewrites every guide. (16/10/2026)

@@ -15,6 +15,7 @@ export const USED_FIELDS: Record<string, string[]> = {
   stats: ["heroIds", "bracketBasicIds", "positionIds"],
   itemStartingPurchase: ["heroId", "bracketBasicIds", "positionIds"],
   itemFullPurchase: ["heroId", "bracketBasicIds", "positionIds"],
+  itemBootPurchase: ["heroId", "bracketBasicIds", "positionIds"],
   talent: ["heroId", "bracketBasicIds", "positionIds"],
   itemNeutral: ["heroId", "bracketBasicIds", "positionIds"],
 };
@@ -25,6 +26,7 @@ query HeroBuild($heroId: Short!, $brackets: [RankBracketBasicEnum], $positions: 
     stats(heroIds: [$heroId], bracketBasicIds: $brackets, positionIds: $positions) { matchCount winCount }
     itemStartingPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId instance matchCount winCount wasGiven }
     itemFullPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId instance time matchCount winCount }
+    itemBootPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId instance timeAverage matchCount winCount }
     talent(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { abilityId matchCount winCount }
     itemNeutral(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId equippedMatchCount equippedMatchWinCount }
   }
@@ -55,6 +57,10 @@ export async function fetchHero(token: string, heroId: number, position: number,
   // A flat list of rows (item, purchase minute, games, wins). Copies are numbered from 0; later copies of an item
   // (instance 1+) are left out so they don't count the same game twice.
   const events = (hs.itemFullPurchase ?? []).filter((x: any) => (x.instance ?? 0) === 0);
+  // Boots aren't in itemFullPurchase; they have their own list (one row per boots item, average purchase time in
+  // seconds). Its counts run high like itemFullPurchase's, so they go through the same rescaling in mergeItems.
+  for (const b of hs.itemBootPurchase ?? [])
+    if ((b.instance ?? 0) === 0) events.push({ itemId: b.itemId, time: (b.timeAverage ?? 0) / 60, matchCount: b.matchCount, winCount: b.winCount });
   return {
     matchCount: totals.m,
     winCount: totals.w,

@@ -563,11 +563,13 @@ function ensureBoots(c: Constants, g: Guide, pool: ItemStat[]) {
   const ranked = pool.filter((e) => BOOTS.has(e.item)).sort((a, b) => b.pr - a.pr).slice(0, 2);
   const items = ranked.map((e) => e.item);
   for (const e of ranked) tip(c, g, e.item, "BOOTS", `usually skipped · ${statLine(e)}`);
-  if (!items.length) {
+  // No boots in the stats at all means there's no data, not that players skip them (most heroes buy boots).
+  const noData = !items.length;
+  if (noData) {
     items.push("item_boots");
-    tip(c, g, "item_boots", "BOOTS", "rarely bought on this build");
+    tip(c, g, "item_boots", "BOOTS", "no boots data for this hero and position yet; most heroes buy boots early");
   }
-  g.itemCategories.splice(g.itemCategories[0]?.title === CAT_STARTING ? 1 : 0, 0, { title: "Boots (usually skipped)", items });
+  g.itemCategories.splice(g.itemCategories[0]?.title === CAT_STARTING ? 1 : 0, 0, { title: noData ? "Boots (no data yet)" : "Boots (usually skipped)", items });
 }
 
 function addLateStaples(c: Constants, g: Guide, pool: ItemStat[], heroId: number) {
