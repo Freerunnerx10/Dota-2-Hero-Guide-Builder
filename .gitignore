@@ -12,3 +12,4 @@ backups/
 logs/
 knowledge/game/fingerprint.json
 output/preview/
+local.config.json

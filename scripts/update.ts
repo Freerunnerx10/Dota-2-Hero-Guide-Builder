@@ -2,7 +2,7 @@
 //   npm run update                 full run
 //   npm run update -- --dry-run    show what would change, write nothing
 //   options: --no-pull (reuse last stats), --skip-sync (don't refresh game data), --allow-dota-running,
-//            --add-new-positions, --force-update, --min-change N (passed to the guide builder),
+//            --add-new-positions, --force-update, --min-change N, --guides-dir DIR (passed to the guide builder),
 //            --cloud (use the stats from the daily cloud build instead of pulling them here)
 import { spawnSync, execSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
@@ -95,8 +95,10 @@ try {
 
   // Options passed through to the guide builder (see npm start -- --help).
   const passOn = ["dry-run", "no-pull", "add-new-positions", "force-update"].filter(has).map((f) => `--${f}`);
-  const minChange = args.indexOf("--min-change");
-  if (minChange >= 0 && args[minChange + 1]) passOn.push("--min-change", args[minChange + 1]);
+  for (const opt of ["min-change", "guides-dir"]) {
+    const i = args.indexOf(`--${opt}`);
+    if (i >= 0 && args[i + 1]) passOn.push(`--${opt}`, args[i + 1]);
+  }
   run("src/cli.ts", ["--installed", "--install", ...passOn]);
 } catch (e) {
   console.error(`\nStopped: ${e instanceof Error ? e.message : e}`);

@@ -5,7 +5,8 @@
 // Overwriting that file with a freshly generated one (Workshop ID 0) breaks the link, so the next publish
 // creates a NEW Workshop guide. Updating in place keeps the ID, so "Publish All" updates the same guide.
 
-import { existsSync, readdirSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { adviceDiffers, type ChangeRule } from "./stability.js";
 import { copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -40,20 +41,76 @@ export function positionOf(title: string): number | undefined {
   return m ? Number(m[1]) : undefined;
 }
 
-export function steamGuidesDir(): string | undefined {
-  const roots = [
-    "C:\\Program Files (x86)\\Steam",
-    "C:\\Program Files\\Steam",
-    join(process.env.HOME ?? "", ".steam/steam"),
-    join(process.env.HOME ?? "", ".local/share/Steam"),
-    join(process.env.HOME ?? "", "Library/Application Support/Steam"),
-  ];
-  for (const r of roots) {
-    const ud = join(r, "userdata");
-    if (!existsSync(ud)) continue;
-    const accounts = readdirSync(ud).filter((d) => /^\d+$/.test(d) && d !== "0");
-    if (accounts.length === 1) return join(ud, accounts[0], "570", "remote", "guides");
+/** Saved choice of guides folder (set once with --guides-dir; not committed). */
+export const LOCAL_CONFIG = "local.config.json";
+const STEAM_ID64_BASE = 76561197960265728n;
+
+function steamRoots(): string[] {
+  const roots: string[] = [];
+  if (process.platform === "win32") {
+    // Where Steam is really installed (it can be on any drive).
+    for (const key of ["HKCU\\Software\\Valve\\Steam", "HKLM\\SOFTWARE\\WOW6432Node\\Valve\\Steam"]) {
+      try {
+        const out = execFileSync("reg", ["query", key], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+        for (const m of out.matchAll(/^\s*(?:SteamPath|InstallPath)\s+REG_SZ\s+(.+?)\s*$/gm)) roots.push(m[1].replace(/\//g, "\\"));
+      } catch {
+        /* key missing */
+      }
+    }
+    roots.push("C:\\Program Files (x86)\\Steam", "C:\\Program Files\\Steam");
   }
+  const home = process.env.HOME ?? "";
+  roots.push(join(home, ".steam/steam"), join(home, ".local/share/Steam"), join(home, "Library/Application Support/Steam"));
+  return [...new Set(roots)];
+}
+
+/** The account that last signed in to Steam (loginusers.vdf, MostRecent "1"), as a userdata folder name. */
+export function mostRecentAccount(root: string): string | undefined {
+  const file = join(root, "config", "loginusers.vdf");
+  if (!existsSync(file)) return undefined;
+  const text = readFileSync(file, "utf8");
+  for (const m of text.matchAll(/"(\d{17})"\s*\{([^}]*)\}/g))
+    if (/"MostRecent"\s*"1"/i.test(m[2])) return String(BigInt(m[1]) - STEAM_ID64_BASE);
+  return undefined;
+}
+
+/** Finds the Steam guides folder, or explains why it couldn't. */
+export function findSteamGuidesDir(): { dir?: string; problem?: string } {
+  if (process.env.DOTA_GUIDES_DIR) return { dir: process.env.DOTA_GUIDES_DIR };
+  if (existsSync(LOCAL_CONFIG)) {
+    const saved = JSON.parse(readFileSync(LOCAL_CONFIG, "utf8")).guidesDir;
+    if (saved) return { dir: saved };
+  }
+  const checked: string[] = [];
+  const choices: string[] = [];
+  for (const r of steamRoots()) {
+    const ud = join(r, "userdata");
+    if (!existsSync(ud)) {
+      checked.push(r);
+      continue;
+    }
+    const guides = (a: string) => join(ud, a, "570", "remote", "guides");
+    const accounts = readdirSync(ud).filter((d) => /^\d+$/.test(d) && d !== "0");
+    if (accounts.length === 1) return { dir: guides(accounts[0]) };
+    // Several accounts: the one that last signed in, if it has played Dota; otherwise the only one with guides.
+    const recent = mostRecentAccount(r);
+    if (recent && accounts.includes(recent) && existsSync(join(ud, recent, "570"))) return { dir: guides(recent) };
+    const withGuides = accounts.filter((a) => existsSync(guides(a)));
+    if (withGuides.length === 1) return { dir: guides(withGuides[0]) };
+    choices.push(...(withGuides.length ? withGuides : accounts).map(guides));
+  }
+  if (choices.length)
+    return { problem: `Several Steam accounts on this PC. Pick yours once with --guides-dir "<folder>" (it's remembered), one of:\n  ${choices.join("\n  ")}` };
+  return { problem: `Steam's userdata folder wasn't found (looked in: ${checked.join("; ")}). Pass --guides-dir "<Steam folder>\\userdata\\<number>\\570\\remote\\guides" once (it's remembered).` };
+}
+
+export const steamGuidesDir = (): string | undefined => findSteamGuidesDir().dir;
+
+/** Remembers the guides folder for later runs (local.config.json, not committed). */
+export function saveGuidesDir(dir: string) {
+  const cfg = existsSync(LOCAL_CONFIG) ? JSON.parse(readFileSync(LOCAL_CONFIG, "utf8")) : {};
+  if (cfg.guidesDir === dir) return;
+  writeFileSync(LOCAL_CONFIG, JSON.stringify({ ...cfg, guidesDir: dir }, null, 2));
 }
 
 export function readGuide(file: string, text: string): InstalledGuide | undefined {

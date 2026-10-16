@@ -81,7 +81,7 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
 ## Guide file facts (`.build`, Valve KeyValues)
 - Root `guidedata`: `Hero` (short name, e.g. `axe`), `Title` (no patch prefix; Steam adds e.g. "7.41f (Offlane)"), `Role`, `GameplayVersion`, `Overview`, `GuideRevision`, `AssociatedWorkshopItemID` (hex), `OriginalCreatorID`, `GuideFormatVersion` 2, `TimeUpdated` (hex), `TimePublished`.
 - `ItemBuild { Items { <category> { item… } } ItemTooltips }`, `AbilityBuild { AbilityOrder { <level> <ability> } AbilityTooltips }`.
-- Installed at `Steam/userdata/<account>/570/remote/guides/<hero>_<id>.build`. New guide id = 1_600_000_000 + heroId*1000 + pos*100 + slot.
+- Installed at `Steam/userdata/<account>/570/remote/guides/<hero>_<id>.build`. `findSteamGuidesDir` (install.ts) checks `DOTA_GUIDES_DIR`, then `local.config.json` (`guidesDir`, saved when `--guides-dir` names a real guides folder; gitignored), then Steam's registry path and default folders; with several accounts it takes `config/loginusers.vdf` MostRecent. New guide id = 1_600_000_000 + heroId*1000 + pos*100 + slot.
 - The overview ends with the footer `Guide and data updated: DD/MM/YYYY HH:MM UTC`. Keep this exact format.
 - **Never** copy a generated file over an installed one or reset `AssociatedWorkshopItemID`. Doing that created duplicate Workshop guides in the past.
 

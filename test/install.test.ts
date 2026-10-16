@@ -126,3 +126,26 @@ test("release: next version, changelog sections", async () => {
   assert.equal(changelogSection(out, "1.0.0"), "### Added\n- Thing (15/10/2026)");
   assert.throws(() => releaseChangelog("## [Unreleased]\n\n## [0.9.0] - x\n", "1.0.0", new Date()), /Nothing under/);
 });
+
+test("the Steam account that last signed in is found from loginusers.vdf", async () => {
+  const { mostRecentAccount } = await import("../src/install.js");
+  const { mkdtempSync, mkdirSync, writeFileSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const root = mkdtempSync(join(tmpdir(), "steam-"));
+  mkdirSync(join(root, "config"));
+  writeFileSync(join(root, "config", "loginusers.vdf"), `"users"
+{
+	"76561197960265829"
+	{
+		"AccountName"		"other"
+		"MostRecent"		"0"
+	}
+	"76561198000000001"
+	{
+		"AccountName"		"me"
+		"MostRecent"		"1"
+	}
+}`);
+  assert.equal(mostRecentAccount(root), "39734273");
+});

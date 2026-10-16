@@ -7,7 +7,7 @@ import { DEFAULT_CHANGE_RULE, readPrevious } from "./stability.js";
 import { positionReport, type PositionNote } from "./position-report.js";
 import { Constants } from "./constants.js";
 import { guideFilename, renderGuide, type Guide } from "./guide.js";
-import { installGuides, scanInstalled, steamGuidesDir } from "./install.js";
+import { findSteamGuidesDir, installGuides, saveGuidesDir, scanInstalled } from "./install.js";
 import { collectStats, defaultCollectOptions, loadStats, statsKey } from "./stats/collect.js";
 import type { BuildStats } from "./stats/types.js";
 
@@ -60,13 +60,17 @@ async function main() {
   const minShare = +(val("min-share") ?? 0.1);
   const wantedPos = val("positions")?.split(",").map((p) => +p.trim());
   const positions = [1, 2, 3, 4, 5].filter((p) => !wantedPos || wantedPos.includes(p));
-  const guidesDir = val("guides-dir") ?? steamGuidesDir();
+  const found = val("guides-dir") ? { dir: val("guides-dir") } : findSteamGuidesDir();
+  const guidesDir = found.dir;
+  const noGuidesDir = () => new Error(found.problem ?? "Could not find the Steam guides folder; pass --guides-dir.");
+  // A folder given by hand is remembered for later runs (unless it's a build folder, as in the cloud build).
+  if (val("guides-dir") && /[\\/]570[\\/]remote[\\/]guides[\\/]?$/i.test(val("guides-dir")!)) saveGuidesDir(val("guides-dir")!);
 
   // Which hero+position guides to make.
   let targets: { heroId: number; position: number }[] = [];
   const fromInstalled = flag("installed");
   if (fromInstalled) {
-    if (!guidesDir) throw new Error("Could not auto-detect the Steam guides folder; pass --guides-dir.");
+    if (!guidesDir) throw noGuidesDir();
     const byShort = new Map(c.allHeroIds().map((id) => [c.heroShortName(id), id]));
     for (const g of await scanInstalled(guidesDir)) {
       const heroId = byShort.get(g.hero);
@@ -157,7 +161,7 @@ async function main() {
   let preview: PreviewEntry[] = guides.map((g) => ({ file: guideFilename(g), text: renderGuide(g), status: "built", dropped: dropped.get(g) }));
 
   if (flag("install")) {
-    if (!guidesDir) throw new Error("Could not auto-detect the Steam guides folder; pass --guides-dir.");
+    if (!guidesDir) throw noGuidesDir();
     const results = await installGuides(guides, guidesDir, {
       dryRun: flag("dry-run"),
       backupDir: "backups",
