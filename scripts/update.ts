@@ -17,11 +17,13 @@ const run = (script: string, extra: string[] = []) => {
 
 /** Copies knowledge/stats/latest.json from the "data" branch written by the daily cloud build. */
 function useCloudStats() {
-  const git = (...a: string[]) => spawnSync("git", a, { encoding: "utf8", shell: process.platform === "win32" });
+  // maxBuffer: the stats file is several MB, over spawnSync's 1 MB default.
+  const git = (...a: string[]) => spawnSync("git", a, { encoding: "utf8", maxBuffer: 512 * 1024 * 1024, shell: process.platform === "win32" });
   const fetched = git("fetch", "--depth", "1", "origin", "data");
   if (fetched.status !== 0) throw new Error(`Could not fetch the cloud build (git fetch origin data): ${fetched.stderr.trim() || "is git installed and the repo cloned?"}`);
   const shown = git("show", "FETCH_HEAD:knowledge/stats/latest.json");
-  if (shown.status !== 0) throw new Error("The cloud build has no stats yet. Run the daily build once from GitHub's Actions tab.");
+  if (shown.error) throw new Error(`Could not read the cloud build's stats: ${shown.error.message}`);
+  if (shown.status !== 0) throw new Error(`The cloud build has no stats yet (${shown.stderr.trim() || "git show failed"}). Run the daily build once from GitHub's Actions tab.`);
   mkdirSync("knowledge/stats", { recursive: true });
   writeFileSync("knowledge/stats/latest.json", shown.stdout);
   const pulled = Object.values<{ pulledAt?: string }>(JSON.parse(shown.stdout).stats ?? {}).map((s) => s.pulledAt).filter(Boolean).sort().at(-1);
