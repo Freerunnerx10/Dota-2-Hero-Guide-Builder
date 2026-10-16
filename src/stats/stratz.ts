@@ -126,66 +126,45 @@ export async function describeFields(token: string, used: string[]): Promise<str
 
 /** A few real rows for Axe Pos 3, to check how STRATZ splits its numbers (rows per week/time, item copies). */
 export async function sampleHero(token: string): Promise<string[]> {
-  const q = `query($b: [RankBracketBasicEnum], $p: [MatchPlayerPositionType]) { heroStats {
-    stats(heroIds: [2], bracketBasicIds: $b, positionIds: $p) { week time position matchCount winCount }
-    itemStartingPurchase(heroId: 2, bracketBasicIds: $b, positionIds: $p) { itemId instance wasGiven matchCount winCount }
-    itemFullPurchase(heroId: 2, bracketBasicIds: $b, positionIds: $p) { itemId instance time matchCount winCount }
-    talent(heroId: 2, bracketBasicIds: $b, positionIds: $p) { abilityId time matchCount winCount }
-    itemNeutral(heroId: 2, bracketBasicIds: $b, positionIds: $p) { itemId matchCount equippedMatchCount equippedMatchWinCount }
-  } }`;
-  const hs = (await gql(token, q, { b: ["DIVINE_IMMORTAL"], p: ["POSITION_3"] })).heroStats;
-  const rows = (name: string, list: any[], n = 6) => `${name}: ${list.length} rows; ${JSON.stringify(list.slice(0, n))}`;
-  const blink = (hs.itemFullPurchase ?? []).filter((x: any) => x.itemId === 1);
-  const instances = [...new Set((hs.itemFullPurchase ?? []).map((x: any) => x.instance))].sort();
-  // Totals under different filters, to see which window and positions each query really covers.
-  const sum = (l: any[] | undefined, f: (x: any) => boolean = () => true) => (l ?? []).filter(f).reduce((a, x) => a + (x.matchCount ?? 0), 0);
-  const totals: string[] = [];
-  for (const [label, p] of [["pos 3", ["POSITION_3"]], ["pos 2", ["POSITION_2"]], ["no position", null]] as const) {
-    const t = (await gql(token, `query($b: [RankBracketBasicEnum], $p: [MatchPlayerPositionType]) { heroStats {
-      stats(heroIds: [2], bracketBasicIds: $b, positionIds: $p) { matchCount }
-      itemStartingPurchase(heroId: 2, bracketBasicIds: $b, positionIds: $p) { itemId instance matchCount }
-      itemFullPurchase(heroId: 2, bracketBasicIds: $b, positionIds: $p) { itemId instance matchCount }
-      talent(heroId: 2, bracketBasicIds: $b, positionIds: $p) { matchCount }
-    } }`, { b: ["DIVINE_IMMORTAL"], p })).heroStats;
-    totals.push(`${label}: stats ${sum(t.stats)}, Tango first copy ${sum(t.itemStartingPurchase, (x) => x.itemId === 44 && x.instance === 0)}, Blink first copy ${sum(t.itemFullPurchase, (x) => x.itemId === 1 && x.instance === 0)}, Phase Boots first copy ${sum(t.itemFullPurchase, (x) => x.itemId === 50 && x.instance === 0)}, all talents ${sum(t.talent)}`);
-  }
-  // Which weeks each query's rows come from (rows carry a week number), and their totals per week.
-  const w = (await gql(token, `query($b: [RankBracketBasicEnum], $p: [MatchPlayerPositionType]) { heroStats {
-    stats(heroIds: [2], bracketBasicIds: $b, positionIds: $p) { week matchCount }
-    itemStartingPurchase(heroId: 2, bracketBasicIds: $b, positionIds: $p) { week itemId instance matchCount }
-    itemFullPurchase(heroId: 2, bracketBasicIds: $b, positionIds: $p) { week itemId instance time matchCount }
-    talent(heroId: 2, bracketBasicIds: $b, positionIds: $p) { week matchCount }
-    itemNeutral(heroId: 2, bracketBasicIds: $b, positionIds: $p) { week matchCount }
-  } }`, { b: ["DIVINE_IMMORTAL"], p: ["POSITION_3"] })).heroStats;
-  const byWeek = (l: any[] = []) => JSON.stringify(Object.fromEntries([...new Set(l.map((x) => x.week))].sort().map((wk) => [wk, sum(l, (x) => x.week === wk)])));
-  totals.push(`weeks (total games per week): stats ${byWeek(w.stats)}; talents ${byWeek(w.talent)}; starting ${byWeek(w.itemStartingPurchase)}; full purchase ${byWeek(w.itemFullPurchase)}; neutral ${byWeek(w.itemNeutral)}`);
-  const ids = [...new Set((w.itemFullPurchase ?? []).map((x: any) => x.itemId))].sort((a: any, b: any) => a - b);
-  const times = (w.itemFullPurchase ?? []).map((x: any) => x.time);
-  totals.push(`full purchase: item ids ${JSON.stringify(ids)}; time range ${Math.min(...times)}..${Math.max(...times)}`);
-  const args = (await gql(token, `{ __type(name: "HeroStatsQuery") { fields { name args { name type { name kind ofType { name kind ofType { name } } } defaultValue } } } }`)).__type;
-  const argLines = (args?.fields ?? [])
-    .filter((f: any) => f.name in USED_FIELDS)
-    .map((f: any) => `${f.name}(${f.args.map((a: any) => `${a.name}: ${named(a.type)}${a.defaultValue ? `=${a.defaultValue}` : ""}`).join(", ")})`);
-  // Every heroStats field (to find where boots and other missing items live), and a boots query if one exists.
-  const all = (await gql(token, `{ __type(name: "HeroStatsQuery") { fields { name args { name } type { ${TYPE_REF} } } } }`)).__type?.fields ?? [];
-  totals.push(`heroStats fields: ${all.map((f: any) => `${f.name}(${f.args.map((a: any) => a.name).join(",")}) -> ${named(f.type)}`).join("; ")}`);
-  for (const f of all.filter((x: any) => /boot/i.test(x.name))) {
+  // Checks for widening what STRATZ supplies (Axe Pos 3, Divine/Immortal). Each line is one finding.
+  const out: string[] = [];
+  const hs = async (body: string) => (await gql(token, `{ heroStats { ${body} } }`)).heroStats;
+  const F = "heroId: 2, bracketBasicIds: [DIVINE_IMMORTAL], positionIds: [POSITION_3]";
+  const fieldsOf = async (type: string) => ((await gql(token, `query($n: String!) { __type(name: $n) { fields { name type { ${TYPE_REF} } } } }`, { n: type })).__type?.fields ?? []) as any[];
+  const scalar = (f: any) => /^(Int|Short|Long|Byte|Float|Boolean|String|ID|Decimal|DateTime)$/.test(named(f.type) ?? "") || f.type?.kind === "ENUM" || f.type?.ofType?.kind === "ENUM";
+  const total = (await hs(`stats(heroIds: [2], bracketBasicIds: [DIVINE_IMMORTAL], positionIds: [POSITION_3]) { week matchCount }`)).stats;
+  out.push(`games: ${JSON.stringify(total)}`);
+  const week = total?.[0]?.week;
+  // 1. How many items itemFullPurchase returns with different matchLimit values.
+  for (const ml of [undefined, 0, 1, 10, 50]) {
     try {
-      const t = await gql(token, `query($n: String!) { __type(name: $n) { fields { name } } }`, { n: named(f.type) });
-      const fields = (t.__type?.fields ?? []).map((x: any) => x.name).filter((n: string) => !/^(item|hero)$/.test(n));
-      const r = (await gql(token, `{ heroStats { ${f.name}(heroId: 2, bracketBasicIds: [DIVINE_IMMORTAL], positionIds: [POSITION_3]) { ${fields.join(" ")} } } }`)).heroStats[f.name];
-      totals.push(`${f.name}: ${JSON.stringify(Array.isArray(r) ? r.slice(0, 12) : r)}`);
+      const r = (await hs(`itemFullPurchase(${F}${ml === undefined ? "" : `, matchLimit: ${ml}`}) { itemId instance matchCount }`)).itemFullPurchase ?? [];
+      const first = r.filter((x: any) => (x.instance ?? 0) === 0);
+      out.push(`itemFullPurchase matchLimit=${ml ?? "default"}: ${new Set(first.map((x: any) => x.itemId)).size} items, ${r.length} rows; item ids ${JSON.stringify([...new Set(first.map((x: any) => x.itemId))].sort((a: any, b: any) => a - b))}`);
     } catch (e) {
-      totals.push(`${f.name}: ${e instanceof Error ? e.message : e}`);
+      out.push(`itemFullPurchase matchLimit=${ml}: ${e instanceof Error ? e.message : e}`);
     }
   }
-  return [
-    ...totals,
-    ...(argLines.length ? argLines : ["(heroStats type not named HeroStatsQuery; arguments not listed)"]),
-    rows("stats", hs.stats ?? []),
-    rows("itemStartingPurchase", hs.itemStartingPurchase ?? [], 10),
-    `itemFullPurchase: ${(hs.itemFullPurchase ?? []).length} rows; instances seen ${JSON.stringify(instances)}; Blink Dagger rows ${JSON.stringify(blink.slice(0, 12))}`,
-    rows("talent", hs.talent ?? [], 8),
-    rows("itemNeutral", hs.itemNeutral ?? [], 6),
-  ];
+  // 2. Skill data: abilityMinLevel / abilityMaxLevel.
+  for (const name of ["abilityMinLevel", "abilityMaxLevel"]) {
+    try {
+      const all = (await gql(token, `{ __type(name: "HeroStatsQuery") { fields { name type { ${TYPE_REF} } } } }`)).__type.fields;
+      const type = named(all.find((f: any) => f.name === name).type)!;
+      const fields = (await fieldsOf(type)).filter(scalar).map((f: any) => f.name);
+      const r = (await hs(`${name}(${F}) { ${fields.join(" ")} }`))[name] ?? [];
+      out.push(`${name} (${type}: ${fields.join(", ")}): ${r.length} rows; ${JSON.stringify(r.slice(0, 15))}`);
+    } catch (e) {
+      out.push(`${name}: ${e instanceof Error ? e.message : e}`);
+    }
+  }
+  // 3. Neutral items: default, with the current week, and without a bracket.
+  for (const [label, args] of [["default", F], [`week ${week}`, `${F}, week: ${week}`], ["no bracket", "heroId: 2, positionIds: [POSITION_3]"]] as const) {
+    try {
+      const r = (await hs(`itemNeutral(${args}) { itemId matchCount equippedMatchCount equippedMatchWinCount }`)).itemNeutral ?? [];
+      out.push(`itemNeutral ${label}: ${r.length} rows; ${JSON.stringify(r.slice(0, 8))}`);
+    } catch (e) {
+      out.push(`itemNeutral ${label}: ${e instanceof Error ? e.message : e}`);
+    }
+  }
+  return out;
 }

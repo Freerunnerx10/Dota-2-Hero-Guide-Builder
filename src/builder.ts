@@ -618,14 +618,20 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
     const enh = ranked("enhancement").slice(0, 1);
     // No pick data: the hero's own options for this tier, attribute pool first (it holds the attribute-specific ones).
     const fallback = enh.length ? [] : [...Object.keys(t.enhancements[pool] ?? {}), ...Object.keys(t.enhancements.global ?? {})].filter((i, k, a) => a.indexOf(i) === k);
+    // No trinket pick data (Tier 5 unlocks so late that few games reach it): list the tier's trinkets so the
+    // guide still shows what you can pick. The game offers a random few of them.
+    const trinketFallback = trinkets.length ? [] : (t.trinkets ?? []).filter((i) => c.item(i));
+    const offered = t.trinketOptions ? `the game offers ${t.trinketOptions} of these at random` : "the game offers a few of these at random";
+    for (const i of trinketFallback) tip(c, g, i, "NEUTRAL", `Tier ${tier} option · no pick data yet; ${offered}`);
     for (const n of trinkets) tip(c, g, n.item, "NEUTRAL", `Tier ${tier} · ${pct(n.pr)} picked · ${pct(n.winRate)} WR`);
     for (const n of enh) shownEnh.set(n.item, [...(shownEnh.get(n.item) ?? []), { tier, pr: n.pr, winRate: n.winRate }]);
     for (const i of fallback) shownEnh.set(i, [...(shownEnh.get(i) ?? []), { tier }]);
-    const items = [...trinkets.map((n) => n.item), ...enh.map((n) => n.item), ...fallback];
+    const items = [...trinkets.map((n) => n.item), ...trinketFallback, ...enh.map((n) => n.item), ...fallback];
     if (items.length) g.itemCategories.push({ title: `Neutral Tier ${tier}${t.startTime ? ` (${t.startTime})` : ""}`, items } satisfies ItemCategory);
     const parts = [
       ...[trinkets[0]].filter(Boolean).map((n) => `${name(n!.item)} (${pct(n!.pr)}, ${pct(n!.winRate)} WR)`),
       ...enh.map((n) => `${name(n.item)} (${pct(n.pr)}, ${pct(n.winRate)} WR)`),
+      ...(trinketFallback.length ? [`item options: ${trinketFallback.map(name).join(", ")}`] : []),
       ...(fallback.length ? [`enhancement options: ${fallback.map(name).join(", ")}`] : []),
     ];
     if (parts.length) lines.push(`Tier ${tier}${t.startTime ? ` (${t.startTime})` : ""}: ${parts.join(" + ")}`);

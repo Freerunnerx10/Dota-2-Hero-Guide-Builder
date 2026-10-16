@@ -60,7 +60,7 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
 - **Neutral items** (`addNeutrals` in builder.ts):
   - One group per tier: "Neutral Tier N (start time)".
   - Enhancements come from `enhancementOptions` (global pool + the hero's attribute pool, from `knowledge/game/neutrals.json`).
-  - With no pick data for a tier, all of the hero's options for that tier are listed.
+  - With no pick data for a tier, all of the hero's enhancement options for that tier are listed, and with no trinket data all of the tier's trinkets (Tier 5 at 60:00 almost never has data).
   - `enhancementTip` shows the values at the level each tier offers (`valuesAtLevel`).
 - **Item text:** `itemWhat` in describe.ts takes stat numbers from the game files (`gameValue` in item-effects.ts) and descriptions from `knowledge/game/item-text.json` (built by `sync-game-data` from the game's localisation plus values). OpenDota constants supply only the stat labels and a fallback.
 - **Positions** (`src/position-report.ts`): with `--installed`, the CLI pulls stats for all five positions of each installed hero.
