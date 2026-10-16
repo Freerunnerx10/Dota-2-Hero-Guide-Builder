@@ -423,6 +423,26 @@ function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions
   addRoleItems(c, g, stats, pool, opt);
   if (opt.lateStaples) addLateStaples(c, g, pool, stats.heroId);
   addSuperLateSituational(c, g, stats, pool, opt);
+  dropPartsOfCore(c, g);
+}
+
+/**
+ * An item that only builds into something the core build already buys (Magic Stick when Magic Wand is core) is
+ * dropped from the Situational and role groups: you get it on the way, so listing it again as an option is noise.
+ */
+function dropPartsOfCore(c: Constants, g: Guide) {
+  const items = c.game?.items ?? {};
+  const parts = new Set<string>();
+  const addParts = (i: string) => {
+    for (const p of items[i]?.components ?? []) if (!parts.has(p)) parts.add(p), addParts(p);
+  };
+  for (const cat of g.itemCategories) if (/^(Early|Mid|Late) Game \(/.test(cat.title)) cat.items.forEach(addParts);
+  if (!parts.size) return;
+  for (const cat of g.itemCategories)
+    if (/Situational| Items — /.test(cat.title)) cat.items = cat.items.filter((i) => !parts.has(i));
+  g.itemCategories = g.itemCategories.filter((cat) => cat.items.length);
+  const shown = new Set(g.itemCategories.flatMap((cat) => cat.items));
+  for (const i of [...g.itemTooltips.keys()]) if (i.startsWith("item_") && !shown.has(i) && parts.has(i)) g.itemTooltips.delete(i);
 }
 
 /** A hero buys an item "regularly" at this share of games; below it, the stats say the hero skips it. */

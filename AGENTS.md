@@ -57,6 +57,7 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
     - With thin stats, `ITEM_FIT` decides by primary attribute and melee/ranged.
     - `build: true` items (Battle Fury, Midas, Radiance, Blink…) are never guessed; they need the hero's stats.
     - Items the stats pipeline doesn't record (consumables like wards and Dust, basic parts like Ring of Health) are always judged by `ITEM_FIT`.
+- **Parts of core items** (`dropPartsOfCore` in builder.ts): any component, at any depth, of an item in an Early/Mid/Late Game core group is removed from Situational and role groups.
 - **Neutral items** (`addNeutrals` in builder.ts):
   - One group per tier: "Neutral Tier N (start time)".
   - Enhancements come from `enhancementOptions` (global pool + the hero's attribute pool, from `knowledge/game/neutrals.json`).

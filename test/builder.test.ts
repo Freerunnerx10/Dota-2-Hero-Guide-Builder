@@ -288,3 +288,15 @@ test("guide files never contain a double quote or backslash inside a value (Dota
   // Every line's quotes must pair up as whole key/value strings (multi-line values open and close once).
   assert.equal((text.match(/"/g) ?? []).length % 2, 0);
 });
+
+test("a part of a core item (Magic Stick when Magic Wand is core) is not listed again as an option", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const c = await Constants.load();
+  const stats = structuredClone(SAMPLE_AXE);
+  stats.items.push({ item: "item_magic_stick", pr: 0.3, winRate: 0.5, avgMinute: 3, unit: "hero" });
+  const g = buildGuide(c, stats, 0, c.latestPatch());
+  const core = g.itemCategories.filter((x) => /^(Early|Mid|Late) Game \(/.test(x.title)).flatMap((x) => x.items);
+  assert.ok(core.includes("item_magic_wand"), "Magic Wand is core in the sample");
+  const options = g.itemCategories.filter((x) => /Situational| Items — /.test(x.title)).flatMap((x) => x.items);
+  assert.ok(!options.includes("item_magic_stick"));
+});
