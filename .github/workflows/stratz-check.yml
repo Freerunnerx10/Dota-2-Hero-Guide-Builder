@@ -1,6 +1,6 @@
 name: Stats sources check
 
-# Quick check (about a minute) that STRATZ and OpenDota answer from GitHub's servers: runs `npm run check-sources`
+# Quick check (about a minute, a few dozen STRATZ requests) that STRATZ and OpenDota answer from GitHub's servers: runs `npm run check-sources`
 # with the repository secrets. Results show as notes/warnings (annotations) on the run's page.
 # Runs when the stats code changes on master, and by hand from the Actions tab ("Run workflow").
 
