@@ -274,3 +274,17 @@ test("Lone Druid: Spirit Bear tooltips and overview, from Summon Spirit Bear's o
   assert.match(wand, /ON THE SPIRIT BEAR\nSituational on the Spirit Bear · 20% picked/);
   assert.match(g.overview, /SPIRIT BEAR\nMost items go on the Spirit Bear[\s\S]*Lone Druid loses 20% of his max health/);
 });
+
+test("guide files never contain a double quote or backslash inside a value (Dota hides such guides)", async () => {
+  const { esc } = await import("../src/guide.js");
+  assert.equal(esc('say "hi" C:\\path'), "say 'hi' C:/path");
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const { buildGuide } = await import("../src/builder.js");
+  const { renderGuide } = await import("../src/guide.js");
+  const { Constants } = await import("../src/constants.js");
+  const c = await Constants.load();
+  const text = renderGuide(buildGuide(c, SAMPLE_AXE, 0, c.latestPatch()));
+  assert.ok(!text.includes("\\"), "no backslashes anywhere in the file");
+  // Every line's quotes must pair up as whole key/value strings (multi-line values open and close once).
+  assert.equal((text.match(/"/g) ?? []).length % 2, 0);
+});

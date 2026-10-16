@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-10-14T04:22:45.791Z",
+ "fetchedAt": "2026-10-16T16:51:39.031Z",
  "heroes": {
   "antimage": [
    {
@@ -35,12 +35,12 @@
    {
     "name": "special_bonus_unique_antimage",
     "level": 25,
-    "title": "--1s Blink Cooldown"
+    "title": "-1s Blink Cooldown"
    },
    {
     "name": "special_bonus_unique_antimage_2",
     "level": 25,
-    "title": "--50s Mana Void Cooldown"
+    "title": "-50s Mana Void Cooldown"
    }
   ],
   "axe": [
@@ -109,7 +109,7 @@
    {
     "name": "special_bonus_unique_bane_5",
     "level": 20,
-    "title": "--3s Nightmare Cooldown"
+    "title": "-3s Nightmare Cooldown"
    },
    {
     "name": "special_bonus_movement_speed_30",
@@ -141,7 +141,7 @@
    {
     "name": "special_bonus_unique_bloodseeker",
     "level": 15,
-    "title": "--0.7% Bloodrage Max Health DPS"
+    "title": "-0.7% Bloodrage Max Health DPS"
    },
    {
     "name": "special_bonus_unique_bloodseeker_2",
@@ -188,7 +188,7 @@
    {
     "name": "special_bonus_unique_crystal_maiden_5",
     "level": 15,
-    "title": "--4.5s Crystal Nova Cooldown"
+    "title": "-4.5s Crystal Nova Cooldown"
    },
    {
     "name": "special_bonus_unique_crystal_maiden_glacial_guard_mana_multiplier",
@@ -215,7 +215,7 @@
    {
     "name": "special_bonus_unique_drow_ranger_7",
     "level": 10,
-    "title": "--18% Frost Arrows Mana Cost"
+    "title": "-18% Frost Arrows Mana Cost"
    },
    {
     "name": "special_bonus_unique_drow_ranger_2",
@@ -230,7 +230,7 @@
    {
     "name": "special_bonus_unique_drow_ranger_6",
     "level": 15,
-    "title": "--6s Multishot Cooldown"
+    "title": "-6s Multishot Cooldown"
    },
    {
     "name": "special_bonus_unique_drow_ranger_gust_selfmovespeed",
@@ -287,29 +287,29 @@
    {
     "name": "special_bonus_unique_earthshaker_echo_cd",
     "level": 25,
-    "title": "--50% Echo Slam Cooldown"
+    "title": "-50% Echo Slam Cooldown"
    },
    {
     "name": "special_bonus_unique_earthshaker",
     "level": 25,
-    "title": "--1.5s Enchant Totem Cooldown"
+    "title": "-1.5s Enchant Totem Cooldown"
    }
   ],
   "juggernaut": [
    {
     "name": "special_bonus_unique_juggernaut_5",
     "level": 10,
-    "title": "--12s Healing Ward Cooldown"
+    "title": "-12s Healing Ward Cooldown"
    },
    {
     "name": "special_bonus_unique_juggernaut_3",
     "level": 10,
-    "title": "--1.0s Bladeform Stack Gain Interval"
+    "title": "-1.0s Bladeform Stack Gain Interval"
    },
    {
     "name": "special_bonus_unique_juggernaut_omnislash_cooldown",
     "level": 15,
-    "title": "--15s Omnislash Cooldown"
+    "title": "-15s Omnislash Cooldown"
    },
    {
     "name": "special_bonus_unique_juggernaut_blade_fury_movespeed",
@@ -341,7 +341,7 @@
    {
     "name": "special_bonus_unique_mirana_3",
     "level": 10,
-    "title": "--2s Starstorm Cooldown"
+    "title": "-2s Starstorm Cooldown"
    },
    {
     "name": "special_bonus_unique_mirana_6",
@@ -376,7 +376,7 @@
    {
     "name": "special_bonus_unique_mirana_4",
     "level": 25,
-    "title": "--30s Moonlight Shadow Cooldown"
+    "title": "-30s Moonlight Shadow Cooldown"
    }
   ],
   "nevermore": [
@@ -393,7 +393,7 @@
    {
     "name": "special_bonus_unique_nevermore_3",
     "level": 15,
-    "title": "+-1.5 Presence Armor Reduction"
+    "title": "-1.5 Presence Armor Reduction"
    },
    {
     "name": "special_bonus_unique_nevermore_frenzy_max_collection_count",
@@ -445,7 +445,7 @@
    {
     "name": "special_bonus_unique_morphling_7",
     "level": 20,
-    "title": "--3s Adaptive Strike Cooldown"
+    "title": "-3s Adaptive Strike Cooldown"
    },
    {
     "name": "special_bonus_agility_15",
@@ -455,7 +455,7 @@
    {
     "name": "special_bonus_unique_morphling_waveform_cooldown",
     "level": 25,
-    "title": "--40% Waveform Cooldown"
+    "title": "-40% Waveform Cooldown"
    },
    {
     "name": "special_bonus_strength_35",
@@ -492,12 +492,12 @@
    {
     "name": "special_bonus_unique_phantom_lancer_juxtapose_damage_in",
     "level": 20,
-    "title": "--70% Juxtapose Illusion Damage Taken"
+    "title": "-70% Juxtapose Illusion Damage Taken"
    },
    {
     "name": "special_bonus_unique_phantom_lancer_4",
     "level": 25,
-    "title": "--4s Doppelganger Cooldown"
+    "title": "-4s Doppelganger Cooldown"
    },
    {
     "name": "special_bonus_unique_phantom_lancer_illusory_armaments_duration",
@@ -529,7 +529,7 @@
    {
     "name": "special_bonus_unique_puck_2",
     "level": 20,
-    "title": "--2.5s Waning Rift Cooldown"
+    "title": "-2.5s Waning Rift Cooldown"
    },
    {
     "name": "special_bonus_unique_puck_coil_damage",
@@ -539,7 +539,7 @@
    {
     "name": "special_bonus_unique_puck",
     "level": 25,
-    "title": "--30s Dream Coil Cooldown"
+    "title": "-30s Dream Coil Cooldown"
    },
    {
     "name": "special_bonus_unique_puck_rift_radius",
@@ -556,7 +556,7 @@
    {
     "name": "special_bonus_unique_pudge_4",
     "level": 10,
-    "title": "+-10% Rot Slow"
+    "title": "-10% Rot Slow"
    },
    {
     "name": "special_bonus_spell_lifesteal_8",
@@ -576,7 +576,7 @@
    {
     "name": "special_bonus_unique_pudge_5",
     "level": 20,
-    "title": "--4s Meat Hook Cooldown"
+    "title": "-4s Meat Hook Cooldown"
    },
    {
     "name": "special_bonus_unique_pudge_3",
@@ -618,7 +618,7 @@
    {
     "name": "special_bonus_unique_razor_2",
     "level": 20,
-    "title": "--0.1s Eye of the Storm Strike Interval"
+    "title": "-0.1s Eye of the Storm Strike Interval"
    },
    {
     "name": "special_bonus_unique_razor_plasmafield_second_ring",
@@ -655,7 +655,7 @@
    {
     "name": "special_bonus_unique_sand_king_7",
     "level": 20,
-    "title": "--3s Burrowstrike Cooldown"
+    "title": "-3s Burrowstrike Cooldown"
    },
    {
     "name": "special_bonus_unique_sand_king",
@@ -677,7 +677,7 @@
    {
     "name": "special_bonus_unique_storm_spirit_overload_aspd",
     "level": 10,
-    "title": "+-25.0/-25.0% Overload Attack/Movement Speed Slow"
+    "title": "-25.0/-25.0% Overload Attack/Movement Speed Slow"
    },
    {
     "name": "special_bonus_mp_regen_150",
@@ -702,7 +702,7 @@
    {
     "name": "special_bonus_unique_storm_spirit_8",
     "level": 20,
-    "title": "--1.25s Static Remnant Cooldown"
+    "title": "-1.25s Static Remnant Cooldown"
    },
    {
     "name": "special_bonus_unique_storm_spirit_7",
@@ -729,7 +729,7 @@
    {
     "name": "special_bonus_unique_sven_3",
     "level": 15,
-    "title": "--12s God's Strength Cooldown"
+    "title": "-12s God's Strength Cooldown"
    },
    {
     "name": "special_bonus_unique_sven_8",
@@ -739,7 +739,7 @@
    {
     "name": "special_bonus_unique_sven_stormhammer_cooldown",
     "level": 20,
-    "title": "--25% Storm Hammer Cooldown and Mana Cost"
+    "title": "-25% Storm Hammer Cooldown and Mana Cost"
    },
    {
     "name": "special_bonus_unique_sven_7",
@@ -791,7 +791,7 @@
    {
     "name": "special_bonus_unique_tiny_3",
     "level": 25,
-    "title": "--8s Avalanche Cooldown"
+    "title": "-8s Avalanche Cooldown"
    },
    {
     "name": "special_bonus_unique_tiny_2",
@@ -813,7 +813,7 @@
    {
     "name": "special_bonus_unique_vengeful_spirit_4",
     "level": 15,
-    "title": "--3 Wave of Terror Armor"
+    "title": "-3 Wave of Terror Armor"
    },
    {
     "name": "special_bonus_unique_vengeful_spirit_1",
@@ -828,7 +828,7 @@
    {
     "name": "special_bonus_unique_vengeful_spirit_5",
     "level": 20,
-    "title": "--2s Magic Missile Cooldown"
+    "title": "-2s Magic Missile Cooldown"
    },
    {
     "name": "special_bonus_unique_vengeful_spirit_2",
@@ -838,7 +838,7 @@
    {
     "name": "special_bonus_unique_vengeful_spirit_9",
     "level": 25,
-    "title": "--18s Nether Swap Cooldown"
+    "title": "-18s Nether Swap Cooldown"
    }
   ],
   "windrunner": [
@@ -860,7 +860,7 @@
    {
     "name": "special_bonus_unique_windranger_3",
     "level": 15,
-    "title": "--15% Powershot Reduction"
+    "title": "-15% Powershot Reduction"
    },
    {
     "name": "special_bonus_unique_windranger_6",
@@ -902,7 +902,7 @@
    {
     "name": "special_bonus_unique_zeus_6",
     "level": 15,
-    "title": "--20% Arc Lightning Mana Cost / Cooldown"
+    "title": "-20% Arc Lightning Mana Cost / Cooldown"
    },
    {
     "name": "special_bonus_unique_zeus_2",
@@ -949,7 +949,7 @@
    {
     "name": "special_bonus_unique_kunkka_torrent_cooldown",
     "level": 20,
-    "title": "--4s Torrent Cooldown"
+    "title": "-4s Torrent Cooldown"
    },
    {
     "name": "special_bonus_unique_kunkka_4",
@@ -976,7 +976,7 @@
    {
     "name": "special_bonus_unique_lina_1",
     "level": 10,
-    "title": "--3s Dragon Slave Cooldown"
+    "title": "-3s Dragon Slave Cooldown"
    },
    {
     "name": "special_bonus_unique_lina_4",
@@ -991,7 +991,7 @@
    {
     "name": "special_bonus_unique_lina_6",
     "level": 20,
-    "title": "--20s Laguna Blade Cooldown"
+    "title": "-20s Laguna Blade Cooldown"
    },
    {
     "name": "special_bonus_unique_lina_2",
@@ -1028,7 +1028,7 @@
    {
     "name": "special_bonus_unique_lich_3",
     "level": 15,
-    "title": "--3.5s Frost Blast Cooldown"
+    "title": "-3.5s Frost Blast Cooldown"
    },
    {
     "name": "special_bonus_unique_lich_4",
@@ -1065,7 +1065,7 @@
    {
     "name": "special_bonus_unique_lion_5",
     "level": 15,
-    "title": "--2.0s Hex Cooldown"
+    "title": "-2.0s Hex Cooldown"
    },
    {
     "name": "special_bonus_unique_lion_11",
@@ -1154,7 +1154,7 @@
    {
     "name": "special_bonus_unique_slardar_5",
     "level": 15,
-    "title": "--3 Corrosive Haze Armor"
+    "title": "-3 Corrosive Haze Armor"
    },
    {
     "name": "special_bonus_unique_slardar",
@@ -1169,7 +1169,7 @@
    {
     "name": "special_bonus_unique_slardar_4",
     "level": 25,
-    "title": "--3s Slithereen Crush Cooldown"
+    "title": "-3s Slithereen Crush Cooldown"
    },
    {
     "name": "special_bonus_unique_slardar_3",
@@ -1181,12 +1181,12 @@
    {
     "name": "special_bonus_unique_tidehunter_3",
     "level": 10,
-    "title": "+-10% Anchor Smash Damage Reduction"
+    "title": "-10% Anchor Smash Damage Reduction"
    },
    {
     "name": "special_bonus_unique_tidehunter_5",
     "level": 10,
-    "title": "+-20% Gush Slow"
+    "title": "-20% Gush Slow"
    },
    {
     "name": "special_bonus_unique_tidehunter_2",
@@ -1196,7 +1196,7 @@
    {
     "name": "special_bonus_unique_tidehunter_ravage_cooldown",
     "level": 15,
-    "title": "--15s Ravage Cooldown"
+    "title": "-15s Ravage Cooldown"
    },
    {
     "name": "special_bonus_unique_tidehunter_smash_on_blubber",
@@ -1233,7 +1233,7 @@
    {
     "name": "special_bonus_unique_witch_doctor_6",
     "level": 15,
-    "title": "--3.0s Paralyzing Cask Cooldown"
+    "title": "-3.0s Paralyzing Cask Cooldown"
    },
    {
     "name": "special_bonus_unique_witch_doctor_7",
@@ -1280,7 +1280,7 @@
    {
     "name": "special_bonus_unique_riki_3",
     "level": 15,
-    "title": "--3s Smoke Screen Cooldown"
+    "title": "-3s Smoke Screen Cooldown"
    },
    {
     "name": "special_bonus_unique_riki_1",
@@ -1290,12 +1290,12 @@
    {
     "name": "special_bonus_unique_riki_5",
     "level": 20,
-    "title": "--1s Blink Strike Cooldown"
+    "title": "-1s Blink Strike Cooldown"
    },
    {
     "name": "special_bonus_unique_riki_6",
     "level": 25,
-    "title": "--4s Tricks of the Trade Cooldown"
+    "title": "-4s Tricks of the Trade Cooldown"
    },
    {
     "name": "special_bonus_unique_riki_9",
@@ -1374,7 +1374,7 @@
    {
     "name": "special_bonus_unique_tinker_5",
     "level": 20,
-    "title": "--0.5s Keen Conveyance Channel Time"
+    "title": "-0.5s Keen Conveyance Channel Time"
    },
    {
     "name": "special_bonus_unique_tinker_4",
@@ -1384,7 +1384,7 @@
    {
     "name": "special_bonus_unique_tinker_rearm_channel_time",
     "level": 25,
-    "title": "--0.25s Time to Rearm"
+    "title": "-0.25s Time to Rearm"
    }
   ],
   "sniper": [
@@ -1421,7 +1421,7 @@
    {
     "name": "special_bonus_unique_sniper_2",
     "level": 25,
-    "title": "--30s Shrapnel Charge Restore Time"
+    "title": "-30s Shrapnel Charge Restore Time"
    },
    {
     "name": "special_bonus_unique_sniper_3",
@@ -1433,7 +1433,7 @@
    {
     "name": "special_bonus_unique_necrophos_6",
     "level": 10,
-    "title": "--2.5s Ghost Shroud Cooldown"
+    "title": "-2.5s Ghost Shroud Cooldown"
    },
    {
     "name": "special_bonus_unique_necrophos_heartstopper_regen_duration",
@@ -1468,7 +1468,7 @@
    {
     "name": "special_bonus_unique_necrophos",
     "level": 25,
-    "title": "--2.5s Death Pulse Cooldown"
+    "title": "-2.5s Death Pulse Cooldown"
    }
   ],
   "warlock": [
@@ -1552,7 +1552,7 @@
    {
     "name": "special_bonus_unique_beastmaster_7",
     "level": 25,
-    "title": "--20s Primal Roar Cooldown"
+    "title": "-20s Primal Roar Cooldown"
    }
   ],
   "queenofpain": [
@@ -1569,7 +1569,7 @@
    {
     "name": "special_bonus_unique_queen_of_pain_4",
     "level": 15,
-    "title": "--1s Shadow Strike Damage Interval"
+    "title": "-1s Shadow Strike Damage Interval"
    },
    {
     "name": "special_bonus_attack_damage_30",
@@ -1584,12 +1584,12 @@
    {
     "name": "special_bonus_unique_queen_of_pain_3",
     "level": 20,
-    "title": "--45s Sonic Wave Cooldown"
+    "title": "-45s Sonic Wave Cooldown"
    },
    {
     "name": "special_bonus_unique_queen_of_pain_6",
     "level": 25,
-    "title": "--2s Blink Cooldown"
+    "title": "-2s Blink Cooldown"
    },
    {
     "name": "special_bonus_unique_queen_of_pain_7",
@@ -1601,7 +1601,7 @@
    {
     "name": "special_bonus_unique_venomancer_3",
     "level": 10,
-    "title": "--5s Venomous Gale CD"
+    "title": "-5s Venomous Gale CD"
    },
    {
     "name": "special_bonus_unique_venomancer_poisonsting_regen_reduction",
@@ -1626,7 +1626,7 @@
    {
     "name": "special_bonus_unique_venomancer_8",
     "level": 20,
-    "title": "--2s Plague Ward Cooldown"
+    "title": "-2s Plague Ward Cooldown"
    },
    {
     "name": "special_bonus_unique_venomancer_5",
@@ -1668,7 +1668,7 @@
    {
     "name": "special_bonus_unique_faceless_void_5",
     "level": 20,
-    "title": "--1.0s Time Walk Cooldown"
+    "title": "-1.0s Time Walk Cooldown"
    },
    {
     "name": "special_bonus_unique_faceless_void_4",
@@ -1715,7 +1715,7 @@
    {
     "name": "special_bonus_unique_wraith_king_10",
     "level": 25,
-    "title": "--2s Mortal Strike Cooldown"
+    "title": "-2s Mortal Strike Cooldown"
    },
    {
     "name": "special_bonus_unique_wraith_king_4",
@@ -1742,7 +1742,7 @@
    {
     "name": "special_bonus_unique_death_prophet_2",
     "level": 15,
-    "title": "--2.5s Crypt Swarm Cooldown"
+    "title": "-2.5s Crypt Swarm Cooldown"
    },
    {
     "name": "special_bonus_unique_death_prophet",
@@ -1757,7 +1757,7 @@
    {
     "name": "special_bonus_unique_death_prophet_5",
     "level": 25,
-    "title": "--22s Spirit Siphon Replenish Time"
+    "title": "-22s Spirit Siphon Replenish Time"
    },
    {
     "name": "special_bonus_unique_death_prophet_exorcism_duration_on_kill",
@@ -1774,7 +1774,7 @@
    {
     "name": "special_bonus_unique_phantom_assassin_7",
     "level": 10,
-    "title": "--2.0s Stifling Dagger Cooldown"
+    "title": "-2.0s Stifling Dagger Cooldown"
    },
    {
     "name": "special_bonus_unique_phantom_assassin_3",
@@ -1811,7 +1811,7 @@
    {
     "name": "special_bonus_unique_pugna_4",
     "level": 10,
-    "title": "--1s Nether Blast Cooldown"
+    "title": "-1s Nether Blast Cooldown"
    },
    {
     "name": "special_bonus_unique_pugna_6",
@@ -1878,7 +1878,7 @@
    {
     "name": "special_bonus_unique_templar_assassin_8",
     "level": 20,
-    "title": "+-4 Meld Armor Reduction"
+    "title": "-4 Meld Armor Reduction"
    },
    {
     "name": "special_bonus_unique_templar_assassin_7",
@@ -1930,14 +1930,14 @@
    {
     "name": "special_bonus_unique_viper_8",
     "level": 25,
-    "title": "--50% Viper Strike Mana Cost / Cooldown"
+    "title": "-50% Viper Strike Mana Cost / Cooldown"
    }
   ],
   "luna": [
    {
     "name": "special_bonus_unique_luna_7",
     "level": 10,
-    "title": "--5% Moon Glaives Damage Reduction"
+    "title": "-5% Moon Glaives Damage Reduction"
    },
    {
     "name": "special_bonus_unique_luna_4",
@@ -1957,7 +1957,7 @@
    {
     "name": "special_bonus_unique_luna_6",
     "level": 20,
-    "title": "--40.0s Eclipse Cooldown"
+    "title": "-40.0s Eclipse Cooldown"
    },
    {
     "name": "special_bonus_unique_luna_lunar_orbit_speed_damage",
@@ -1984,7 +1984,7 @@
    {
     "name": "special_bonus_unique_dragon_knight_3",
     "level": 10,
-    "title": "--2s Breathe Fire Cooldown"
+    "title": "-2s Breathe Fire Cooldown"
    },
    {
     "name": "special_bonus_unique_dragon_knight_2",
@@ -2041,7 +2041,7 @@
    {
     "name": "special_bonus_unique_dazzle_shallow_grave_cooldown",
     "level": 20,
-    "title": "--3s Shallow Grave Cooldown"
+    "title": "-3s Shallow Grave Cooldown"
    },
    {
     "name": "special_bonus_unique_dazzle_3",
@@ -2051,7 +2051,7 @@
    {
     "name": "special_bonus_unique_dazzle_1",
     "level": 25,
-    "title": "+-40% Poison Touch Slow"
+    "title": "-40% Poison Touch Slow"
    },
    {
     "name": "special_bonus_unique_dazzle_4",
@@ -2073,7 +2073,7 @@
    {
     "name": "special_bonus_unique_clockwerk_5",
     "level": 15,
-    "title": "--8s Hookshot Cooldown"
+    "title": "-8s Hookshot Cooldown"
    },
    {
     "name": "special_bonus_unique_clockwerk_3",
@@ -2098,7 +2098,7 @@
    {
     "name": "special_bonus_unique_clockwerk",
     "level": 25,
-    "title": "--0.25s Battery Assault Interval"
+    "title": "-0.25s Battery Assault Interval"
    }
   ],
   "leshrac": [
@@ -2147,7 +2147,7 @@
    {
     "name": "special_bonus_unique_furion_6",
     "level": 10,
-    "title": "--10s Nature's Call Cooldown"
+    "title": "-10s Nature's Call Cooldown"
    },
    {
     "name": "special_bonus_unique_furion_5",
@@ -2167,7 +2167,7 @@
    {
     "name": "special_bonus_unique_furion_7",
     "level": 20,
-    "title": "--20s Wrath of Nature Cooldown"
+    "title": "-20s Wrath of Nature Cooldown"
    },
    {
     "name": "special_bonus_unique_furion_4",
@@ -2246,7 +2246,7 @@
    {
     "name": "special_bonus_unique_dark_seer_6",
     "level": 15,
-    "title": "--1.5s Surge Cooldown"
+    "title": "-1.5s Surge Cooldown"
    },
    {
     "name": "special_bonus_unique_dark_seer_13",
@@ -2278,7 +2278,7 @@
    {
     "name": "special_bonus_unique_clinkz_10",
     "level": 10,
-    "title": "--4s Skeleton Walk Cooldown"
+    "title": "-4s Skeleton Walk Cooldown"
    },
    {
     "name": "special_bonus_attack_range_50",
@@ -2288,7 +2288,7 @@
    {
     "name": "special_bonus_unique_clinkz_9",
     "level": 15,
-    "title": "--10s Death Pact Charge Restore Time"
+    "title": "-10s Death Pact Charge Restore Time"
    },
    {
     "name": "special_bonus_unique_clinkz_7",
@@ -2303,7 +2303,7 @@
    {
     "name": "special_bonus_unique_clinkz_4",
     "level": 25,
-    "title": "--9s Strafe Cooldown"
+    "title": "-9s Strafe Cooldown"
    },
    {
     "name": "special_bonus_unique_clinkz_3",
@@ -2325,12 +2325,12 @@
    {
     "name": "special_bonus_unique_omniknight_3",
     "level": 15,
-    "title": "--0.5s Hammer of Purity Cooldown"
+    "title": "-0.5s Hammer of Purity Cooldown"
    },
    {
     "name": "special_bonus_unique_omniknight_7",
     "level": 15,
-    "title": "--20s Guardian Angel Cooldown"
+    "title": "-20s Guardian Angel Cooldown"
    },
    {
     "name": "special_bonus_unique_omniknight_degen_aura_radius",
@@ -2340,7 +2340,7 @@
    {
     "name": "special_bonus_unique_omniknight_6",
     "level": 20,
-    "title": "--3s Purification Cooldown"
+    "title": "-3s Purification Cooldown"
    },
    {
     "name": "special_bonus_unique_omniknight_1",
@@ -2392,7 +2392,7 @@
    {
     "name": "special_bonus_unique_enchantress_3",
     "level": 25,
-    "title": "+-80 Untouchable Attack Slow"
+    "title": "-80 Untouchable Attack Slow"
    }
   ],
   "huskar": [
@@ -2424,7 +2424,7 @@
    {
     "name": "special_bonus_unique_huskar_7",
     "level": 20,
-    "title": "--5s Life Break Cooldown"
+    "title": "-5s Life Break Cooldown"
    },
    {
     "name": "special_bonus_unique_huskar_5",
@@ -2441,7 +2441,7 @@
    {
     "name": "special_bonus_unique_night_stalker_4",
     "level": 10,
-    "title": "--1s Void Cooldown"
+    "title": "-1s Void Cooldown"
    },
    {
     "name": "special_bonus_unique_night_stalker_crippling_fear_damage",
@@ -2476,7 +2476,7 @@
    {
     "name": "special_bonus_unique_night_stalker",
     "level": 25,
-    "title": "--35s Dark Ascension Cooldown"
+    "title": "-35s Dark Ascension Cooldown"
    }
   ],
   "broodmother": [
@@ -2503,7 +2503,7 @@
    {
     "name": "special_bonus_unique_broodmother_5",
     "level": 20,
-    "title": "--6s Spin Web Charge Restore Time"
+    "title": "-6s Spin Web Charge Restore Time"
    },
    {
     "name": "special_bonus_unique_broodmother_4",
@@ -2597,7 +2597,7 @@
    {
     "name": "special_bonus_unique_weaver_6",
     "level": 25,
-    "title": "--3s Shukuchi Cooldown"
+    "title": "-3s Shukuchi Cooldown"
    },
    {
     "name": "special_bonus_unique_weaver_5",
@@ -2609,7 +2609,7 @@
    {
     "name": "special_bonus_unique_jakiro_4",
     "level": 10,
-    "title": "+-30 Liquid Fire Attack Speed Slow"
+    "title": "-30 Liquid Fire Attack Speed Slow"
    },
    {
     "name": "special_bonus_unique_jakiro_6",
@@ -2624,7 +2624,7 @@
    {
     "name": "special_bonus_unique_jakiro_dualbreath_cooldown",
     "level": 15,
-    "title": "--3.5s Dual Breath Cooldown"
+    "title": "-3.5s Dual Breath Cooldown"
    },
    {
     "name": "special_bonus_unique_jakiro",
@@ -2666,7 +2666,7 @@
    {
     "name": "special_bonus_unique_batrider_7",
     "level": 15,
-    "title": "+-0.75% Sticky Napalm Movement Slow"
+    "title": "-0.75% Sticky Napalm Movement Slow"
    },
    {
     "name": "special_bonus_unique_batrider_6",
@@ -2676,7 +2676,7 @@
    {
     "name": "special_bonus_unique_batrider_5",
     "level": 20,
-    "title": "--6s Flamebreak Cooldown"
+    "title": "-6s Flamebreak Cooldown"
    },
    {
     "name": "special_bonus_unique_batrider_1",
@@ -2708,7 +2708,7 @@
    {
     "name": "special_bonus_unique_chen_8",
     "level": 15,
-    "title": "+-15% Penitence Slow"
+    "title": "-15% Penitence Slow"
    },
    {
     "name": "special_bonus_unique_chen_divine_favor_healing",
@@ -2735,7 +2735,7 @@
    {
     "name": "special_bonus_unique_spectre",
     "level": 10,
-    "title": "--3s Spectral Dagger Cooldown"
+    "title": "-3s Spectral Dagger Cooldown"
    },
    {
     "name": "special_bonus_unique_spectre_2",
@@ -2797,7 +2797,7 @@
    {
     "name": "special_bonus_unique_doom_9",
     "level": 20,
-    "title": "--10s Doom Cooldown"
+    "title": "-10s Doom Cooldown"
    },
    {
     "name": "special_bonus_attack_damage_66",
@@ -2829,7 +2829,7 @@
    {
     "name": "special_bonus_unique_ancient_apparition_3",
     "level": 15,
-    "title": "--2s Ice Vortex Cooldown"
+    "title": "-2s Ice Vortex Cooldown"
    },
    {
     "name": "special_bonus_unique_ancient_apparition_cold_feet_distance",
@@ -2913,7 +2913,7 @@
    {
     "name": "special_bonus_unique_spirit_breaker_2",
     "level": 15,
-    "title": "--3s Bulldoze Cooldown"
+    "title": "-3s Bulldoze Cooldown"
    },
    {
     "name": "special_bonus_unique_spirit_breaker_increased_charge_speed",
@@ -2938,7 +2938,7 @@
    {
     "name": "special_bonus_unique_spirit_breaker_4",
     "level": 25,
-    "title": "--4s Charge of Darkness Cooldown"
+    "title": "-4s Charge of Darkness Cooldown"
    }
   ],
   "gyrocopter": [
@@ -2975,12 +2975,12 @@
    {
     "name": "special_bonus_unique_gyrocopter_1",
     "level": 25,
-    "title": "--6s Flak Cannon Cooldown"
+    "title": "-6s Flak Cannon Cooldown"
    },
    {
     "name": "special_bonus_unique_gyrocopter_5",
     "level": 25,
-    "title": "--40s Call Down Cooldown"
+    "title": "-40s Call Down Cooldown"
    }
   ],
   "alchemist": [
@@ -3007,7 +3007,7 @@
    {
     "name": "special_bonus_unique_alchemist_8",
     "level": 20,
-    "title": "--0.1s Chemical Rage Base Attack Time"
+    "title": "-0.1s Chemical Rage Base Attack Time"
    },
    {
     "name": "special_bonus_unique_alchemist_2",
@@ -3034,7 +3034,7 @@
    {
     "name": "special_bonus_unique_invoker_3",
     "level": 10,
-    "title": "--5s Tornado Cooldown"
+    "title": "-5s Tornado Cooldown"
    },
    {
     "name": "special_bonus_unique_invoker_5",
@@ -3044,7 +3044,7 @@
    {
     "name": "special_bonus_unique_invoker_9",
     "level": 15,
-    "title": "--6s Cold Snap Cooldown"
+    "title": "-6s Cold Snap Cooldown"
    },
    {
     "name": "special_bonus_unique_invoker_additional_chaos_meteors",
@@ -3081,7 +3081,7 @@
    {
     "name": "special_bonus_unique_silencer_7",
     "level": 15,
-    "title": "--15s Global Silence Cooldown"
+    "title": "-15s Global Silence Cooldown"
    },
    {
     "name": "special_bonus_unique_silencer_arcane_curse_duration",
@@ -3133,7 +3133,7 @@
    {
     "name": "special_bonus_unique_outworld_devourer_barrier",
     "level": 20,
-    "title": "--10s Objurgation Cooldown"
+    "title": "-10s Objurgation Cooldown"
    },
    {
     "name": "special_bonus_unique_outworld_devourer_4",
@@ -3148,7 +3148,7 @@
    {
     "name": "special_bonus_unique_outworld_devourer_5",
     "level": 25,
-    "title": "--60s Sanity's Eclipse Cooldown"
+    "title": "-60s Sanity's Eclipse Cooldown"
    }
   ],
   "lycan": [
@@ -3170,7 +3170,7 @@
    {
     "name": "special_bonus_unique_lycan_8",
     "level": 15,
-    "title": "--15s Shapeshift Cooldown"
+    "title": "-15s Shapeshift Cooldown"
    },
    {
     "name": "special_bonus_unique_lycan_1",
@@ -3190,7 +3190,7 @@
    {
     "name": "special_bonus_unique_lycan_2",
     "level": 25,
-    "title": "--25% Summon Wolves BAT"
+    "title": "-25% Summon Wolves BAT"
    }
   ],
   "brewmaster": [
@@ -3217,7 +3217,7 @@
    {
     "name": "special_bonus_unique_brewmaster_primal_split_cooldown",
     "level": 20,
-    "title": "--12s Primal Split Cooldown"
+    "title": "-12s Primal Split Cooldown"
    },
    {
     "name": "special_bonus_attack_speed_110",
@@ -3254,7 +3254,7 @@
    {
     "name": "special_bonus_unique_shadow_demon_3",
     "level": 15,
-    "title": "--1s Shadow Poison Cooldown"
+    "title": "-1s Shadow Poison Cooldown"
    },
    {
     "name": "special_bonus_unique_shadow_demon_disseminate_damage",
@@ -3264,7 +3264,7 @@
    {
     "name": "special_bonus_unique_shadow_demon_9",
     "level": 20,
-    "title": "--20s Demonic Purge Cooldown"
+    "title": "-20s Demonic Purge Cooldown"
    },
    {
     "name": "special_bonus_unique_shadow_demon_purge_poison",
@@ -3291,7 +3291,7 @@
    {
     "name": "special_bonus_unique_lone_druid_4",
     "level": 15,
-    "title": "--4s Savage Roar Cooldown"
+    "title": "-4s Savage Roar Cooldown"
    },
    {
     "name": "special_bonus_agility_12",
@@ -3333,7 +3333,7 @@
    {
     "name": "special_bonus_unique_chaos_knight_8",
     "level": 15,
-    "title": "--3s Chaos Bolt Cooldown"
+    "title": "-3s Chaos Bolt Cooldown"
    },
    {
     "name": "special_bonus_strength_10",
@@ -3358,7 +3358,7 @@
    {
     "name": "special_bonus_unique_chaos_knight_7",
     "level": 25,
-    "title": "--125% Phantasm Illusion Incoming Damage"
+    "title": "-125% Phantasm Illusion Incoming Damage"
    }
   ],
   "meepo": [
@@ -3370,7 +3370,7 @@
    {
     "name": "special_bonus_unique_meepo_3",
     "level": 10,
-    "title": "--1.5s Earthbind Cooldown"
+    "title": "-1.5s Earthbind Cooldown"
    },
    {
     "name": "special_bonus_evasion_15",
@@ -3400,7 +3400,7 @@
    {
     "name": "special_bonus_unique_meepo_poof_cast_point",
     "level": 25,
-    "title": "--.75s Poof Cast Duration"
+    "title": "-.75s Poof Cast Duration"
    }
   ],
   "treant": [
@@ -3437,7 +3437,7 @@
    {
     "name": "special_bonus_unique_treant_14",
     "level": 25,
-    "title": "--3s Leech Seed Cooldown"
+    "title": "-3s Leech Seed Cooldown"
    },
    {
     "name": "special_bonus_unique_treant_7",
@@ -3496,7 +3496,7 @@
    {
     "name": "special_bonus_unique_undying_7",
     "level": 10,
-    "title": "--15s Tombstone Cooldown"
+    "title": "-15s Tombstone Cooldown"
    },
    {
     "name": "special_bonus_unique_undying_6",
@@ -3511,7 +3511,7 @@
    {
     "name": "special_bonus_unique_undying_2",
     "level": 20,
-    "title": "--2s Decay Cooldown"
+    "title": "-2s Decay Cooldown"
    },
    {
     "name": "special_bonus_unique_undying_5",
@@ -3533,7 +3533,7 @@
    {
     "name": "special_bonus_unique_rubick_4",
     "level": 10,
-    "title": "--2s Telekinesis Cooldown"
+    "title": "-2s Telekinesis Cooldown"
    },
    {
     "name": "special_bonus_hp_200",
@@ -3548,7 +3548,7 @@
    {
     "name": "special_bonus_unique_rubick_3",
     "level": 15,
-    "title": "--4s Fade Bolt Cooldown"
+    "title": "-4s Fade Bolt Cooldown"
    },
    {
     "name": "special_bonus_unique_rubick_fade_bolt_spell_reduction",
@@ -3632,7 +3632,7 @@
    {
     "name": "special_bonus_unique_nyx_jolt_cooldown",
     "level": 15,
-    "title": "--3s Mind Flare Cooldown"
+    "title": "-3s Mind Flare Cooldown"
    },
    {
     "name": "special_bonus_unique_nyx_6",
@@ -3674,12 +3674,12 @@
    {
     "name": "special_bonus_unique_naga_siren_3",
     "level": 15,
-    "title": "--75% Mirror Image Illusion Damage Taken"
+    "title": "-75% Mirror Image Illusion Damage Taken"
    },
    {
     "name": "special_bonus_unique_naga_siren_5",
     "level": 20,
-    "title": "--25s Song of the Siren Cooldown"
+    "title": "-25s Song of the Siren Cooldown"
    },
    {
     "name": "special_bonus_unique_naga_siren",
@@ -3689,7 +3689,7 @@
    {
     "name": "special_bonus_unique_naga_siren_6",
     "level": 25,
-    "title": "--10s Mirror Image Cooldown"
+    "title": "-10s Mirror Image Cooldown"
    },
    {
     "name": "special_bonus_agility_25",
@@ -3706,7 +3706,7 @@
    {
     "name": "special_bonus_unique_keeper_of_the_light_illuminate_cooldown",
     "level": 10,
-    "title": "--2s Illuminate Cooldown"
+    "title": "-2s Illuminate Cooldown"
    },
    {
     "name": "special_bonus_unique_keeper_of_the_light_11",
@@ -3768,12 +3768,12 @@
    {
     "name": "special_bonus_unique_wisp_6",
     "level": 20,
-    "title": "--30s Relocate Cooldown"
+    "title": "-30s Relocate Cooldown"
    },
    {
     "name": "special_bonus_unique_wisp_relocate_delay",
     "level": 25,
-    "title": "--2.0s Relocate Cast Delay"
+    "title": "-2.0s Relocate Cast Delay"
    },
    {
     "name": "special_bonus_unique_wisp_4",
@@ -3785,7 +3785,7 @@
    {
     "name": "special_bonus_unique_visage_soul_assumption_cooldown",
     "level": 10,
-    "title": "--1s Soul Assumption Cooldown"
+    "title": "-1s Soul Assumption Cooldown"
    },
    {
     "name": "special_bonus_unique_visage_7",
@@ -3815,7 +3815,7 @@
    {
     "name": "special_bonus_unique_visage_cloak_recovery_time",
     "level": 25,
-    "title": "--2s Gravekeeper's Cloak Recovery Time"
+    "title": "-2s Gravekeeper's Cloak Recovery Time"
    },
    {
     "name": "special_bonus_unique_visage_6",
@@ -3827,7 +3827,7 @@
    {
     "name": "special_bonus_unique_slark_6",
     "level": 10,
-    "title": "--0.75s Dark Pact Cooldown"
+    "title": "-0.75s Dark Pact Cooldown"
    },
    {
     "name": "special_bonus_unique_slark",
@@ -3884,7 +3884,7 @@
    {
     "name": "special_bonus_unique_medusa_5",
     "level": 15,
-    "title": "--4s Mystic Snake Cooldown"
+    "title": "-4s Mystic Snake Cooldown"
    },
    {
     "name": "special_bonus_unique_medusa_snake_damage",
@@ -3978,7 +3978,7 @@
    {
     "name": "special_bonus_unique_centaur_5",
     "level": 20,
-    "title": "--25s Stampede Cooldown"
+    "title": "-25s Stampede Cooldown"
    },
    {
     "name": "special_bonus_unique_centaur_1",
@@ -4010,7 +4010,7 @@
    {
     "name": "special_bonus_unique_magnus_7",
     "level": 15,
-    "title": "--5s Skewer Cooldown"
+    "title": "-5s Skewer Cooldown"
    },
    {
     "name": "special_bonus_unique_magnus",
@@ -4109,7 +4109,7 @@
    {
     "name": "special_bonus_unique_bristleback",
     "level": 25,
-    "title": "--30 Bristleback Damage Threshold"
+    "title": "-30 Bristleback Damage Threshold"
    },
    {
     "name": "special_bonus_unique_bristleback_3",
@@ -4141,7 +4141,7 @@
    {
     "name": "special_bonus_unique_tusk_6",
     "level": 20,
-    "title": "--6s Snowball Cooldown"
+    "title": "-6s Snowball Cooldown"
    },
    {
     "name": "special_bonus_unique_tusk",
@@ -4173,7 +4173,7 @@
    {
     "name": "special_bonus_unique_skywrath",
     "level": 15,
-    "title": "--6s Ancient Seal Cooldown"
+    "title": "-6s Ancient Seal Cooldown"
    },
    {
     "name": "special_bonus_unique_skywrath_concussive_shot_slow",
@@ -4188,7 +4188,7 @@
    {
     "name": "special_bonus_unique_skywrath_3",
     "level": 20,
-    "title": "+-10% Ancient Seal Increased Magic Damage"
+    "title": "-10% Ancient Seal Increased Magic Damage"
    },
    {
     "name": "special_bonus_unique_skywrath_2",
@@ -4215,7 +4215,7 @@
    {
     "name": "special_bonus_unique_abaddon_borrowed_time_cd",
     "level": 15,
-    "title": "--10s Borrowed Time Cooldown"
+    "title": "-10s Borrowed Time Cooldown"
    },
    {
     "name": "special_bonus_unique_abaddon_2",
@@ -4277,7 +4277,7 @@
    {
     "name": "special_bonus_unique_elder_titan_3",
     "level": 25,
-    "title": "--60s Earth Splitter Cooldown"
+    "title": "-60s Earth Splitter Cooldown"
    },
    {
     "name": "special_bonus_cleave_100",
@@ -4289,7 +4289,7 @@
    {
     "name": "special_bonus_unique_legion_commander_9",
     "level": 10,
-    "title": "--2s Overwhelming Odds Cooldown"
+    "title": "-2s Overwhelming Odds Cooldown"
    },
    {
     "name": "special_bonus_unique_legion_commander_outfight_them_armor",
@@ -4314,7 +4314,7 @@
    {
     "name": "special_bonus_unique_legion_commander_3",
     "level": 20,
-    "title": "--1 Moment of Courage Attacks To Trigger"
+    "title": "-1 Moment of Courage Attacks To Trigger"
    },
    {
     "name": "special_bonus_unique_legion_commander_7",
@@ -4366,14 +4366,14 @@
    {
     "name": "special_bonus_unique_ember_spirit_5",
     "level": 25,
-    "title": "--12s Remnant Charge Restore Time"
+    "title": "-12s Remnant Charge Restore Time"
    }
   ],
   "earth_spirit": [
    {
     "name": "special_bonus_unique_earth_spirit_7",
     "level": 10,
-    "title": "--2.0s Boulder Smash Cooldown"
+    "title": "-2.0s Boulder Smash Cooldown"
    },
    {
     "name": "special_bonus_unique_earth_spirit_4",
@@ -4420,17 +4420,17 @@
    {
     "name": "special_bonus_unique_terrorblade_4",
     "level": 10,
-    "title": "--2s Conjure Image Cooldown"
+    "title": "-2s Conjure Image Cooldown"
    },
    {
     "name": "special_bonus_unique_terrorblade_metamorphosis_cooldown",
     "level": 15,
-    "title": "--10s Metamorphosis Cooldown"
+    "title": "-10s Metamorphosis Cooldown"
    },
    {
     "name": "special_bonus_unique_terrorblade_sunder_hp_threshold",
     "level": 15,
-    "title": "--25% Sunder Minimum HP Swap"
+    "title": "-25% Sunder Minimum HP Swap"
    },
    {
     "name": "special_bonus_all_stats_10",
@@ -4445,7 +4445,7 @@
    {
     "name": "special_bonus_unique_terrorblade",
     "level": 25,
-    "title": "--30s Sunder Cooldown"
+    "title": "-30s Sunder Cooldown"
    },
    {
     "name": "special_bonus_unique_terrorblade_3",
@@ -4519,12 +4519,12 @@
    {
     "name": "special_bonus_unique_oracle_6",
     "level": 20,
-    "title": "--20s False Promise Cooldown"
+    "title": "-20s False Promise Cooldown"
    },
    {
     "name": "special_bonus_unique_oracle_5",
     "level": 20,
-    "title": "--1s Purifying Flames Cooldown"
+    "title": "-1s Purifying Flames Cooldown"
    },
    {
     "name": "special_bonus_unique_oracle_7",
@@ -4546,7 +4546,7 @@
    {
     "name": "special_bonus_unique_techies_3",
     "level": 10,
-    "title": "--2s Proximity Mines Cooldown"
+    "title": "-2s Proximity Mines Cooldown"
    },
    {
     "name": "special_bonus_unique_techies",
@@ -4566,7 +4566,7 @@
    {
     "name": "special_bonus_unique_techies_5",
     "level": 20,
-    "title": "--15s Blast Off! Cooldown"
+    "title": "-15s Blast Off! Cooldown"
    },
    {
     "name": "special_bonus_attack_damage_253",
@@ -4576,7 +4576,7 @@
    {
     "name": "special_bonus_unique_techies_4",
     "level": 25,
-    "title": "--0.8s Proximity Mines Activation Delay"
+    "title": "-0.8s Proximity Mines Activation Delay"
    }
   ],
   "winter_wyvern": [
@@ -4650,7 +4650,7 @@
    {
     "name": "special_bonus_unique_arc_warden_9",
     "level": 20,
-    "title": "--4s Magnetic Field Cooldown"
+    "title": "-4s Magnetic Field Cooldown"
    },
    {
     "name": "special_bonus_unique_arc_warden_8",
@@ -4682,7 +4682,7 @@
    {
     "name": "special_bonus_unique_underlord_5",
     "level": 15,
-    "title": "--5s Firestorm Cooldown"
+    "title": "-5s Firestorm Cooldown"
    },
    {
     "name": "special_bonus_unique_underlord_4",
@@ -4739,7 +4739,7 @@
    {
     "name": "special_bonus_unique_monkey_king_11",
     "level": 25,
-    "title": "--1 Jingu Mastery Required Hits"
+    "title": "-1 Jingu Mastery Required Hits"
    },
    {
     "name": "special_bonus_unique_monkey_king_6",
@@ -4761,7 +4761,7 @@
    {
     "name": "special_bonus_unique_pangolier_4",
     "level": 15,
-    "title": "--2s Swashbuckle Cooldown"
+    "title": "-2s Swashbuckle Cooldown"
    },
    {
     "name": "special_bonus_unique_pangolier_shield_crash_herostacks",
@@ -4776,7 +4776,7 @@
    {
     "name": "special_bonus_unique_pangolier_shield_crash_cooldown",
     "level": 20,
-    "title": "--1.5s Shield Crash Cooldown"
+    "title": "-1.5s Shield Crash Cooldown"
    },
    {
     "name": "special_bonus_unique_pangolier_3",
@@ -4786,7 +4786,7 @@
    {
     "name": "special_bonus_unique_pangolier_5",
     "level": 25,
-    "title": "--15s Rolling Thunder Cooldown"
+    "title": "-15s Rolling Thunder Cooldown"
    }
   ],
   "dark_willow": [
@@ -4808,7 +4808,7 @@
    {
     "name": "special_bonus_unique_dark_willow_7",
     "level": 15,
-    "title": "--20s Terrorize Cooldown"
+    "title": "-20s Terrorize Cooldown"
    },
    {
     "name": "special_bonus_unique_dark_willow_1",
@@ -4818,7 +4818,7 @@
    {
     "name": "special_bonus_unique_dark_willow_3",
     "level": 20,
-    "title": "--7s Bramble Maze CD"
+    "title": "-7s Bramble Maze CD"
    },
    {
     "name": "special_bonus_unique_dark_willow_bedlam_targets",
@@ -4840,7 +4840,7 @@
    {
     "name": "special_bonus_unique_grimstroke_7",
     "level": 10,
-    "title": "--4s Ink Swell Cooldown"
+    "title": "-4s Ink Swell Cooldown"
    },
    {
     "name": "special_bonus_unique_grimstroke_soul_chain_reflect_damage",
@@ -4887,7 +4887,7 @@
    {
     "name": "special_bonus_unique_mars_rebuke_cooldown",
     "level": 15,
-    "title": "--2.5s God's Rebuke Cooldown"
+    "title": "-2.5s God's Rebuke Cooldown"
    },
    {
     "name": "special_bonus_unique_mars_spear_bonus_damage",
@@ -4944,7 +4944,7 @@
    {
     "name": "special_bonus_unique_void_spirit_1",
     "level": 20,
-    "title": "--3s Astral Step Charge Restore Time"
+    "title": "-3s Astral Step Charge Restore Time"
    },
    {
     "name": "special_bonus_unique_void_spirit_8",
@@ -5060,7 +5060,7 @@
    {
     "name": "special_bonus_unique_dawnbreaker_solar_guardian_cooldown",
     "level": 15,
-    "title": "--20s Solar Guardian Cooldown"
+    "title": "-20s Solar Guardian Cooldown"
    },
    {
     "name": "special_bonus_unique_dawnbreaker_solar_guardian_radius",
@@ -5070,12 +5070,12 @@
    {
     "name": "special_bonus_unique_dawnbreaker_luminosity_attack_count",
     "level": 20,
-    "title": "--1 Luminosity Attacks Required"
+    "title": "-1 Luminosity Attacks Required"
    },
    {
     "name": "special_bonus_unique_dawnbreaker_fire_wreath_cooldown",
     "level": 25,
-    "title": "--4s Starbreaker Cooldown"
+    "title": "-4s Starbreaker Cooldown"
    },
    {
     "name": "special_bonus_unique_dawnbreaker_celestial_hammer_cast_range",
@@ -5139,7 +5139,7 @@
    {
     "name": "special_bonus_unique_primal_beast_trample_cooldown",
     "level": 15,
-    "title": "--5s Trample Cooldown"
+    "title": "-5s Trample Cooldown"
    },
    {
     "name": "special_bonus_unique_primal_beast_uproar_armor",

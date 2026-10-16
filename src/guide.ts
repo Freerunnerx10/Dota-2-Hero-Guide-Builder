@@ -29,7 +29,9 @@ export interface Guide {
   dropped?: string[];
 }
 
-const esc = (s: string) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+// Dota's guide reader doesn't understand escapes: a \" inside a value ends the string early and the rest of the
+// file no longer parses, so Dota silently hides the guide. Never write a double quote or backslash in a value.
+export const esc = (s: string) => s.replace(/\\/g, "/").replace(/"/g, "'");
 export const hex = (n: number) => `0x${n.toString(16).toUpperCase().padStart(16, "0")}`;
 
 export function guideFilename(g: Guide): string {

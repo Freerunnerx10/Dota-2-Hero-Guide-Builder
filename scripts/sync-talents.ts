@@ -47,6 +47,8 @@ function resolve(template: string, talent: string, heroValues: [string, Values][
       return m;
     })
     .replace(/%%/g, "%")
+    // The text often has its own sign in front of a negative value ("-{s:value}" with -20): keep one sign.
+    .replace(/(?:--|\+-|-\+)(?=[\d.])/g, "-")
     .trim();
 }
 

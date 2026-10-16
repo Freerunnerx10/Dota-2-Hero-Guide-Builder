@@ -93,6 +93,8 @@ Dates are UTC (DD/MM/YYYY).
 - Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
 
 ### Fixed
+- **Guides disappeared from Dota after an update.** The MATCHUPS section had a line with quote marks in it, written as `\"`, which Dota's guide reader doesn't understand: it cut the guide short and Dota hid it. Guide text now never contains double quotes or backslashes (they become ' and /). (16/10/2026)
+- **Talent names with a doubled minus sign**, e.g. "--20% Arc Lightning Mana Cost / Cooldown" (Zeus) and 168 others, now show one sign. (16/10/2026)
 - Every update rewrote `knowledge/game/notes-baseline.json` just to change its date, leaving a local change that could block `git pull`. It's now only rewritten when a hero's ability names change. (16/10/2026)
 - The update no longer ends with a Node "DeprecationWarning" about shell arguments: it runs its steps directly instead of through a command shell, which also passes folder paths with spaces safely. (16/10/2026)
 - **Update-Guides-From-Cloud.bat said "The cloud build has no stats yet"** although the daily build had run: the stats file (now over 2 MB with STRATZ data) was larger than the tool would read in one go. (16/10/2026)

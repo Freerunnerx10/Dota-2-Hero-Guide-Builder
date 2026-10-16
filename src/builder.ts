@@ -252,7 +252,7 @@ export function matchups(c: Constants, hero: string): { strong: string[]; weak: 
 function matchupLines(c: Constants, hero: string): string[] {
   const { strong, weak } = matchups(c, hero);
   return [
-    '"X answers Y" means that skill stops, reveals or weakens it.',
+    "'X answers Y' means that skill stops, reveals or weakens it.",
     "Strong against:",
     ...(strong.length ? strong : ["- No clear edge from your skills alone; items decide these matchups."]),
     "Weak against:",
