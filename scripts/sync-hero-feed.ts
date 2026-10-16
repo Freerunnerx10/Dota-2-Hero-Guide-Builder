@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { getJson, getText } from "../src/http.js";
 
@@ -33,13 +34,35 @@ const resolve = (text: string, specials: any[], pref?: "shard" | "scepter") =>
     .replace(/\s+/g, " ")
     .trim();
 
+const OUT = "knowledge/game/heroes.json";
+const previous: Record<string, unknown> = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")).heroes ?? {} : {};
+const list = Object.values(od);
+console.log(`Downloading ability text for ${list.length} heroes from dota2.com (takes a few minutes)...`);
 const heroes: Record<string, unknown> = {};
 let unresolved = 0;
-for (const h of Object.values(od)) {
-  const body = await getText(`${FEED}${h.id}`, `feed_${h.id}`, { ttlMs: FORCE ? 0 : 12 * 3600 * 1000, delayMs: 800, headers }, "json");
-  const data = JSON.parse(body).result?.data?.heroes?.[0];
-  if (!data) continue;
+let failed = 0;
+let inARow = 0;
+const GIVE_UP = 5; // this many failures in a row: dota2.com is down or blocking, keep the old copy
+for (const [i, h] of list.entries()) {
+  if (i && i % 25 === 0) console.log(`  ${i} of ${list.length} heroes...`);
   const key = h.name.replace("npc_dota_hero_", "");
+  let data: any;
+  try {
+    const body = await getText(`${FEED}${h.id}`, `feed_${h.id}`, { ttlMs: FORCE ? 0 : 12 * 3600 * 1000, delayMs: 800, headers }, "json");
+    data = JSON.parse(body).result?.data?.heroes?.[0];
+  } catch (e) {
+    console.log(`  ${h.localized_name}: ${e instanceof Error ? e.message : e}`);
+  }
+  if (!data) {
+    failed++;
+    if (previous[key]) heroes[key] = previous[key]; // keep this hero's last good text
+    if (++inARow >= GIVE_UP) {
+      console.log(`dota2.com didn't answer for ${GIVE_UP} heroes in a row; keeping the previous hero text.`);
+      process.exit(1);
+    }
+    continue;
+  }
+  inARow = 0;
   const abilities = (data.abilities as any[]).map((a) => {
     const sp = a.special_values ?? [];
     const desc = resolve(a.desc_loc, sp);
@@ -67,5 +90,5 @@ for (const h of Object.values(od)) {
 }
 
 await mkdir("knowledge/game", { recursive: true });
-await writeFile("knowledge/game/heroes.json", JSON.stringify({ fetchedAt: new Date().toISOString(), source: "dota2.com datafeed", heroes }, null, 1));
-console.log(`Saved ${Object.keys(heroes).length} heroes. Descriptions with unresolved placeholders: ${unresolved}.`);
+await writeFile(OUT, JSON.stringify({ fetchedAt: new Date().toISOString(), source: "dota2.com datafeed", heroes }, null, 1));
+console.log(`Saved ${Object.keys(heroes).length} heroes${failed ? ` (${failed} kept from the last download)` : ""}. Descriptions with unresolved placeholders: ${unresolved}.`);

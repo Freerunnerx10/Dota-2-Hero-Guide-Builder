@@ -93,6 +93,7 @@ Dates are UTC (DD/MM/YYYY).
 - Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
 
 ### Fixed
+- **The update looked stuck after a Dota patch** while it re-downloaded every hero's ability text from dota2.com with no output. It now shows progress, keeps a hero's previous text if its download fails, and stops (keeping the old copy) if dota2.com doesn't answer five times in a row. (16/10/2026)
 - **STRATZ stats were never used:** the query asked for item purchase times in a shape STRATZ doesn't have, so every STRATZ request was rejected and guides fell back to OpenDota's few games. Second copies of an item (e.g. two Gauntlets of Strength) no longer count a game twice. (15/10/2026)
 - **Items missing with STRATZ data:** STRATZ's purchase list leaves out some items (Phase Boots, for example), and its purchase counts run higher than its game count. Items it lacks now come from OpenDota, and its pick rates are checked against OpenDota's so none shows over 100%. Game counts, win rates, starting items, talents and item timings still come from STRATZ. (15/10/2026)
 - If a download failed outright (e.g. network refused), the error message could include the STRATZ token. Errors now show only the address and curl's own message. (15/10/2026)
