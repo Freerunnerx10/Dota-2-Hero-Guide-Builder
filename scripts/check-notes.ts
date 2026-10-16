@@ -4,7 +4,7 @@
 //   npm run check-notes
 import { writeFileSync } from "node:fs";
 import { loadHeroFeed } from "../src/hero-feed.js";
-import { allProblems, BASELINE_FILE, baselineFrom, checkData } from "../src/validate.js";
+import { allProblems, BASELINE_FILE, baselineFrom, checkData, loadBaseline } from "../src/validate.js";
 
 const r = checkData();
 const total = allProblems(r).length;
@@ -12,7 +12,9 @@ if (!total) {
   console.log("Hand-written notes, counters and item lists all match the current game.");
   // Remember the ability names the notes were checked against, so a later patch that removes one is caught.
   const feed = loadHeroFeed();
-  if (feed) writeFileSync(BASELINE_FILE, JSON.stringify({ checkedAt: new Date().toISOString(), heroes: baselineFrom(feed) }, null, 1) + "\n");
+  // Rewritten only when the ability names change, so a plain run leaves the committed file (and git pull) alone.
+  if (feed && JSON.stringify(baselineFrom(feed)) !== JSON.stringify(loadBaseline()))
+    writeFileSync(BASELINE_FILE, JSON.stringify({ checkedAt: new Date().toISOString(), heroes: baselineFrom(feed) }, null, 1) + "\n");
 } else {
   console.log(`${total} thing(s) in the hand-written data don't match the current game:`);
   const group = (title: string, lines: string[], hint: string) => {

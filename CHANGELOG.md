@@ -93,6 +93,8 @@ Dates are UTC (DD/MM/YYYY).
 - Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
 
 ### Fixed
+- Every update rewrote `knowledge/game/notes-baseline.json` just to change its date, leaving a local change that could block `git pull`. It's now only rewritten when a hero's ability names change. (16/10/2026)
+- The update no longer ends with a Node "DeprecationWarning" about shell arguments: it runs its steps directly instead of through a command shell, which also passes folder paths with spaces safely. (16/10/2026)
 - **Update-Guides-From-Cloud.bat said "The cloud build has no stats yet"** although the daily build had run: the stats file (now over 2 MB with STRATZ data) was larger than the tool would read in one go. (16/10/2026)
 - **"Could not auto-detect the Steam guides folder"**: the tool now finds Steam wherever it's installed (from Windows' own record of the install), and with several Steam accounts on the PC it uses the one that last signed in. If it still can't tell, it lists the possible folders; `--guides-dir` works on the .bat files too and is remembered for later runs. (16/10/2026)
 - **The update looked stuck after a Dota patch** while it re-downloaded every hero's ability text from dota2.com with no output. It now shows progress, keeps a hero's previous text if its download fails, and stops (keeping the old copy) if dota2.com doesn't answer five times in a row. (16/10/2026)

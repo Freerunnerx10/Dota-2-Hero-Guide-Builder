@@ -6,19 +6,23 @@
 //            --cloud (use the stats from the daily cloud build instead of pulling them here)
 import { spawnSync, execSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const args = process.argv.slice(2);
 const has = (f: string) => args.includes(`--${f}`);
 const step = (n: number, t: string) => console.log(`\n=== ${n}. ${t} ===`);
+// Runs a script with this Node and the project's own tsx, without a shell (no npx.cmd on Windows, so arguments
+// such as folder paths with spaces are passed safely and Node doesn't warn about shell arguments).
+const TSX_CLI = fileURLToPath(new URL("../node_modules/tsx/dist/cli.mjs", import.meta.url));
 const run = (script: string, extra: string[] = []) => {
-  const r = spawnSync("npx", ["tsx", script, ...extra], { stdio: "inherit", shell: process.platform === "win32" });
+  const r = spawnSync(process.execPath, [TSX_CLI, script, ...extra], { stdio: "inherit" });
   if (r.status !== 0) throw new Error(`${script} failed (exit ${r.status}).`);
 };
 
 /** Copies knowledge/stats/latest.json from the "data" branch written by the daily cloud build. */
 function useCloudStats() {
   // maxBuffer: the stats file is several MB, over spawnSync's 1 MB default.
-  const git = (...a: string[]) => spawnSync("git", a, { encoding: "utf8", maxBuffer: 512 * 1024 * 1024, shell: process.platform === "win32" });
+  const git = (...a: string[]) => spawnSync("git", a, { encoding: "utf8", maxBuffer: 512 * 1024 * 1024 });
   const fetched = git("fetch", "--depth", "1", "origin", "data");
   if (fetched.status !== 0) throw new Error(`Could not fetch the cloud build (git fetch origin data): ${fetched.stderr.trim() || "is git installed and the repo cloned?"}`);
   const shown = git("show", "FETCH_HEAD:knowledge/stats/latest.json");
