@@ -23,7 +23,7 @@ export interface AggMeta {
 }
 
 const MIN_SAMPLES = 5; // fewer parsed matches than this = not enough to call a skill order or neutral pick
-/** Analysed OpenDota games needed before its real skill orders are preferred over STRATZ's reconstructed one. */
+/** Analysed OpenDota games needed before its exact starting kit is preferred over STRATZ's starting purchases. */
 const OD_SKILL_GAMES = 50;
 const PREFIX = 10; // main vs alternative skill order compared on the first 10 skill points
 const MIN_ALT_SHARE = 0.05;
@@ -59,11 +59,9 @@ export function aggregate(meta: AggMeta, stratz: StratzHero | undefined, records
     startingItems: startingItems(parsed, stratz, ctx),
     items,
     skillOrders: (() => {
-      // OpenDota's real orders when there are enough analysed games; otherwise STRATZ's order (thousands of games).
-      const od = skillOrders(parsed, ctx);
+      // STRATZ's order whenever it can be built; OpenDota only for heroes it can't build (e.g. Invoker) or no STRATZ.
       const st = useStratz ? skillOrderFromStratz(stratz!, ctx) : undefined;
-      if (st && (!od.length || parsed.length < OD_SKILL_GAMES)) return [st];
-      return od;
+      return st ? [st] : skillOrders(parsed, ctx);
     })(),
     talents: useStratz && stratz!.talents.length ? talentsFromStratz(stratz!, ctx) : talentsFromRecords(parsed, ctx),
     neutrals: neutralsFromRecords(parsed, ctx).length ? neutralsFromRecords(parsed, ctx) : neutralsFromStratz(stratz, ctx),
