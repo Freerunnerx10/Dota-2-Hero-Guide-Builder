@@ -163,7 +163,12 @@ test("role item groups, late situational and super-late situational", async () =
   const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
   const g = buildGuide(c, SAMPLE_AXE, 0, "7.41f");
   const cats = Object.fromEntries(g.itemCategories.map((x) => [x.title, x.items]));
-  assert.deepEqual(cats["Offlane Items — Laning"]?.slice(0, 2), ["item_bracer", "item_helm_of_iron_will"], "items Axe players buy, by pick rate");
+  assert.deepEqual(cats["Offlane Items — Laning"]?.slice(0, 2), ["item_helm_of_iron_will", "item_orb_of_corrosion"], "items Axe players buy, by pick rate (Bracer is in Losing Lane)");
+  const losing = cats["Losing Lane — Regen & Survival"];
+  assert.deepEqual(losing, ["item_flask", "item_enchanted_mango", "item_bracer", "item_infused_raindrop"], "Strength offlaner: Bracer, no Clarity; Magic Wand is already core");
+  const titles = g.itemCategories.map((x) => x.title);
+  assert.ok(titles.indexOf("Losing Lane — Regen & Survival") < titles.findIndex((t) => t.startsWith("Mid Game")), "right after the early game");
+  assert.match(g.itemTooltips.get("item_flask")!, /^LOSING LANE · /);
   assert.ok(cats["Offlane Items — Mid Game"]?.includes("item_crimson_guard"));
   assert.deepEqual(cats["Late Game — Situational"]?.slice(0, 2), ["item_shivas_guard", "item_assault"], "late items at a lower pick-rate bar");
   assert.ok(cats["Super Late & Turbo — Situational"]?.length);
@@ -171,7 +176,10 @@ test("role item groups, late situational and super-late situational", async () =
   assert.deepEqual(shown.filter((x, i) => shown.indexOf(x) !== i), [], "no item in two groups");
   assert.match(g.itemTooltips.get("item_crimson_guard")!, /^ROLE · Offlane option/);
   const support = buildGuide(c, { ...SAMPLE_AXE, heroId: 26, position: 5 }, 0, "7.41f");
-  assert.ok(support.itemCategories.find((x) => x.title === "Hard Support Items — Laning")?.items.includes("item_ward_observer"));
+  const laning = support.itemCategories.find((x) => x.title === "Hard Support Items — Laning")?.items ?? [];
+  assert.ok(laning.includes("item_ward_observer") && laning.includes("item_ward_sentry"), "both kinds of ward together");
+  const lionLosing = support.itemCategories.find((x) => x.title === "Losing Lane — Regen & Survival")?.items ?? [];
+  assert.ok(lionLosing.includes("item_null_talisman") && lionLosing.includes("item_clarity"), "Intelligence support: Null Talisman and Clarity");
 });
 
 test("role items follow the hero's own stats, then attribute and attack type", async () => {

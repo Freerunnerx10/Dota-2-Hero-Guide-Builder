@@ -57,6 +57,7 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
     - With thin stats, `ITEM_FIT` decides by primary attribute and melee/ranged.
     - `build: true` items (Battle Fury, Midas, Radiance, Blink…) are never guessed; they need the hero's stats.
     - Items the stats pipeline doesn't record (consumables like wards and Dust, basic parts like Ring of Health) are always judged by `ITEM_FIT`.
+- **Losing Lane — Regen & Survival** (`addLosingLane` in builder.ts, placed before the Mid Game groups): salve, mango, clarity (int heroes and Pos 4–5), Magic Wand unless core, attribute stat item, Infused Raindrop. Tooltip kind `LOSING LANE`; BUY IT WHEN text in `LOSING_LANE_WHEN` (describe.ts). Role groups skip these, since items already shown are skipped.
 - **Parts of core items** (`dropPartsOfCore` in builder.ts): any component, at any depth, of an item in an Early/Mid/Late Game core group is removed from Situational and role groups.
 - **Neutral items** (`addNeutrals` in builder.ts):
   - One group per tier: "Neutral Tier N (start time)".

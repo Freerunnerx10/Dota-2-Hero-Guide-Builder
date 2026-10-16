@@ -420,6 +420,7 @@ function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions
     for (const e of sit) tip(c, g, e.item, "SITUATIONAL", statLine(e));
   }
 
+  addLosingLane(c, g, stats, pool);
   addSpiritBear(c, g, stats, opt);
   ensureBoots(c, g, pool);
   addRoleItems(c, g, stats, pool, opt);
@@ -445,6 +446,26 @@ function dropPartsOfCore(c: Constants, g: Guide) {
   g.itemCategories = g.itemCategories.filter((cat) => cat.items.length);
   const shown = new Set(g.itemCategories.flatMap((cat) => cat.items));
   for (const i of [...g.itemTooltips.keys()]) if (i.startsWith("item_") && !shown.has(i) && parts.has(i)) g.itemTooltips.delete(i);
+}
+
+/**
+ * "Losing Lane — Regen & Survival": cheap regen and stat items to stay in a lane that's going badly. Placed right
+ * after the early game groups. Items already in the core build are left out.
+ */
+function addLosingLane(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[]) {
+  const pr = new Map(pool.map((e) => [e.item, e.pr]));
+  const attr = c.primaryAttr(stats.heroId);
+  const STAT: Record<string, string> = { str: "item_bracer", agi: "item_wraith_band", int: "item_null_talisman" };
+  const statItem = STAT[attr] ?? Object.values(STAT).sort((a, b) => (pr.get(b) ?? 0) - (pr.get(a) ?? 0))[0];
+  const usesMana = attr === "int" || stats.position >= 4;
+  const core = new Set(g.itemCategories.filter((x) => /^(Early|Mid|Late) Game \(/.test(x.title)).flatMap((x) => x.items));
+  const wand = core.has("item_magic_wand") || core.has("item_magic_stick") ? [] : ["item_magic_wand"];
+  const items = ["item_flask", ...(usesMana ? ["item_clarity"] : []), "item_enchanted_mango", ...wand, statItem, "item_infused_raindrop"]
+    .filter((i) => c.item(i) && !core.has(i));
+  if (!items.length) return;
+  const at = g.itemCategories.findIndex((x) => x.title.startsWith("Mid Game"));
+  g.itemCategories.splice(at < 0 ? g.itemCategories.length : at, 0, { title: "Losing Lane — Regen & Survival", items });
+  for (const i of items) tip(c, g, i, "LOSING LANE", "buy these if your lane is going badly");
 }
 
 /** A hero buys an item "regularly" at this share of games; below it, the stats say the hero skips it. */

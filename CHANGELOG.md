@@ -7,6 +7,7 @@ Dates are UTC (DD/MM/YYYY).
 ## [Unreleased]
 
 ### Added
+- **"Losing Lane — Regen & Survival" group** after the early game items: Healing Salve, Enchanted Mango, Clarity (intelligence heroes and supports), Magic Wand (if it isn't already core), the stat item for the hero's attribute (Bracer, Wraith Band or Null Talisman; universal heroes get the one they buy most) and Infused Raindrop. Each tooltip says when it helps. (16/10/2026)
 - **Stats sources check on GitHub** (`.github/workflows/stratz-check.yml`): a one-minute run that tests STRATZ and OpenDota from GitHub's servers with your secrets and shows the result on the run's page. If the STRATZ query is wrong, `check-sources` now lists the fields STRATZ actually offers. It runs when the stats code changes, or by hand from the Actions tab. (15/10/2026)
 - **The daily summary says why STRATZ data is missing**: how many STRATZ requests worked and the first error. (15/10/2026)
 - **Daily cloud build** (`.github/workflows/daily-build.yml`). Once a day GitHub pulls fresh stats, builds every hero/position guide and writes a plain‑English summary of what changed (shown on the run's page, readable on a phone). (15/10/2026)

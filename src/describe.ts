@@ -85,17 +85,30 @@ function upgradeText(c: Constants, hero: string, key: string): string {
   return lines.join("\n");
 }
 
-export type ItemKind = "STARTING" | "CORE" | "SITUATIONAL" | "STAPLE" | "BOOTS" | "NEUTRAL" | "ROLE";
+export type ItemKind = "STARTING" | "CORE" | "SITUATIONAL" | "STAPLE" | "BOOTS" | "NEUTRAL" | "ROLE" | "LOSING LANE";
+
+/** When to buy each "Losing Lane" item (the regen and survival group). */
+const LOSING_LANE_WHEN: Record<string, string> = {
+  item_flask: "You keep losing health in lane faster than you can get it back. Use it out of the fight: damage from enemy heroes cancels it.",
+  item_clarity: "You keep running out of mana in lane. Use it out of the fight: damage from enemy heroes cancels it.",
+  item_enchanted_mango: "You need a little health regen, or mana for one more spell, right away.",
+  item_magic_stick: "The enemy lane casts a lot of spells: it charges from their casts and gives back health and mana in one go.",
+  item_magic_wand: "The enemy lane casts a lot of spells: it charges from their casts and gives back health and mana in one go.",
+  item_bracer: "You're being pushed around in lane: cheap stats make you tankier and hit harder.",
+  item_wraith_band: "You're being pushed around in lane: cheap stats make you tankier and hit harder.",
+  item_null_talisman: "You're being pushed around in lane: cheap stats make you tankier and give more mana.",
+  item_infused_raindrop: "The enemy lane deals a lot of magic damage with spells: it blocks part of each big hit.",
+};
 
 export function itemTooltip(c: Constants, hero: string, name: string, kind: ItemKind, statText: string): string {
   const key = name.replace(/^item_/, "");
   const note = ITEM_NOTES[key];
   const use = note?.[0] || CORE_WHY[name] || NEUTRAL_USE[name] || "";
   const vs = note?.[1] || BUY_IF[name] || "";
-  const conditional = kind === "SITUATIONAL" || kind === "STAPLE" || kind === "BOOTS" || kind === "ROLE";
+  const conditional = kind === "SITUATIONAL" || kind === "STAPLE" || kind === "BOOTS" || kind === "ROLE" || kind === "LOSING LANE";
   const sections = [`${kind} · ${statText}`, `WHAT IT DOES\n${itemWhat(c, name).join("\n")}`];
   if (use) sections.push(`USE IT FOR\n${use}`);
-  if (conditional) sections.push(`BUY IT WHEN\n${vs || generic}`);
+  if (conditional) sections.push(`BUY IT WHEN\n${(kind === "LOSING LANE" && LOSING_LANE_WHEN[name]) || vs || generic}`);
   else if (kind === "CORE" && !use) sections.push("WHY\nCore on this hero. Buy it in the order shown.");
   const upgrade = upgradeText(c, hero, key);
   if (upgrade) sections.push(`ON ${hero.replace(/_/g, " ").toUpperCase()}\n${upgrade}`);
