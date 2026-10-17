@@ -101,6 +101,7 @@ Dates are UTC (DD/MM/YYYY).
 - Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
 
 ### Fixed
+- **Skill orders and skill tooltips on rarely played positions** (for example Abaddon Offlane). With few games a normal skill could look "rarely learned", so no order was made and the guide had no skill tooltips. The order is now found from fewer games; if there's still none, the guide uses the hero's most played other position's order and says so, and every skill gets its tooltip either way. (17/10/2026)
 - **A busy STRATZ dropped a hero's stats for the day.** Requests that STRATZ answers with "temporarily unavailable" or a server error are now retried twice (after 10 and 30 seconds). (17/10/2026)
 - **Guides listed an item's own parts as options**, e.g. Magic Stick as situational when Magic Wand is already core. A part of a core item is no longer listed again in the Situational or role groups. (16/10/2026)
 - **Neutral Tier 5 showed only enhancements, no item.** Few games reach the 60:00 tier, so there was never pick data for its items, and a tier without data listed no items at all. A tier with no item data now lists its items too (marked as options without data; the game offers a random few of them). (16/10/2026)
