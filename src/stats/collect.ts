@@ -163,8 +163,20 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
       });
     }
   }
+  borrowSkillOrders(out);
   await saveStats(out, STATS_FILE, outcome);
   return out;
+}
+
+/** A hero/position with no skill order of its own takes the order of the same hero's position with the most games. */
+export function borrowSkillOrders(out: Map<string, BuildStats>) {
+  for (const s of out.values()) {
+    if (s.skillOrders.length && !s.skillOrders[0].fromPosition) continue;
+    const donor = [...out.values()]
+      .filter((o) => o.heroId === s.heroId && o.position !== s.position && o.skillOrders.length && !o.skillOrders[0].fromPosition)
+      .sort((a, b) => b.matches - a.matches)[0];
+    if (donor) s.skillOrders = [{ ...donor.skillOrders[0], fromPosition: donor.position }];
+  }
 }
 
 /** STRATZ errors worth waiting out (busy database, rate limit, server hiccup); anything else fails at once. */

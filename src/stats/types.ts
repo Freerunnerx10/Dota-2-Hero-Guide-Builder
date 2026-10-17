@@ -17,6 +17,8 @@ export interface SkillOrder {
   winRate: number;
   /** Built from STRATZ's first-skilled / maxed levels (OpenDota had too few analysed games). */
   fromStratz?: boolean;
+  /** Borrowed from this position of the same hero, which has enough games (this position had none). */
+  fromPosition?: number;
 }
 
 export interface TalentStat {

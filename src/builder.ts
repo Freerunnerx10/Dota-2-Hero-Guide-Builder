@@ -779,6 +779,10 @@ function enhancementTip(c: Constants, g: Guide, item: string, shown: { tier: num
 
 function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt: BuilderOptions = defaultOptions) {
   let [main, alt] = stats.skillOrders;
+  // No order at all: still explain every skill.
+  if (!main?.sequence.length)
+    for (const a of c.heroFeed(g.hero)?.abilities ?? [])
+      if (!a.innate && !a.grantedByShard && !a.grantedByScepter && !a.name.startsWith("special_bonus")) g.abilityTooltips.set(a.name, abilityTooltip(c, a.name, "ABILITY"));
   // Keep the installed main order while it is still close to the most popular one.
   const prevOrder = opt.previous?.abilityOrder;
   if (main && alt && prevOrder) {
@@ -826,6 +830,8 @@ function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes, o
     notes.main = ABILITY_LEVELS.filter((l) => g.abilityOrder.has(l))
       .map((l) => `${l}. ${display(g.abilityOrder.get(l)!)}`)
       .join(" | ");
+    if (main.fromPosition)
+      notes.main = `Too few Pos ${stats.position} games for an order of its own: this is the order players use at Pos ${main.fromPosition}.\n${notes.main}`;
 
     if (alt) {
       const altNames = alt.sequence.slice(0, 10).map(display);

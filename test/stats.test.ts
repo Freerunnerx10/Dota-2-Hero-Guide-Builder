@@ -154,6 +154,19 @@ test("skill order from STRATZ first-skilled and maxed levels (Axe's usual build)
   assert.deepEqual(order!.sequence, [BH, CH, CH, BC, CH, CB, CH, BC, BC, BC, CB, BH, BH, BH, CB]);
   // Not the standard layout (e.g. only two basic abilities learned): no order rather than a wrong one.
   assert.equal(skillOrderFromStratz({ ...s, firstLevels: s.firstLevels.filter((r) => r.abilityId !== 12) }, ctx({ abilityName: (id) => NAMES[id] })), undefined);
+  // Few games: one basic skill's rows add up to under half the games. The order is still found.
+  const thin = { ...s, firstLevels: [row(10, 1, 900), row(11, 2, 800), row(12, 4, 300), row(13, 6, 990)] };
+  assert.equal(skillOrderFromStratz(thin, ctx({ abilityName: (id) => NAMES[id] }))?.sequence.length, 15);
+});
+
+test("a position with no skill order borrows the hero's busiest other position", async () => {
+  const { borrowSkillOrders } = await import("../src/stats/collect.js");
+  const st = (position: number, matches: number, seq: string[]) => ({ heroId: 2, position, matches, skillOrders: seq.length ? [{ sequence: seq, pr: 0.5, winRate: 0.5 }] : [] }) as any;
+  const out = new Map([["2:1", st(1, 100, [])], ["2:3", st(3, 5000, ["a"])], ["2:2", st(2, 300, ["b"])]]);
+  borrowSkillOrders(out);
+  assert.deepEqual(out.get("2:1")!.skillOrders[0].sequence, ["a"]);
+  assert.equal(out.get("2:1")!.skillOrders[0].fromPosition, 3);
+  assert.equal(out.get("2:2")!.skillOrders[0].fromPosition, undefined, "a position's own order is kept");
 });
 
 test("tiers a hero has no neutral picks for are filled from its position (all heroes)", async () => {

@@ -411,16 +411,26 @@ const SKILL_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18];
  */
 export function skillOrderFromStratz(s: StratzHero, ctx: AggContext): SkillOrder | undefined {
   if (!s.firstLevels?.length || !s.matchCount) return undefined;
+  // Abilities learned in most games make the layout (one ultimate, three basics). With few games STRATZ's rows can
+  // leave a normal skill under half, so a looser cut is tried before giving up.
+  for (const share of [0.5, 0.2]) {
+    const order = stratzOrderAt(s, ctx, share);
+    if (order) return order;
+  }
+  return undefined;
+}
+
+function stratzOrderAt(s: StratzHero, ctx: AggContext, share: number): SkillOrder | undefined {
   const talentNames = new Set(ctx.talents.map((t) => t.name));
   type A = { name: string; games: number; first: number; maxAt: number; maxShare: number };
   const by = new Map<string, A>();
   const modal = (rows: { level: number; matchCount: number }[]) => rows.reduce((a, b) => (b.matchCount > a.matchCount ? b : a));
-  for (const id of new Set(s.firstLevels.map((r) => r.abilityId))) {
+  for (const id of new Set((s.firstLevels ?? []).map((r) => r.abilityId))) {
     const name = ctx.abilityName(id);
     if (!name || name.startsWith("special_bonus") || talentNames.has(name)) continue;
-    const rows = s.firstLevels.filter((r) => r.abilityId === id);
+    const rows = (s.firstLevels ?? []).filter((r) => r.abilityId === id);
     const games = rows.reduce((a, r) => a + r.matchCount, 0);
-    if (games < s.matchCount * 0.5) continue; // learned in under half the games: not a normal skill
+    if (games < s.matchCount * share) continue; // learned in too few games: not a normal skill
     const maxRows = (s.maxLevels ?? []).filter((r) => r.abilityId === id);
     const m = maxRows.length ? modal(maxRows) : undefined;
     by.set(name, { name, games, first: modal(rows).level, maxAt: m?.level ?? 99, maxShare: m ? m.matchCount / games : 0 });
