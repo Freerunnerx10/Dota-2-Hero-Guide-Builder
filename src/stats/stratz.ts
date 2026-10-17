@@ -159,7 +159,7 @@ export async function describeFields(token: string, used: string[]): Promise<str
 
 /** A few real rows for Axe Pos 3, to check how STRATZ splits its numbers (rows per week/time, item copies). */
 export async function sampleHero(token: string): Promise<string[]> {
-  // What STRATZ's hero-vs-hero data looks like (Axe, Divine/Immortal): types, fields and a sample.
+  // What STRATZ's hero guides look like (Axe): types, fields and a sample (looking for neutral item picks).
   const out: string[] = [];
   const typeFields = async (type: string) => ((await gql(token, `query($n: String!) { __type(name: $n) { fields { name type { ${TYPE_REF} } } } }`, { n: type })).__type?.fields ?? []) as any[];
   const scalar = (f: any) => /^(Int|Short|Long|Byte|Float|Boolean|String|ID|Decimal|DateTime)$/.test(named(f.type) ?? "") || [f.type?.kind, f.type?.ofType?.kind, f.type?.ofType?.ofType?.kind].includes("ENUM");
@@ -176,8 +176,7 @@ export async function sampleHero(token: string): Promise<string[]> {
     return parts.join(" ");
   };
   for (const [field, args] of [
-    ["heroVsHeroMatchup", "heroId: 2, bracketBasicIds: [DIVINE_IMMORTAL], take: 3"],
-    ["matchUp", "heroId: 2, bracketBasicIds: [DIVINE_IMMORTAL], take: 3"],
+    ["guide", "heroId: 2, take: 3"],
   ] as const) {
     try {
       const root = (await gql(token, `{ __type(name: "HeroStatsQuery") { fields { name type { ${TYPE_REF} } } } }`)).__type.fields.find((f: any) => f.name === field);
@@ -185,7 +184,7 @@ export async function sampleHero(token: string): Promise<string[]> {
       const sel = await selection(type);
       out.push(`${field} -> ${type} { ${sel} }`);
       const r = (await gql(token, `{ heroStats { ${field}(${args}) { ${sel} } } }`)).heroStats[field];
-      out.push(`${field} sample: ${JSON.stringify(r).slice(0, 2500)}`);
+      out.push(`${field} sample: ${JSON.stringify(r).slice(0, 6000)}`);
     } catch (e) {
       out.push(`${field}: ${e instanceof Error ? e.message : e}`);
     }
