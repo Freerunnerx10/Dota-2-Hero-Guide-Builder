@@ -159,34 +159,24 @@ export async function describeFields(token: string, used: string[]): Promise<str
 
 /** A few real rows for Axe Pos 3, to check how STRATZ splits its numbers (rows per week/time, item copies). */
 export async function sampleHero(token: string): Promise<string[]> {
-  // What STRATZ's hero guides look like (Axe): types, fields and a sample (looking for neutral item picks).
+  // Skill data for heroes whose STRATZ skill order failed: per ability, games learned and the most common first/max level.
   const out: string[] = [];
-  const typeFields = async (type: string) => ((await gql(token, `query($n: String!) { __type(name: $n) { fields { name type { ${TYPE_REF} } } } }`, { n: type })).__type?.fields ?? []) as any[];
-  const scalar = (f: any) => /^(Int|Short|Long|Byte|Float|Boolean|String|ID|Decimal|DateTime)$/.test(named(f.type) ?? "") || [f.type?.kind, f.type?.ofType?.kind, f.type?.ofType?.ofType?.kind].includes("ENUM");
-  /** A GraphQL selection of every scalar field, one level into object fields (skipping hero/item details). */
-  const selection = async (type: string, depth = 0): Promise<string> => {
-    const parts: string[] = [];
-    for (const f of await typeFields(type)) {
-      if (scalar(f)) parts.push(f.name);
-      else if (depth < 2 && !/^(hero|item|heroes|items)$/i.test(f.name)) {
-        const sub = await selection(named(f.type)!, depth + 1);
-        if (sub) parts.push(`${f.name} { ${sub} }`);
-      }
-    }
-    return parts.join(" ");
-  };
-  for (const [field, args] of [
-    ["guide", "heroId: 2, take: 3"],
-  ] as const) {
+  for (const [heroId, position] of [[8, 1], [67, 1], [29, 3], [2, 3]] as const) {
     try {
-      const root = (await gql(token, `{ __type(name: "HeroStatsQuery") { fields { name type { ${TYPE_REF} } } } }`)).__type.fields.find((f: any) => f.name === field);
-      const type = named(root.type)!;
-      const sel = await selection(type);
-      out.push(`${field} -> ${type} { ${sel} }`);
-      const r = (await gql(token, `{ heroStats { ${field}(${args}) { ${sel} } } }`)).heroStats[field];
-      out.push(`${field} sample: ${JSON.stringify(r).slice(0, 6000)}`);
+      const h = await fetchHero(token, heroId, position, "DIVINE_IMMORTAL");
+      const sum = (rows: { abilityId: number; level: number; matchCount: number }[] = []) => {
+        const by = new Map<number, { games: number; modal: number; top: number }>();
+        for (const r of rows) {
+          const cur = by.get(r.abilityId) ?? { games: 0, modal: 0, top: -1 };
+          cur.games += r.matchCount;
+          if (r.matchCount > cur.top) (cur.top = r.matchCount), (cur.modal = r.level);
+          by.set(r.abilityId, cur);
+        }
+        return [...by].map(([id, v]) => `${id}:${v.games}@${v.modal}`).join(" ");
+      };
+      out.push(`hero ${heroId} pos ${position}: ${h.matchCount} games; first ${sum(h.firstLevels)}; max ${sum(h.maxLevels)}`);
     } catch (e) {
-      out.push(`${field}: ${e instanceof Error ? e.message : e}`);
+      out.push(`hero ${heroId} pos ${position}: ${e instanceof Error ? e.message : e}`);
     }
   }
   return out;
