@@ -305,7 +305,7 @@ export function enhancementOptions(ctx: AggContext, tier: number): Set<string> {
   return new Set([...Object.keys(t?.enhancements.global ?? {}), ...Object.keys(t?.enhancements[ctx.pool] ?? {})]);
 }
 
-function neutralsFromRecords(parsed: MatchRecord[], ctx: AggContext): NeutralStat[] {
+export function neutralsFromRecords(parsed: MatchRecord[], ctx: AggContext): NeutralStat[] {
   const tiers = [...ctx.neutralTiers].sort((a, b) => a.tier - b.tier);
   const tierAt = (sec: number) => [...tiers].reverse().find((t) => sec >= seconds(t.startTime))?.tier;
   const withHistory = parsed.filter((r) => r.neutralHistory?.length);
@@ -397,4 +397,13 @@ export function skillOrderFromStratz(s: StratzHero, ctx: AggContext): SkillOrder
     sequence.push(pick.name);
   }
   return { sequence, pr: byMax[0].maxShare, winRate: s.winCount / s.matchCount, fromStratz: true };
+}
+
+/**
+ * Fills tiers (and kinds) the hero has no neutral picks for with what players of every hero in the same position
+ * pick there. `pooled` is that position's neutrals, worked out with this hero's enhancement options.
+ */
+export function fillNeutrals(own: NeutralStat[], pooled: NeutralStat[]): NeutralStat[] {
+  const has = new Set(own.map((n) => `${n.tier}|${n.kind}`));
+  return [...own, ...pooled.filter((n) => !has.has(`${n.tier}|${n.kind}`)).map((n) => ({ ...n, pooled: true }))];
 }

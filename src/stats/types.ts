@@ -32,6 +32,8 @@ export interface NeutralStat {
   item: string;
   pr: number;
   winRate: number;
+  /** From all heroes in this position (the hero itself had no picks for this tier): shown as "popular with Pos N". */
+  pooled?: boolean;
 }
 
 export interface BuildStats {

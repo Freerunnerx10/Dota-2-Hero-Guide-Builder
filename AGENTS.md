@@ -62,7 +62,8 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
 - **Neutral items** (`addNeutrals` in builder.ts):
   - One group per tier: "Neutral Tier N (start time)".
   - Enhancements come from `enhancementOptions` (global pool + the hero's attribute pool, from `knowledge/game/neutrals.json`).
-  - With no pick data for a tier, all of the hero's enhancement options for that tier are listed, and with no trinket data all of the tier's trinkets (Tier 5 at 60:00 almost never has data).
+  - A hero with no picks of its own for a tier gets that tier's picks from every hero in the same position (`fillNeutrals` in aggregate.ts, pooled in collect.ts from all OpenDota analysed games; marked `pooled`, shown as "popular with Pos N players").
+  - Only if that is empty too: all of the hero's enhancement options for the tier, and all of the tier's trinkets.
   - `enhancementTip` shows the values at the level each tier offers (`valuesAtLevel`).
 - **Item text:** `itemWhat` in describe.ts takes stat numbers from the game files (`gameValue` in item-effects.ts) and descriptions from `knowledge/game/item-text.json` (built by `sync-game-data` from the game's localisation plus values). OpenDota constants supply only the stat labels and a fallback.
 - **Positions** (`src/position-report.ts`): with `--installed`, the CLI pulls stats for all five positions of each installed hero.
@@ -121,7 +122,7 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
 - **Secrets:** `STRATZ_TOKEN` is needed for STRATZ; `OPENDOTA_API_KEY` is optional.
 - **STRATZ data shape (checked 15/10/2026):** `itemFullPurchase` is a flat list (itemId, instance, time in minutes, matchCount, winCount); `instance` counts from 0. With the default `matchLimit` it returns only ~16 popular items; the query passes `matchLimit: 1` (~90 items for Axe Pos 3; 0 gives ~110 incl. one-offs). It has no boots (those come from `itemBootPurchase`, with `timeAverage` in seconds, added to the same list) and its counts run ~1.4x `stats.matchCount`, so `mergeItems` in aggregate.ts rescales against OpenDota and adds the missing items. `itemNeutral` returned nothing for the current neutral system. `abilityMinLevel` / `abilityMaxLevel` (level each ability is first taken / maxed) feed `skillOrderFromStratz` in aggregate.ts, which is always used when it can build an order (OpenDota's order only for non-standard layouts like Invoker, or without STRATZ). STRATZ's starting purchases are preferred when OpenDota has under 50 analysed games (`OD_SKILL_GAMES`). Talents and starting items match the game count.
 - **STRATZ IP limit:** a token may be used from at most 2 IP addresses per 15 minutes. Each Actions run has a new IP, so don't start several STRATZ runs close together.
-- **STRATZ failures:** a pull stops asking STRATZ after its first 10 requests all fail. The outcome (requests tried/worked, first error) is saved as `stratz` in `knowledge/stats/latest.json` and shown in `cloud/CHANGES.md`. Error messages must never include request headers (the token).
+- **STRATZ failures:** busy/server errors are retried twice (`withRetry` in collect.ts, `RETRYABLE`); a 403 IP-limit error isn't. A pull stops asking STRATZ after its first 10 requests all fail. The outcome (requests tried/worked, first error) is saved as `stratz` in `knowledge/stats/latest.json` and shown in `cloud/CHANGES.md`. Error messages must never include request headers (the token).
 - **PC side:** `update.ts --cloud` copies `knowledge/stats/latest.json` from `origin/data` (`git fetch origin data`) and passes `--no-pull`.
 
 ## Releases

@@ -136,44 +136,35 @@ export async function describeFields(token: string, used: string[]): Promise<str
 
 /** A few real rows for Axe Pos 3, to check how STRATZ splits its numbers (rows per week/time, item copies). */
 export async function sampleHero(token: string): Promise<string[]> {
-  // Checks for widening what STRATZ supplies (Axe Pos 3, Divine/Immortal). Each line is one finding.
+  // What STRATZ's hero-vs-hero data looks like (Axe, Divine/Immortal): types, fields and a sample.
   const out: string[] = [];
-  const hs = async (body: string) => (await gql(token, `{ heroStats { ${body} } }`)).heroStats;
-  const F = "heroId: 2, bracketBasicIds: [DIVINE_IMMORTAL], positionIds: [POSITION_3]";
-  const fieldsOf = async (type: string) => ((await gql(token, `query($n: String!) { __type(name: $n) { fields { name type { ${TYPE_REF} } } } }`, { n: type })).__type?.fields ?? []) as any[];
-  const scalar = (f: any) => /^(Int|Short|Long|Byte|Float|Boolean|String|ID|Decimal|DateTime)$/.test(named(f.type) ?? "") || f.type?.kind === "ENUM" || f.type?.ofType?.kind === "ENUM";
-  const total = (await hs(`stats(heroIds: [2], bracketBasicIds: [DIVINE_IMMORTAL], positionIds: [POSITION_3]) { week matchCount }`)).stats;
-  out.push(`games: ${JSON.stringify(total)}`);
-  const week = total?.[0]?.week;
-  // 3. Neutral items: default, with the current week, and without a bracket.
-  for (const [label, args] of [["default", F], [`week ${week}`, `${F}, week: ${week}`], ["no bracket", "heroId: 2, positionIds: [POSITION_3]"]] as const) {
-    try {
-      const r = (await hs(`itemNeutral(${args}) { itemId matchCount equippedMatchCount equippedMatchWinCount }`)).itemNeutral ?? [];
-      out.push(`itemNeutral ${label}: ${r.length} rows; ${JSON.stringify(r.slice(0, 8))}`);
-    } catch (e) {
-      out.push(`itemNeutral ${label}: ${e instanceof Error ? e.message : e}`);
+  const typeFields = async (type: string) => ((await gql(token, `query($n: String!) { __type(name: $n) { fields { name type { ${TYPE_REF} } } } }`, { n: type })).__type?.fields ?? []) as any[];
+  const scalar = (f: any) => /^(Int|Short|Long|Byte|Float|Boolean|String|ID|Decimal|DateTime)$/.test(named(f.type) ?? "") || [f.type?.kind, f.type?.ofType?.kind, f.type?.ofType?.ofType?.kind].includes("ENUM");
+  /** A GraphQL selection of every scalar field, one level into object fields (skipping hero/item details). */
+  const selection = async (type: string, depth = 0): Promise<string> => {
+    const parts: string[] = [];
+    for (const f of await typeFields(type)) {
+      if (scalar(f)) parts.push(f.name);
+      else if (depth < 2 && !/^(hero|item|heroes|items)$/i.test(f.name)) {
+        const sub = await selection(named(f.type)!, depth + 1);
+        if (sub) parts.push(`${f.name} { ${sub} }`);
+      }
     }
-  }
-  // 1. How many items itemFullPurchase returns with different matchLimit values.
-  for (const ml of [undefined, 0, 1, 10, 50]) {
+    return parts.join(" ");
+  };
+  for (const [field, args] of [
+    ["heroVsHeroMatchup", "heroId: 2, bracketBasicIds: [DIVINE_IMMORTAL], take: 3"],
+    ["matchUp", "heroId: 2, bracketBasicIds: [DIVINE_IMMORTAL], take: 3"],
+  ] as const) {
     try {
-      const r = (await hs(`itemFullPurchase(${F}${ml === undefined ? "" : `, matchLimit: ${ml}`}) { itemId instance matchCount }`)).itemFullPurchase ?? [];
-      const first = r.filter((x: any) => (x.instance ?? 0) === 0);
-      out.push(`itemFullPurchase matchLimit=${ml ?? "default"}: ${new Set(first.map((x: any) => x.itemId)).size} items, ${r.length} rows; item ids ${JSON.stringify([...new Set(first.map((x: any) => x.itemId))].sort((a: any, b: any) => a - b))}`);
+      const root = (await gql(token, `{ __type(name: "HeroStatsQuery") { fields { name type { ${TYPE_REF} } } } }`)).__type.fields.find((f: any) => f.name === field);
+      const type = named(root.type)!;
+      const sel = await selection(type);
+      out.push(`${field} -> ${type} { ${sel} }`);
+      const r = (await gql(token, `{ heroStats { ${field}(${args}) { ${sel} } } }`)).heroStats[field];
+      out.push(`${field} sample: ${JSON.stringify(r).slice(0, 2500)}`);
     } catch (e) {
-      out.push(`itemFullPurchase matchLimit=${ml}: ${e instanceof Error ? e.message : e}`);
-    }
-  }
-  // 2. Skill data: abilityMinLevel / abilityMaxLevel.
-  for (const name of ["abilityMinLevel", "abilityMaxLevel"]) {
-    try {
-      const all = (await gql(token, `{ __type(name: "HeroStatsQuery") { fields { name type { ${TYPE_REF} } } } }`)).__type.fields;
-      const type = named(all.find((f: any) => f.name === name).type)!;
-      const fields = (await fieldsOf(type)).filter(scalar).map((f: any) => f.name);
-      const r = (await hs(`${name}(${F}) { ${fields.join(" ")} }`))[name] ?? [];
-      out.push(`${name} (${type}: ${fields.join(", ")}): ${r.length} rows; ${JSON.stringify(r.slice(0, 4))}`);
-    } catch (e) {
-      out.push(`${name}: ${e instanceof Error ? e.message : e}`);
+      out.push(`${field}: ${e instanceof Error ? e.message : e}`);
     }
   }
   return out;

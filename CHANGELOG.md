@@ -7,6 +7,7 @@ Dates are UTC (DD/MM/YYYY).
 ## [Unreleased]
 
 ### Added
+- **Neutral items for every tier from real picks.** When a hero has no neutral picks of its own for a tier, the guide now shows what players of every hero in the same position pick there (marked "popular with Pos N players"), instead of listing every item in the tier. The full list stays only when even that has no data. (17/10/2026)
 - **"Losing Lane — Regen & Survival" group** after the early game items: Healing Salve, Enchanted Mango, Clarity (intelligence heroes and supports), Magic Wand (if it isn't already core), the stat item for the hero's attribute (Bracer, Wraith Band or Null Talisman; universal heroes get the one they buy most) and Infused Raindrop. Each tooltip says when it helps. (16/10/2026)
 - **Stats sources check on GitHub** (`.github/workflows/stratz-check.yml`): a one-minute run that tests STRATZ and OpenDota from GitHub's servers with your secrets and shows the result on the run's page. If the STRATZ query is wrong, `check-sources` now lists the fields STRATZ actually offers. It runs when the stats code changes, or by hand from the Actions tab. (15/10/2026)
 - **The daily summary says why STRATZ data is missing**: how many STRATZ requests worked and the first error. (15/10/2026)
@@ -98,6 +99,7 @@ Dates are UTC (DD/MM/YYYY).
 - Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
 
 ### Fixed
+- **A busy STRATZ dropped a hero's stats for the day.** Requests that STRATZ answers with "temporarily unavailable" or a server error are now retried twice (after 10 and 30 seconds). (17/10/2026)
 - **Guides listed an item's own parts as options**, e.g. Magic Stick as situational when Magic Wand is already core. A part of a core item is no longer listed again in the Situational or role groups. (16/10/2026)
 - **Neutral Tier 5 showed only enhancements, no item.** Few games reach the 60:00 tier, so there was never pick data for its items, and a tier without data listed no items at all. A tier with no item data now lists its items too (marked as options without data; the game offers a random few of them). (16/10/2026)
 - **Guides said boots are "usually skipped"** (e.g. Abaddon) when there was simply no boots data: STRATZ keeps boots in a separate list the tool didn't read, and OpenDota often had too few analysed games. Boots now come from STRATZ's boots list, and a guide with no boots data at all says "Boots (no data yet)" instead. (16/10/2026)

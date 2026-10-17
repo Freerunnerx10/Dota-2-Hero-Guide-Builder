@@ -5,10 +5,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import type { Constants } from "../constants.js";
-import { aggregate, type AggContext } from "./aggregate.js";
+import { aggregate, fillNeutrals, neutralsFromRecords, type AggContext } from "./aggregate.js";
 import { collectOpenDota } from "./opendota.js";
 import { fetchHero, type StratzHero } from "./stratz.js";
-import type { BuildStats } from "./types.js";
+import type { BuildStats, MatchRecord, NeutralStat } from "./types.js";
 
 export const STATS_FILE = "knowledge/stats/latest.json";
 export const statsKey = (heroId: number, position: number) => `${heroId}:${position}`;
@@ -83,7 +83,7 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
     for (const t of targets) {
       outcome.tried++;
       try {
-        stratz.set(statsKey(t.heroId, t.position), await fetchHero(opt.stratzToken, t.heroId, t.position, opt.stratzBracket));
+        stratz.set(statsKey(t.heroId, t.position), await withRetry(() => fetchHero(opt.stratzToken!, t.heroId, t.position, opt.stratzBracket), log));
         outcome.ok++;
       } catch (e) {
         const msg = e instanceof Error ? e.message : String(e);
@@ -116,6 +116,17 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
 
   const previous = loadStats();
   const out = new Map<string, BuildStats>();
+  // Neutral picks of every hero in each position: a hero with no picks for a tier gets what its position picks.
+  const byPosition = new Map<number, MatchRecord[]>();
+  for (const recs of od.records.values())
+    for (const r of recs) if (r.parsed && r.neutralHistory?.length) byPosition.set(r.position, [...(byPosition.get(r.position) ?? []), r]);
+  const pooledCache = new Map<string, NeutralStat[]>();
+  const pooledFor = (heroId: number, position: number) => {
+    const ctx = contextFor(c, heroId);
+    const key = `${position}|${ctx.pool}`;
+    if (!pooledCache.has(key)) pooledCache.set(key, neutralsFromRecords(byPosition.get(position) ?? [], ctx));
+    return pooledCache.get(key)!;
+  };
   for (const t of targets) {
     const records = (od.records.get(t.heroId) ?? []).filter((r) => r.position === t.position);
     const s = aggregate(
@@ -124,10 +135,30 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
       records,
       contextFor(c, t.heroId),
     );
-    if (s) out.set(statsKey(t.heroId, t.position), carryOver(s, previous.get(statsKey(t.heroId, t.position))));
+    if (s) {
+      const kept = carryOver(s, previous.get(statsKey(t.heroId, t.position)));
+      out.set(statsKey(t.heroId, t.position), { ...kept, neutrals: fillNeutrals(kept.neutrals.filter((n) => !n.pooled), pooledFor(t.heroId, t.position)) });
+    }
   }
   await saveStats(out, STATS_FILE, outcome);
   return out;
+}
+
+/** STRATZ errors worth waiting out (busy database, rate limit, server hiccup); anything else fails at once. */
+export const RETRYABLE = /capacity|temporarily unavailable|retry in a moment|HTTP (429|500|502|503|504)\b|timed out/i;
+
+/** Runs a request, retrying a busy or briefly failing STRATZ up to twice (after 10 and 30 seconds). */
+export async function withRetry<T>(fn: () => Promise<T>, log: (s: string) => void = () => {}, waits = [10_000, 30_000]): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await fn();
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      if (attempt >= waits.length || !RETRYABLE.test(msg)) throw e;
+      log(`  STRATZ busy (${msg.slice(0, 80)}); retrying in ${waits[attempt] / 1000}s`);
+      await new Promise((r) => setTimeout(r, waits[attempt]));
+    }
+  }
 }
 
 /** How the STRATZ part of a pull went; saved with the stats so the daily summary can say why STRATZ is missing. */

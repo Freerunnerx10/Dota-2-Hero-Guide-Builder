@@ -155,3 +155,27 @@ test("skill order from STRATZ first-skilled and maxed levels (Axe's usual build)
   // Not the standard layout (e.g. only two basic abilities learned): no order rather than a wrong one.
   assert.equal(skillOrderFromStratz({ ...s, firstLevels: s.firstLevels.filter((r) => r.abilityId !== 12) }, ctx({ abilityName: (id) => NAMES[id] })), undefined);
 });
+
+test("tiers a hero has no neutral picks for are filled from its position (all heroes)", async () => {
+  const { fillNeutrals } = await import("../src/stats/aggregate.js");
+  const n = (tier: number, kind: "trinket" | "enhancement", item: string, pr: number) => ({ tier, kind, item, pr, winRate: 0.5 });
+  const own = [n(1, "trinket", "item_chipped_vest", 0.4), n(1, "enhancement", "item_enhancement_brawny", 0.6)];
+  const pooled = [n(1, "trinket", "item_polliwog_charm", 0.5), n(4, "trinket", "item_rattlecage", 0.3), n(4, "enhancement", "item_enhancement_timeless", 0.7)];
+  const out = fillNeutrals(own, pooled);
+  assert.deepEqual(out.filter((x) => x.tier === 1).map((x) => x.item), ["item_chipped_vest", "item_enhancement_brawny"], "the hero's own Tier 1 picks win");
+  assert.deepEqual(out.filter((x) => x.pooled).map((x) => x.item), ["item_rattlecage", "item_enhancement_timeless"]);
+});
+
+test("a busy STRATZ request is retried; other errors aren't", async () => {
+  const { withRetry } = await import("../src/stats/collect.js");
+  let calls = 0;
+  const busy = async () => {
+    if (++calls < 3) throw new Error("STRATZ: Statistics are temporarily unavailable - the analytics database is at capacity. Please retry in a moment.");
+    return "ok";
+  };
+  assert.equal(await withRetry(busy, () => {}, [1, 1]), "ok");
+  assert.equal(calls, 3);
+  calls = 0;
+  await assert.rejects(withRetry(async () => { calls++; throw new Error("HTTP 400: Cannot query field"); }, () => {}, [1, 1]));
+  assert.equal(calls, 1, "a broken query isn't retried");
+});
