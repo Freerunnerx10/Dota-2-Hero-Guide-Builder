@@ -107,10 +107,12 @@ console.log(`Neutral tiers: ${neutralOut.map((t) => `T${t.tier} ${t.trinkets.len
   const loc = parseKV(locTxt.replace(/\\n/g, " "));
   for (const [k, v] of Object.entries(((loc.lang as KV)?.Tokens ?? {}) as KV)) if (typeof v === "string") tokens.set(k.toLowerCase(), v);
   const num = (v: string) => (/^-?\d+(\.\d+)?$/.test(v) ? String(+v) : v);
+  // Names match without case ("%abilitycooldown%"); top-level values (AbilityHealthCost, AbilityCharges…) count too.
   const valueOf = (def: KV, key: string): string | undefined => {
-    const v = ((def.AbilityValues ?? {}) as KV)[key];
+    const find = (o: KV) => Object.entries(o).find(([k]) => k.toLowerCase() === key.toLowerCase())?.[1];
+    const v = find((def.AbilityValues ?? {}) as KV) ?? find(def);
     const raw = typeof v === "string" ? v : typeof v?.value === "string" ? v.value : undefined;
-    return raw?.trim() ? raw.trim().split(/\s+/).map(num).join(" / ") : undefined;
+    return raw?.trim() && /^[-+\d.\s]+$/.test(raw.trim()) ? raw.trim().split(/\s+/).map(num).join(" / ") : undefined;
   };
   const itemText: Record<string, { name: string; sections: { type: string; title: string; text: string }[] }> = {};
   let unresolved = 0;
@@ -119,7 +121,9 @@ console.log(`Neutral tiers: ${neutralOut.map((t) => `T${t.tier} ${t.trinkets.len
     const raw = tokens.get(`dota_tooltip_ability_${key}_description`);
     if (!raw) continue;
     const filled = raw
-      .replace(/%([A-Za-z0-9_]+)%/g, (m, k: string) => valueOf(def, k) ?? (unresolved++, m))
+      // A value the game files don't have is left out rather than shown as "%name%".
+      .replace(/%([A-Za-z0-9_]+)%/g, (m, k: string) => valueOf(def, k) ?? (unresolved++, "\u0000"))
+      .replace(/\s*\u0000\s*/g, " ")
       .replace(/%%/g, "%")
       .replace(/<br\s*\/?>/gi, " ");
     const sections: { type: string; title: string; text: string }[] = [];

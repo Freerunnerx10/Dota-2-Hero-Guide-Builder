@@ -63,7 +63,7 @@ export function aggregate(meta: AggMeta, stratz: StratzHero | undefined, records
       const st = useStratz ? skillOrderFromStratz(stratz!, ctx) : undefined;
       return st ? [st] : skillOrders(parsed, ctx);
     })(),
-    talents: useStratz && stratz!.talents.length ? talentsFromStratz(stratz!, ctx) : talentsFromRecords(parsed, ctx),
+    talents: useStratz ? fillTalentTiers(talentsFromStratz(stratz!, ctx), talentsFromRecords(parsed, ctx)) : talentsFromRecords(parsed, ctx),
     neutrals: neutralsFromRecords(parsed, ctx).length ? neutralsFromRecords(parsed, ctx) : neutralsFromStratz(stratz, ctx),
     neutralPairs: neutralPairsFromRecords(parsed, ctx),
     samples: { stratzMatches: useStratz ? stratz!.matchCount : 0, openDotaMatches: records.length, parsedMatches: parsed.length },
@@ -277,7 +277,24 @@ function perTier(entries: { name: string; m: number; w: number }[], ctx: AggCont
 }
 
 function talentsFromStratz(s: StratzHero, ctx: AggContext): TalentStat[] {
-  return perTier(s.talents.map((t) => ({ name: ctx.abilityName(t.abilityId) ?? "", m: t.matchCount, w: t.winCount })), ctx);
+  const own = perTier(s.talents.map((t) => ({ name: ctx.abilityName(t.abilityId) ?? "", m: t.matchCount, w: t.winCount })), ctx);
+  // STRATZ's talent list can miss a tier; its skill-level rows also count talents, so they fill the gap.
+  const fromLevels = new Map<string, { m: number; w: number }>();
+  for (const r of s.firstLevels ?? []) {
+    const name = ctx.abilityName(r.abilityId);
+    if (!name?.startsWith("special_bonus")) continue;
+    const cur = fromLevels.get(name) ?? { m: 0, w: 0 };
+    cur.m += r.matchCount;
+    cur.w += r.winCount;
+    fromLevels.set(name, cur);
+  }
+  return fillTalentTiers(own, perTier([...fromLevels].map(([name, v]) => ({ name, ...v })), ctx));
+}
+
+/** Adds the tiers `own` lacks from `extra`. */
+export function fillTalentTiers(own: TalentStat[], extra: TalentStat[]): TalentStat[] {
+  const has = new Set(own.map((t) => t.level));
+  return [...own, ...extra.filter((t) => !has.has(t.level))].sort((a, b) => a.level - b.level || b.pr - a.pr);
 }
 
 function talentsFromRecords(parsed: MatchRecord[], ctx: AggContext): TalentStat[] {

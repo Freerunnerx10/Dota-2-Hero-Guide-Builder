@@ -136,8 +136,10 @@ export function abilityTooltip(c: Constants, name: string, header: string): stri
   const a = c.ability(name);
   const f = c.feedAbility(name);
   if (!a && !f) return `${header}\n\nWHAT IT DOES\nNo description available.`;
-  const cooldown = f?.cooldown || (a?.cd ? joinVals(a.cd) : "");
-  const mana = f?.mana || (a?.mc && joinVals(a.mc) !== "0" ? joinVals(a.mc) : "");
+  // OpenDota's copy can hold "undefined" for a skill with no cooldown or mana cost.
+  const real = (x: string) => (/^(undefined|null|0)?$/i.test(x.trim()) || /undefined|NaN/.test(x) ? "" : x);
+  const cooldown = real(f?.cooldown || (a?.cd ? joinVals(a.cd) : ""));
+  const mana = real(f?.mana || (a?.mc ? joinVals(a.mc) : ""));
   const facts = [
     cooldown ? `Cooldown: ${cooldown}s` : "",
     mana ? `Mana: ${mana}` : "",

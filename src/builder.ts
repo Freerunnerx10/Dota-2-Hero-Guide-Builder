@@ -777,8 +777,28 @@ function enhancementTip(c: Constants, g: Guide, item: string, shown: { tier: num
   g.itemTooltips.set(item, base.replace(m[0], `WHAT IT DOES\n${perTier.join("\n") || m[1]}${later}${m[2]}`));
 }
 
+/** Sub-skills OpenDota records in skill orders, and the skill they belong to. */
+const SUB_SKILL: Record<string, string> = {
+  nevermore_shadowraze2: "nevermore_shadowraze1",
+  nevermore_shadowraze3: "nevermore_shadowraze1",
+  phoenix_launch_fire_spirit: "phoenix_fire_spirits",
+  wisp_tether_break: "wisp_tether",
+};
+
+/** Puts each point on the skill the hero actually learns (OpenDota orders can name a sub-skill instead). */
+export function mainSkills(c: Constants, hero: string, sequence: string[]): string[] {
+  const own = new Set((c.heroFeed(hero)?.abilities ?? []).map((a) => a.name));
+  return sequence.map((a) => {
+    if (!own.size || own.has(a)) return a;
+    if (SUB_SKILL[a] && own.has(SUB_SKILL[a])) return SUB_SKILL[a];
+    // Otherwise the hero's skill with the longest shared name start, if it shares more than the hero prefix.
+    const best = [...own].map((o) => [o, [...o].findIndex((ch, i) => ch !== a[i])] as const).sort((x, y) => (y[1] < 0 ? 99 : y[1]) - (x[1] < 0 ? 99 : x[1]))[0];
+    return best && (best[1] < 0 || best[1] > hero.length + 4) ? best[0] : a;
+  });
+}
+
 function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt: BuilderOptions = defaultOptions) {
-  let [main, alt] = stats.skillOrders;
+  let [main, alt] = stats.skillOrders.map((o) => ({ ...o, sequence: mainSkills(c, g.hero, o.sequence) }));
   // No order at all: still explain every skill.
   if (!main?.sequence.length)
     for (const a of c.heroFeed(g.hero)?.abilities ?? [])

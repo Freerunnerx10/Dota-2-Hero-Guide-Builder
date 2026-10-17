@@ -102,6 +102,10 @@ Dates are UTC (DD/MM/YYYY).
 - Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
 
 ### Fixed
+- **Placeholder text like "%AbilityHealthCost%" in tooltips** (206 of 266 guides). Skill descriptions, Aghanim's Scepter and Shard upgrades, and items such as Soul Ring, Consecrated Wraps, Forager's Kit and Dandelion Amulet now show the game's numbers. Numbers the game files don't have are left out rather than shown as a placeholder. (17/10/2026)
+- **"Cooldown: undefineds"** on skills with no cooldown (Phantom Lancer's Juxtapose, Timbersaw's Reactive Armor). (17/10/2026)
+- **Missing talent levels** (Phantom Lancer, Kez, Winter Wyvern, Largo and others): when STRATZ's talent list misses a level, it's filled from STRATZ's skill data or OpenDota. (17/10/2026)
+- **Skill orders naming a sub-skill** (Shadow Fiend's second and third Shadowraze, Phoenix's Launch Fire Spirit, Io's Break Tether) now name the skill you actually level. (17/10/2026)
 - **STRATZ skill orders for heroes that skip a basic skill until level 10** (for example Enigma's Midnight Pulse, Bane's Enfeeble, Death Prophet's Silence, Gyrocopter's Flak Cannon). That skill was taken for a second ultimate, so these heroes fell back to OpenDota's smaller sample. (17/10/2026)
 - **Skill orders now come from STRATZ for most heroes.** STRATZ sends a placeholder entry with its skill data that the tool took for a second ultimate, so many heroes (Juggernaut, Spectre, Tidehunter and others) fell back to OpenDota's much smaller sample. It's now ignored. (17/10/2026)
 - **Skill orders and skill tooltips on rarely played positions** (for example Abaddon Offlane). With few games a normal skill could look "rarely learned", so no order was made and the guide had no skill tooltips. The order is now found from fewer games; if there's still none, the guide uses the hero's most played other position's order and says so, and every skill gets its tooltip either way. (17/10/2026)

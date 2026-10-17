@@ -53,6 +53,23 @@ function resolve(template: string, talent: string, heroValues: [string, Values][
     .trim();
 }
 
+/** One skill's values by lower-case name: "AbilityCooldown" -> "20 / 17 / 14", and Scepter/Shard changes as "bonus_<name>@scepter". */
+function flatValues(def: KV): Record<string, string> {
+  const out: Record<string, string> = {};
+  const fmt = (v: string) => v.trim().split(/\s+/).map((x) => (/^-?\d+(\.\d+)?$/.test(x) ? String(+x) : x)).join(" / ");
+  for (const [k, v] of Object.entries(def)) if (typeof v === "string" && /^Ability[A-Z]/.test(k) && /^[-+\d.\s]+$/.test(v.trim())) out[k.toLowerCase()] = fmt(v);
+  for (const [k, v] of Object.entries((def.AbilityValues ?? {}) as KV)) {
+    if (typeof v === "string") out[k.toLowerCase()] = fmt(v);
+    else {
+      if (typeof v.value === "string") out[k.toLowerCase()] = fmt(v.value);
+      for (const [bk, which] of [["special_bonus_scepter", "scepter"], ["special_bonus_shard", "shard"]] as const)
+        if (typeof v[bk] === "string") out[`bonus_${k.toLowerCase()}@${which}`] = fmt((v[bk] as string).replace(/^[+=x]/, ""));
+    }
+  }
+  return out;
+}
+const abilityValues: Record<string, Record<string, string>> = {};
+
 const files = [...heroIndex.matchAll(/#base\s+"heroes\/(npc_dota_hero_[a-z_]+)\.txt"/g)].map((m) => m[1]);
 const out: Record<string, { name: string; level: number; title: string }[]> = {};
 let unresolved = 0;
@@ -71,6 +88,8 @@ for (const file of files) {
       .sort((a, b) => Number(a[0].slice(7)) - Number(b[0].slice(7)))
       .map(([, v]) => v as string)
       .filter((v) => v.startsWith("special_bonus"));
+    // Every skill's values, so %placeholders% in the hero feed's text can be filled in (src/ability-values.ts).
+    for (const [aname, d] of Object.entries(defs)) if (typeof d !== "string" && !aname.startsWith("special_bonus")) abilityValues[aname] = flatValues(d as KV);
     const short = hname.replace("npc_dota_hero_", "");
     out[short] = slots.map((name, i) => {
       const own = defs[name];
@@ -84,4 +103,5 @@ for (const file of files) {
 }
 await mkdir("knowledge/game", { recursive: true });
 await writeIfChanged("knowledge/game/talents.json", JSON.stringify({ fetchedAt: new Date().toISOString(), heroes: out }, null, 1));
+await writeIfChanged("knowledge/game/ability-values.json", JSON.stringify({ fetchedAt: new Date().toISOString(), abilities: abilityValues }));
 console.log(`Talents for ${Object.keys(out).length} heroes. Unresolved placeholders: ${unresolved}.`);

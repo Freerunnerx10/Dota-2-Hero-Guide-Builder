@@ -226,3 +226,20 @@ test("matches sent for analysis: long games first, then heroes with the fewest a
   assert.deepEqual(picked, [3, 2, 4]);
   assert.deepEqual(pickForParsing([m(1, [1], 30)], parsed, 0), []);
 });
+
+test("%placeholders% in skill text are filled from the game values, or left out", async () => {
+  const { fillVars } = await import("../src/ability-values.js");
+  const v = { abilitycooldown: "17 / 15 / 13", "bonus_abilitycooldown@shard": "-3", rot_radius: "250", "bonus_rot_radius@scepter": "200", rot_slow: "-14 / -20" };
+  assert.equal(fillVars("Cooldown %AbilityCooldown%s.", v), "Cooldown 17 / 15 / 13s.");
+  assert.equal(fillVars("Reduces cooldown by %bonus_AbilityCooldown%s.", v, "shard"), "Reduces cooldown by 3s.");
+  assert.equal(fillVars("Increases radius by %bonus_rot_radius%.", v, "scepter"), "Increases radius by 200.");
+  assert.equal(fillVars("Slows by %rot_slow%%%.", v), "Slows by 14 / 20%.");
+  assert.equal(fillVars("Lasts %missing% seconds.", v), "Lasts seconds.");
+});
+
+test("a talent tier missing from one source is filled from another", async () => {
+  const { fillTalentTiers } = await import("../src/stats/aggregate.js");
+  const t = (name: string, level: number, pr: number) => ({ name, level, pr, winRate: 0.5 });
+  const out = fillTalentTiers([t("a", 10, 0.6), t("b", 20, 1)], [t("x", 10, 0.9), t("c", 15, 0.7), t("d", 25, 0.5)]);
+  assert.deepEqual(out.map((x) => x.name), ["a", "c", "b", "d"]);
+});
