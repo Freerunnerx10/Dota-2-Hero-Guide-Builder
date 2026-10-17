@@ -901,7 +901,12 @@ function addTalents(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt
   const title = (name: string) => c.talent(name)?.title ?? c.abilityDisplay(name);
   for (const level of TALENT_LEVELS) {
     const opts = stats.talents.filter((t) => t.level === level).sort((a, b) => b.pr - a.pr);
-    if (!opts.length) continue;
+    if (!opts.length) {
+      // No pick data for this level (STRATZ sometimes has none): list the game's two options so the level isn't silent.
+      const choices = c.talents(g.hero).filter((t) => t.level === level).map((t) => t.title);
+      if (choices.length) notes.talents.push(`Level ${level}: no pick data yet. Options: ${choices.join(" or ")}`);
+      continue;
+    }
     // Keep the installed talent while it is still close to the most popular one.
     const kept = opts.find((t) => t.name === opt.previous?.abilityOrder.get(level));
     if (kept && kept !== opts[0] && kept.pr >= opts[0].pr - opt.buffers.talent) opts.splice(opts.indexOf(kept), 1), opts.unshift(kept);
