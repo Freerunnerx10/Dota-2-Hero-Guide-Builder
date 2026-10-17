@@ -2,7 +2,7 @@
 
 import type { NeutralTier, Talent } from "../game-data.js";
 import type { StratzHero } from "./stratz.js";
-import type { BuildStats, ItemStat, MatchRecord, NeutralStat, SkillOrder, TalentStat, Unit } from "./types.js";
+import type { BuildStats, ItemStat, MatchRecord, NeutralPair, NeutralStat, SkillOrder, TalentStat, Unit } from "./types.js";
 
 export interface AggContext {
   itemName(id: number): string | undefined;
@@ -65,6 +65,7 @@ export function aggregate(meta: AggMeta, stratz: StratzHero | undefined, records
     })(),
     talents: useStratz && stratz!.talents.length ? talentsFromStratz(stratz!, ctx) : talentsFromRecords(parsed, ctx),
     neutrals: neutralsFromRecords(parsed, ctx).length ? neutralsFromRecords(parsed, ctx) : neutralsFromStratz(stratz, ctx),
+    neutralPairs: neutralPairsFromRecords(parsed, ctx),
     samples: { stratzMatches: useStratz ? stratz!.matchCount : 0, openDotaMatches: records.length, parsedMatches: parsed.length },
   };
 }
@@ -303,6 +304,55 @@ const seconds = (t: string) => {
 export function enhancementOptions(ctx: AggContext, tier: number): Set<string> {
   const t = ctx.neutralTiers.find((x) => x.tier === tier);
   return new Set([...Object.keys(t?.enhancements.global ?? {}), ...Object.keys(t?.enhancements[ctx.pool] ?? {})]);
+}
+
+/** Each game's neutral pick per tier and kind: "tier|kind" -> item. The first pick of each tier counts. */
+function picksByTier(r: MatchRecord, ctx: AggContext): Map<string, string> {
+  const tiers = [...ctx.neutralTiers].sort((a, b) => a.tier - b.tier);
+  const tierAt = (sec: number) => [...tiers].reverse().find((t) => sec >= seconds(t.startTime))?.tier;
+  const picked = new Map<string, string>();
+  for (const h of [...(r.neutralHistory ?? [])].sort((a, b) => a.time - b.time)) {
+    const at = tierAt(h.time);
+    for (const [kind, item] of [["trinket", h.trinket], ["enhancement", h.enhancement]] as const) {
+      if (!item) continue;
+      const valid = (tier: number) =>
+        kind === "trinket" ? !!tiers.find((t) => t.tier === tier)?.trinkets.includes(item) : enhancementOptions(ctx, tier).has(item);
+      const tier = at !== undefined && valid(at) ? at : tiers.find((t) => valid(t.tier))?.tier;
+      if (tier === undefined || picked.has(`${tier}|${kind}`)) continue;
+      picked.set(`${tier}|${kind}`, item);
+    }
+  }
+  return picked;
+}
+
+/** Pairs (item + enhancement) picked at the same tier, most common first. Tiers with fewer than 5 pairs are left out. */
+export function neutralPairsFromRecords(parsed: MatchRecord[], ctx: AggContext): NeutralPair[] {
+  const counts = new Map<string, { tier: number; trinket: string; enhancement: string; n: number; w: number }>();
+  const perTier = new Map<number, number>();
+  for (const r of parsed.filter((x) => x.neutralHistory?.length)) {
+    const picked = picksByTier(r, ctx);
+    for (const t of ctx.neutralTiers.map((x) => x.tier)) {
+      const trinket = picked.get(`${t}|trinket`);
+      const enhancement = picked.get(`${t}|enhancement`);
+      if (!trinket || !enhancement) continue;
+      const key = `${t}|${trinket}|${enhancement}`;
+      const cur = counts.get(key) ?? { tier: t, trinket, enhancement, n: 0, w: 0 };
+      cur.n++;
+      if (r.win) cur.w++;
+      counts.set(key, cur);
+      perTier.set(t, (perTier.get(t) ?? 0) + 1);
+    }
+  }
+  return [...counts.values()]
+    .filter((x) => (perTier.get(x.tier) ?? 0) >= MIN_SAMPLES)
+    .map((x) => ({ tier: x.tier, trinket: x.trinket, enhancement: x.enhancement, pr: x.n / perTier.get(x.tier)!, winRate: x.w / x.n }))
+    .sort((a, b) => a.tier - b.tier || b.pr - a.pr);
+}
+
+/** Tiers the hero has no pairs for get the position's pairs, marked pooled. */
+export function fillPairs(own: NeutralPair[], pooled: NeutralPair[]): NeutralPair[] {
+  const has = new Set(own.map((p) => p.tier));
+  return [...own, ...pooled.filter((p) => !has.has(p.tier)).map((p) => ({ ...p, pooled: true }))];
 }
 
 export function neutralsFromRecords(parsed: MatchRecord[], ctx: AggContext): NeutralStat[] {

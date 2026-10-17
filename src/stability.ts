@@ -55,7 +55,7 @@ export function bar(line: number, buffer: number, previously: boolean | undefine
 // Stat numbers the guides print, recognised by their labels. Only these get a tolerance; every other number
 // (game values in WHAT IT DOES, patch notes, levels) must match exactly.
 const STAT_NUMBER =
-  /(\d+)(?=% (?:picked|WR|win rate|of games|of starting inventories))|(?<=\()(\d+)(?=%, \d+% WR\))|(\d+)(?= matches)|(?<=avg min )(\d+)/g;
+  /(\d+)(?=% (?:picked|WR|win rate|of games|of pairs|of starting inventories))|(?<=\()(\d+)(?=%, \d+% WR[,)])|(\d+)(?= matches)|(?<=avg min )(\d+)/g;
 // Lines that change on every write and never mean the advice changed.
 const VOLATILE_LINE = /^\t"(TimeUpdated|GuideRevision|AssociatedWorkshopItemID|OriginalCreatorID|TimePublished)"|^\s*(Guide and data updated:|Data updated:)/;
 

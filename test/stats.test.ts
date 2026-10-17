@@ -179,3 +179,22 @@ test("a busy STRATZ request is retried; other errors aren't", async () => {
   await assert.rejects(withRetry(async () => { calls++; throw new Error("HTTP 400: Cannot query field"); }, () => {}, [1, 1]));
   assert.equal(calls, 1, "a broken query isn't retried");
 });
+
+test("neutral item + enhancement pairs are counted per tier and filled from the position", async () => {
+  const { neutralPairsFromRecords, fillPairs } = await import("../src/stats/aggregate.js");
+  const recs = Array.from({ length: 12 }, (_, i) =>
+    rec(i, { neutralHistory: [{ time: 60, trinket: "item_occult_bracelet", enhancement: i < 8 ? "item_enhancement_brawny" : "item_enhancement_vital" }] }),
+  );
+  const pairs = neutralPairsFromRecords(recs, ctx());
+  assert.deepEqual(pairs.map((p) => [p.tier, p.trinket, p.enhancement, Math.round(p.pr * 100)]), [
+    [1, "item_occult_bracelet", "item_enhancement_brawny", 67],
+    [1, "item_occult_bracelet", "item_enhancement_vital", 33],
+  ]);
+  assert.equal(pairs[0].winRate, 4 / 8, "win rate of the games with that pair");
+  assert.deepEqual(neutralPairsFromRecords(recs.slice(0, 3), ctx()), [], "too few pairs at a tier: none");
+  // Only the default records' Tier 2 pick has an enhancement Axe can't be offered: no Tier 2 pair.
+  assert.ok(!neutralPairsFromRecords(Array.from({ length: 12 }, (_, i) => rec(i)), ctx()).some((p) => p.tier === 2));
+  const pooled = [{ tier: 1, trinket: "x", enhancement: "y", pr: 0.5, winRate: 0.5 }, { tier: 2, trinket: "item_essence_ring", enhancement: "item_enhancement_tough", pr: 0.4, winRate: 0.6 }];
+  const out = fillPairs(pairs, pooled);
+  assert.deepEqual(out.filter((p) => p.pooled).map((p) => p.tier), [2], "only tiers the hero lacks come from the position");
+});

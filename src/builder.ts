@@ -675,13 +675,19 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
   const name = (i: string) => c.item(i)?.dname ?? i.replace(/^item_(enhancement_)?/, "").replace(/_/g, " ").replace(/\b\w/g, (x) => x.toUpperCase());
   /** enhancement -> tiers it is shown at, with pick data if any */
   const shownEnh = new Map<string, { tier: number; pr?: number; winRate?: number; pooled?: boolean }[]>();
+  /** item -> "MOST PICKED WITH" lines */
+  const bestWith = new Map<string, string[]>();
   for (const t of [...c.neutrals].sort((a, b) => a.tier - b.tier)) {
     const tier = t.tier;
     const options = enhancementOptions(ctx, tier);
     const ranked = (kind: "trinket" | "enhancement") =>
       stats.neutrals.filter((n) => n.tier === tier && n.kind === kind && (kind === "trinket" || options.has(n.item))).sort((a, b) => b.pr - a.pr);
-    const trinkets = ranked("trinket").slice(0, opt.neutralsPerTier);
-    const enh = ranked("enhancement").slice(0, 1);
+    // The most common item + enhancement pair at this tier (picked together in the same games).
+    const pair = (stats.neutralPairs ?? []).find((p) => p.tier === tier && options.has(p.enhancement) && t.trinkets?.includes(p.trinket));
+    const withPair = <T extends { item: string }>(list: T[], all: T[], item?: string) =>
+      item && !list.some((n) => n.item === item) && all.find((n) => n.item === item) ? [...list, all.find((n) => n.item === item)!] : list;
+    const trinkets = withPair(ranked("trinket").slice(0, opt.neutralsPerTier), ranked("trinket"), pair?.trinket);
+    const enh = withPair(ranked("enhancement").slice(0, 1), ranked("enhancement"), pair?.enhancement);
     // No pick data: the hero's own options for this tier, attribute pool first (it holds the attribute-specific ones).
     const fallback = enh.length ? [] : [...Object.keys(t.enhancements[pool] ?? {}), ...Object.keys(t.enhancements.global ?? {})].filter((i, k, a) => a.indexOf(i) === k);
     // No trinket pick data (Tier 5 unlocks so late that few games reach it): list the tier's trinkets so the
@@ -693,6 +699,11 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
     for (const n of trinkets) tip(c, g, n.item, "NEUTRAL", `Tier ${tier} · ${n.pooled ? `popular with ${posLabel} (all heroes): ` : ""}${pct(n.pr)} picked · ${pct(n.winRate)} WR`);
     for (const n of enh) shownEnh.set(n.item, [...(shownEnh.get(n.item) ?? []), { tier, pr: n.pr, winRate: n.winRate, pooled: n.pooled }]);
     for (const i of fallback) shownEnh.set(i, [...(shownEnh.get(i) ?? []), { tier }]);
+    if (pair) {
+      const stat = `(${pct(pair.pr)} of pairs, ${pct(pair.winRate)} WR${pair.pooled ? `, all Pos ${stats.position}` : ""})`;
+      for (const [item, other] of [[pair.trinket, pair.enhancement], [pair.enhancement, pair.trinket]])
+        bestWith.set(item, [...(bestWith.get(item) ?? []), `- Tier ${tier}: ${name(other)} ${stat}`]);
+    }
     const items = [...trinkets.map((n) => n.item), ...trinketFallback, ...enh.map((n) => n.item), ...fallback];
     if (items.length) g.itemCategories.push({ title: `Neutral Tier ${tier}${t.startTime ? ` (${t.startTime})` : ""}`, items } satisfies ItemCategory);
     const parts = [
@@ -701,9 +712,17 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
       ...(trinketFallback.length ? [`item options: ${trinketFallback.map(name).join(", ")}`] : []),
       ...(fallback.length ? [`enhancement options: ${fallback.map(name).join(", ")}`] : []),
     ];
-    if (parts.length) lines.push(`Tier ${tier}${t.startTime ? ` (${t.startTime})` : ""}: ${parts.join(" + ")}`);
+    const pairStat = pair ? `(${pct(pair.pr)} of pairs, ${pct(pair.winRate)} WR${pair.pooled ? `, all Pos ${stats.position}` : ""})` : "";
+    const sameAsTop = pair && trinkets[0]?.item === pair.trinket && enh[0]?.item === pair.enhancement;
+    const best = !pair ? "" : sameAsTop ? `; most often picked together ${pairStat}` : `; most picked pair: ${name(pair.trinket)} + ${name(pair.enhancement)} ${pairStat}`;
+    if (parts.length) lines.push(`Tier ${tier}${t.startTime ? ` (${t.startTime})` : ""}: ${parts.join(" + ")}${best}`);
   }
   for (const [item, tiers] of shownEnh) enhancementTip(c, g, item, tiers, pool);
+  // "BEST WITH": the item or enhancement most often picked alongside this one.
+  for (const [item, notes] of bestWith) {
+    const tipText = g.itemTooltips.get(item);
+    if (tipText) g.itemTooltips.set(item, `${tipText}\n\nMOST PICKED WITH\n${notes.join("\n")}`);
+  }
   return lines;
 }
 

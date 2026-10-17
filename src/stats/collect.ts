@@ -5,10 +5,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import type { Constants } from "../constants.js";
-import { aggregate, fillNeutrals, neutralsFromRecords, type AggContext } from "./aggregate.js";
+import { aggregate, fillNeutrals, fillPairs, neutralPairsFromRecords, neutralsFromRecords, type AggContext } from "./aggregate.js";
 import { collectOpenDota } from "./opendota.js";
 import { fetchHero, fetchMatchups, type StratzHero } from "./stratz.js";
-import type { BuildStats, MatchRecord, NeutralStat } from "./types.js";
+import type { BuildStats, MatchRecord, NeutralPair, NeutralStat } from "./types.js";
 
 export const STATS_FILE = "knowledge/stats/latest.json";
 export const statsKey = (heroId: number, position: number) => `${heroId}:${position}`;
@@ -131,6 +131,13 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
   for (const recs of od.records.values())
     for (const r of recs) if (r.parsed && r.neutralHistory?.length) byPosition.set(r.position, [...(byPosition.get(r.position) ?? []), r]);
   const pooledCache = new Map<string, NeutralStat[]>();
+  const pairCache = new Map<string, NeutralPair[]>();
+  const pooledPairsFor = (heroId: number, position: number) => {
+    const ctx = contextFor(c, heroId);
+    const key = `${position}|${ctx.pool}`;
+    if (!pairCache.has(key)) pairCache.set(key, neutralPairsFromRecords(byPosition.get(position) ?? [], ctx));
+    return pairCache.get(key)!;
+  };
   const pooledFor = (heroId: number, position: number) => {
     const ctx = contextFor(c, heroId);
     const key = `${position}|${ctx.pool}`;
@@ -151,6 +158,7 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
       out.set(statsKey(t.heroId, t.position), {
         ...kept,
         neutrals: fillNeutrals(kept.neutrals.filter((n) => !n.pooled), pooledFor(t.heroId, t.position)),
+        neutralPairs: fillPairs((kept.neutralPairs ?? []).filter((p) => !p.pooled), pooledPairsFor(t.heroId, t.position)),
         matchups: matchups.get(t.heroId) ?? old?.matchups,
       });
     }
@@ -196,6 +204,7 @@ export function carryOver(s: BuildStats, old: BuildStats | undefined): BuildStat
   if (!s.skillOrders.length && old.skillOrders.length) (out.skillOrders = old.skillOrders), kept.push("skill order");
   if (!s.talents.length && old.talents.length) (out.talents = old.talents), kept.push("talents");
   if (!s.neutrals.length && old.neutrals.length) (out.neutrals = old.neutrals), kept.push("neutral items");
+  if (!s.neutralPairs?.length && old.neutralPairs?.length) (out.neutralPairs = old.neutralPairs), kept.push("neutral pairs");
   if (!s.startingInventory.length && old.startingInventory.length) (out.startingInventory = old.startingInventory), kept.push("starting items");
   if (!s.items.length && old.items.length) (out.items = old.items), kept.push("items");
   return kept.length ? { ...out, carriedOver: kept } : out;

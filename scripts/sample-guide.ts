@@ -69,6 +69,10 @@ export const SAMPLE_AXE: BuildStats = {
     { tier: 5, kind: "trinket", item: "item_dezun_bloodrite", pr: 0.3, winRate: 0.52 },
     { tier: 5, kind: "trinket", item: "item_minotaur_horn", pr: 0.25, winRate: 0.55 },
   ],
+  neutralPairs: [
+    { tier: 1, trinket: "item_chipped_vest", enhancement: "item_enhancement_brawny", pr: 0.31, winRate: 0.54 },
+    { tier: 2, trinket: "item_poor_mans_shield", enhancement: "item_enhancement_tough", pr: 0.28, winRate: 0.53, pooled: true },
+  ],
   samples: { stratzMatches: 9419, openDotaMatches: 40, parsedMatches: 25 },
 };
 

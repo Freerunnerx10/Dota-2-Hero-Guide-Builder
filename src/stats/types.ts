@@ -45,6 +45,17 @@ export interface Matchup {
   advantage: number;
 }
 
+/** A neutral item and enhancement picked together at a tier. */
+export interface NeutralPair {
+  tier: number;
+  trinket: string;
+  enhancement: string;
+  /** Share of this tier's picks that were this pair. */
+  pr: number;
+  winRate: number;
+  pooled?: boolean;
+}
+
 export interface BuildStats {
   heroId: number;
   position: number; // 1..5
@@ -58,6 +69,8 @@ export interface BuildStats {
   startingItems: { item: string; pr: number; winRate: number }[];
   items: ItemStat[];
   skillOrders: SkillOrder[];
+  /** Most common neutral item + enhancement pair per tier (OpenDota analysed games). */
+  neutralPairs?: NeutralPair[];
   /** Best and worst opponents by win rate (STRATZ). */
   matchups?: { best: Matchup[]; worst: Matchup[] };
   talents: TalentStat[];

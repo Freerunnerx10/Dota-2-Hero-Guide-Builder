@@ -35,8 +35,8 @@ Level 20: +40 Counter Helix Damage — 58% picked, 58% WR. Other option: +15 Str
 Level 25: +85 Berserker's Call AoE — 81% picked, 62% WR. Other option: +150 Culling Blade Damage (19% picked, 70% WR)
 
 NEUTRAL ITEMS (per tier: trinket + enhancement)
-Tier 1 (0:00): Chipped Vest (40%, 52% WR) + Brawny (60%, 53% WR)
-Tier 2 (15:00): Poor Man's Shield (45%, 51% WR) + Tough (50%, 52% WR)
+Tier 1 (0:00): Chipped Vest (40%, 52% WR) + Brawny (60%, 53% WR); most often picked together (31% of pairs, 54% WR)
+Tier 2 (15:00): Poor Man's Shield (45%, 51% WR) + Tough (50%, 52% WR); most often picked together (28% of pairs, 53% WR, all Pos 3)
 Tier 3 (25:00): Cloak of Flames (35%, 50% WR) + enhancement options: Brawny, Tough, Crude, Quickened, Greedy
 Tier 4 (35:00): Conjurer's Catalyst (30%, 51% WR) + enhancement options: Brawny, Tough, Crude, Quickened, Timeless
 Tier 5 (60:00): Dezun Bloodrite (30%, 52% WR) + enhancement options: Hulking, Timeless, Evolved, Fleetfooted, Vampiric
@@ -46,7 +46,7 @@ COUNTERED BY (items enemies may buy against you)
 - Counter Helix (passive): Silver Edge
 
 MATCHUPS (from what each hero's skills do, not win rates)
-\"X answers Y\" means that skill stops, reveals or weakens it.
+'X answers Y' means that skill stops, reveals or weakens it.
 Strong against:
 - Phantom Lancer: your Counter Helix answers their Juxtapose and Doppelganger
 - Enigma: your Berserker's Call answers their Black Hole; your Counter Helix answers their Demonic Summoning
@@ -60,12 +60,12 @@ Weak against:
 - Naga Siren: their Ensnare (with Aghanim's Scepter) answers your Counter Helix
 - Phantom Assassin: their Fan of Knives (with Aghanim's Scepter) answers your Counter Helix
 
-Guide and data updated: 15/10/2026 12:17 UTC"
+Guide and data updated: 17/10/2026 06:55 UTC"
 	"GuideRevision"		"1"
 	"AssociatedWorkshopItemID"		"0x0000000000000000"
 	"OriginalCreatorID"		"0x0000000000000000"
 	"GuideFormatVersion"		"2"
-	"TimeUpdated"		"0x000000006AD0C442"
+	"TimeUpdated"		"0x000000006AD31BD2"
 	"TimePublished"		"0x0000000000000000"
 	"ItemBuild"
 	{
@@ -88,6 +88,13 @@ Guide and data updated: 15/10/2026 12:17 UTC"
 			{
 				"item"		"item_soul_ring"
 			}
+			"Losing Lane — Regen & Survival"
+			{
+				"item"		"item_flask"
+				"item"		"item_enchanted_mango"
+				"item"		"item_bracer"
+				"item"		"item_infused_raindrop"
+			}
 			"Mid Game (12-35 min)"
 			{
 				"item"		"item_blade_mail"
@@ -108,7 +115,6 @@ Guide and data updated: 15/10/2026 12:17 UTC"
 			}
 			"Offlane Items — Laning"
 			{
-				"item"		"item_bracer"
 				"item"		"item_helm_of_iron_will"
 				"item"		"item_orb_of_corrosion"
 				"item"		"item_ring_of_health"
@@ -470,7 +476,37 @@ PAIRS WITH
 
 COUNTERED BY
 - Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration."
-			"item_bracer"		"ROLE · Offlane option · 12% picked · 50% WR · avg min 5
+			"item_flask"		"LOSING LANE · buy these if your lane is going badly
+
+WHAT IT DOES
+USE - Salve: Grants 30 health regeneration to the target for 13 seconds.  If the unit is attacked by an enemy hero or Roshan, the effect is lost.
+
+USE IT FOR
+Strong healing over time when you are not being attacked.
+
+BUY IT WHEN
+You keep losing health in lane faster than you can get it back. Use it out of the fight: damage from enemy heroes cancels it.
+
+PAIRS WITH
+- Clarity: heals and mana together keep a support in lane.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration."
+			"item_enchanted_mango"		"LOSING LANE · buy these if your lane is going badly
+
+WHAT IT DOES
+Stats: +0.4 Health Regeneration
+USE - Eat Mango: Instantly restores 100 mana.
+
+USE IT FOR
+Instant mana to cast a key spell, and can be shared.
+
+BUY IT WHEN
+You need a little health regen, or mana for one more spell, right away.
+
+COUNTERED BY
+No direct counter."
+			"item_bracer"		"LOSING LANE · buy these if your lane is going badly
 
 WHAT IT DOES
 Stats: +5 Strength, +2 Agility, +2 Intelligence, +0.75 Health Regeneration, +50 Health
@@ -479,10 +515,25 @@ USE IT FOR
 Cheap strength, agility and intelligence.
 
 BUY IT WHEN
-Early stat item for strength heroes.
+You're being pushed around in lane: cheap stats make you tankier and hit harder.
 
 COUNTERED BY
 No direct counter: it only gives attributes or health."
+			"item_infused_raindrop"		"LOSING LANE · buy these if your lane is going badly
+
+WHAT IT DOES
+Stats: +0.6 Mana Regeneration
+PASSIVE - Magical Damage Block: Consumes a charge to block 120 magic damage from damage instances over 75 damage.  Comes with 6 charges.
+
+USE IT FOR
+Blocks magic damage and gives mana regen.
+
+BUY IT WHEN
+The enemy lane deals a lot of magic damage with spells: it blocks part of each big hit.
+
+COUNTERED BY
+- Magic resistance: Bloodstone, Parasma. Physical damage ignores it; these lower magic resistance.
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mana Burn, Mind Flare). Mana burn drains the extra mana."
 			"item_helm_of_iron_will"		"ROLE · Offlane option · 5% picked · 50% WR · avg min 8
 
 WHAT IT DOES
@@ -719,7 +770,10 @@ USE IT FOR
 T1. Returns damage to every attacker.
 
 COUNTERED BY
-Only attacks trigger it: spells avoid the returned damage."
+Only attacks trigger it: spells avoid the returned damage.
+
+MOST PICKED WITH
+- Tier 1: Brawny (31% of pairs, 54% WR)"
 			"item_polliwog_charm"		"NEUTRAL · Tier 1 · 20% picked · 50% WR
 
 WHAT IT DOES
@@ -739,7 +793,10 @@ USE IT FOR
 T2. Blocks damage from every attack.
 
 COUNTERED BY
-- Armor: Orb of Blight, Orb of Corrosion, Desolator, Assault Cuirass, Stygian Desolator; heroes: Slardar (Corrosive Haze), Dazzle (Weave), Templar Assassin (Meld). Armor reduction lowers it; magic damage ignores armor."
+- Armor: Orb of Blight, Orb of Corrosion, Desolator, Assault Cuirass, Stygian Desolator; heroes: Slardar (Corrosive Haze), Dazzle (Weave), Templar Assassin (Meld). Armor reduction lowers it; magic damage ignores armor.
+
+MOST PICKED WITH
+- Tier 2: Tough (28% of pairs, 53% WR, all Pos 3)"
 			"item_cloak_of_flames"		"NEUTRAL · Tier 3 · 35% picked · 50% WR
 
 WHAT IT DOES
@@ -812,7 +869,10 @@ Stats: +230 Health, +9 Health Regeneration, +25% Slow Resistance
 Offered at Tier 1 (level 1), Tier 2 (level 2), Tier 3 (level 3), Tier 4 (level 4): later tiers offer stronger versions.
 
 COUNTERED BY
-- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration."
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration.
+
+MOST PICKED WITH
+- Tier 1: Chipped Vest (31% of pairs, 54% WR)"
 			"item_enhancement_tough"		"NEUTRAL · Tier 2 enhancement · 50% picked · 52% WR
 
 WHAT IT DOES
@@ -826,7 +886,10 @@ Offered at Tier 1 (level 1), Tier 2 (level 2), Tier 3 (level 3), Tier 4 (level 4
 
 COUNTERED BY
 - Armor: Orb of Blight, Orb of Corrosion, Desolator, Assault Cuirass, Stygian Desolator; heroes: Slardar (Corrosive Haze), Dazzle (Weave), Templar Assassin (Meld). Armor reduction lowers it; magic damage ignores armor.
-- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+
+MOST PICKED WITH
+- Tier 2: Poor Man's Shield (28% of pairs, 53% WR, all Pos 3)"
 			"item_enhancement_crude"		"NEUTRAL · Tier 3 enhancement option (no pick data yet)
 
 WHAT IT DOES
