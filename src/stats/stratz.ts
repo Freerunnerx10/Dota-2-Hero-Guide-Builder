@@ -161,7 +161,7 @@ export async function describeFields(token: string, used: string[]): Promise<str
 export async function sampleHero(token: string): Promise<string[]> {
   // Skill data for heroes whose STRATZ skill order failed: per ability, games learned and the most common first/max level.
   const out: string[] = [];
-  for (const [heroId, position] of [[33, 3], [3, 5], [64, 5], [43, 2], [72, 4]] as const) {
+  for (const [heroId, position] of [[74, 2], [145, 2], [155, 3]] as const) {
     try {
       const h = await fetchHero(token, heroId, position, "DIVINE_IMMORTAL");
       const sum = (rows: { abilityId: number; level: number; matchCount: number }[] = []) => {
@@ -174,7 +174,7 @@ export async function sampleHero(token: string): Promise<string[]> {
         }
         return [...by].map(([id, v]) => `${id}:${v.games}@${v.modal}`).join(" ");
       };
-      out.push(`hero ${heroId} pos ${position}: ${h.matchCount} games; first ${sum(h.firstLevels)}; max ${sum(h.maxLevels)}`);
+      out.push(`hero ${heroId} pos ${position}: ${h.matchCount} games; first ${sum(h.firstLevels)}; max ${sum(h.maxLevels)}; talents ${h.talents.map((t) => `${t.abilityId}:${t.matchCount}`).join(" ")}`);
     } catch (e) {
       out.push(`hero ${heroId} pos ${position}: ${e instanceof Error ? e.message : e}`);
     }
