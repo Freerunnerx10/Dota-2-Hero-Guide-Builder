@@ -409,6 +409,8 @@ const SKILL_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18];
  * max first, within the rule that a skill's level can't exceed half the hero's level (rounded up).
  * Returns undefined for other layouts (e.g. Invoker), which keep OpenDota's order or none.
  */
+const NOT_A_SKILL = /^(special_bonus|ability_base|generic_hidden|dota_empty)/;
+
 export function skillOrderFromStratz(s: StratzHero, ctx: AggContext): SkillOrder | undefined {
   if (!s.firstLevels?.length || !s.matchCount) return undefined;
   // Abilities learned in most games make the layout (one ultimate, three basics). With few games STRATZ's rows can
@@ -427,7 +429,8 @@ function stratzOrderAt(s: StratzHero, ctx: AggContext, share: number): SkillOrde
   const modal = (rows: { level: number; matchCount: number }[]) => rows.reduce((a, b) => (b.matchCount > a.matchCount ? b : a));
   for (const id of new Set((s.firstLevels ?? []).map((r) => r.abilityId))) {
     const name = ctx.abilityName(id);
-    if (!name || name.startsWith("special_bonus") || talentNames.has(name)) continue;
+    // Id 0 ("ability_base") is a placeholder row STRATZ returns in most games, not a skill.
+    if (!id || !name || NOT_A_SKILL.test(name) || talentNames.has(name)) continue;
     const rows = (s.firstLevels ?? []).filter((r) => r.abilityId === id);
     const games = rows.reduce((a, r) => a + r.matchCount, 0);
     if (games < s.matchCount * share) continue; // learned in too few games: not a normal skill

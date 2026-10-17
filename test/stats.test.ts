@@ -154,6 +154,8 @@ test("skill order from STRATZ first-skilled and maxed levels (Axe's usual build)
   assert.deepEqual(order!.sequence, [BH, CH, CH, BC, CH, CB, CH, BC, BC, BC, CB, BH, BH, BH, CB]);
   // Not the standard layout (e.g. only two basic abilities learned): no order rather than a wrong one.
   assert.equal(skillOrderFromStratz({ ...s, firstLevels: s.firstLevels.filter((r) => r.abilityId !== 12) }, ctx({ abilityName: (id) => NAMES[id] })), undefined);
+  // STRATZ's placeholder row (ability id 0, first taken at 16 in most games) isn't a second ultimate.
+  assert.ok(skillOrderFromStratz({ ...s, firstLevels: [...s.firstLevels, row(0, 16, 800)] }, ctx({ abilityName: (id) => (id === 0 ? "ability_base" : NAMES[id]) })));
   // Few games: one basic skill's rows add up to under half the games. The order is still found.
   const thin = { ...s, firstLevels: [row(10, 1, 900), row(11, 2, 800), row(12, 4, 300), row(13, 6, 990)] };
   assert.equal(skillOrderFromStratz(thin, ctx({ abilityName: (id) => NAMES[id] }))?.sequence.length, 15);

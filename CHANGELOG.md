@@ -101,6 +101,7 @@ Dates are UTC (DD/MM/YYYY).
 - Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
 
 ### Fixed
+- **Skill orders now come from STRATZ for most heroes.** STRATZ sends a placeholder entry with its skill data that the tool took for a second ultimate, so many heroes (Juggernaut, Spectre, Tidehunter and others) fell back to OpenDota's much smaller sample. It's now ignored. (17/10/2026)
 - **Skill orders and skill tooltips on rarely played positions** (for example Abaddon Offlane). With few games a normal skill could look "rarely learned", so no order was made and the guide had no skill tooltips. The order is now found from fewer games; if there's still none, the guide uses the hero's most played other position's order and says so, and every skill gets its tooltip either way. (17/10/2026)
 - **A busy STRATZ dropped a hero's stats for the day.** Requests that STRATZ answers with "temporarily unavailable" or a server error are now retried twice (after 10 and 30 seconds). (17/10/2026)
 - **Guides listed an item's own parts as options**, e.g. Magic Stick as situational when Magic Wand is already core. A part of a core item is no longer listed again in the Situational or role groups. (16/10/2026)
