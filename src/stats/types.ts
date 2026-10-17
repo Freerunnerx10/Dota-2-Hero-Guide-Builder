@@ -36,6 +36,15 @@ export interface NeutralStat {
   pooled?: boolean;
 }
 
+/** How a hero does against one opponent (STRATZ, all positions, the bracket used for stats). */
+export interface Matchup {
+  heroId: number;
+  games: number;
+  winRate: number;
+  /** STRATZ's advantage score: positive means this hero does better than expected against that opponent. */
+  advantage: number;
+}
+
 export interface BuildStats {
   heroId: number;
   position: number; // 1..5
@@ -49,6 +58,8 @@ export interface BuildStats {
   startingItems: { item: string; pr: number; winRate: number }[];
   items: ItemStat[];
   skillOrders: SkillOrder[];
+  /** Best and worst opponents by win rate (STRATZ). */
+  matchups?: { best: Matchup[]; worst: Matchup[] };
   talents: TalentStat[];
   neutrals: NeutralStat[];
   samples: { stratzMatches: number; openDotaMatches: number; parsedMatches: number };

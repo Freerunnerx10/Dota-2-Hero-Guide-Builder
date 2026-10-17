@@ -7,7 +7,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import type { Constants } from "../constants.js";
 import { aggregate, fillNeutrals, neutralsFromRecords, type AggContext } from "./aggregate.js";
 import { collectOpenDota } from "./opendota.js";
-import { fetchHero, type StratzHero } from "./stratz.js";
+import { fetchHero, fetchMatchups, type StratzHero } from "./stratz.js";
 import type { BuildStats, MatchRecord, NeutralStat } from "./types.js";
 
 export const STATS_FILE = "knowledge/stats/latest.json";
@@ -78,6 +78,7 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
   const stratz = new Map<string, StratzHero>();
 
   const outcome: StratzOutcome = { tried: 0, ok: 0, failed: 0 };
+  const matchups = new Map<number, NonNullable<BuildStats["matchups"]>>();
   if (opt.stratzToken) {
     log(`STRATZ: ${targets.length} hero/position pulls (about ${Math.ceil((targets.length * 2) / 60)} min).`);
     for (const t of targets) {
@@ -97,6 +98,15 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
         }
       }
     }
+    // Best and worst opponents, once per hero (not per position).
+    if (outcome.ok)
+      for (const heroId of new Set(targets.map((t) => t.heroId))) {
+        try {
+          matchups.set(heroId, await withRetry(() => fetchMatchups(opt.stratzToken!, heroId, opt.stratzBracket), log));
+        } catch (e) {
+          log(`  STRATZ matchups ${c.hero(heroId)?.localized_name}: ${e instanceof Error ? e.message : e}`);
+        }
+      }
   } else {
     outcome.error = "STRATZ_TOKEN not set";
     log("STRATZ_TOKEN not set: using OpenDota only (smaller samples).");
@@ -137,7 +147,12 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
     );
     if (s) {
       const kept = carryOver(s, previous.get(statsKey(t.heroId, t.position)));
-      out.set(statsKey(t.heroId, t.position), { ...kept, neutrals: fillNeutrals(kept.neutrals.filter((n) => !n.pooled), pooledFor(t.heroId, t.position)) });
+      const old = previous.get(statsKey(t.heroId, t.position));
+      out.set(statsKey(t.heroId, t.position), {
+        ...kept,
+        neutrals: fillNeutrals(kept.neutrals.filter((n) => !n.pooled), pooledFor(t.heroId, t.position)),
+        matchups: matchups.get(t.heroId) ?? old?.matchups,
+      });
     }
   }
   await saveStats(out, STATS_FILE, outcome);

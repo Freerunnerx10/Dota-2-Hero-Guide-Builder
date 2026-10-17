@@ -7,6 +7,7 @@
 // argument used here with STRATZ's live schema and lists what it actually offers if anything differs.
 
 import { postJson } from "../http.js";
+import type { Matchup } from "./types.js";
 
 const URL = "https://api.stratz.com/graphql";
 const DELAY_MS = 2000; // ~1,800/hour, under the default 2,000/hour
@@ -20,6 +21,7 @@ export const USED_FIELDS: Record<string, string[]> = {
   abilityMinLevel: ["heroId", "bracketBasicIds", "positionIds"],
   abilityMaxLevel: ["heroId", "bracketBasicIds", "positionIds"],
   itemNeutral: ["heroId", "bracketBasicIds", "positionIds"],
+  heroVsHeroMatchup: ["heroId", "bracketBasicIds", "take"],
 };
 
 const HERO_QUERY = `
@@ -81,6 +83,26 @@ export async function fetchHero(token: string, heroId: number, position: number,
   };
 }
 
+/** Opponents this hero has played at least this many games against before a matchup counts. */
+const MATCHUP_MIN_GAMES = 100;
+
+/** Best and worst opponents for a hero (all positions) in a bracket, by STRATZ's advantage score. */
+export async function fetchMatchups(token: string, heroId: number, bracket: string, take = 5): Promise<{ best: Matchup[]; worst: Matchup[] }> {
+  const q = `query($h: Short!, $b: [RankBracketBasicEnum]) { heroStats { heroVsHeroMatchup(heroId: $h, bracketBasicIds: $b, take: 40) {
+    advantage { vs { heroId2 matchCount winCount synergy } }
+    disadvantage { vs { heroId2 matchCount winCount synergy } }
+  } } }`;
+  const m = (await gql(token, q, { h: heroId, b: [bracket] })).heroStats.heroVsHeroMatchup;
+  const rows = (list: any[] | undefined): Matchup[] =>
+    (list?.[0]?.vs ?? [])
+      .filter((r: any) => r.matchCount >= MATCHUP_MIN_GAMES && r.heroId2 !== heroId)
+      .map((r: any) => ({ heroId: r.heroId2, games: r.matchCount, winRate: r.winCount / r.matchCount, advantage: r.synergy }));
+  return {
+    best: rows(m.advantage).filter((r) => r.advantage > 0).sort((a, b) => b.advantage - a.advantage).slice(0, take),
+    worst: rows(m.disadvantage).filter((r) => r.advantage < 0).sort((a, b) => a.advantage - b.advantage).slice(0, take),
+  };
+}
+
 /** Compares the fields this tool uses with STRATZ's live schema. Returns problems (empty = all good). */
 export async function checkSchema(token: string): Promise<string[]> {
   const d = await gql(token, "{ __schema { queryType { fields { name type { name ofType { name } } } } } }");
@@ -100,6 +122,7 @@ export async function checkSchema(token: string): Promise<string[]> {
   if (problems.length) return problems;
   try {
     await fetchHero(token, 2, 3, "DIVINE_IMMORTAL"); // checks the selected sub-fields too
+    await fetchMatchups(token, 2, "DIVINE_IMMORTAL");
   } catch (e) {
     // Show what each used field really returns, so the query can be corrected without guessing.
     return [e instanceof Error ? e.message : String(e), ...(await describeFields(token, Object.keys(USED_FIELDS)))];

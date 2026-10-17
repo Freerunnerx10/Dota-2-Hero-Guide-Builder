@@ -308,3 +308,13 @@ test("a part of a core item (Magic Stick when Magic Wand is core) is not listed 
   const options = g.itemCategories.filter((x) => /Situational| Items — /.test(x.title)).flatMap((x) => x.items);
   assert.ok(!options.includes("item_magic_stick"));
 });
+
+test("MATCHUPS uses win rates when STRATZ has them, with the skill reason where there is one", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const stats = { ...SAMPLE_AXE, matchups: { best: [{ heroId: 32, games: 400, winRate: 0.56, advantage: 4 }], worst: [{ heroId: 104, games: 300, winRate: 0.44, advantage: -5 }] } };
+  const g = buildGuide(c, stats, 0, "7.41f");
+  assert.match(g.overview, /MATCHUPS \(win rates\)/);
+  assert.match(g.overview, /- Riki: 56% WR in 400 matches/);
+  assert.match(g.overview, /Weak against:\n- Legion Commander: 44% WR in 300 matches/);
+  assert.doesNotMatch(buildGuide(c, SAMPLE_AXE, 0, "7.41f").overview, /MATCHUPS \(win rates\)/, "without the data it falls back to skills");
+});

@@ -48,7 +48,7 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
   - `TAG_ANSWERS`: which `how` answers which tag.
   - `ITEM_COUNTERED_BY`: what beats an item.
   - These feed COUNTERS / COUNTERED BY / GOOD AGAINST in tooltips, and COUNTERED BY and MATCHUPS in the overview.
-  - MATCHUPS (`matchups()` in builder.ts) ranks heroes by how their skills answer each other (weights in `HOW_WEIGHT` / `TAG_WEIGHT`). It is not based on win rates, and the overview heading says so.
+  - MATCHUPS: with STRATZ data, `winRateMatchupLines` lists the best/worst opponents from `heroVsHeroMatchup` (`fetchMatchups` in stratz.ts, once per hero, all positions, 100+ games, sorted by STRATZ's advantage score) and adds the skill reason from `edges`/`describe`. Without it, `matchups()` ranks heroes by how their skills answer each other (weights in `HOW_WEIGHT` / `TAG_WEIGHT`) and the heading says it isn't win-rate based.
   - Every `ABILITY_COUNTERS` entry must be supported by that ability's own description in `knowledge/game/heroes.json`. Don't add an entry from general knowledge if the text doesn't say it (e.g. a knockback interrupting channels).
 - `src/item-effects.ts`: what each item gives its owner, read from its game values, and what answers each effect. Drives COUNTERED BY for every item, neutral trinket and enhancement. Only positive values count; enhancements can have negative "penalty" values.
 - `src/role-items.ts`: `ROLE_ITEMS`, the item options for each position (laning / mid / late). They become the "<Role> Items — Laning" and "— Mid Game" groups and fill "Super Late & Turbo — Situational". The hero's own pick rates decide the order, and items already shown elsewhere are skipped.

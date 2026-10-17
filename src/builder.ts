@@ -175,7 +175,9 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
     { name: "talents", priority: 7, lines: section("TALENTS (the pick most players take, and the other option)", notes.talents) },
     { name: "neutral items", priority: 5, lines: section("NEUTRAL ITEMS (per tier: trinket + enhancement)", neutralLines) },
     { name: "countered by", priority: 3, lines: opt.countersInOverview ? section("COUNTERED BY (items enemies may buy against you)", counteredBy(c, g.hero)) : [] },
-    { name: "matchups", priority: 2, lines: opt.matchupsInOverview ? section("MATCHUPS (from what each hero's skills do, not win rates)", matchupLines(c, g.hero)) : [] },
+    { name: "matchups", priority: 2, lines: !opt.matchupsInOverview ? [] : stats.matchups?.best.length || stats.matchups?.worst.length
+      ? section("MATCHUPS (win rates)", winRateMatchupLines(c, g.hero, stats.matchups!, stats.bracketLabel))
+      : section("MATCHUPS (from what each hero's skills do, not win rates)", matchupLines(c, g.hero)) },
     { name: "recent changes", priority: 1, lines: recentChangeLines(c, g.hero, patch).length ? ["", ...recentChangeLines(c, g.hero, patch)] : [] },
     { name: "footer", priority: Infinity, lines: ["", footerLine(now)] },
   ];
@@ -249,6 +251,23 @@ export function matchups(c: Constants, hero: string): { strong: string[]; weak: 
     strong: rank(others.map((h) => [h, edges(hero, h)]), "your"),
     weak: rank(others.map((h) => [h, edges(h, hero)]), "their"),
   };
+}
+
+/** MATCHUPS from STRATZ win rates, with the skill reason (from the counter data) where there is one. */
+function winRateMatchupLines(c: Constants, hero: string, m: NonNullable<BuildStats["matchups"]>, bracket: string): string[] {
+  liveData(c);
+  const line = (x: (typeof m.best)[number], strong: boolean) => {
+    const other = c.heroShortName(x.heroId);
+    const e = strong ? edges(hero, other) : edges(other, hero);
+    return `- ${heroTitle(c, other)}: ${pct(x.winRate)} WR in ${x.games} matches${e.length ? `; ${describe(e, strong ? "your" : "their")}` : ""}`;
+  };
+  return [
+    `Your win rate against each hero in ${bracket} games, all positions. Where a skill explains it, the reason follows.`,
+    "Strong against:",
+    ...(m.best.length ? m.best.map((x) => line(x, true)) : ["- No hero stands out."]),
+    "Weak against:",
+    ...(m.worst.length ? m.worst.map((x) => line(x, false)) : ["- No hero stands out."]),
+  ];
 }
 
 function matchupLines(c: Constants, hero: string): string[] {
