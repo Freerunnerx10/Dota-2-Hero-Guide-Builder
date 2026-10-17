@@ -105,7 +105,7 @@ Setup (once): add your STRATZ token as a repository secret named `STRATZ_TOKEN` 
 ## Notes
 
 - **Publishing:** Dota stores each guide's Workshop link in the local file. Copying a freshly generated file over it breaks that link and the next publish creates a new guide, so always use `--install` (or the update) rather than copying files. Edit and publish from one PC; Steam Cloud and the Workshop carry the guides to your other PCs.
-- **Rate limits:** STRATZ allows 2,000 requests an hour on a free token. OpenDota allows 60 a minute and 3,000 a day without a key (calls above that are charged with a key), so the tool scans the match feed once for all heroes, caches matches, and stops at `--max-requests` (default 1,500).
+- **Rate limits:** STRATZ allows 2,000 requests an hour on a free token. OpenDota allows 60 a minute and 3,000 a day without a key (calls above that are charged with a key), so the tool scans the match feed once for all heroes, caches matches, and stops at `--max-requests` (default 1,500). After each pull it asks OpenDota to analyse up to 100 high-rank matches it hasn't analysed yet (`--parse-requests`, 0 turns it off; each counts as 10 requests, and the total is kept under 3,000 a day), favouring long games and heroes with little data, so later pulls have more skill and neutral item data.
 - **Sample sizes:** skill orders and neutral picks need matches whose replays OpenDota has parsed. When a pull has too few, the guide keeps that section from the previous pull rather than emptying it.
 - **Rank bracket:** STRATZ data uses the Divine/Immortal bracket; OpenDota's match feed filters by average match rank, down to Divine 5.
 - **Dota2ProTracker** is no longer used: its terms of service forbid automated access and reuse of its data.

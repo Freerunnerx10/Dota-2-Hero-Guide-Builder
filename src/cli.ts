@@ -26,6 +26,7 @@ Usage: npm start -- [hero ...] [options]
   --dry-run              with --install: show what would change, write nothing
   --guides-dir DIR       explicit Steam guides folder (needed with several accounts)
   --max-requests N       OpenDota network requests allowed this run (default 1500; free limit is 3000/day)
+  --parse-requests N     Unanalysed matches to send to OpenDota for analysis after the pull (default 100; each costs 10 requests; 0 = off)
   --max-tooltip N        cap each item/skill tooltip at N characters (drops trailing sections, counters first)
   --min-change N         with --install: rewrite a guide only if a pick/win rate moved N+ points (default 5)
                          or anything else changed (items, skills, talents, text, game values)
@@ -46,7 +47,7 @@ async function main() {
   if (flag("version")) return console.log(`Dota 2 Guide Builder v${VERSION}`);
   if (flag("help") || !args.length) return console.log(HELP);
 
-  const valueFlags = new Set(["positions", "min-matches", "min-share", "patch", "out", "guides-dir", "max-requests", "max-tooltip", "min-change"]);
+  const valueFlags = new Set(["positions", "min-matches", "min-share", "patch", "out", "guides-dir", "max-requests", "parse-requests", "max-tooltip", "min-change"]);
   const heroQueries: string[] = [];
   for (let i = 0; i < args.length; i++) {
     if (args[i].startsWith("--")) {
@@ -99,7 +100,7 @@ async function main() {
   // Stats.
   const stats = flag("no-pull")
     ? loadStats()
-    : await collectStats(c, pullTargets, { ...defaultCollectOptions, maxRequests: +(val("max-requests") ?? defaultCollectOptions.maxRequests) });
+    : await collectStats(c, pullTargets, { ...defaultCollectOptions, maxRequests: +(val("max-requests") ?? defaultCollectOptions.maxRequests), parseRequests: +(val("parse-requests") ?? defaultCollectOptions.parseRequests) });
   const minMatchesFor = (s: BuildStats) => +(val("min-matches") ?? (s.sources.includes("STRATZ") ? 30 : 8));
   const report = fromInstalled ? positionReport(installedTargets, stats, minMatchesFor) : { newPositions: [], fading: [] };
   const label = (n: PositionNote) => `${c.hero(n.heroId).localized_name} ${POSITION_LABELS[n.position]} (Pos ${n.position}, ${Math.round(n.share * 100)}% of its games)`;

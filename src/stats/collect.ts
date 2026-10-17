@@ -22,6 +22,8 @@ export interface CollectOptions {
   perHero: number;
   maxRequests: number;
   maxFeedPages: number;
+  /** Unanalysed matches to send to OpenDota for analysis after each pull (each costs 10 of the 3,000 daily requests). */
+  parseRequests: number;
   minRank: number;
   log: (s: string) => void;
 }
@@ -35,6 +37,7 @@ export const defaultCollectOptions: CollectOptions = {
   perHero: 25,
   maxRequests: 1500,
   maxFeedPages: 60,
+  parseRequests: 100,
   minRank: 75,
   log: console.log,
 };
@@ -120,6 +123,7 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
     minRank: opt.minRank,
     maxRequests: opt.maxRequests,
     maxFeedPages: opt.maxFeedPages,
+    parseRequests: opt.parseRequests,
     apiKey: opt.openDotaKey,
     log,
   });

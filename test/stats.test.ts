@@ -213,3 +213,12 @@ test("neutral item + enhancement pairs are counted per tier and filled from the 
   const out = fillPairs(pairs, pooled);
   assert.deepEqual(out.filter((p) => p.pooled).map((p) => p.tier), [2], "only tiers the hero lacks come from the position");
 });
+
+test("matches sent for analysis: long games first, then heroes with the fewest analysed games", async () => {
+  const { pickForParsing } = await import("../src/stats/opendota.js");
+  const m = (id: number, heroes: number[], min: number) => ({ id, heroes, duration: min * 60 });
+  const parsed = new Map([[1, 20], [2, 0], [3, 5]]);
+  const picked = pickForParsing([m(1, [1], 30), m(2, [2], 30), m(3, [1], 65), m(4, [3], 35)], parsed, 3).map((x) => x.id);
+  assert.deepEqual(picked, [3, 2, 4]);
+  assert.deepEqual(pickForParsing([m(1, [1], 30)], parsed, 0), []);
+});

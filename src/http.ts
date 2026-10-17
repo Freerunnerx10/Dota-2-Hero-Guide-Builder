@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, rmSync, statSync } from "node:fs";
 import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { promisify } from "node:util";
 import { homedir } from "node:os";
@@ -67,6 +67,19 @@ export async function postJson<T>(url: string, body: unknown, headers: Record<st
   lastRequest = Date.now();
   if (res.status < 200 || res.status >= 300) throw new Error(`${url} -> HTTP ${res.status}: ${res.body.slice(0, 300)}`);
   return JSON.parse(res.body) as T;
+}
+
+export const cachePath = (cacheName: string, ext = "json") => join(CACHE_DIR, `${cacheName}.${ext}`);
+/** How long ago a cache entry was written, or undefined if there is none. */
+export function cacheAgeMs(cacheName: string, ext = "json"): number | undefined {
+  try {
+    return Date.now() - statSync(cachePath(cacheName, ext)).mtimeMs;
+  } catch {
+    return undefined;
+  }
+}
+export function dropCache(cacheName: string, ext = "json") {
+  rmSync(cachePath(cacheName, ext), { force: true });
 }
 
 /** True if this cache entry exists (used to count only real network requests against a budget). */

@@ -5,7 +5,9 @@
 // so this is frugal: the public match feed is scanned once for all heroes, each match is fetched once and
 // used for every wanted hero in it, match details are cached for 30 days, and a run stops at maxRequests.
 
-import { getJson, isCached } from "../http.js";
+import { cacheAgeMs, cachePath, dropCache, getJson, isCached, postJson } from "../http.js";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import { estimatePositions, type LanePlayer } from "./positions.js";
 import type { MatchRecord } from "./types.js";
 
@@ -19,6 +21,8 @@ export interface OpenDotaOptions {
   minRank: number; // average rank tier of the match (OpenDota caps this at 75 = Divine 5)
   maxRequests: number; // network requests allowed this run (cache hits are free)
   maxFeedPages: number;
+  /** Unanalysed matches to ask OpenDota to analyse after the pull (each counts as 10 requests); 0 = none. */
+  parseRequests?: number;
   apiKey?: string;
   log?: (s: string) => void;
 }
@@ -28,6 +32,8 @@ export interface OpenDotaResult {
   requests: number;
   matchesFetched: number;
   budgetHit: boolean;
+  /** Matches sent for analysis this run. */
+  parseRequested?: number;
 }
 
 const teamOf = (t: number[] | string) => (Array.isArray(t) ? t : String(t).split(",").map(Number));
@@ -64,7 +70,7 @@ export async function collectOpenDota(wanted: Map<number, Set<number>>, opt: Ope
   };
 
   // 1. Scan the public match feed once for every wanted hero.
-  const candidates: { id: number; heroes: number[] }[] = [];
+  const candidates: { id: number; heroes: number[]; duration: number }[] = [];
   const seen = new Map<number, number>();
   let before: number | undefined;
   let pages = 0;
@@ -79,7 +85,7 @@ export async function collectOpenDota(wanted: Map<number, Set<number>>, opt: Ope
       if (r.start_time < opt.sinceUnix) old = true;
       const heroes = [...teamOf(r.radiant_team), ...teamOf(r.dire_team)].filter((h) => wanted.has(h));
       if (!heroes.length) continue;
-      candidates.push({ id: r.match_id, heroes });
+      candidates.push({ id: r.match_id, heroes, duration: Number(r.duration ?? 0) });
       for (const h of heroes) seen.set(h, (seen.get(h) ?? 0) + 1);
     }
     before = Math.min(...rows.map((r) => r.match_id));
@@ -92,6 +98,8 @@ export async function collectOpenDota(wanted: Map<number, Set<number>>, opt: Ope
   const parsedCount = new Map<number, number>();
   let matchesFetched = 0;
   let budgetHit = false;
+  const unparsed: { id: number; heroes: number[]; duration: number }[] = [];
+  const unparsedIds = new Set(readUnparsed());
   for (const c of candidates) {
     const needs = c.heroes.filter((h) => (parsedCount.get(h) ?? 0) < opt.perHero);
     if (!needs.length) continue;
@@ -99,6 +107,8 @@ export async function collectOpenDota(wanted: Map<number, Set<number>>, opt: Ope
       budgetHit = true;
       break;
     }
+    // An unanalysed match may have been analysed since it was saved (e.g. after a parse request): fetch it again.
+    if (isCached(`od_match_${c.id}`) && unparsedIds.has(c.id) && (cacheAgeMs(`od_match_${c.id}`) ?? 0) > 12 * 3600 * 1000) dropCache(`od_match_${c.id}`);
     let match: any;
     try {
       match = await get(`${API}/matches/${c.id}${key ? `?${key.slice(1)}` : ""}`, `od_match_${c.id}`, 30 * DAY);
@@ -107,6 +117,7 @@ export async function collectOpenDota(wanted: Map<number, Set<number>>, opt: Ope
       continue;
     }
     matchesFetched++;
+    if (match.version == null) unparsed.push(c);
     for (const heroId of c.heroes) {
       const p = match.players?.find((x: any) => x.hero_id === heroId);
       if (!p) continue;
@@ -120,5 +131,50 @@ export async function collectOpenDota(wanted: Map<number, Set<number>>, opt: Ope
     }
   }
   log(`OpenDota: ${matchesFetched} matches used, ${requests} network requests${budgetHit ? " (request budget reached)" : ""}.`);
-  return { records, requests, matchesFetched, budgetHit };
+
+  // 3. Ask OpenDota to analyse unanalysed matches, so later pulls have more skill and neutral item data.
+  let parseRequested = 0;
+  const wantParses = Math.min(opt.parseRequests ?? 0, Math.floor((DAILY_LIMIT - requests) / PARSE_COST));
+  for (const c of pickForParsing(unparsed, parsedCount, wantParses)) {
+    try {
+      await postJson(`${API}/request/${c.id}${key ? `?${key.slice(1)}` : ""}`, {}, {}, delayMs);
+      parseRequested++;
+      requests += PARSE_COST;
+    } catch (e) {
+      log(`  OpenDota analysis request stopped: ${e instanceof Error ? e.message.replace(/api_key=[^&\s]+/g, "api_key=***").slice(0, 160) : e}`);
+      break;
+    }
+  }
+  if (parseRequested) {
+    log(`OpenDota: asked for ${parseRequested} matches to be analysed (ready for the next pull).`);
+    saveUnparsed([...unparsedIds, ...unparsed.map((u) => u.id)]);
+  }
+  return { records, requests, matchesFetched, budgetHit, parseRequested };
+}
+
+/** OpenDota's free daily request limit; a parse request counts as 10 requests. */
+const DAILY_LIMIT = 3000;
+const PARSE_COST = 10;
+/** Games this long reach Tier 5 neutral items (60:00), which have the least data. */
+const LONG_GAME = 50 * 60;
+
+/** Which unanalysed matches to send: long games first, then those with the heroes that have the fewest analysed games. */
+export function pickForParsing<T extends { id: number; heroes: number[]; duration: number }>(unparsed: T[], parsedCount: Map<number, number>, n: number): T[] {
+  if (n <= 0) return [];
+  const need = (c: T) => Math.min(...c.heroes.map((h) => parsedCount.get(h) ?? 0));
+  return [...unparsed].sort((a, b) => Number(b.duration >= LONG_GAME) - Number(a.duration >= LONG_GAME) || need(a) - need(b) || b.duration - a.duration).slice(0, n);
+}
+
+/** Ids of matches seen unanalysed, so their saved copy is re-fetched once it may have been analysed. */
+const UNPARSED_CACHE = "od_unparsed_ids";
+function readUnparsed(): number[] {
+  try {
+    return isCached(UNPARSED_CACHE) ? JSON.parse(readFileSync(cachePath(UNPARSED_CACHE), "utf8")) : [];
+  } catch {
+    return [];
+  }
+}
+function saveUnparsed(ids: number[]) {
+  mkdirSync(dirname(cachePath(UNPARSED_CACHE)), { recursive: true });
+  writeFileSync(cachePath(UNPARSED_CACHE), JSON.stringify([...new Set(ids)].slice(-5000)));
 }

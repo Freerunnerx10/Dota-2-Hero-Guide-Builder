@@ -179,5 +179,6 @@ Every change must be recorded in `CHANGELOG.md`, in the same commit as the chang
   - whether enhancement items display inside the "Neutral Tier N" item groups
   - whether long tooltips get cut off (the overview is protected by the 8,000-byte limit in `src/limits.ts`)
 - **Cloud build:** the first trial run (OpenDota only, no `STRATZ_TOKEN`) took about 45 minutes and built 312 guides from a median of 12 games per hero/position. It needs STRATZ, and STRATZ's reachability from GitHub's servers is unverified. OpenDota's analysed games do record enhancement picks.
+- **OpenDota analysis requests:** after each pull `collectOpenDota` POSTs `/request/{match_id}` for up to `parseRequests` (default 100) unanalysed feed matches (`pickForParsing`: 50+ min games first, then heroes with the fewest analysed games). Each counts as 10 requests (unverified against current OpenDota docs); the total is capped at 3,000/day. Ids are saved in the cache (`od_unparsed_ids`) so a saved unanalysed copy is re-fetched after 12 h on the PC (the cloud has no cache between runs).
 - **OpenDota:** the parse rate limits skill-order and neutral data. Combos with too few parsed matches carry the previous data forward or omit the section.
 - `meta.config.json` (`patch`, `mmr` label) is a fallback only; the patch normally comes from `knowledge/game/patch.json`.
