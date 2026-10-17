@@ -439,10 +439,13 @@ function stratzOrderAt(s: StratzHero, ctx: AggContext, share: number): SkillOrde
     by.set(name, { name, games, first: modal(rows).level, maxAt: m?.level ?? 99, maxShare: m ? m.matchCount / games : 0 });
   }
   const all = [...by.values()];
-  const ults = all.filter((a) => a.first >= 6);
-  const basics = all.filter((a) => a.first < 6);
-  if (ults.length !== 1 || basics.length !== 3) return undefined;
-  const ult = ults[0].name;
+  // The ultimate is first taken at 6 or later; a basic skill can be too (e.g. Midnight Pulse at 10). The one taken
+  // earliest from 6 is the ultimate, any later one a basic.
+  const late = all.filter((a) => a.first >= 6).sort((a, b) => a.first - b.first);
+  if (!late.length || (late.length > 1 && late[1].first === late[0].first)) return undefined;
+  const ult = late[0].name;
+  const basics = all.filter((a) => a.name !== ult);
+  if (basics.length !== 3) return undefined;
   const points = new Map(basics.map((b) => [b.name, 0]));
   const byFirst = [...basics].sort((a, b) => a.first - b.first);
   const byMax = [...basics].sort((a, b) => a.maxAt - b.maxAt || a.first - b.first);
