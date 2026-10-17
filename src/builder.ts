@@ -407,6 +407,24 @@ function tip(c: Constants, g: Guide, name: string, kind: Parameters<typeof itemT
   g.itemTooltips.set(name, sections.join("\n\n"));
 }
 
+/** Core item groups: "Early Game (0-12 min)", or for Lone Druid "Spirit Bear — Early Game (0-12 min)". */
+export const CORE_TITLE = /^(?:(?:Spirit Bear|Lone Druid) — )?(Early|Mid|Late) Game \(/;
+
+/**
+ * Lone Druid: Lone Druid's own purchases that are really for the Spirit Bear: parts of the bear's items
+ * (Maelstrom on the way to the bear's Mjollnir). Basic parts are left alone.
+ */
+function bearParts(c: Constants, stats: BuildStats, floor: number): Set<string> {
+  const items = c.game?.items ?? {};
+  const parts = new Set<string>();
+  const addParts = (i: string) => {
+    for (const p of items[i]?.components ?? []) if (!parts.has(p)) parts.add(p), addParts(p);
+  };
+  stats.items.filter((e) => e.unit === "spirit_bear" && e.pr >= floor).forEach((e) => addParts(e.item));
+  const ownFinal = new Set(stats.items.filter((e) => e.unit === "hero").map((e) => e.item));
+  return new Set([...ownFinal].filter((i) => parts.has(i) && (items[i]?.components?.length ?? 0) > 0));
+}
+
 function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions) {
   const starting = stats.startingInventory;
   if (starting.length) g.itemCategories.push({ title: CAT_STARTING, items: starting });
@@ -415,14 +433,25 @@ function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions
     tip(c, g, name, "STARTING", e && e.pr >= 0.005 ? `in ${pct(e.pr)} of starting inventories` : "standard start");
   }
 
-  const pool = stats.items.filter((e) => e.unit === "hero" && e.avgMinute != null);
+  // Lone Druid: each phase gets a Spirit Bear group and a Lone Druid group, so it's clear what to buy for whom and when.
+  const ld = g.hero === "lone_druid";
+  const forBear = ld ? bearParts(c, stats, opt.situationalFloor) : new Set<string>();
+  const isBear = (e: ItemStat) => e.unit === "spirit_bear" || forBear.has(e.item);
+  const pool = stats.items.filter((e) => !isBear(e) && e.avgMinute != null);
+  const bearPool = stats.items.filter((e) => isBear(e) && e.avgMinute != null);
+  const owners: { prefix: string; pool: ItemStat[]; bear: boolean }[] = ld
+    ? [{ prefix: "Spirit Bear — ", pool: bearPool, bear: true }, { prefix: "Lone Druid — ", pool, bear: false }]
+    : [{ prefix: "", pool, bear: false }];
   const phases: [string, (m: number) => boolean][] = [
     [`Early Game (0-${EARLY_END} min)`, (m) => m < EARLY_END],
     [`Mid Game (${EARLY_END}-${MID_END} min)`, (m) => m >= EARLY_END && m < MID_END],
     [`Late Game (${MID_END}+ min)`, (m) => m >= MID_END],
   ];
-  for (const [label, inPhase] of phases) {
-    const entries = pool.filter((e) => inPhase(e.avgMinute!));
+  const bearTips: [ItemStat, "CORE" | "SITUATIONAL"][] = [];
+  for (const [phase, inPhase] of phases)
+  for (const owner of owners) {
+    const label = owner.prefix + phase;
+    const entries = owner.pool.filter((e) => inPhase(e.avgMinute!));
     const floor = label.startsWith("Late") ? opt.lateSituationalFloor : opt.situationalFloor;
     // With an installed guide, items keep their group unless they clearly cross the line (see stability.ts).
     const prev = opt.previous;
@@ -435,12 +464,14 @@ function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions
       .slice(0, opt.maxSituational);
     if (core.length) g.itemCategories.push({ title: label, items: core.map((e) => e.item) });
     if (sit.length) g.itemCategories.push({ title: `${label.split(" (")[0]} — Situational`, items: sit.map((e) => e.item) });
-    for (const e of core) tip(c, g, e.item, "CORE", statLine(e));
-    for (const e of sit) tip(c, g, e.item, "SITUATIONAL", statLine(e));
+    // Bear tooltips are written after Lone Druid's, so an item both carry keeps his tooltip plus the bear's part.
+    for (const e of core) (owner.bear ? bearTips.push([e, "CORE"]) : tip(c, g, e.item, "CORE", statLine(e)));
+    for (const e of sit) (owner.bear ? bearTips.push([e, "SITUATIONAL"]) : tip(c, g, e.item, "SITUATIONAL", statLine(e)));
   }
+  for (const [e, kind] of bearTips) bearTip(c, g, e, kind);
 
   addLosingLane(c, g, stats, pool);
-  addSpiritBear(c, g, stats, opt);
+  if (ld) addBearUntimed(c, g, stats, opt);
   ensureBoots(c, g, pool);
   addRoleItems(c, g, stats, pool, opt);
   if (opt.lateStaples) addLateStaples(c, g, pool, stats.heroId);
@@ -458,7 +489,7 @@ function dropPartsOfCore(c: Constants, g: Guide) {
   const addParts = (i: string) => {
     for (const p of items[i]?.components ?? []) if (!parts.has(p)) parts.add(p), addParts(p);
   };
-  for (const cat of g.itemCategories) if (/^(Early|Mid|Late) Game \(/.test(cat.title)) cat.items.forEach(addParts);
+  for (const cat of g.itemCategories) if (CORE_TITLE.test(cat.title)) cat.items.forEach(addParts);
   if (!parts.size) return;
   for (const cat of g.itemCategories)
     if (/Situational| Items — /.test(cat.title)) cat.items = cat.items.filter((i) => !parts.has(i));
@@ -477,12 +508,12 @@ function addLosingLane(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat
   const STAT: Record<string, string> = { str: "item_bracer", agi: "item_wraith_band", int: "item_null_talisman" };
   const statItem = STAT[attr] ?? Object.values(STAT).sort((a, b) => (pr.get(b) ?? 0) - (pr.get(a) ?? 0))[0];
   const usesMana = attr === "int" || stats.position >= 4;
-  const core = new Set(g.itemCategories.filter((x) => /^(Early|Mid|Late) Game \(/.test(x.title)).flatMap((x) => x.items));
+  const core = new Set(g.itemCategories.filter((x) => CORE_TITLE.test(x.title)).flatMap((x) => x.items));
   const wand = core.has("item_magic_wand") || core.has("item_magic_stick") ? [] : ["item_magic_wand"];
   const items = ["item_flask", ...(usesMana ? ["item_clarity"] : []), "item_enchanted_mango", ...wand, statItem, "item_infused_raindrop"]
     .filter((i) => c.item(i) && !core.has(i));
   if (!items.length) return;
-  const at = g.itemCategories.findIndex((x) => x.title.startsWith("Mid Game"));
+  const at = g.itemCategories.findIndex((x) => /^(?:.* — )?Mid Game/.test(x.title));
   g.itemCategories.splice(at < 0 ? g.itemCategories.length : at, 0, { title: "Losing Lane — Regen & Survival", items });
   for (const i of items) tip(c, g, i, "LOSING LANE", "buy these if your lane is going badly");
 }
@@ -556,17 +587,16 @@ function addSuperLateSituational(c: Constants, g: Guide, stats: BuildStats, pool
   for (const i of items) roleTip(c, g, i, role?.name ?? "Late", pool);
 }
 
-/** Lone Druid: items that usually end up on the Spirit Bear get their own categories. */
-function addSpiritBear(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions) {
-  const bear = stats.items.filter((e) => e.unit === "spirit_bear" && e.pr >= opt.situationalFloor);
-  if (!bear.length) return;
-  const order = (a: ItemStat, b: ItemStat) => (a.avgMinute ?? 99) - (b.avgMinute ?? 99) || b.pr - a.pr;
-  const core = bear.filter((e) => e.pr >= opt.coreThreshold).sort(order);
-  const sit = bear.filter((e) => e.pr < opt.coreThreshold).sort((a, b) => b.pr - a.pr).slice(0, opt.maxSituational);
-  if (core.length) g.itemCategories.push({ title: "Spirit Bear — Core", items: core.map((e) => e.item) });
-  if (sit.length) g.itemCategories.push({ title: "Spirit Bear — Situational", items: sit.map((e) => e.item) });
-  for (const e of core) bearTip(c, g, e, "CORE");
-  for (const e of sit) bearTip(c, g, e, "SITUATIONAL");
+/** Lone Druid: bear items seen only in final inventories (no purchase time) go in one more bear group. */
+function addBearUntimed(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions) {
+  const shown = new Set(g.itemCategories.flatMap((x) => x.items));
+  const rest = stats.items
+    .filter((e) => e.unit === "spirit_bear" && e.avgMinute == null && e.pr >= opt.situationalFloor && !shown.has(e.item))
+    .sort((a, b) => b.pr - a.pr)
+    .slice(0, opt.maxSituational);
+  if (!rest.length) return;
+  g.itemCategories.push({ title: "Spirit Bear — Situational (any time)", items: rest.map((e) => e.item) });
+  for (const e of rest) bearTip(c, g, e, e.pr >= opt.coreThreshold ? "CORE" : "SITUATIONAL");
 }
 
 /** Facts about the Spirit Bear from Summon Spirit Bear's own description and notes (current game data). */
@@ -610,7 +640,7 @@ function bearTip(c: Constants, g: Guide, e: ItemStat, kind: "CORE" | "SITUATIONA
 function bearOverview(c: Constants): string[] {
   const f = bearFacts(c);
   return [
-    "Most items go on the Spirit Bear: it carries its own inventory and does most of the fighting. Its items are in the \"Spirit Bear\" groups.",
+    "Most items go on the Spirit Bear: it carries its own inventory and does most of the fighting. Each phase has a 'Spirit Bear' group and a 'Lone Druid' group: buy the bear's items for the bear and the others for Lone Druid himself.",
     ...(f.leash ? [`The bear can't attack while it is more than ${f.leash} away from Lone Druid.`] : []),
     ...(f.backlash ? [`If the bear dies, Lone Druid loses ${f.backlash} of his max health.`] : []),
     ...(f.universal ? ["Attributes from items count for the bear the way they do for Universal heroes."] : []),

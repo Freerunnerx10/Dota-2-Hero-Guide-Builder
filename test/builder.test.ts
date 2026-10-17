@@ -86,8 +86,12 @@ test("Lone Druid gets Spirit Bear groups", () => {
     ] };
   const g = buildGuide(c, ld, 0, "7.41f");
   const cats = Object.fromEntries(g.itemCategories.map((x) => [x.title, x.items]));
-  assert.deepEqual(cats["Spirit Bear — Core"], ["item_maelstrom"]);
-  assert.deepEqual(cats["Spirit Bear — Situational"], ["item_basher"]);
+  // Each phase: the bear's group, then Lone Druid's. Items with no purchase time go in "Spirit Bear — Situational (any time)".
+  assert.deepEqual(cats["Spirit Bear — Mid Game (12-35 min)"], ["item_maelstrom"]);
+  assert.deepEqual(cats["Lone Druid — Early Game (0-12 min)"], ["item_phase_boots"]);
+  assert.deepEqual(cats["Spirit Bear — Situational (any time)"], ["item_basher"]);
+  const titles = g.itemCategories.map((x) => x.title);
+  assert.ok(titles.indexOf("Lone Druid — Early Game (0-12 min)") < titles.indexOf("Spirit Bear — Mid Game (12-35 min)"));
   assert.ok(g.overview.includes("Not enough recent games to call a skill order yet."));
 });
 

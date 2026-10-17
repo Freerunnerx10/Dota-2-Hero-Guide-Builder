@@ -89,6 +89,7 @@ Dates are UTC (DD/MM/YYYY).
   - Recent changes from Valve's patch notes.
 
 ### Changed
+- **Lone Druid's items are grouped by time and by who carries them.** Each phase now has a "Spirit Bear — Early / Mid / Late Game" group followed by a "Lone Druid — …" group, so the guide shows what to buy for the bear and for Lone Druid, and when. Parts of the bear's items (Maelstrom on the way to its Mjollnir) are listed with the bear. Bear items with no purchase time are in "Spirit Bear — Situational (any time)". (17/10/2026)
 - **MATCHUPS now use real win rates.** The overview lists the heroes this hero does best and worst against in Divine/Immortal games (from STRATZ, at least 100 games each), with the win rate and, where a skill explains it, the reason (e.g. "Riki: 56% WR in 412 matches; your Lightning Bolt answers their Cloak and Dagger"). Without that data it falls back to the skill-based list. (17/10/2026)
 - **Skill orders for every standard hero.** 364 of 635 hero/positions had no skill order (too few analysed OpenDota games), so those guides gave no level-up highlights in game. Skill orders now come from STRATZ: the level each skill is usually first taken and the level it's usually maxed, across thousands of games. Only heroes with unusual skill layouts (e.g. Invoker) use OpenDota's order. (16/10/2026)
 - **Starting items from STRATZ** when OpenDota has fewer than 50 analysed games: items bought at the start in 40%+ of STRATZ's games, instead of the single most common kit among a handful of games. (16/10/2026)

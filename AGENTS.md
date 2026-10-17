@@ -74,7 +74,7 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
 - **Invoker** (`src/invoker.ts`):
   - `INVOKER_RECIPES` holds each spell's orb recipe. Recipes aren't in the game files; `validate.ts` checks every orb is named in the spell's description.
   - `addInvoker` in builder.ts adds the overview section and recipe lists on the orb and Invoke tooltips.
-- **Lone Druid:** `bearTip`, `bearFacts` and `bearOverview` in builder.ts. Bear facts are parsed from Summon Spirit Bear's description and notes, so they follow patches.
+- **Lone Druid:** `addItems` makes per-phase groups for each owner ("Spirit Bear — Early Game (0-12 min)", then "Lone Druid — Early Game (0-12 min)"; `CORE_TITLE` matches both prefixes, and `CORE_GROUP` in stability.ts too). Lone Druid's purchases that are parts of bear items go with the bear (`bearParts`); bear items without a purchase time go in "Spirit Bear — Situational (any time)" (`addBearUntimed`). `bearTip`, `bearFacts` and `bearOverview` in builder.ts. Bear facts are parsed from Summon Spirit Bear's description and notes, so they follow patches.
 - `src/hero-notes.ts`: `ROLE_NOTES` (Pos 1–5) and `HERO_NOTES` (every hero; `section` = playstyle/laning/item/ability).
 - `src/item-notes.ts`, `item-pairs.ts`, `situational.ts`, `knowledge.ts`, `ability-notes.ts`: hand-written item/skill guidance.
 - `src/patch-notes.ts`: RECENT CHANGES from Valve's patch notes.

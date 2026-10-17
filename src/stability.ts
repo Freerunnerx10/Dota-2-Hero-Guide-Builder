@@ -14,7 +14,7 @@ export interface PreviousGuide {
   abilityOrder: Map<number, string>;
 }
 
-const CORE_GROUP = /^(Early|Mid|Late) Game \(/;
+const CORE_GROUP = /^(?:(?:Spirit Bear|Lone Druid) — )?(Early|Mid|Late) Game \(/;
 
 export function readPrevious(buildText: string): PreviousGuide | undefined {
   const root = nodes(child(parseOrdered(buildText), "guidedata"));
