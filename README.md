@@ -63,7 +63,7 @@ Dota 2 Guide Builder creates and updates in‑game hero guide files (.build) for
    ```bash
    npm install
    ```
-4. Get a free STRATZ token: log in at [stratz.com](https://stratz.com), open [stratz.com/api](https://stratz.com/api) and copy your token. Save it as a user environment variable named `STRATZ_TOKEN` (optional: `OPENDOTA_API_KEY`).
+4. Get a free STRATZ token: log in at [stratz.com](https://stratz.com), open [stratz.com/api](https://stratz.com/api) and copy your token. Save it as a user environment variable named `STRATZ_TOKEN` (optional: `OPENDOTA_API_KEY`). STRATZ tokens last one year: the current one expires on **[date removed]**. Before then, make a new token at stratz.com/api and update it both here and in the GitHub secret below.
 5. Check the data sources:
    ```bash
    npm run check-sources
@@ -85,7 +85,7 @@ When it finishes, the preview page opens in your browser so you can check the gu
 
 Once a day GitHub pulls fresh stats and builds every guide, then writes a summary of what changed: open the latest **Daily guide build** run on the Actions tab (works on a phone). To install those guides, close Dota 2 on your PC and double‑click **Update-Guides-From-Cloud.bat** (or run `npm run update -- --cloud`), fully restart Steam, then publish from Dota.
 
-Setup (once): add your STRATZ token as a repository secret named `STRATZ_TOKEN` (Settings > Secrets and variables > Actions). The daily schedule starts once the workflow is on the default branch; **Run workflow** on the Actions tab starts one by hand.
+Setup (once): add your STRATZ token as a repository secret named `STRATZ_TOKEN` (Settings > Secrets and variables > Actions). Replace it when the token expires (current token: [date removed]; the first token, if it's still the secret, expires [date removed]). An expired token shows as "no STRATZ data" in the daily summary. The daily schedule starts once the workflow is on the default branch; **Run workflow** on the Actions tab starts one by hand.
 
 ## Usage
 
