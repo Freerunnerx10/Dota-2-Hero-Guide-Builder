@@ -75,6 +75,8 @@ export interface BuildStats {
   startingItems: { item: string; pr: number; winRate: number }[];
   items: ItemStat[];
   skillOrders: SkillOrder[];
+  /** Lane results in this position. */
+  lanes?: LaneStats;
   /** Win rate by game length, for the hero (all positions). */
   powerCurve?: PowerCurve;
   /** Gold, experience and last-hit targets for this hero and position (OpenDota, Divine+). */
@@ -107,6 +109,19 @@ export interface MatchRecord {
   lastHits?: number;
   duration?: number;
   lh10?: number;
+}
+
+/** Lane results in this position (STRATZ): overall shares, plus the hardest and easiest opponents and best partners. */
+export interface LaneStats {
+  games: number;
+  win: number;
+  draw: number;
+  loss: number;
+  /** Lane opponents, hardest first: share of lanes lost against them. */
+  hardest: { heroId: number; games: number; loss: number; win: number }[];
+  easiest: { heroId: number; games: number; loss: number; win: number }[];
+  /** Lane partners, best first: share of lanes won together. */
+  partners: { heroId: number; games: number; win: number; loss: number }[];
 }
 
 /** Win rate by game length (OpenDota, all positions): under 25 minutes, 25-40, over 40. */

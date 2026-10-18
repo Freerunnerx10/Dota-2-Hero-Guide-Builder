@@ -22,6 +22,7 @@ export const USED_FIELDS: Record<string, string[]> = {
   abilityMaxLevel: ["heroId", "bracketBasicIds", "positionIds"],
   itemNeutral: ["heroId", "bracketBasicIds", "positionIds"],
   heroVsHeroMatchup: ["heroId", "bracketBasicIds", "take"],
+  laneOutcome: ["heroId", "bracketBasicIds", "positionIds", "isWith"],
 };
 
 const HERO_QUERY = `
@@ -35,6 +36,8 @@ query HeroBuild($heroId: Short!, $brackets: [RankBracketBasicEnum], $positions: 
     abilityMinLevel(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { abilityId level matchCount winCount }
     abilityMaxLevel(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { abilityId level matchCount winCount }
     itemNeutral(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId equippedMatchCount equippedMatchWinCount }
+    lanesVs: laneOutcome(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions, isWith: false) { heroId2 matchCount winCount drawCount lossCount }
+    lanesWith: laneOutcome(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions, isWith: true) { heroId2 matchCount winCount drawCount lossCount }
   }
 }`;
 
@@ -52,6 +55,16 @@ export interface StratzHero {
   /** Hero level at which each ability was maxed. */
   maxLevels?: { abilityId: number; level: number; matchCount: number; winCount: number }[];
   neutrals: { itemId: number; matchCount: number; winCount: number }[];
+  /** Lane results against each lane opponent (vs) and with each lane partner (with). */
+  lanesVs?: LaneRow[];
+  lanesWith?: LaneRow[];
+}
+export interface LaneRow {
+  heroId2: number;
+  matchCount: number;
+  winCount: number;
+  drawCount: number;
+  lossCount: number;
 }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -80,6 +93,8 @@ export async function fetchHero(token: string, heroId: number, position: number,
     firstLevels: hs.abilityMinLevel ?? [],
     maxLevels: hs.abilityMaxLevel ?? [],
     neutrals: (hs.itemNeutral ?? []).map((n: any) => ({ itemId: n.itemId, matchCount: n.equippedMatchCount, winCount: n.equippedMatchWinCount })),
+    lanesVs: hs.lanesVs ?? [],
+    lanesWith: hs.lanesWith ?? [],
   };
 }
 

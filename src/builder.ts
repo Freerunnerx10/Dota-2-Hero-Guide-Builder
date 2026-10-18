@@ -172,6 +172,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
     ] },
     { name: "invoker", priority: 8, lines: section("INVOKER: BUILD AND SPELLS", invokerLines) },
     { name: "spirit bear", priority: 8, lines: g.hero === "lone_druid" ? section("SPIRIT BEAR", bearOverview(c)) : [] },
+    { name: "lane", priority: 7, lines: section(`LANE (Pos ${stats.position}, ${stats.bracketLabel})`, laneLines(c, stats)) },
     { name: "game length", priority: 7, lines: section("GAME LENGTH (win rate of this hero, all positions)", gameLengthLines(stats)) },
     { name: "targets", priority: 7, lines: section("TARGETS (what players of this hero in this role reach: a typical game / a good game)", targetLines(stats)) },
     { name: "talents", priority: 7, lines: section("TALENTS (the pick most players take, and the other option)", notes.talents) },
@@ -988,6 +989,21 @@ function addTalents(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt
     );
     notes.talents.push(`Level ${level}: ${title(chosen.name)} — ${pct(chosen.pr)} picked, ${pct(chosen.winRate)} WR${from}. Other option: ${alt}`);
   }
+}
+
+/** Lane results: overall, hardest/easiest opponents, best partners. Lines start "- Lane ·" (noisy in stability.ts). */
+export function laneLines(c: Constants, stats: BuildStats): string[] {
+  const l = stats.lanes;
+  if (!l) return [];
+  const name = (id: number) => c.hero(id)?.localized_name ?? `hero ${id}`;
+  const list = (rows: { heroId: number; win: number; loss: number }[], key: "win" | "loss") =>
+    rows.map((r) => `${name(r.heroId)} (${key === "loss" ? "lose" : "win"} ${pct(r[key])} of lanes)`).join(", ");
+  const lines = [`- Lane · You win ${pct(l.win)}, draw ${pct(l.draw)} and lose ${pct(l.loss)} of lanes.`];
+  if (l.hardest.length) lines.push(`- Lane · Hardest lane opponents: ${list(l.hardest, "loss")}`);
+  if (l.easiest.length) lines.push(`- Lane · Easiest lane opponents: ${list(l.easiest, "win")}`);
+  if (l.partners.length) lines.push(`- Lane · Best lane partners: ${list(l.partners, "win")}`);
+  if (l.loss > l.win + 0.05) lines.push("This hero often loses its lane: the 'Losing Lane — Regen & Survival' items help you survive it, and a lost lane isn't a lost game.");
+  return lines;
 }
 
 /** Win rate by game length and what it means. Lines start "- Game length ·" (noisy in stability.ts). */

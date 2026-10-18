@@ -2,7 +2,7 @@
 
 import type { NeutralTier, Talent } from "../game-data.js";
 import type { StratzHero } from "./stratz.js";
-import type { Benchmarks, BuildStats, ItemStat, MatchRecord, NeutralPair, NeutralStat, SkillOrder, TalentStat, Unit } from "./types.js";
+import type { Benchmarks, BuildStats, LaneStats, ItemStat, MatchRecord, NeutralPair, NeutralStat, SkillOrder, TalentStat, Unit } from "./types.js";
 
 export interface AggContext {
   itemName(id: number): string | undefined;
@@ -67,6 +67,7 @@ export function aggregate(meta: AggMeta, stratz: StratzHero | undefined, records
     neutrals: neutralsFromRecords(parsed, ctx).length ? neutralsFromRecords(parsed, ctx) : neutralsFromStratz(stratz, ctx),
     neutralPairs: neutralPairsFromRecords(parsed, ctx),
     benchmarks: benchmarksFromRecords(records),
+    lanes: stratz ? lanesFromStratz(stratz) : undefined,
     samples: { stratzMatches: useStratz ? stratz!.matchCount : 0, openDotaMatches: records.length, parsedMatches: parsed.length },
   };
 }
@@ -365,6 +366,31 @@ export function neutralPairsFromRecords(parsed: MatchRecord[], ctx: AggContext):
     .filter((x) => (perTier.get(x.tier) ?? 0) >= MIN_SAMPLES)
     .map((x) => ({ tier: x.tier, trinket: x.trinket, enhancement: x.enhancement, pr: x.n / perTier.get(x.tier)!, winRate: x.w / x.n }))
     .sort((a, b) => a.tier - b.tier || b.pr - a.pr);
+}
+
+/** Lane pairings need this many games to be named. */
+const LANE_MIN_GAMES = 50;
+
+/** Overall lane result and the hardest/easiest opponents and best partners, from STRATZ's laneOutcome rows. */
+export function lanesFromStratz(s: StratzHero, take = 3): LaneStats | undefined {
+  const vs = s.lanesVs ?? [];
+  const games = vs.reduce((a, r) => a + r.matchCount, 0);
+  if (games < 200) return undefined;
+  const sum = (k: "winCount" | "drawCount" | "lossCount") => vs.reduce((a, r) => a + r[k], 0) / games;
+  const rated = (rows: typeof vs) =>
+    rows
+      .filter((r) => r.matchCount >= LANE_MIN_GAMES)
+      .map((r) => ({ heroId: r.heroId2, games: r.matchCount, win: r.winCount / r.matchCount, loss: r.lossCount / r.matchCount }));
+  const opp = rated(vs);
+  return {
+    games,
+    win: sum("winCount"),
+    draw: sum("drawCount"),
+    loss: sum("lossCount"),
+    hardest: [...opp].sort((a, b) => b.loss - b.win - (a.loss - a.win)).filter((r) => r.loss > r.win).slice(0, take),
+    easiest: [...opp].sort((a, b) => b.win - b.loss - (a.win - a.loss)).filter((r) => r.win > r.loss).slice(0, take),
+    partners: rated(s.lanesWith ?? []).sort((a, b) => b.win - b.loss - (a.win - a.loss)).filter((r) => r.win > r.loss).slice(0, take),
+  };
 }
 
 /** Games needed before the guide shows a target. */

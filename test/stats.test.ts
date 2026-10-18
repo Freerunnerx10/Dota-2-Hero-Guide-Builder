@@ -272,3 +272,18 @@ test("power curve: win rate by game length from OpenDota's duration bins (Axe, 1
   assert.match(lines.at(-1)!, /Wins more often in longer games/);
   assert.equal(powerCurveFromBins(bins.slice(0, 3)), undefined, "too few games in a range: none");
 });
+
+test("lane results: overall shares, hardest and easiest opponents, best partners", async () => {
+  const { lanesFromStratz } = await import("../src/stats/aggregate.js");
+  const row = (heroId2: number, m: number, w: number, d: number, l: number) => ({ heroId2, matchCount: m, winCount: w, drawCount: d, lossCount: l });
+  const s: any = {
+    lanesVs: [row(7, 296, 72, 73, 151), row(71, 661, 300, 176, 185), row(39, 30, 2, 3, 25)],
+    lanesWith: [row(89, 120, 70, 20, 30), row(5, 100, 20, 30, 50)],
+  };
+  const l = lanesFromStratz(s)!;
+  assert.equal(l.games, 987);
+  assert.deepEqual(l.hardest.map((r) => r.heroId), [7], "Hero 39 has too few games to name");
+  assert.deepEqual(l.easiest.map((r) => r.heroId), [71]);
+  assert.deepEqual(l.partners.map((r) => r.heroId), [89]);
+  assert.equal(lanesFromStratz({ lanesVs: [row(7, 50, 20, 10, 20)] } as any), undefined, "too few lanes: none");
+});

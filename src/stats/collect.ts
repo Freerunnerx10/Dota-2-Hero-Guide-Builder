@@ -279,6 +279,7 @@ export function carryOver(s: BuildStats, old: BuildStats | undefined): BuildStat
   if (!s.talents.length && old.talents.length) (out.talents = old.talents), kept.push("talents");
   if (!s.neutrals.length && old.neutrals.length) (out.neutrals = old.neutrals), kept.push("neutral items");
   if (!s.benchmarks && old.benchmarks) (out.benchmarks = old.benchmarks), kept.push("targets");
+  if (!s.lanes && old.lanes) out.lanes = old.lanes;
   if (!s.neutralPairs?.length && old.neutralPairs?.length) (out.neutralPairs = old.neutralPairs), kept.push("neutral pairs");
   if (!s.startingInventory.length && old.startingInventory.length) (out.startingInventory = old.startingInventory), kept.push("starting items");
   if (!s.items.length && old.items.length) (out.items = old.items), kept.push("items");
