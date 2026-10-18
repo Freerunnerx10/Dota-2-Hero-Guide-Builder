@@ -287,3 +287,13 @@ test("lane results: overall shares, hardest and easiest opponents, best partners
   assert.deepEqual(l.partners.map((r) => r.heroId), [89]);
   assert.equal(lanesFromStratz({ lanesVs: [row(7, 50, 20, 10, 20)] } as any), undefined, "too few lanes: none");
 });
+
+test("item timing: win rate when bought by the usual minute vs later", async () => {
+  const { itemTiming } = await import("../src/stats/aggregate.js");
+  const rows = [{ min: 12, m: 200, w: 120 }, { min: 13, m: 200, w: 115 }, { min: 15, m: 250, w: 110 }, { min: 18, m: 150, w: 60 }];
+  const t = itemTiming(rows)!;
+  assert.equal(t.by, 13);
+  assert.ok(t.early > 0.58 && t.late < 0.45);
+  assert.equal(itemTiming(rows.map((r) => ({ ...r, w: r.m / 2 }))), undefined, "no gap: nothing to say");
+  assert.equal(itemTiming(rows.slice(0, 2)), undefined, "nothing bought later: none");
+});

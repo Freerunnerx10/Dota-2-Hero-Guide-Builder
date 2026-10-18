@@ -7,6 +7,7 @@ Dates are UTC (DD/MM/YYYY).
 ## [Unreleased]
 
 ### Added
+- **TIMING on core item tooltips:** the win rate of players who bought the item by its usual minute compared with later buyers, for example "Bought by 13 min: 58% WR. Later: 47% WR", from the STRATZ data already downloaded. It's shown only when the gap is 4+ points with 150+ games on each side. (18/10/2026)
 - **LANE in the overview:** how often the hero wins, draws and loses its lane in that position, its hardest and easiest lane opponents, and its best lane partners (50+ games each), from STRATZ. If the hero often loses its lane, it points to the "Losing Lane" items. It comes in the same STRATZ request as the build, so there are no extra requests. (18/10/2026)
 - **GAME LENGTH in the overview:** the hero's win rate in games under 25 minutes, 25 to 40, and over 40, from OpenDota, with a line on what that means, for example "Wins more often in longer games: no need to force risky early fights". It's one request per hero per day, and shown only with 100+ games in each range. (18/10/2026)
 - **TARGETS in the overview:** typical and good gold per minute, experience per minute and last hits for the hero in that position, with last hits by 10 minutes where enough analysed games exist. They're worked out from the Divine+ OpenDota games the tool already downloads, with no extra requests, and need 10+ games of 15 minutes or more. Supports get a note not to take farm from their cores. Daily drift in these numbers doesn't count as a guide change. (18/10/2026)

@@ -9,6 +9,8 @@ export interface ItemStat {
   winRate: number;
   avgMinute?: number; // typical purchase time
   unit: Unit; // Lone Druid: whether it usually ends up on the Spirit Bear
+  /** Win rate when bought by the typical minute vs later (STRATZ), when the gap is meaningful. */
+  timing?: { by: number; early: number; late: number };
 }
 
 export interface SkillOrder {

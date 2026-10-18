@@ -76,14 +76,16 @@ export function aggregate(meta: AggMeta, stratz: StratzHero | undefined, records
 function itemsFromStratz(s: StratzHero, ctx: AggContext, unitOf: (i: string) => Unit): ItemStat[] {
   const total = s.matchCount;
   const seconds = s.purchases.some((e) => e.time > SECONDS_IF_ABOVE);
-  const by = new Map<string, { m: number; w: number; t: number }>();
+  const by = new Map<string, { m: number; w: number; t: number; rows: { min: number; m: number; w: number }[] }>();
   for (const e of s.purchases) {
     const item = ctx.itemName(e.itemId);
     if (!item || !ctx.isBuildItem(item)) continue;
-    const cur = by.get(item) ?? { m: 0, w: 0, t: 0 };
+    const cur = by.get(item) ?? { m: 0, w: 0, t: 0, rows: [] };
+    const min = seconds ? e.time / 60 : e.time;
     cur.m += e.matchCount ?? 0;
     cur.w += e.winCount ?? 0;
-    cur.t += (seconds ? e.time / 60 : e.time) * (e.matchCount ?? 0);
+    cur.t += min * (e.matchCount ?? 0);
+    cur.rows.push({ min, m: e.matchCount ?? 0, w: e.winCount ?? 0 });
     by.set(item, cur);
   }
   return [...by].filter(([, v]) => v.m > 0).map(([item, v]) => ({
@@ -92,7 +94,35 @@ function itemsFromStratz(s: StratzHero, ctx: AggContext, unitOf: (i: string) => 
     winRate: v.w / v.m,
     avgMinute: v.t / v.m,
     unit: unitOf(item),
+    ...(itemTiming(v.rows) ? { timing: itemTiming(v.rows)! } : {}),
   }));
+}
+
+/** Games needed on each side of the split before an item's timing is shown, and the gap that's worth saying. */
+const TIMING_GAMES = 150;
+const TIMING_GAP = 0.04;
+
+/**
+ * Win rate when an item is bought by its typical minute (the minute by which half the copies are bought) versus
+ * later. Undefined when either side is small or the gap is under 4 points.
+ */
+export function itemTiming(rows: { min: number; m: number; w: number }[]): { by: number; early: number; late: number } | undefined {
+  const sorted = [...rows].sort((a, b) => a.min - b.min);
+  const total = sorted.reduce((a, r) => a + r.m, 0);
+  let acc = 0;
+  let by = sorted[0]?.min ?? 0;
+  for (const r of sorted) {
+    acc += r.m;
+    by = r.min;
+    if (acc >= total / 2) break;
+  }
+  const early = sorted.filter((r) => r.min <= by);
+  const late = sorted.filter((r) => r.min > by);
+  const games = (xs: typeof rows) => xs.reduce((a, r) => a + r.m, 0);
+  const wr = (xs: typeof rows) => xs.reduce((a, r) => a + r.w, 0) / games(xs);
+  if (games(early) < TIMING_GAMES || games(late) < TIMING_GAMES) return undefined;
+  const t = { by: Math.round(by), early: wr(early), late: wr(late) };
+  return Math.abs(t.early - t.late) >= TIMING_GAP ? t : undefined;
 }
 
 /**

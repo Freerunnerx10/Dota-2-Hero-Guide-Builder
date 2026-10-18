@@ -426,6 +426,15 @@ export function stickyTop<T>(sorted: T[], n: number, pr: (x: T) => number, wasHe
 /** Core item groups: "Early Game (0-12 min)", or for Lone Druid "Spirit Bear — Early Game (0-12 min)". */
 export const CORE_TITLE = /^(?:(?:Spirit Bear|Lone Druid) — )?(Early|Mid|Late) Game \(/;
 
+/** Adds a TIMING section to a core item's tooltip: win rate when bought by its usual minute vs later. */
+function addTiming(g: Guide, e: ItemStat) {
+  const t = e.timing;
+  const text = g.itemTooltips.get(e.item);
+  if (!t || !text) return;
+  const advice = t.early > t.late ? "Players who get it on time win more often (partly because winning players farm faster): farm efficiently and don't delay it for other items." : "Later buyers do as well or better: don't rush it at the cost of your laning items.";
+  g.itemTooltips.set(e.item, `${text}\n\nTIMING\nBought by ${t.by} min: ${pct(t.early)} WR. Later: ${pct(t.late)} WR.\n${advice}`);
+}
+
 /**
  * Lone Druid: Lone Druid's own purchases that are really for the Spirit Bear: parts of the bear's items
  * (Maelstrom on the way to the bear's Mjollnir). Basic parts are left alone.
@@ -514,7 +523,7 @@ function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions
     if (core.length) g.itemCategories.push({ title: label, items: core.map((e) => e.item) });
     if (sit.length) g.itemCategories.push({ title: sitTitle, items: sit.map((e) => e.item) });
     // Bear tooltips are written after Lone Druid's, so an item both carry keeps his tooltip plus the bear's part.
-    for (const e of core) (owner.bear ? bearTips.push([e, "CORE"]) : tip(c, g, e.item, "CORE", statLine(e)));
+    for (const e of core) (owner.bear ? bearTips.push([e, "CORE"]) : (tip(c, g, e.item, "CORE", statLine(e)), addTiming(g, e)));
     for (const e of sit) (owner.bear ? bearTips.push([e, "SITUATIONAL"]) : tip(c, g, e.item, "SITUATIONAL", statLine(e)));
   }
   for (const [e, kind] of bearTips) bearTip(c, g, e, kind);
