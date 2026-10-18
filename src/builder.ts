@@ -172,6 +172,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
     ] },
     { name: "invoker", priority: 8, lines: section("INVOKER: BUILD AND SPELLS", invokerLines) },
     { name: "spirit bear", priority: 8, lines: g.hero === "lone_druid" ? section("SPIRIT BEAR", bearOverview(c)) : [] },
+    { name: "targets", priority: 7, lines: section("TARGETS (what players of this hero in this role reach: a typical game / a good game)", targetLines(stats)) },
     { name: "talents", priority: 7, lines: section("TALENTS (the pick most players take, and the other option)", notes.talents) },
     { name: "neutral items", priority: 5, lines: section("NEUTRAL ITEMS (per tier: trinket + enhancement)", neutralLines) },
     { name: "countered by", priority: 3, lines: opt.countersInOverview ? section("COUNTERED BY (items enemies may buy against you)", counteredBy(c, g.hero)) : [] },
@@ -986,6 +987,23 @@ function addTalents(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt
     );
     notes.talents.push(`Level ${level}: ${title(chosen.name)} — ${pct(chosen.pr)} picked, ${pct(chosen.winRate)} WR${from}. Other option: ${alt}`);
   }
+}
+
+/** Farm and experience targets, in the hero's own position. Lines start "- Target ·" (stability.ts treats them as noisy). */
+export function targetLines(stats: BuildStats): string[] {
+  const b = stats.benchmarks;
+  if (!b) return [];
+  const lines = [
+    `- Target · Gold per minute: ${b.gpm[0]} typical, ${b.gpm[1]} good`,
+    `- Target · Experience per minute: ${b.xpm[0]} typical, ${b.xpm[1]} good`,
+    ...(b.lh10 ? [`- Target · Last hits by 10 minutes: ${b.lh10[0]} typical, ${b.lh10[1]} good`] : []),
+    `- Target · Last hits per minute (whole game): ${b.lhPerMin[0]} typical, ${b.lhPerMin[1]} good`,
+  ];
+  const advice =
+    stats.position >= 4
+      ? "As a support you're meant to have less: don't take last hits from your cores to reach these. Use them to check you aren't falling far behind."
+      : "Behind these after 10 minutes? Spend more time farming lanes and camps between fights.";
+  return [...lines, `From ${b.games} recent Divine+ games of this hero in Pos ${stats.position} (OpenDota). ${advice}`];
 }
 
 /** Invoker: name the orb build, list spell recipes in the overview and on the orb and Invoke tooltips. */

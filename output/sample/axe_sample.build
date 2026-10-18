@@ -28,6 +28,13 @@ SKILL ORDER
 1. Battle Hunger | 2. Counter Helix | 3. Counter Helix | 4. Berserker's Call | 5. Counter Helix | 6. Culling Blade | 7. Counter Helix | 8. Berserker's Call | 9. Berserker's Call | 11. Berserker's Call | 12. Culling Blade | 13. Battle Hunger | 14. Battle Hunger | 16. Battle Hunger | 18. Culling Blade
 ALTERNATIVE ORDER (7% of games, 52% WR): Battle Hunger | Counter Helix | Berserker's Call | Counter Helix | Counter Helix | Culling Blade | Counter Helix | Berserker's Call | Berserker's Call | Berserker's Call. It matches the main order until level 3, where it takes Berserker's Call instead of Counter Helix. Follow the main order by default; switch if the matchup or lane makes the alternative point more useful.
 
+TARGETS (what players of this hero in this role reach: a typical game / a good game)
+- Target · Gold per minute: 470 typical, 540 good
+- Target · Experience per minute: 640 typical, 760 good
+- Target · Last hits by 10 minutes: 44 typical, 55 good
+- Target · Last hits per minute (whole game): 5.1 typical, 6.3 good
+From 40 recent Divine+ games of this hero in Pos 3 (OpenDota). Behind these after 10 minutes? Spend more time farming lanes and camps between fights.
+
 TALENTS (the pick most players take, and the other option)
 Level 10: +8% Movement Speed per active Battle Hunger — 84% picked, 49% WR. Other option: +3s Culling Blade Kill Buff Bonus Duration (16% picked, 48% WR)
 Level 15: +8 Battle Hunger Damage Per Second — 82% picked, 53% WR. Other option: +10 Berserker's Call Armor (18% picked, 46% WR)
@@ -60,12 +67,12 @@ Weak against:
 - Naga Siren: their Ensnare (with Aghanim's Scepter) answers your Counter Helix
 - Phantom Assassin: their Fan of Knives (with Aghanim's Scepter) answers your Counter Helix
 
-Guide and data updated: 17/10/2026 06:55 UTC"
+Guide and data updated: 18/10/2026 12:17 UTC"
 	"GuideRevision"		"1"
 	"AssociatedWorkshopItemID"		"0x0000000000000000"
 	"OriginalCreatorID"		"0x0000000000000000"
 	"GuideFormatVersion"		"2"
-	"TimeUpdated"		"0x000000006AD31BD2"
+	"TimeUpdated"		"0x000000006AD4B8F3"
 	"TimePublished"		"0x0000000000000000"
 	"ItemBuild"
 	{
@@ -276,7 +283,7 @@ COUNTERED BY
 
 WHAT IT DOES
 Stats: +6 Strength, +2 Armor
-ACTIVE - Sacrifice: Consume %AbilityHealthCost% health to temporarily gain 170 mana.  Lasts 10 seconds.
+ACTIVE - Sacrifice: Consume 170 health to temporarily gain 170 mana.  Lasts 10 seconds.
 
 USE IT FOR
 Sacrifice health for mana.

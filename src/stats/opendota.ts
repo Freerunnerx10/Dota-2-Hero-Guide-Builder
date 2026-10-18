@@ -59,6 +59,11 @@ export function toRecord(match: any, p: any, position: number): MatchRecord {
       : null,
     heroItems: ITEM_SLOTS.map((s) => Number(p[s] ?? 0)).filter((x) => x > 0),
     bearItems: bear ? ITEM_SLOTS.map((s) => Number(bear[s] ?? 0)).filter((x) => x > 0) : null,
+    gpm: typeof p.gold_per_min === "number" ? p.gold_per_min : undefined,
+    xpm: typeof p.xp_per_min === "number" ? p.xp_per_min : undefined,
+    lastHits: typeof p.last_hits === "number" ? p.last_hits : undefined,
+    duration: typeof match.duration === "number" ? match.duration : undefined,
+    lh10: Array.isArray(p.lh_t) && p.lh_t.length > 10 ? p.lh_t[10] : undefined,
   };
 }
 

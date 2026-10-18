@@ -2,7 +2,7 @@
 
 import type { NeutralTier, Talent } from "../game-data.js";
 import type { StratzHero } from "./stratz.js";
-import type { BuildStats, ItemStat, MatchRecord, NeutralPair, NeutralStat, SkillOrder, TalentStat, Unit } from "./types.js";
+import type { Benchmarks, BuildStats, ItemStat, MatchRecord, NeutralPair, NeutralStat, SkillOrder, TalentStat, Unit } from "./types.js";
 
 export interface AggContext {
   itemName(id: number): string | undefined;
@@ -66,6 +66,7 @@ export function aggregate(meta: AggMeta, stratz: StratzHero | undefined, records
     talents: useStratz ? fillTalentTiers(talentsFromStratz(stratz!, ctx), talentsFromRecords(parsed, ctx)) : talentsFromRecords(parsed, ctx),
     neutrals: neutralsFromRecords(parsed, ctx).length ? neutralsFromRecords(parsed, ctx) : neutralsFromStratz(stratz, ctx),
     neutralPairs: neutralPairsFromRecords(parsed, ctx),
+    benchmarks: benchmarksFromRecords(records),
     samples: { stratzMatches: useStratz ? stratz!.matchCount : 0, openDotaMatches: records.length, parsedMatches: parsed.length },
   };
 }
@@ -364,6 +365,33 @@ export function neutralPairsFromRecords(parsed: MatchRecord[], ctx: AggContext):
     .filter((x) => (perTier.get(x.tier) ?? 0) >= MIN_SAMPLES)
     .map((x) => ({ tier: x.tier, trinket: x.trinket, enhancement: x.enhancement, pr: x.n / perTier.get(x.tier)!, winRate: x.w / x.n }))
     .sort((a, b) => a.tier - b.tier || b.pr - a.pr);
+}
+
+/** Games needed before the guide shows a target. */
+const BENCH_GAMES = 10;
+const quantile = (xs: number[], q: number) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const i = (s.length - 1) * q;
+  return s[Math.floor(i)] + (s[Math.ceil(i)] - s[Math.floor(i)]) * (i - Math.floor(i));
+};
+
+/** Middle (p50) and good (p75) gold, experience and last hits per minute; last hits at 10 minutes from analysed games. */
+export function benchmarksFromRecords(records: MatchRecord[]): Benchmarks | undefined {
+  // Games under 15 minutes (abandons, stomps) would skew per-minute figures.
+  const rs = records.filter((r) => r.gpm != null && r.xpm != null && r.lastHits != null && (r.duration ?? 0) >= 900);
+  if (rs.length < BENCH_GAMES) return undefined;
+  const pair = (xs: number[], round = 0): [number, number] => {
+    const f = 10 ** round;
+    return [Math.round(quantile(xs, 0.5) * f) / f, Math.round(quantile(xs, 0.75) * f) / f];
+  };
+  const lh10s = records.map((r) => r.lh10).filter((x): x is number => x != null);
+  return {
+    games: rs.length,
+    gpm: pair(rs.map((r) => r.gpm!)),
+    xpm: pair(rs.map((r) => r.xpm!)),
+    lhPerMin: pair(rs.map((r) => r.lastHits! / (r.duration! / 60)), 1),
+    ...(lh10s.length >= BENCH_GAMES ? { lh10: pair(lh10s), lh10Games: lh10s.length } : {}),
+  };
 }
 
 /** Tiers the hero has no pairs for get the position's pairs, marked pooled. */

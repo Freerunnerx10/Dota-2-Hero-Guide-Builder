@@ -75,6 +75,8 @@ export interface BuildStats {
   startingItems: { item: string; pr: number; winRate: number }[];
   items: ItemStat[];
   skillOrders: SkillOrder[];
+  /** Gold, experience and last-hit targets for this hero and position (OpenDota, Divine+). */
+  benchmarks?: Benchmarks;
   /** Most common neutral item + enhancement pair per tier (OpenDota analysed games). */
   neutralPairs?: NeutralPair[];
   /** Best and worst opponents by win rate (STRATZ). */
@@ -97,4 +99,21 @@ export interface MatchRecord {
   neutralHistory: { time: number; trinket?: string; enhancement?: string }[] | null;
   heroItems: number[]; // final inventory item ids
   bearItems: number[] | null; // Spirit Bear's final inventory (Lone Druid)
+  /** Farm and experience (every match has these; lh10 only analysed ones). */
+  gpm?: number;
+  xpm?: number;
+  lastHits?: number;
+  duration?: number;
+  lh10?: number;
+}
+
+/** What players of this hero in this position reach: middle game (p50) and a good game (p75). */
+export interface Benchmarks {
+  games: number;
+  gpm: [number, number];
+  xpm: [number, number];
+  lhPerMin: [number, number];
+  /** Last hits at 10 minutes, from analysed games (only with 10+ of them). */
+  lh10?: [number, number];
+  lh10Games?: number;
 }

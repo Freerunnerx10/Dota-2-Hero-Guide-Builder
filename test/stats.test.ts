@@ -250,3 +250,14 @@ test("analysis requests go first to games with a hero whose skill data only Open
   const picked = pickForParsing([m(1, [1], 65), m(2, [145], 30), m(3, [2], 30)], new Map(), 2, new Set([145])).map((x) => x.id);
   assert.deepEqual(picked, [2, 1]);
 });
+
+test("targets: typical and good gold, experience and last hits from the position's games", async () => {
+  const { benchmarksFromRecords } = await import("../src/stats/aggregate.js");
+  const recs = Array.from({ length: 12 }, (_, i) => rec(i, { gpm: 400 + i * 10, xpm: 500 + i * 10, lastHits: 200 + i * 10, duration: 2400, lh10: i < 10 ? 40 + i : undefined }));
+  const b = benchmarksFromRecords(recs)!;
+  assert.equal(b.games, 12);
+  assert.deepEqual(b.gpm, [455, 483]);
+  assert.equal(b.lh10?.[0], 44.5 > 45 ? 45 : Math.round(44.5));
+  assert.equal(benchmarksFromRecords(recs.slice(0, 5)), undefined, "too few games: no targets");
+  assert.equal(benchmarksFromRecords(recs.map((r) => ({ ...r, duration: 600 }))), undefined, "very short games don't count");
+});
