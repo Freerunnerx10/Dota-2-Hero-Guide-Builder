@@ -159,25 +159,28 @@ export async function describeFields(token: string, used: string[]): Promise<str
 
 /** A few real rows for Axe Pos 3, to check how STRATZ splits its numbers (rows per week/time, item copies). */
 export async function sampleHero(token: string): Promise<string[]> {
-  // Skill data for heroes whose STRATZ skill order failed: per ability, games learned and the most common first/max level.
+  // 1) Every heroStats field with its arguments. 2) Talent/skill rows for heroes with gaps, by bracket filter.
   const out: string[] = [];
-  for (const [heroId, position] of [[74, 2], [145, 2], [155, 3]] as const) {
-    try {
-      const h = await fetchHero(token, heroId, position, "DIVINE_IMMORTAL");
-      const sum = (rows: { abilityId: number; level: number; matchCount: number }[] = []) => {
-        const by = new Map<number, { games: number; modal: number; top: number }>();
-        for (const r of rows) {
-          const cur = by.get(r.abilityId) ?? { games: 0, modal: 0, top: -1 };
-          cur.games += r.matchCount;
-          if (r.matchCount > cur.top) (cur.top = r.matchCount), (cur.modal = r.level);
-          by.set(r.abilityId, cur);
-        }
-        return [...by].map(([id, v]) => `${id}:${v.games}@${v.modal}`).join(" ");
-      };
-      out.push(`hero ${heroId} pos ${position}: ${h.matchCount} games; first ${sum(h.firstLevels)}; max ${sum(h.maxLevels)}; talents ${h.talents.map((t) => `${t.abilityId}:${t.matchCount}`).join(" ")}`);
-    } catch (e) {
-      out.push(`hero ${heroId} pos ${position}: ${e instanceof Error ? e.message : e}`);
-    }
+  try {
+    const t = await gql(token, `{ __type(name: "HeroStatsQuery") { fields { name args { name } } } }`);
+    out.push(`heroStats fields: ${t.__type.fields.map((f: any) => `${f.name}(${f.args.map((a: any) => a.name).join(",")})`).join(" ")}`);
+  } catch (e) {
+    out.push(`fields: ${e instanceof Error ? e.message : e}`);
   }
+  const q = (filter: string) => `query($h: Short!, $p: [MatchPlayerPositionType]) { heroStats {
+    stats(heroIds: [$h], positionIds: $p${filter}) { matchCount }
+    talent(heroId: $h, positionIds: $p${filter}) { abilityId matchCount }
+    abilityMinLevel(heroId: $h, positionIds: $p${filter}) { abilityId level matchCount } } }`;
+  for (const [h, pos] of [[145, 2], [155, 3], [74, 2]] as const)
+    for (const [label, filter] of [["no bracket", ""], ["all brackets", ", bracketBasicIds: [HERALD_GUARDIAN, CRUSADER_ARCHON, LEGEND_ANCIENT, DIVINE_IMMORTAL]"], ["divine", ", bracketBasicIds: [DIVINE_IMMORTAL]"]] as const) {
+      try {
+        const r = (await gql(token, q(filter), { h, p: [`POSITION_${pos}`] })).heroStats;
+        const talents = (r.talent ?? []).map((x: any) => `${x.abilityId}:${x.matchCount}`).join(" ");
+        const firsts = (r.abilityMinLevel ?? []).length;
+        out.push(`hero ${h} pos ${pos} [${label}]: games ${r.stats?.[0]?.matchCount ?? 0}; talents ${talents || "none"}; minLevel rows ${firsts}`);
+      } catch (e) {
+        out.push(`hero ${h} pos ${pos} [${label}]: ${e instanceof Error ? e.message.slice(0, 200) : e}`);
+      }
+    }
   return out;
 }
