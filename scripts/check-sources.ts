@@ -20,7 +20,7 @@ else {
     if (problems.length) report("STRATZ", `the query in src/stats/stratz.ts needs changing:\n- ${problems.join("\n- ")}`, false);
     else {
       report("STRATZ", "token works and every field used exists (test query for Axe Pos 3 succeeded).", true);
-      report("STRATZ sample", (await sampleHero(token)).join("\n"), true);
+      for (const line of await sampleHero(token)) report("STRATZ sample", line, true);
     }
   } catch (e) {
     report("STRATZ", e instanceof Error ? e.message : String(e), false);

@@ -177,9 +177,8 @@ export async function sampleHero(token: string): Promise<string[]> {
   const root = (await gql(token, `{ __type(name: "HeroStatsQuery") { fields { name type { ${TYPE_REF} } } } }`)).__type.fields as any[];
   const D = "bracketBasicIds: [DIVINE_IMMORTAL]";
   for (const [field, args] of [
-    ["stats", `heroIds: [2], positionIds: [POSITION_3], ${D}, groupByTime: true`],
-    ["laneOutcome", `heroId: 2, positionIds: [POSITION_3], ${D}`],
-    ["itemFullPurchase", `heroId: 2, positionIds: [POSITION_3], ${D}, minTime: 0, maxTime: 14, matchLimit: 50`],
+    ["laneOutcome", `heroId: 2, positionIds: [POSITION_3], ${D}, isWith: false`],
+    ["laneOutcome", `heroId: 2, positionIds: [POSITION_3], ${D}, isWith: true`],
     ["matchUp", `heroId: 2, ${D}, take: 1`],
     ["winWeek", `heroIds: [2], positionIds: [POSITION_3], take: 6`],
     ["winGameVersion", `heroIds: [2], positionIds: [POSITION_3], take: 3`],
@@ -189,7 +188,7 @@ export async function sampleHero(token: string): Promise<string[]> {
       const f = root.find((x) => x.name === field);
       const sel = await selection(named(f.type)!);
       const r = (await gql(token, `{ heroStats { ${field}(${args}) { ${sel} } } }`)).heroStats[field];
-      out.push(`${field}(${args}) -> ${JSON.stringify(r).slice(0, 1800)}`);
+      out.push(`${field}(${args}) -> ${JSON.stringify(r).slice(0, 1500)}`);
     } catch (e) {
       out.push(`${field}: ${e instanceof Error ? e.message.slice(0, 300) : e}`);
     }
