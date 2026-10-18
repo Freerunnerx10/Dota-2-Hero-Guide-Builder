@@ -9,7 +9,7 @@ import { cacheAgeMs, cachePath, dropCache, getJson, isCached, postJson } from ".
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { estimatePositions, type LanePlayer } from "./positions.js";
-import type { MatchRecord } from "./types.js";
+import type { MatchRecord, PowerCurve } from "./types.js";
 
 const API = "https://api.opendota.com/api";
 const DAY = 24 * 3600 * 1000;
@@ -190,4 +190,20 @@ function readUnparsed(): number[] {
 function saveUnparsed(ids: number[]) {
   mkdirSync(dirname(cachePath(UNPARSED_CACHE)), { recursive: true });
   writeFileSync(cachePath(UNPARSED_CACHE), JSON.stringify([...new Set(ids)].slice(-5000)));
+}
+
+/** Win rate by game length for a hero, from OpenDota's 5-minute duration bins: under 25 minutes, 25-40, over 40. */
+export function powerCurveFromBins(bins: { duration_bin: number; games_played: number; wins: number }[]): PowerCurve | undefined {
+  const sum = (f: (sec: number) => boolean) => {
+    const rows = bins.filter((b) => f(Number(b.duration_bin)));
+    const games = rows.reduce((a, b) => a + b.games_played, 0);
+    return { games, winRate: games ? rows.reduce((a, b) => a + b.wins, 0) / games : 0 };
+  };
+  const out = { early: sum((s) => s < 1500), mid: sum((s) => s >= 1500 && s < 2400), late: sum((s) => s >= 2400) };
+  return out.early.games >= 100 && out.mid.games >= 100 && out.late.games >= 100 ? out : undefined;
+}
+
+export async function fetchPowerCurve(heroId: number, apiKey?: string): Promise<PowerCurve | undefined> {
+  const bins = await getJson<any[]>(`${API}/heroes/${heroId}/durations${apiKey ? `?api_key=${apiKey}` : ""}`, `od_durations_${heroId}`, { ttlMs: DAY, delayMs: apiKey ? 250 : 1100 });
+  return Array.isArray(bins) ? powerCurveFromBins(bins) : undefined;
 }

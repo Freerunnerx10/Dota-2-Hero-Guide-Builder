@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import type { Constants } from "../constants.js";
 import { aggregate, fillNeutrals, fillPairs, neutralPairsFromRecords, neutralsFromRecords, skillOrderFromStratz, type AggContext } from "./aggregate.js";
-import { collectOpenDota } from "./opendota.js";
+import { collectOpenDota, fetchPowerCurve } from "./opendota.js";
 import { fetchHero, fetchMatchups, type StratzHero } from "./stratz.js";
 import type { BuildStats, MatchRecord, NeutralPair, NeutralStat, TalentStat } from "./types.js";
 
@@ -156,6 +156,16 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
     log,
   });
 
+  // Win rate by game length, once per hero (best-effort: a failure keeps last pull's).
+  const curves = new Map<number, BuildStats["powerCurve"]>();
+  for (const heroId of new Set(targets.map((t) => t.heroId))) {
+    try {
+      curves.set(heroId, await fetchPowerCurve(heroId, opt.openDotaKey));
+    } catch (e) {
+      log(`  OpenDota durations ${c.hero(heroId)?.localized_name}: ${(e instanceof Error ? e.message : String(e)).replace(/api_key=[^&\s]+/g, "api_key=***")}`);
+    }
+  }
+
   const previous = loadStats();
   const out = new Map<string, BuildStats>();
   // Neutral picks of every hero in each position: a hero with no picks for a tier gets what its position picks.
@@ -193,6 +203,7 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
         neutralPairs: fillPairs((kept.neutralPairs ?? []).filter((p) => !p.pooled), pooledPairsFor(t.heroId, t.position)),
         matchups: matchups.get(t.heroId) ?? old?.matchups,
         matchupsBracket: opt.bracketLabel,
+        powerCurve: curves.get(t.heroId) ?? old?.powerCurve,
       });
     }
   }

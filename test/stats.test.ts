@@ -261,3 +261,14 @@ test("targets: typical and good gold, experience and last hits from the position
   assert.equal(benchmarksFromRecords(recs.slice(0, 5)), undefined, "too few games: no targets");
   assert.equal(benchmarksFromRecords(recs.map((r) => ({ ...r, duration: 600 }))), undefined, "very short games don't count");
 });
+
+test("power curve: win rate by game length from OpenDota's duration bins (Axe, 18/10/2026)", async () => {
+  const { powerCurveFromBins } = await import("../src/stats/opendota.js");
+  const { gameLengthLines } = await import("../src/builder.js");
+  const bins = [{"duration_bin":5700,"games_played":1,"wins":0},{"duration_bin":3300,"games_played":468,"wins":223},{"duration_bin":1800,"games_played":4695,"wins":2251},{"duration_bin":3900,"games_played":129,"wins":65},{"duration_bin":300,"games_played":50,"wins":24},{"duration_bin":6000,"games_played":2,"wins":1},{"duration_bin":7200,"games_played":1,"wins":1},{"duration_bin":3000,"games_played":831,"wins":434},{"duration_bin":4200,"games_played":61,"wins":29},{"duration_bin":6600,"games_played":1,"wins":1},{"duration_bin":4500,"games_played":37,"wins":17},{"duration_bin":1200,"games_played":2553,"wins":1119},{"duration_bin":2700,"games_played":1197,"wins":630},{"duration_bin":5100,"games_played":10,"wins":6},{"duration_bin":2100,"games_played":3056,"wins":1490},{"duration_bin":5400,"games_played":2,"wins":2},{"duration_bin":900,"games_played":945,"wins":354},{"duration_bin":600,"games_played":229,"wins":77},{"duration_bin":2400,"games_played":2146,"wins":1046},{"duration_bin":3600,"games_played":255,"wins":124},{"duration_bin":1500,"games_played":4777,"wins":2205},{"duration_bin":4800,"games_played":15,"wins":8}];
+  const p = powerCurveFromBins(bins)!;
+  assert.ok(p.early.winRate < p.late.winRate);
+  const lines = gameLengthLines({ powerCurve: p } as any);
+  assert.match(lines.at(-1)!, /Wins more often in longer games/);
+  assert.equal(powerCurveFromBins(bins.slice(0, 3)), undefined, "too few games in a range: none");
+});

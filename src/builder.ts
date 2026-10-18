@@ -172,6 +172,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
     ] },
     { name: "invoker", priority: 8, lines: section("INVOKER: BUILD AND SPELLS", invokerLines) },
     { name: "spirit bear", priority: 8, lines: g.hero === "lone_druid" ? section("SPIRIT BEAR", bearOverview(c)) : [] },
+    { name: "game length", priority: 7, lines: section("GAME LENGTH (win rate of this hero, all positions)", gameLengthLines(stats)) },
     { name: "targets", priority: 7, lines: section("TARGETS (what players of this hero in this role reach: a typical game / a good game)", targetLines(stats)) },
     { name: "talents", priority: 7, lines: section("TALENTS (the pick most players take, and the other option)", notes.talents) },
     { name: "neutral items", priority: 5, lines: section("NEUTRAL ITEMS (per tier: trinket + enhancement)", neutralLines) },
@@ -987,6 +988,25 @@ function addTalents(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt
     );
     notes.talents.push(`Level ${level}: ${title(chosen.name)} — ${pct(chosen.pr)} picked, ${pct(chosen.winRate)} WR${from}. Other option: ${alt}`);
   }
+}
+
+/** Win rate by game length and what it means. Lines start "- Game length ·" (noisy in stability.ts). */
+export function gameLengthLines(stats: BuildStats): string[] {
+  const p = stats.powerCurve;
+  if (!p) return [];
+  const diff = p.late.winRate - p.early.winRate;
+  const verdict =
+    diff >= 0.04
+      ? "Wins more often in longer games: no need to force risky early fights; get your key items and fight when they're done."
+      : diff <= -0.04
+        ? "Wins more often in shorter games: fight early with your team and try to end before the enemy cores finish their items."
+        : "About as strong early as late: play to your lane and items rather than the clock.";
+  return [
+    `- Game length · Under 25 minutes: ${pct(p.early.winRate)} win rate`,
+    `- Game length · 25 to 40 minutes: ${pct(p.mid.winRate)} win rate`,
+    `- Game length · Over 40 minutes: ${pct(p.late.winRate)} win rate`,
+    verdict,
+  ];
 }
 
 /** Farm and experience targets, in the hero's own position. Lines start "- Target ·" (stability.ts treats them as noisy). */

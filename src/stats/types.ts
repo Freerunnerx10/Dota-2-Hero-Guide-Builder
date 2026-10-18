@@ -75,6 +75,8 @@ export interface BuildStats {
   startingItems: { item: string; pr: number; winRate: number }[];
   items: ItemStat[];
   skillOrders: SkillOrder[];
+  /** Win rate by game length, for the hero (all positions). */
+  powerCurve?: PowerCurve;
   /** Gold, experience and last-hit targets for this hero and position (OpenDota, Divine+). */
   benchmarks?: Benchmarks;
   /** Most common neutral item + enhancement pair per tier (OpenDota analysed games). */
@@ -105,6 +107,13 @@ export interface MatchRecord {
   lastHits?: number;
   duration?: number;
   lh10?: number;
+}
+
+/** Win rate by game length (OpenDota, all positions): under 25 minutes, 25-40, over 40. */
+export interface PowerCurve {
+  early: { winRate: number; games: number };
+  mid: { winRate: number; games: number };
+  late: { winRate: number; games: number };
 }
 
 /** What players of this hero in this position reach: middle game (p50) and a good game (p75). */
