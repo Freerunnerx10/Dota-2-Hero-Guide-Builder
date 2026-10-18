@@ -886,18 +886,17 @@ const SUB_SKILL: Record<string, string> = {
   nevermore_shadowraze3: "nevermore_shadowraze1",
   phoenix_launch_fire_spirit: "phoenix_fire_spirits",
   wisp_tether_break: "wisp_tether",
+  morphling_morph_replicate: "morphling_replicate",
 };
 
-/** Puts each point on the skill the hero actually learns (OpenDota orders can name a sub-skill instead). */
+/**
+ * Puts each point on the skill the hero actually learns (OpenDota orders can name a sub-skill instead). A name that
+ * isn't one of the hero's skills and has no known mapping becomes "", and the builder fills that level as usual.
+ */
 export function mainSkills(c: Constants, hero: string, sequence: string[]): string[] {
   const own = new Set((c.heroFeed(hero)?.abilities ?? []).map((a) => a.name));
-  return sequence.map((a) => {
-    if (!own.size || own.has(a)) return a;
-    if (SUB_SKILL[a] && own.has(SUB_SKILL[a])) return SUB_SKILL[a];
-    // Otherwise the hero's skill with the longest shared name start, if it shares more than the hero prefix.
-    const best = [...own].map((o) => [o, [...o].findIndex((ch, i) => ch !== a[i])] as const).sort((x, y) => (y[1] < 0 ? 99 : y[1]) - (x[1] < 0 ? 99 : x[1]))[0];
-    return best && (best[1] < 0 || best[1] > hero.length + 4) ? best[0] : a;
-  });
+  if (!own.size) return sequence;
+  return sequence.map((a) => (own.has(a) ? a : SUB_SKILL[a] && own.has(SUB_SKILL[a]) ? SUB_SKILL[a] : ""));
 }
 
 function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt: BuilderOptions = defaultOptions) {
@@ -918,7 +917,7 @@ function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes, o
     const firstSeen = new Map<string, number>();
     prefix.forEach((ab, i) => {
       const level = ABILITY_LEVELS[i];
-      if (level === undefined) return;
+      if (level === undefined || !ab) return;
       g.abilityOrder.set(level, ab);
       points.set(ab, (points.get(ab) ?? 0) + 1);
       if (!firstSeen.has(ab)) firstSeen.set(ab, level);
@@ -957,7 +956,7 @@ function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes, o
       notes.main = `Too few Pos ${stats.position} games for an order of its own: this is the order players use at Pos ${main.fromPosition}.\n${notes.main}`;
 
     if (alt) {
-      const altNames = alt.sequence.slice(0, 10).map(display);
+      const altNames = alt.sequence.slice(0, 10).filter(Boolean).map(display);
       const mainNames = main.sequence.map(display);
       const i = altNames.findIndex((n, k) => n !== mainNames[k]);
       const diverge =
