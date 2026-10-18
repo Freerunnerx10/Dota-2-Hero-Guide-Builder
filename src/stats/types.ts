@@ -26,6 +26,8 @@ export interface TalentStat {
   level: number;
   pr: number;
   winRate: number;
+  /** Borrowed from this position of the same hero (this position had no data for the level). */
+  fromPosition?: number;
 }
 
 export interface NeutralStat {

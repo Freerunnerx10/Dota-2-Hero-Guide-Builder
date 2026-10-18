@@ -961,9 +961,16 @@ function addTalents(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt
   for (const level of TALENT_LEVELS) {
     const opts = stats.talents.filter((t) => t.level === level).sort((a, b) => b.pr - a.pr);
     if (!opts.length) {
-      // No pick data for this level (STRATZ sometimes has none): list the game's two options so the level isn't silent.
-      const choices = c.talents(g.hero).filter((t) => t.level === level).map((t) => t.title);
-      if (choices.length) notes.talents.push(`Level ${level}: no pick data yet. Options: ${choices.join(" or ")}`);
+      // No pick data for this level from any position: keep the installed guide's talent, else the first option,
+      // so every level still has a talent picked. The overview and tooltip say there's no pick data.
+      const choices = c.talents(g.hero).filter((t) => t.level === level);
+      if (!choices.length) continue;
+      const installed = choices.find((t) => t.name === opt.previous?.abilityOrder.get(level));
+      const pick = installed ?? choices[0];
+      const other = choices.find((t) => t !== pick);
+      g.abilityOrder.set(level, pick.name);
+      g.abilityTooltips.set(pick.name, `TALENT · level ${level} · no pick data yet\n\nWHAT IT DOES\n${pick.title}\n\nOTHER OPTION\n${other?.title ?? "none"}\n\nNo games with this talent level were found, so this is ${installed ? "the talent this guide already showed" : "the first of the two options"}. Pick the one that suits your game.`);
+      notes.talents.push(`Level ${level}: ${pick.title} (no pick data yet). Other option: ${other?.title ?? "none"}`);
       continue;
     }
     // Keep the installed talent while it is still close to the most popular one.
@@ -972,11 +979,12 @@ function addTalents(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt
     const [chosen, other] = opts;
     g.abilityOrder.set(level, chosen.name);
     const alt = other ? `${title(other.name)} (${pct(other.pr)} picked, ${pct(other.winRate)} WR)` : "none";
+    const from = chosen.fromPosition ? ` (from Pos ${chosen.fromPosition} games: this position has no data for this level)` : "";
     g.abilityTooltips.set(
       chosen.name,
-      `TALENT · level ${level} · ${pct(chosen.pr)} picked · ${pct(chosen.winRate)} WR\n\nWHAT IT DOES\n${title(chosen.name)}\n\nOTHER OPTION\n${alt}`,
+      `TALENT · level ${level} · ${pct(chosen.pr)} picked · ${pct(chosen.winRate)} WR${from}\n\nWHAT IT DOES\n${title(chosen.name)}\n\nOTHER OPTION\n${alt}`,
     );
-    notes.talents.push(`Level ${level}: ${title(chosen.name)} — ${pct(chosen.pr)} picked, ${pct(chosen.winRate)} WR. Other option: ${alt}`);
+    notes.talents.push(`Level ${level}: ${title(chosen.name)} — ${pct(chosen.pr)} picked, ${pct(chosen.winRate)} WR${from}. Other option: ${alt}`);
   }
 }
 

@@ -107,7 +107,7 @@ Dates are UTC (DD/MM/YYYY).
 - Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
 
 ### Fixed
-- **Talent levels with no pick data are no longer left out.** STRATZ currently has no level-25 talent data for Invoker and no talent data for Kez or Largo. The overview now lists that level's two options and says there's no pick data yet. (17/10/2026)
+- **Every guide picks a talent at all four levels.** STRATZ currently has no level-25 talent data for Invoker and no talent data for Kez or Largo. A level with no data takes the same hero's busiest other position's pick, which the guide states. Failing that it keeps the installed guide's talent, or shows the first option marked "no pick data yet". (17/10/2026, 18/10/2026)
 - **Placeholder text like "%AbilityHealthCost%" in tooltips** (206 of 266 guides). Skill descriptions, Aghanim's Scepter and Shard upgrades, and items such as Soul Ring, Consecrated Wraps, Forager's Kit and Dandelion Amulet now show the game's numbers. Numbers the game files don't have are left out rather than shown as a placeholder. (17/10/2026)
 - **"Cooldown: undefineds"** on skills with no cooldown (Phantom Lancer's Juxtapose, Timbersaw's Reactive Armor). (17/10/2026)
 - **Missing talent levels** (Phantom Lancer, Kez, Winter Wyvern, Largo and others): when STRATZ's talent list misses a level, it's filled from STRATZ's skill data or OpenDota. (17/10/2026)

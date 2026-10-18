@@ -375,3 +375,24 @@ text"
   assert.equal(refreshDue(hex(Date.now() - 2 * 86400e3)), false);
   assert.equal(refreshDue(hex(Date.now() - 8 * 86400e3)), true);
 });
+
+test("every talent level gets a talent, even with no pick data", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const stats = structuredClone(SAMPLE_AXE);
+  stats.talents = stats.talents.filter((t) => t.level !== 25);
+  const g = buildGuide(c, stats, 0, c.latestPatch());
+  const t25 = g.abilityOrder.get(25)!;
+  assert.ok(t25?.startsWith("special_bonus"), "level 25 still has a talent");
+  assert.match(g.abilityTooltips.get(t25)!, /no pick data yet/);
+  assert.match(g.overview, /Level 25: .+ \(no pick data yet\)/);
+});
+
+test("talent levels a position lacks are borrowed from the hero's busiest other position", async () => {
+  const { borrowTalents } = await import("../src/stats/collect.js");
+  const t = (name: string, level: number) => ({ name, level, pr: 0.6, winRate: 0.5 });
+  const s = (position: number, matches: number, talents: ReturnType<typeof t>[]) => ({ heroId: 74, position, matches, talents }) as any;
+  const out = new Map([["74:2", s(2, 7000, [t("a", 10), t("b", 15), t("c", 20)])], ["74:4", s(4, 1200, [t("x", 20), t("y", 25)])], ["74:1", s(1, 50, [t("z", 25)])]]);
+  borrowTalents(out);
+  const mid = out.get("74:2")!.talents;
+  assert.deepEqual(mid.map((x: any) => [x.name, x.fromPosition]), [["a", undefined], ["b", undefined], ["c", undefined], ["y", 4]]);
+});

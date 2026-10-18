@@ -8,7 +8,7 @@ import type { Constants } from "../constants.js";
 import { aggregate, fillNeutrals, fillPairs, neutralPairsFromRecords, neutralsFromRecords, type AggContext } from "./aggregate.js";
 import { collectOpenDota } from "./opendota.js";
 import { fetchHero, fetchMatchups, type StratzHero } from "./stratz.js";
-import type { BuildStats, MatchRecord, NeutralPair, NeutralStat } from "./types.js";
+import type { BuildStats, MatchRecord, NeutralPair, NeutralStat, TalentStat } from "./types.js";
 
 export const STATS_FILE = "knowledge/stats/latest.json";
 export const statsKey = (heroId: number, position: number) => `${heroId}:${position}`;
@@ -168,8 +168,26 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
     }
   }
   borrowSkillOrders(out);
+  borrowTalents(out);
   await saveStats(out, STATS_FILE, outcome);
   return out;
+}
+
+/** Talent levels a hero/position has no data for take the same hero's other positions' picks (most games first). */
+export function borrowTalents(out: Map<string, BuildStats>) {
+  for (const s of out.values()) {
+    const own = s.talents.filter((t) => !t.fromPosition);
+    const have = new Set(own.map((t) => t.level));
+    const donors = [...out.values()].filter((o) => o.heroId === s.heroId && o.position !== s.position).sort((a, b) => b.matches - a.matches);
+    const borrowed: TalentStat[] = [];
+    for (const d of donors)
+      for (const t of d.talents.filter((x) => !x.fromPosition && !have.has(x.level))) borrowed.push({ ...t, fromPosition: d.position });
+    for (const t of borrowed) have.add(t.level);
+    // Keep only the first donor's picks per level.
+    const firstDonor = new Map<number, number>();
+    for (const t of borrowed) if (!firstDonor.has(t.level)) firstDonor.set(t.level, t.fromPosition!);
+    s.talents = [...own, ...borrowed.filter((t) => firstDonor.get(t.level) === t.fromPosition)].sort((a, b) => a.level - b.level || b.pr - a.pr);
+  }
 }
 
 /** A hero/position with no skill order of its own takes the order of the same hero's position with the most games. */
