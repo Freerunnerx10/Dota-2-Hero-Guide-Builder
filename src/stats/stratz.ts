@@ -23,6 +23,7 @@ export const USED_FIELDS: Record<string, string[]> = {
   itemNeutral: ["heroId", "bracketBasicIds", "positionIds"],
   heroVsHeroMatchup: ["heroId", "bracketBasicIds", "take"],
   laneOutcome: ["heroId", "bracketBasicIds", "positionIds", "isWith"],
+  matchUp: ["heroId", "bracketBasicIds", "take"],
 };
 
 const HERO_QUERY = `
@@ -102,19 +103,23 @@ export async function fetchHero(token: string, heroId: number, position: number,
 const MATCHUP_MIN_GAMES = 100;
 
 /** Best and worst opponents for a hero (all positions) in a bracket, by STRATZ's advantage score. */
-export async function fetchMatchups(token: string, heroId: number, bracket: string, take = 5): Promise<{ best: Matchup[]; worst: Matchup[] }> {
+export async function fetchMatchups(token: string, heroId: number, bracket: string, take = 5): Promise<{ best: Matchup[]; worst: Matchup[]; allies: Matchup[] }> {
   const q = `query($h: Short!, $b: [RankBracketBasicEnum]) { heroStats { heroVsHeroMatchup(heroId: $h, bracketBasicIds: $b, take: 40) {
     advantage { vs { heroId2 matchCount winCount synergy } }
     disadvantage { vs { heroId2 matchCount winCount synergy } }
-  } } }`;
-  const m = (await gql(token, q, { h: heroId, b: [bracket] })).heroStats.heroVsHeroMatchup;
-  const rows = (list: any[] | undefined): Matchup[] =>
-    (list?.[0]?.vs ?? [])
+  }
+  matchUp(heroId: $h, bracketBasicIds: $b, take: 40) { with { heroId2 matchCount winCount synergy } } } }`;
+  const d = (await gql(token, q, { h: heroId, b: [bracket] })).heroStats;
+  const m = d.heroVsHeroMatchup;
+  const rows = (list: any[] | undefined, key: "vs" | "with" = "vs"): Matchup[] =>
+    (list?.[0]?.[key] ?? [])
       .filter((r: any) => r.matchCount >= MATCHUP_MIN_GAMES && r.heroId2 !== heroId)
       .map((r: any) => ({ heroId: r.heroId2, games: r.matchCount, winRate: r.winCount / r.matchCount, advantage: r.synergy }));
   return {
     best: rows(m.advantage).filter((r) => r.advantage > 0).sort((a, b) => b.advantage - a.advantage).slice(0, take),
     worst: rows(m.disadvantage).filter((r) => r.advantage < 0).sort((a, b) => a.advantage - b.advantage).slice(0, take),
+    // Allies: heroes this hero wins most with (STRATZ synergy above what both heroes' own win rates predict).
+    allies: rows(d.matchUp, "with").filter((r) => r.advantage > 0).sort((a, b) => b.advantage - a.advantage).slice(0, take),
   };
 }
 

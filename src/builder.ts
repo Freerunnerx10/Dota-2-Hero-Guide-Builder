@@ -270,6 +270,7 @@ function winRateMatchupLines(c: Constants, hero: string, m: NonNullable<BuildSta
     ...(m.best.length ? m.best.map((x) => line(x, true)) : ["- No hero stands out."]),
     "Weak against:",
     ...(m.worst.length ? m.worst.map((x) => line(x, false)) : ["- No hero stands out."]),
+    ...(m.allies?.length ? ["Good with (on your team):", ...m.allies.map((x) => `- ${heroTitle(c, c.heroShortName(x.heroId))}: ${pct(x.winRate)} WR in ${x.games} matches together`)] : []),
   ];
 }
 

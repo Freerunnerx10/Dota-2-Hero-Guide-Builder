@@ -396,3 +396,11 @@ test("talent levels a position lacks are borrowed from the hero's busiest other 
   const mid = out.get("74:2")!.talents;
   assert.deepEqual(mid.map((x: any) => [x.name, x.fromPosition]), [["a", undefined], ["b", undefined], ["c", undefined], ["y", 4]]);
 });
+
+test("MATCHUPS lists the heroes this hero wins most with", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const stats = structuredClone(SAMPLE_AXE);
+  stats.matchups = { best: [{ heroId: 1, games: 300, winRate: 0.56, advantage: 2 }], worst: [], allies: [{ heroId: 5, games: 250, winRate: 0.58, advantage: 3 }] };
+  const g = buildGuide(c, stats, 0, c.latestPatch());
+  assert.match(g.overview, /Good with \(on your team\):\n- Crystal Maiden: 58% WR in 250 matches together/);
+});

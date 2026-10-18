@@ -86,7 +86,7 @@ export interface BuildStats {
   /** Most common neutral item + enhancement pair per tier (OpenDota analysed games). */
   neutralPairs?: NeutralPair[];
   /** Best and worst opponents by win rate (STRATZ). */
-  matchups?: { best: Matchup[]; worst: Matchup[] };
+  matchups?: { best: Matchup[]; worst: Matchup[]; allies?: Matchup[] };
   talents: TalentStat[];
   neutrals: NeutralStat[];
   samples: { stratzMatches: number; openDotaMatches: number; parsedMatches: number };
