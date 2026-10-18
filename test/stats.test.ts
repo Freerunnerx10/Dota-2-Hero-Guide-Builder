@@ -243,3 +243,10 @@ test("a talent tier missing from one source is filled from another", async () =>
   const out = fillTalentTiers([t("a", 10, 0.6), t("b", 20, 1)], [t("x", 10, 0.9), t("c", 15, 0.7), t("d", 25, 0.5)]);
   assert.deepEqual(out.map((x) => x.name), ["a", "c", "b", "d"]);
 });
+
+test("analysis requests go first to games with a hero whose skill data only OpenDota can supply", async () => {
+  const { pickForParsing } = await import("../src/stats/opendota.js");
+  const m = (id: number, heroes: number[], min: number) => ({ id, heroes, duration: min * 60 });
+  const picked = pickForParsing([m(1, [1], 65), m(2, [145], 30), m(3, [2], 30)], new Map(), 2, new Set([145])).map((x) => x.id);
+  assert.deepEqual(picked, [2, 1]);
+});

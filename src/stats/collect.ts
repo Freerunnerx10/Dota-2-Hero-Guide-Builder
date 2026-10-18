@@ -5,7 +5,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import type { Constants } from "../constants.js";
-import { aggregate, fillNeutrals, fillPairs, neutralPairsFromRecords, neutralsFromRecords, type AggContext } from "./aggregate.js";
+import { aggregate, fillNeutrals, fillPairs, neutralPairsFromRecords, neutralsFromRecords, skillOrderFromStratz, type AggContext } from "./aggregate.js";
 import { collectOpenDota } from "./opendota.js";
 import { fetchHero, fetchMatchups, type StratzHero } from "./stratz.js";
 import type { BuildStats, MatchRecord, NeutralPair, NeutralStat, TalentStat } from "./types.js";
@@ -18,6 +18,12 @@ export interface CollectOptions {
   openDotaKey?: string;
   stratzBracket: string;
   bracketLabel: string;
+  /** Used for a position with fewer than `thinGames` games in the main bracket. */
+  wideBrackets: string[];
+  wideLabel: string;
+  thinGames: number;
+  /** Analysed OpenDota games wanted for a hero whose skill order or talents STRATZ can't supply. */
+  perHeroPriority: number;
   windowDays: number;
   perHero: number;
   maxRequests: number;
@@ -33,6 +39,10 @@ export const defaultCollectOptions: CollectOptions = {
   openDotaKey: process.env.OPENDOTA_API_KEY,
   stratzBracket: "DIVINE_IMMORTAL",
   bracketLabel: "Divine/Immortal",
+  wideBrackets: ["LEGEND_ANCIENT", "DIVINE_IMMORTAL"],
+  wideLabel: "Ancient to Immortal",
+  thinGames: 500,
+  perHeroPriority: 60,
   windowDays: 8,
   perHero: 25,
   maxRequests: 1500,
@@ -82,13 +92,29 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
 
   const outcome: StratzOutcome = { tried: 0, ok: 0, failed: 0 };
   const matchups = new Map<number, NonNullable<BuildStats["matchups"]>>();
+  const widened = new Set<string>();
+  const priority = new Set<number>();
   if (opt.stratzToken) {
     log(`STRATZ: ${targets.length} hero/position pulls (about ${Math.ceil((targets.length * 2) / 60)} min).`);
     for (const t of targets) {
       outcome.tried++;
       try {
-        stratz.set(statsKey(t.heroId, t.position), await withRetry(() => fetchHero(opt.stratzToken!, t.heroId, t.position, opt.stratzBracket), log));
+        let h = await withRetry(() => fetchHero(opt.stratzToken!, t.heroId, t.position, opt.stratzBracket), log);
         outcome.ok++;
+        // Few games in the main bracket: use Ancient and above for this position (more games, still high rank).
+        if (h.matchCount < opt.thinGames && opt.wideBrackets.length) {
+          try {
+            const wide = await withRetry(() => fetchHero(opt.stratzToken!, t.heroId, t.position, opt.wideBrackets), log);
+            if (wide.matchCount > h.matchCount) (h = wide), widened.add(statsKey(t.heroId, t.position));
+          } catch {
+            /* keep the main bracket's data */
+          }
+        }
+        stratz.set(statsKey(t.heroId, t.position), h);
+        // Skill order or talents STRATZ can't supply: get more OpenDota games for this hero.
+        const ctx = contextFor(c, t.heroId);
+        const tiers = new Set(h.talents.map((x) => ctx.talents.find((tt) => tt.name === ctx.abilityName(x.abilityId))?.level).filter(Boolean));
+        if (!skillOrderFromStratz(h, ctx) || tiers.size < 4) priority.add(t.heroId);
       } catch (e) {
         const msg = e instanceof Error ? e.message : String(e);
         outcome.failed++;
@@ -119,6 +145,8 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
   for (const t of targets) wanted.set(t.heroId, (wanted.get(t.heroId) ?? new Set()).add(t.position));
   const od = await collectOpenDota(wanted, {
     perHero: opt.perHero,
+    priority,
+    perHeroPriority: opt.perHeroPriority,
     sinceUnix: Math.floor(Date.now() / 1000) - opt.windowDays * 86400,
     minRank: opt.minRank,
     maxRequests: opt.maxRequests,
@@ -151,7 +179,7 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
   for (const t of targets) {
     const records = (od.records.get(t.heroId) ?? []).filter((r) => r.position === t.position);
     const s = aggregate(
-      { heroId: t.heroId, position: t.position, bracketLabel: opt.bracketLabel, windowDays: opt.windowDays, pulledAt },
+      { heroId: t.heroId, position: t.position, bracketLabel: widened.has(statsKey(t.heroId, t.position)) ? opt.wideLabel : opt.bracketLabel, windowDays: opt.windowDays, pulledAt },
       stratz.get(statsKey(t.heroId, t.position)),
       records,
       contextFor(c, t.heroId),
@@ -164,6 +192,7 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
         neutrals: fillNeutrals(kept.neutrals.filter((n) => !n.pooled), pooledFor(t.heroId, t.position)),
         neutralPairs: fillPairs((kept.neutralPairs ?? []).filter((p) => !p.pooled), pooledPairsFor(t.heroId, t.position)),
         matchups: matchups.get(t.heroId) ?? old?.matchups,
+        matchupsBracket: opt.bracketLabel,
       });
     }
   }

@@ -176,7 +176,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
     { name: "neutral items", priority: 5, lines: section("NEUTRAL ITEMS (per tier: trinket + enhancement)", neutralLines) },
     { name: "countered by", priority: 3, lines: opt.countersInOverview ? section("COUNTERED BY (items enemies may buy against you)", counteredBy(c, g.hero)) : [] },
     { name: "matchups", priority: 2, lines: !opt.matchupsInOverview ? [] : stats.matchups?.best.length || stats.matchups?.worst.length
-      ? section("MATCHUPS (win rates)", winRateMatchupLines(c, g.hero, stats.matchups!, stats.bracketLabel))
+      ? section("MATCHUPS (win rates)", winRateMatchupLines(c, g.hero, stats.matchups!, stats.matchupsBracket ?? stats.bracketLabel))
       : section("MATCHUPS (from what each hero's skills do, not win rates)", matchupLines(c, g.hero)) },
     { name: "recent changes", priority: 1, lines: recentChangeLines(c, g.hero, patch).length ? ["", ...recentChangeLines(c, g.hero, patch)] : [] },
     { name: "footer", priority: Infinity, lines: ["", footerLine(now)] },

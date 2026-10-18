@@ -89,6 +89,9 @@ Dates are UTC (DD/MM/YYYY).
   - Recent changes from Valve's patch notes.
 
 ### Changed
+- **More games behind skills and talents for rarely played roles.** (18/10/2026)
+  - A position with under 500 Divine/Immortal games on STRATZ now uses Ancient-and-above games. Kez Mid, for example, goes from about 900 games to several thousand. The guide's source line says "Ancient to Immortal", and matchups stay Divine/Immortal.
+  - STRATZ records no talents for Kez or Largo and almost no level-25 talents for Invoker. Heroes whose skill order or talents STRATZ can't supply now get 60 analysed OpenDota games instead of 25, and their games are sent for analysis first.
 - **Fewer guides to republish each day.** On the same stats, guides that needed a rewrite went from 265 to 128. (18/10/2026)
   - Neutral items, win-rate matchups and the optional groups (Situational, role items, Losing Lane, Super Late) no longer make a guide count as changed on their own. They're refreshed whenever the core advice changes, and once a week regardless.
   - Neutral picks and pairs, items in capped groups and items near a phase line (12 or 35 minutes) keep their installed place unless something clearly overtakes them.

@@ -65,6 +65,8 @@ export interface BuildStats {
   position: number; // 1..5
   sources: string[]; // e.g. ["STRATZ", "OpenDota"]
   bracketLabel: string; // e.g. "Divine/Immortal"
+  /** Rank bracket of the matchup win rates (always the main bracket), when it differs from bracketLabel. */
+  matchupsBracket?: string;
   windowDays: number;
   pulledAt: string; // ISO time
   matches: number;

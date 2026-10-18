@@ -17,6 +17,9 @@ const DAY = 24 * 3600 * 1000;
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export interface OpenDotaOptions {
   perHero: number; // matches wanted per hero
+  /** Heroes that need more analysed games (skill order or talents STRATZ can't supply), and how many. */
+  priority?: Set<number>;
+  perHeroPriority?: number;
   sinceUnix: number; // ignore older matches
   minRank: number; // average rank tier of the match (OpenDota caps this at 75 = Divine 5)
   maxRequests: number; // network requests allowed this run (cache hits are free)
@@ -74,7 +77,8 @@ export async function collectOpenDota(wanted: Map<number, Set<number>>, opt: Ope
   const seen = new Map<number, number>();
   let before: number | undefined;
   let pages = 0;
-  const enough = () => [...wanted.keys()].every((h) => (seen.get(h) ?? 0) >= opt.perHero * 3);
+  const target = (h: number) => (opt.priority?.has(h) ? Math.max(opt.perHero, opt.perHeroPriority ?? opt.perHero) : opt.perHero);
+  const enough = () => [...wanted.keys()].every((h) => (seen.get(h) ?? 0) >= target(h) * 3);
   while (pages < opt.maxFeedPages && requests < opt.maxRequests && !enough()) {
     const q = `${API}/publicMatches?min_rank=${opt.minRank}${before ? `&less_than_match_id=${before}` : ""}${key}`;
     const rows: any[] = await get(q, `od_public_${opt.minRank}_${before ?? "latest"}`, 20 * 60 * 1000);
@@ -101,7 +105,7 @@ export async function collectOpenDota(wanted: Map<number, Set<number>>, opt: Ope
   const unparsed: { id: number; heroes: number[]; duration: number }[] = [];
   const unparsedIds = new Set(readUnparsed());
   for (const c of candidates) {
-    const needs = c.heroes.filter((h) => (parsedCount.get(h) ?? 0) < opt.perHero);
+    const needs = c.heroes.filter((h) => (parsedCount.get(h) ?? 0) < target(h));
     if (!needs.length) continue;
     if (!isCached(`od_match_${c.id}`) && requests >= opt.maxRequests) {
       budgetHit = true;
@@ -135,7 +139,7 @@ export async function collectOpenDota(wanted: Map<number, Set<number>>, opt: Ope
   // 3. Ask OpenDota to analyse unanalysed matches, so later pulls have more skill and neutral item data.
   let parseRequested = 0;
   const wantParses = Math.min(opt.parseRequests ?? 0, Math.floor((DAILY_LIMIT - requests) / PARSE_COST));
-  for (const c of pickForParsing(unparsed, parsedCount, wantParses)) {
+  for (const c of pickForParsing(unparsed, parsedCount, wantParses, opt.priority)) {
     try {
       await postJson(`${API}/request/${c.id}${key ? `?${key.slice(1)}` : ""}`, {}, {}, delayMs);
       parseRequested++;
@@ -158,11 +162,15 @@ const PARSE_COST = 10;
 /** Games this long reach Tier 5 neutral items (60:00), which have the least data. */
 const LONG_GAME = 50 * 60;
 
-/** Which unanalysed matches to send: long games first, then those with the heroes that have the fewest analysed games. */
-export function pickForParsing<T extends { id: number; heroes: number[]; duration: number }>(unparsed: T[], parsedCount: Map<number, number>, n: number): T[] {
+/** Which unanalysed matches to send: games with a priority hero first, then long games, then the heroes with the fewest analysed games. */
+export function pickForParsing<T extends { id: number; heroes: number[]; duration: number }>(unparsed: T[], parsedCount: Map<number, number>, n: number, priority?: Set<number>): T[] {
   if (n <= 0) return [];
   const need = (c: T) => Math.min(...c.heroes.map((h) => parsedCount.get(h) ?? 0));
-  return [...unparsed].sort((a, b) => Number(b.duration >= LONG_GAME) - Number(a.duration >= LONG_GAME) || need(a) - need(b) || b.duration - a.duration).slice(0, n);
+  // Games with a hero whose skill order or talents only OpenDota can supply come first, then long games.
+  const prio = (c: T) => Number(c.heroes.some((h) => priority?.has(h)));
+  return [...unparsed]
+    .sort((a, b) => prio(b) - prio(a) || Number(b.duration >= LONG_GAME) - Number(a.duration >= LONG_GAME) || need(a) - need(b) || b.duration - a.duration)
+    .slice(0, n);
 }
 
 /** Ids of matches seen unanalysed, so their saved copy is re-fetched once it may have been analysed. */

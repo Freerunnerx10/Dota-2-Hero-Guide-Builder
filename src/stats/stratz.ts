@@ -61,8 +61,8 @@ async function gql(token: string, query: string, variables: Record<string, unkno
   return body.data;
 }
 
-export async function fetchHero(token: string, heroId: number, position: number, bracket: string): Promise<StratzHero> {
-  const hs = (await gql(token, HERO_QUERY, { heroId, brackets: [bracket], positions: [`POSITION_${position}`] })).heroStats;
+export async function fetchHero(token: string, heroId: number, position: number, bracket: string | string[]): Promise<StratzHero> {
+  const hs = (await gql(token, HERO_QUERY, { heroId, brackets: Array.isArray(bracket) ? bracket : [bracket], positions: [`POSITION_${position}`] })).heroStats;
   const totals = (hs.stats ?? []).reduce((a: any, s: any) => ({ m: a.m + (s.matchCount ?? 0), w: a.w + (s.winCount ?? 0) }), { m: 0, w: 0 });
   // A flat list of rows (item, purchase minute, games, wins). Copies are numbered from 0; later copies of an item
   // (instance 1+) are left out so they don't count the same game twice.
