@@ -159,29 +159,40 @@ export async function describeFields(token: string, used: string[]): Promise<str
 
 /** A few real rows for Axe Pos 3, to check how STRATZ splits its numbers (rows per week/time, item copies). */
 export async function sampleHero(token: string): Promise<string[]> {
-  // Ability ids in STRATZ's talent and skill-level rows for heroes with gaps, with STRATZ's own names for them.
+  // What each extra heroStats field returns for Axe Pos 3 (Divine/Immortal): its fields and a short sample.
   const out: string[] = [];
-  const ids = new Set<number>();
-  const rows: string[] = [];
-  for (const [h, pos] of [[145, 2], [155, 3], [74, 2]] as const) {
+  const typeFields = async (type: string) => ((await gql(token, `query($n: String!) { __type(name: $n) { fields { name type { ${TYPE_REF} } } } }`, { n: type })).__type?.fields ?? []) as any[];
+  const scalar = (f: any) => /^(Int|Short|Long|Byte|Float|Boolean|String|ID|Decimal|DateTime)$/.test(named(f.type) ?? "") || [f.type?.kind, f.type?.ofType?.kind, f.type?.ofType?.ofType?.kind].includes("ENUM");
+  const selection = async (type: string, depth = 0): Promise<string> => {
+    const parts: string[] = [];
+    for (const f of await typeFields(type)) {
+      if (scalar(f)) parts.push(f.name);
+      else if (depth < 1 && !/^(hero|item|heroes|items|ability|abilities|steamAccount|match|players)$/i.test(f.name)) {
+        const sub = await selection(named(f.type)!, depth + 1);
+        if (sub) parts.push(`${f.name} { ${sub} }`);
+      }
+    }
+    return parts.join(" ");
+  };
+  const root = (await gql(token, `{ __type(name: "HeroStatsQuery") { fields { name type { ${TYPE_REF} } } } }`)).__type.fields as any[];
+  const D = "bracketBasicIds: [DIVINE_IMMORTAL]";
+  for (const [field, args] of [
+    ["stats", `heroIds: [2], positionIds: [POSITION_3], ${D}, groupByTime: true`],
+    ["laneOutcome", `heroId: 2, positionIds: [POSITION_3], ${D}`],
+    ["itemFullPurchase", `heroId: 2, positionIds: [POSITION_3], ${D}, minTime: 0, maxTime: 14, matchLimit: 50`],
+    ["matchUp", `heroId: 2, ${D}, take: 1`],
+    ["winWeek", `heroIds: [2], positionIds: [POSITION_3], take: 6`],
+    ["winGameVersion", `heroIds: [2], positionIds: [POSITION_3], take: 3`],
+    ["guide", `heroId: 2, positionId: POSITION_3, isPro: true, take: 2`],
+  ] as const) {
     try {
-      const r = (await gql(token, `query($h: Short!, $p: [MatchPlayerPositionType]) { heroStats {
-        talent(heroId: $h, positionIds: $p) { abilityId matchCount }
-        abilityMinLevel(heroId: $h, positionIds: $p) { abilityId level matchCount } } }`, { h, p: [`POSITION_${pos}`] })).heroStats;
-      const by = new Map<number, number>();
-      for (const x of [...(r.talent ?? []), ...(r.abilityMinLevel ?? [])]) by.set(x.abilityId, (by.get(x.abilityId) ?? 0) + x.matchCount);
-      by.forEach((_, k) => ids.add(k));
-      rows.push(`hero ${h} pos ${pos}: ${[...by].map(([k, v]) => `${k}:${v}`).join(" ")}`);
+      const f = root.find((x) => x.name === field);
+      const sel = await selection(named(f.type)!);
+      const r = (await gql(token, `{ heroStats { ${field}(${args}) { ${sel} } } }`)).heroStats[field];
+      out.push(`${field}(${args}) -> ${JSON.stringify(r).slice(0, 1800)}`);
     } catch (e) {
-      rows.push(`hero ${h}: ${e instanceof Error ? e.message.slice(0, 200) : e}`);
+      out.push(`${field}: ${e instanceof Error ? e.message.slice(0, 300) : e}`);
     }
   }
-  try {
-    const all = (await gql(token, `{ constants { abilities { id name } } }`)).constants.abilities as { id: number; name: string }[];
-    const names = all.filter((x) => ids.has(x.id)).map((x) => `${x.id}=${x.name}`);
-    out.push(`stratz names: ${names.join(" ")}`);
-  } catch (e) {
-    out.push(`constants: ${e instanceof Error ? e.message.slice(0, 300) : e}`);
-  }
-  return [...rows, ...out];
+  return out;
 }

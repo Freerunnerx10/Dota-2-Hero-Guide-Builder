@@ -40,6 +40,18 @@ try {
     console.log(`  match ${r.match_id}: parsed ${m.version != null}, purchase_log ${Array.isArray(p.purchase_log)}, skill points ${Array.isArray(p.ability_upgrades_arr)}, neutral history ${Array.isArray(p.neutral_item_history)}, lane_role ${p.lane_role ?? "-"}`);
   }
   report("OpenDota", `feed OK; ${parsed}/${sample.length} sampled matches parsed (only parsed matches give skill order and neutral picks).`, true);
+  // Extra hero data (Axe): farm benchmarks and win rate by game length.
+  for (const [label, url] of [
+    ["benchmarks", `https://api.opendota.com/api/benchmarks?hero_id=2${key}`],
+    ["durations", `https://api.opendota.com/api/heroes/2/durations${key ? `?${key.slice(1)}` : ""}`],
+  ] as const) {
+    try {
+      const j = await getJson(url, `check_${label}_${Date.now()}`, { ttlMs: 0, delayMs: 1100 });
+      report(`OpenDota ${label}`, JSON.stringify(j).slice(0, 2500), true);
+    } catch (e) {
+      report(`OpenDota ${label}`, (e instanceof Error ? e.message : String(e)).replace(/api_key=[^&\s]+/g, "api_key=***"), false);
+    }
+  }
 } catch (e) {
   report("OpenDota", e instanceof Error ? e.message : String(e), false);
 }
