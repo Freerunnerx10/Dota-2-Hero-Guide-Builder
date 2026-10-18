@@ -407,6 +407,19 @@ function tip(c: Constants, g: Guide, name: string, kind: Parameters<typeof itemT
   g.itemTooltips.set(name, sections.join("\n\n"));
 }
 
+/**
+ * The top `n` of a list sorted best first, preferring what the installed guide already shows in this group: an
+ * installed item stays while its pick rate is within `buffer` of the last item that would otherwise make the cut.
+ */
+export function stickyTop<T>(sorted: T[], n: number, pr: (x: T) => number, wasHere: (x: T) => boolean | undefined, buffer: number): T[] {
+  const fresh = sorted.slice(0, n);
+  if (sorted.length <= n || !sorted.some((x) => wasHere(x) !== undefined)) return fresh;
+  const cut = pr(fresh[fresh.length - 1]) - buffer;
+  const kept = sorted.filter((x) => wasHere(x) && pr(x) >= cut).slice(0, n);
+  const picked = new Set([...kept, ...sorted.filter((x) => !kept.includes(x))].slice(0, n));
+  return sorted.filter((x) => picked.has(x));
+}
+
 /** Core item groups: "Early Game (0-12 min)", or for Lone Druid "Spirit Bear — Early Game (0-12 min)". */
 export const CORE_TITLE = /^(?:(?:Spirit Bear|Lone Druid) — )?(Early|Mid|Late) Game \(/;
 
@@ -425,8 +438,25 @@ function bearParts(c: Constants, stats: BuildStats, floor: number): Set<string> 
   return new Set([...ownFinal].filter((i) => parts.has(i) && (items[i]?.components?.length ?? 0) > 0));
 }
 
+/**
+ * Starting items, kept steady against the installed guide: installed items stay in their installed order, an
+ * installed item still bought in 30%+ of starting inventories stays, and a new item joins (at the end) from 45%.
+ */
+export function steadyStarting(now: string[], prev: string[] | undefined, startPr: Map<string, number>): string[] {
+  if (!prev?.length) return now;
+  const left = [...now];
+  const out: string[] = [];
+  for (const i of prev) {
+    const k = left.indexOf(i);
+    if (k >= 0) left.splice(k, 1), out.push(i);
+    else if ((startPr.get(i) ?? 0) >= 0.3 && !now.includes(i)) out.push(i);
+  }
+  // A new item needs a clear 45% (5 points over the 40% line) to join an installed list.
+  return [...out, ...left.filter((i) => (startPr.get(i) ?? 1) >= 0.45 || prev.includes(i))];
+}
+
 function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions) {
-  const starting = stats.startingInventory;
+  const starting = steadyStarting(stats.startingInventory, opt.previous?.starting, new Map(stats.startingItems.map((e) => [e.item, e.pr])));
   if (starting.length) g.itemCategories.push({ title: CAT_STARTING, items: starting });
   for (const name of new Set(starting)) {
     const e = stats.startingItems.find((x) => x.item === name);
@@ -448,22 +478,38 @@ function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions
     [`Late Game (${MID_END}+ min)`, (m) => m >= MID_END],
   ];
   const bearTips: [ItemStat, "CORE" | "SITUATIONAL"][] = [];
-  for (const [phase, inPhase] of phases)
+  // An item whose average buy time sits within a few minutes of a phase line keeps the phase it's installed in.
+  const phaseIndex = (m: number) => (m < EARLY_END ? 0 : m < MID_END ? 1 : 2);
+  const installedPhase = (item: string) => {
+    const t = opt.previous?.groupOf.get(item) ?? "";
+    return /Early Game/.test(t) ? 0 : /Mid Game/.test(t) ? 1 : /Late Game/.test(t) ? 2 : undefined;
+  };
+  const phaseOf = (e: ItemStat) => {
+    const now = phaseIndex(e.avgMinute!);
+    const was = installedPhase(e.item);
+    if (was === undefined || Math.abs(was - now) !== 1) return now;
+    const line = Math.max(was, now) === 1 ? EARLY_END : MID_END;
+    return Math.abs(e.avgMinute! - line) <= opt.buffers.phaseMinutes ? was : now;
+  };
+  for (const [pi, [phase]] of phases.entries())
   for (const owner of owners) {
     const label = owner.prefix + phase;
-    const entries = owner.pool.filter((e) => inPhase(e.avgMinute!));
+    const entries = owner.pool.filter((e) => phaseOf(e) === pi);
     const floor = label.startsWith("Late") ? opt.lateSituationalFloor : opt.situationalFloor;
     // With an installed guide, items keep their group unless they clearly cross the line (see stability.ts).
     const prev = opt.previous;
+    const sitTitle = `${label.split(" (")[0]} — Situational`;
+    // "Already shown" means shown in this group, so an item doesn't hop between groups on small changes.
+    const inGroup = (item: string, title: string) => (prev ? prev.groupOf.get(item) === title : undefined);
     const coreBar = (item: string) => bar(opt.coreThreshold, opt.buffers.core, prev && prev.core.has(item));
-    const sitBar = (item: string) => bar(floor, opt.buffers.situational, prev && prev.shown.has(item));
+    const sitBar = (item: string) => bar(floor, opt.buffers.situational, inGroup(item, sitTitle));
     const core = entries.filter((e) => e.pr >= coreBar(e.item)).sort((a, b) => a.avgMinute! - b.avgMinute!);
-    const sit = entries
-      .filter((e) => e.pr >= sitBar(e.item) && e.pr < coreBar(e.item))
-      .sort((a, b) => b.pr - a.pr)
-      .slice(0, opt.maxSituational);
+    const sit = stickyTop(
+      entries.filter((e) => e.pr >= sitBar(e.item) && e.pr < coreBar(e.item)).sort((a, b) => b.pr - a.pr),
+      opt.maxSituational, (e) => e.pr, (e) => inGroup(e.item, sitTitle), opt.buffers.situational,
+    );
     if (core.length) g.itemCategories.push({ title: label, items: core.map((e) => e.item) });
-    if (sit.length) g.itemCategories.push({ title: `${label.split(" (")[0]} — Situational`, items: sit.map((e) => e.item) });
+    if (sit.length) g.itemCategories.push({ title: sitTitle, items: sit.map((e) => e.item) });
     // Bear tooltips are written after Lone Druid's, so an item both carry keeps his tooltip plus the bear's part.
     for (const e of core) (owner.bear ? bearTips.push([e, "CORE"]) : tip(c, g, e.item, "CORE", statLine(e)));
     for (const e of sit) (owner.bear ? bearTips.push([e, "SITUATIONAL"]) : tip(c, g, e.item, "SITUATIONAL", statLine(e)));
@@ -532,7 +578,7 @@ const trustStats = (stats: BuildStats, pool: ItemStat[]) => stats.matches >= 200
  * - Items the stats never record (wards, Dust, Smoke and other consumables, basic parts like Ring of Health) are
  *   always judged by attribute and attack type.
  */
-function rolePicks(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[], candidates: string[], max: number, opt: BuilderOptions = defaultOptions): string[] {
+function rolePicks(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[], candidates: string[], max: number, opt: BuilderOptions = defaultOptions, title?: string): string[] {
   const present = new Set(g.itemCategories.flatMap((cat) => cat.items));
   const pr = new Map(pool.map((e) => [e.item, e.pr]));
   const trusted = trustStats(stats, pool);
@@ -549,7 +595,7 @@ function rolePicks(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[], 
     })
     .map((i, idx) => ({ i, idx, pr: pr.get(i) ?? 0 }))
     .sort((a, b) => b.pr - a.pr || a.idx - b.idx)
-    .slice(0, max)
+    .filter((x, _, all) => stickyTop(all, max, (y) => y.pr, (y) => (opt.previous && title ? opt.previous.groupOf.get(y.i) === title : undefined), opt.buffers.situational).includes(x))
     .map((x) => x.i);
 }
 
@@ -563,7 +609,7 @@ function addRoleItems(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[
   const role = ROLE_ITEMS[stats.position];
   if (!role) return;
   for (const [phase, list] of [["Laning", role.laning], ["Mid Game", role.mid]] as const) {
-    const items = rolePicks(c, g, stats, pool, list, opt.roleItemsPerGroup, opt);
+    const items = rolePicks(c, g, stats, pool, list, opt.roleItemsPerGroup, opt, `${role.name} Items — ${phase}`);
     if (!items.length) continue;
     // Wards go together: show both kinds side by side, even if one is already in the starting items.
     const WARDS = ["item_ward_observer", "item_ward_sentry"];
@@ -574,16 +620,18 @@ function addRoleItems(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[
   }
 }
 
+const SUPER_LATE_SIT = "Super Late & Turbo — Situational";
+
 /** Late luxury and answer items for very long or Turbo games: late items this hero buys now and then, then role picks. */
 function addSuperLateSituational(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[], opt: BuilderOptions) {
   const role = ROLE_ITEMS[stats.position];
   const fromStats = pool
-    .filter((e) => (e.avgMinute ?? 0) >= EARLY_END * 2 && e.pr >= 0.03 && e.pr < opt.coreThreshold)
+    .filter((e) => (e.avgMinute ?? 0) >= EARLY_END * 2 && e.pr >= bar(0.03, 0.01, opt.previous ? opt.previous.groupOf.get(e.item) === SUPER_LATE_SIT : undefined) && e.pr < opt.coreThreshold)
     .sort((a, b) => b.pr - a.pr)
     .map((e) => e.item);
-  const items = rolePicks(c, g, stats, pool, [...new Set([...fromStats, ...(role?.late ?? [])])], opt.roleItemsPerGroup, opt);
+  const items = rolePicks(c, g, stats, pool, [...new Set([...fromStats, ...(role?.late ?? [])])], opt.roleItemsPerGroup, opt, SUPER_LATE_SIT);
   if (!items.length) return;
-  g.itemCategories.push({ title: "Super Late & Turbo — Situational", items });
+  g.itemCategories.push({ title: SUPER_LATE_SIT, items });
   for (const i of items) roleTip(c, g, i, role?.name ?? "Late", pool);
 }
 
@@ -713,11 +761,22 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
     const ranked = (kind: "trinket" | "enhancement") =>
       stats.neutrals.filter((n) => n.tier === tier && n.kind === kind && (kind === "trinket" || options.has(n.item))).sort((a, b) => b.pr - a.pr);
     // The most common item + enhancement pair at this tier (picked together in the same games).
-    const pair = (stats.neutralPairs ?? []).find((p) => p.tier === tier && options.has(p.enhancement) && t.trinkets?.includes(p.trinket));
+    // With an installed guide, its picks stay while they're within the neutral buffer of what would replace them.
+    const before = opt.previous?.neutrals.get(tier);
+    const steady = <T extends { item: string; pr: number }>(all: T[], n: number): T[] => {
+      const fresh = all.slice(0, n);
+      if (!before) return fresh;
+      const cut = (fresh.at(-1)?.pr ?? 0) - opt.buffers.neutral;
+      const kept = all.filter((x) => before.includes(x.item) && x.pr >= cut).slice(0, n);
+      return [...kept, ...all.filter((x) => !kept.includes(x))].slice(0, n).sort((a, b) => b.pr - a.pr);
+    };
+    const pairs = (stats.neutralPairs ?? []).filter((p) => p.tier === tier && options.has(p.enhancement) && t.trinkets?.includes(p.trinket));
+    const keptPair = before && pairs.find((p) => before.includes(p.trinket) && before.includes(p.enhancement) && p.pr >= (pairs[0]?.pr ?? 0) - opt.buffers.neutral);
+    const pair = keptPair || pairs[0];
     const withPair = <T extends { item: string }>(list: T[], all: T[], item?: string) =>
       item && !list.some((n) => n.item === item) && all.find((n) => n.item === item) ? [...list, all.find((n) => n.item === item)!] : list;
-    const trinkets = withPair(ranked("trinket").slice(0, opt.neutralsPerTier), ranked("trinket"), pair?.trinket);
-    const enh = withPair(ranked("enhancement").slice(0, 1), ranked("enhancement"), pair?.enhancement);
+    const trinkets = withPair(steady(ranked("trinket"), opt.neutralsPerTier), ranked("trinket"), pair?.trinket);
+    const enh = withPair(steady(ranked("enhancement"), 1), ranked("enhancement"), pair?.enhancement);
     // No pick data: the hero's own options for this tier, attribute pool first (it holds the attribute-specific ones).
     const fallback = enh.length ? [] : [...Object.keys(t.enhancements[pool] ?? {}), ...Object.keys(t.enhancements.global ?? {})].filter((i, k, a) => a.indexOf(i) === k);
     // No trinket pick data (Tier 5 unlocks so late that few games reach it): list the tier's trinkets so the

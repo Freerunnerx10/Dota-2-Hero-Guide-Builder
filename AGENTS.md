@@ -105,6 +105,9 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
   - Rates need a 5-point move (`--min-change`), minutes 3. Match counts are ignored.
   - Every other difference counts: text, items, order, game values.
 - If you add a new stat format to guide text, add its label to `STAT_NUMBER` in stability.ts. Otherwise daily drift in it rewrites every guide.
+- **Noisy parts** (`withoutNoisy`): neutral tier groups and NEUTRAL/SITUATIONAL/ROLE/STAPLE/LOSING LANE tooltips, the optional groups (Situational, "<Role> Items — …", Losing Lane, Super Late), overview neutral lines and win-rate matchup lines are left out of `adviceDiffers` unless `all` is set. `installGuides` sets it once the installed guide's `TimeUpdated` is over 7 days old (`refreshDue`), so these refresh weekly. Neutral numbers are also never counted (`NEUTRAL_LINE`).
+- **More buffers:** `PreviousGuide` also has `neutrals` (tier -> items), `groupOf` (item -> first group) and `starting`. Neutral picks and pairs stay within `buffers.neutral` (10 points); capped groups use `stickyTop`; "already shown" for the situational and super-late bars means shown in that same group; an item within `buffers.phaseMinutes` (3) of the 12/35-minute line keeps its installed phase; starting items keep their installed order, stay down to 30% and join from 45% (`steadyStarting`).
+- Measured 18/10/2026: the 18/10 stats against the 17/10 guides rewrote 265 of 265 guides before these rules and 128 after.
 
 ## Size limits (`src/limits.ts`)
 - Dota publishes the guide **Overview as the Workshop description**. This was checked against a published guide.

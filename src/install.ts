@@ -7,7 +7,7 @@
 
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { adviceDiffers, type ChangeRule } from "./stability.js";
+import { adviceDiffers, refreshDue, type ChangeRule } from "./stability.js";
 import { copyFile, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseKV, type KV } from "./kv.js";
@@ -194,7 +194,8 @@ export async function installGuides(guides: Guide[], dest: string, opt: InstallO
     const meta: GuideMeta = { ...target.meta, revision: target.meta.revision + 1 };
     const text = renderGuide(g, now, meta);
     // --force-update rewrites every guide, even one whose new text matches the old.
-    const same = !opt.force && !adviceDiffers(target.text, text, opt.changeRule);
+    // Neutral items and matchups alone don't trigger a rewrite, except once a guide is a week old.
+    const same = !opt.force && !adviceDiffers(target.text, text, opt.changeRule, refreshDue(target.text));
     if (same) {
       results.push({ guide: g, file: target.file, status: "unchanged", workshopId: target.meta.workshopId, duplicates: dupNames });
       continue;

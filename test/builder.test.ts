@@ -322,3 +322,56 @@ test("MATCHUPS uses win rates when STRATZ has them, with the skill reason where 
   assert.match(g.overview, /Weak against:\n- Legion Commander: 44% WR in 300 matches/);
   assert.doesNotMatch(buildGuide(c, SAMPLE_AXE, 0, "7.41f").overview, /MATCHUPS \(win rates\)/, "without the data it falls back to skills");
 });
+
+test("starting items stay steady against the installed guide", async () => {
+  const { steadyStarting } = await import("../src/builder.js");
+  const pr = new Map([["item_tango", 0.9], ["item_branches", 0.9], ["item_magic_stick", 0.41], ["item_circlet", 0.33], ["item_faerie_fire", 0.5]]);
+  // Order kept, Circlet stays at 33% though below 40%, Magic Stick at 41% doesn't join, Faerie Fire at 50% does.
+  assert.deepEqual(
+    steadyStarting(["item_tango", "item_branches", "item_magic_stick", "item_faerie_fire"], ["item_branches", "item_tango", "item_circlet"], pr),
+    ["item_branches", "item_tango", "item_circlet", "item_faerie_fire"],
+  );
+  assert.deepEqual(steadyStarting(["item_tango"], undefined, pr), ["item_tango"], "no installed guide: as computed");
+});
+
+test("neutral items, matchups and optional groups don't make a guide count as changed on their own", async () => {
+  const { adviceDiffers, refreshDue } = await import("../src/stability.js");
+  const guide = (neutral: string, sit: string, core: string, rival: string) => `"guidedata"
+{
+\t"Overview"\t\t"SKILL ORDER
+Tier 1 (0:00): ${neutral} (20%, 50% WR)
+- ${rival}: 55% WR in 120 matches"
+\t"ItemBuild"
+\t{
+\t\t"Items"
+\t\t{
+\t\t\t"Early Game (0-12 min)"
+\t\t\t{
+\t\t\t\t"item"\t\t"${core}"
+\t\t\t}
+\t\t\t"Mid Game — Situational"
+\t\t\t{
+\t\t\t\t"item"\t\t"${sit}"
+\t\t\t}
+\t\t\t"Neutral Tier 1 (0:00)"
+\t\t\t{
+\t\t\t\t"item"\t\t"${neutral}"
+\t\t\t}
+\t\t}
+\t\t"ItemTooltips"
+\t\t{
+\t\t\t"${neutral}"\t\t"NEUTRAL · Tier 1 · 20% picked
+text"
+\t\t\t"${sit}"\t\t"SITUATIONAL · 20% picked
+text"
+\t\t}
+\t}
+}`.replace(/\\t/g, "\t");
+  const a = guide("item_chipped_vest", "item_sange", "item_phase_boots", "Axe");
+  assert.equal(adviceDiffers(a, guide("item_occult_bracelet", "item_yasha", "item_phase_boots", "Lina")), false);
+  assert.equal(adviceDiffers(a, guide("item_occult_bracelet", "item_yasha", "item_phase_boots", "Lina"), undefined, true), true, "counted once a week");
+  assert.equal(adviceDiffers(a, guide("item_chipped_vest", "item_sange", "item_power_treads", "Axe")), true, "core items count");
+  const hex = (d: number) => `"TimeUpdated"\t\t"0x${Math.floor(d / 1000).toString(16).toUpperCase().padStart(16, "0")}"`;
+  assert.equal(refreshDue(hex(Date.now() - 2 * 86400e3)), false);
+  assert.equal(refreshDue(hex(Date.now() - 8 * 86400e3)), true);
+});

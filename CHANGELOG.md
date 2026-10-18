@@ -89,6 +89,10 @@ Dates are UTC (DD/MM/YYYY).
   - Recent changes from Valve's patch notes.
 
 ### Changed
+- **Fewer guides to republish each day.** On the same stats, guides that needed a rewrite went from 265 to 128. (18/10/2026)
+  - Neutral items, win-rate matchups and the optional groups (Situational, role items, Losing Lane, Super Late) no longer make a guide count as changed on their own. They're refreshed whenever the core advice changes, and once a week regardless.
+  - Neutral picks and pairs, items in capped groups and items near a phase line (12 or 35 minutes) keep their installed place unless something clearly overtakes them.
+  - Starting items keep their installed order. A new starting item needs 45% of games to join, and an installed one stays down to 30%.
 - **Lone Druid's items are grouped by time and by who carries them.** Each phase now has a "Spirit Bear — Early / Mid / Late Game" group followed by a "Lone Druid — …" group, so the guide shows what to buy for the bear and for Lone Druid, and when. Parts of the bear's items (Maelstrom on the way to its Mjollnir) are listed with the bear. Bear items with no purchase time are in "Spirit Bear — Situational (any time)". (17/10/2026)
 - **MATCHUPS now use real win rates.** The overview lists the heroes this hero does best and worst against in Divine/Immortal games (from STRATZ, at least 100 games each), with the win rate and, where a skill explains it, the reason (e.g. "Riki: 56% WR in 412 matches; your Lightning Bolt answers their Cloak and Dagger"). Without that data it falls back to the skill-based list. (17/10/2026)
 - **Skill orders for every standard hero.** 364 of 635 hero/positions had no skill order (too few analysed OpenDota games), so those guides gave no level-up highlights in game. Skill orders now come from STRATZ: the level each skill is usually first taken and the level it's usually maxed, across thousands of games. Only heroes with unusual skill layouts (e.g. Invoker) use OpenDota's order. (16/10/2026)
