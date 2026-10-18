@@ -68,6 +68,7 @@ export function aggregate(meta: AggMeta, stratz: StratzHero | undefined, records
     neutralPairs: neutralPairsFromRecords(parsed, ctx),
     benchmarks: benchmarksFromRecords(records),
     lanes: stratz ? lanesFromStratz(stratz) : undefined,
+    trend: stratz ? trendFromStratz(stratz) : undefined,
     samples: { stratzMatches: useStratz ? stratz!.matchCount : 0, openDotaMatches: records.length, parsedMatches: parsed.length },
   };
 }
@@ -396,6 +397,13 @@ export function neutralPairsFromRecords(parsed: MatchRecord[], ctx: AggContext):
     .filter((x) => (perTier.get(x.tier) ?? 0) >= MIN_SAMPLES)
     .map((x) => ({ tier: x.tier, trinket: x.trinket, enhancement: x.enhancement, pr: x.n / perTier.get(x.tier)!, winRate: x.w / x.n }))
     .sort((a, b) => a.tier - b.tier || b.pr - a.pr);
+}
+
+/** This patch's win rate against the last patch's, in this position (both need 1,000+ games). */
+export function trendFromStratz(s: StratzHero): BuildStats["trend"] {
+  const [now, before] = s.patches ?? [];
+  if (!now || !before || now.matchCount < 1000 || before.matchCount < 1000) return undefined;
+  return { now: now.winCount / now.matchCount, nowGames: now.matchCount, before: before.winCount / before.matchCount, beforeGames: before.matchCount };
 }
 
 /** Lane pairings need this many games to be named. */

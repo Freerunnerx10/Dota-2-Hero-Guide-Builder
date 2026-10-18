@@ -117,7 +117,7 @@ export function withoutNoisy(text: string): string {
     .replace(/^\t\t\t"(?:Neutral Tier \d[^"\n]*|[^"\n]*Situational[^"\n]*|[^"\n]* Items — [^"\n]*|Losing Lane[^"\n]*|Super Late[^"\n]*)"\n\t\t\t\{[\s\S]*?\n\t\t\t\}\n/gm, "")
     .replace(/^\t\t\t"[a-z0-9_]+"\t\t"(?:SPIRIT BEAR · )?(?:NEUTRAL|SITUATIONAL|ROLE|STAPLE|LOSING LANE) · [\s\S]*?"\n(?=\t\t\t"|\t\t\})/gm, "")
     .split("\n")
-    .filter((l) => !/^Tier \d \(/.test(l) && !/^- .+: \d+% WR in \d+ matches/.test(l) && !/^- Target · |^- Game length · |^- Lane · |^Bought by \d+ min: |^Players who get it on time|^Later buyers do as well|^TIMING$|^From \d+ recent Divine\+ games/.test(l))
+    .filter((l) => !/^Tier \d \(/.test(l) && !/^- .+: \d+% WR in \d+ matches/.test(l) && !/^- Target · |^- Game length · |^- Trend · |^- Lane · |^Bought by \d+ min: |^Players who get it on time|^Later buyers do as well|^TIMING$|^From \d+ recent Divine\+ games/.test(l))
     .join("\n");
 }
 

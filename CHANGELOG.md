@@ -7,6 +7,7 @@ Dates are UTC (DD/MM/YYYY).
 ## [Unreleased]
 
 ### Added
+- **WIN RATE THIS PATCH in the overview:** the hero's win rate in that position this patch against the last, all ranks, from STRATZ, for example "53.0% win rate this patch, up from 50.0%". It comes in the same request as the build and needs 1,000+ games in each patch. (18/10/2026)
 - **"Good with" in MATCHUPS:** the heroes this hero wins most with on its team (STRATZ synergy, 100+ games together). It comes in the same request as the existing matchups. (18/10/2026)
 - **TIMING on core item tooltips:** the win rate of players who bought the item by its usual minute compared with later buyers, for example "Bought by 13 min: 58% WR. Later: 47% WR", from the STRATZ data already downloaded. It's shown only when the gap is 4+ points with 150+ games on each side. (18/10/2026)
 - **LANE in the overview:** how often the hero wins, draws and loses its lane in that position, its hardest and easiest lane opponents, and its best lane partners (50+ games each), from STRATZ. If the hero often loses its lane, it points to the "Losing Lane" items. It comes in the same STRATZ request as the build, so there are no extra requests. (18/10/2026)

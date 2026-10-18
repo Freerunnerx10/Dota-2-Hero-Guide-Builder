@@ -297,3 +297,11 @@ test("item timing: win rate when bought by the usual minute vs later", async () 
   assert.equal(itemTiming(rows.map((r) => ({ ...r, w: r.m / 2 }))), undefined, "no gap: nothing to say");
   assert.equal(itemTiming(rows.slice(0, 2)), undefined, "nothing bought later: none");
 });
+
+test("win-rate trend: this patch against the last, in this position", async () => {
+  const { trendFromStratz } = await import("../src/stats/aggregate.js");
+  const { trendLines } = await import("../src/builder.js");
+  const t = trendFromStratz({ patches: [{ gameVersionId: 181, winCount: 5300, matchCount: 10000 }, { gameVersionId: 180, winCount: 5000, matchCount: 10000 }] } as any)!;
+  assert.match(trendLines({ trend: t } as any)[0], /53\.0% win rate this patch \(10000 games\), up from 50\.0% last patch/);
+  assert.equal(trendFromStratz({ patches: [{ gameVersionId: 181, winCount: 50, matchCount: 100 }, { gameVersionId: 180, winCount: 5000, matchCount: 10000 }] } as any), undefined, "too few games this patch");
+});

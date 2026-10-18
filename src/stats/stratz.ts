@@ -24,6 +24,7 @@ export const USED_FIELDS: Record<string, string[]> = {
   heroVsHeroMatchup: ["heroId", "bracketBasicIds", "take"],
   laneOutcome: ["heroId", "bracketBasicIds", "positionIds", "isWith"],
   matchUp: ["heroId", "bracketBasicIds", "take"],
+  winGameVersion: ["heroIds", "positionIds", "take"],
 };
 
 const HERO_QUERY = `
@@ -39,6 +40,7 @@ query HeroBuild($heroId: Short!, $brackets: [RankBracketBasicEnum], $positions: 
     itemNeutral(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId equippedMatchCount equippedMatchWinCount }
     lanesVs: laneOutcome(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions, isWith: false) { heroId2 matchCount winCount drawCount lossCount }
     lanesWith: laneOutcome(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions, isWith: true) { heroId2 matchCount winCount drawCount lossCount }
+    patches: winGameVersion(heroIds: [$heroId], positionIds: $positions, take: 2) { gameVersionId winCount matchCount }
   }
 }`;
 
@@ -59,6 +61,8 @@ export interface StratzHero {
   /** Lane results against each lane opponent (vs) and with each lane partner (with). */
   lanesVs?: LaneRow[];
   lanesWith?: LaneRow[];
+  /** Win rate in this position for the latest patches (all ranks), newest first. */
+  patches?: { gameVersionId: number; winCount: number; matchCount: number }[];
 }
 export interface LaneRow {
   heroId2: number;
@@ -96,6 +100,7 @@ export async function fetchHero(token: string, heroId: number, position: number,
     neutrals: (hs.itemNeutral ?? []).map((n: any) => ({ itemId: n.itemId, matchCount: n.equippedMatchCount, winCount: n.equippedMatchWinCount })),
     lanesVs: hs.lanesVs ?? [],
     lanesWith: hs.lanesWith ?? [],
+    patches: [...(hs.patches ?? [])].sort((a: any, b: any) => b.gameVersionId - a.gameVersionId),
   };
 }
 

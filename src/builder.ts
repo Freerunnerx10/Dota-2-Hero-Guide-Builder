@@ -173,6 +173,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
     { name: "invoker", priority: 8, lines: section("INVOKER: BUILD AND SPELLS", invokerLines) },
     { name: "spirit bear", priority: 8, lines: g.hero === "lone_druid" ? section("SPIRIT BEAR", bearOverview(c)) : [] },
     { name: "lane", priority: 7, lines: section(`LANE (Pos ${stats.position}, ${stats.bracketLabel})`, laneLines(c, stats)) },
+    { name: "trend", priority: 4, lines: section(`WIN RATE THIS PATCH (Pos ${stats.position}, all ranks)`, trendLines(stats)) },
     { name: "game length", priority: 7, lines: section("GAME LENGTH (win rate of this hero, all positions)", gameLengthLines(stats)) },
     { name: "targets", priority: 7, lines: section("TARGETS (what players of this hero in this role reach: a typical game / a good game)", targetLines(stats)) },
     { name: "talents", priority: 7, lines: section("TALENTS (the pick most players take, and the other option)", notes.talents) },
@@ -1014,6 +1015,16 @@ export function laneLines(c: Constants, stats: BuildStats): string[] {
   if (l.partners.length) lines.push(`- Lane · Best lane partners: ${list(l.partners, "win")}`);
   if (l.loss > l.win + 0.05) lines.push("This hero often loses its lane: the 'Losing Lane — Regen & Survival' items help you survive it, and a lost lane isn't a lost game.");
   return lines;
+}
+
+/** This patch vs last patch, in this position. Lines start "- Trend ·" (noisy in stability.ts). */
+export function trendLines(stats: BuildStats): string[] {
+  const t = stats.trend;
+  if (!t) return [];
+  const one = (x: number) => `${(x * 100).toFixed(1)}%`;
+  const d = t.now - t.before;
+  const word = d >= 0.015 ? "up" : d <= -0.015 ? "down" : "about the same";
+  return [`- Trend · ${one(t.now)} win rate this patch (${t.nowGames} games), ${word} from ${one(t.before)} last patch.`];
 }
 
 /** Win rate by game length and what it means. Lines start "- Game length ·" (noisy in stability.ts). */

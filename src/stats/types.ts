@@ -77,6 +77,8 @@ export interface BuildStats {
   startingItems: { item: string; pr: number; winRate: number }[];
   items: ItemStat[];
   skillOrders: SkillOrder[];
+  /** Win rate in this position this patch and last patch (STRATZ, all ranks). */
+  trend?: { now: number; nowGames: number; before: number; beforeGames: number };
   /** Lane results in this position. */
   lanes?: LaneStats;
   /** Win rate by game length, for the hero (all positions). */
