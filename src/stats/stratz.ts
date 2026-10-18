@@ -12,6 +12,7 @@ import type { Matchup } from "./types.js";
 const URL = "https://api.stratz.com/graphql";
 const DELAY_MS = 2000; // ~1,800/hour, under the default 2,000/hour
 
+// Fields and arguments this tool uses (checked against the live schema by check-sources).
 export const USED_FIELDS: Record<string, string[]> = {
   stats: ["heroIds", "bracketBasicIds", "positionIds"],
   itemStartingPurchase: ["heroId", "bracketBasicIds", "positionIds"],
