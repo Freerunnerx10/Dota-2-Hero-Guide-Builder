@@ -305,3 +305,10 @@ test("win-rate trend: this patch against the last, in this position", async () =
   assert.match(trendLines({ trend: t } as any)[0], /53\.0% win rate this patch \(10000 games\), up from 50\.0% last patch/);
   assert.equal(trendFromStratz({ patches: [{ gameVersionId: 181, winCount: 50, matchCount: 100 }, { gameVersionId: 180, winCount: 5000, matchCount: 10000 }] } as any), undefined, "too few games this patch");
 });
+
+test("a failing OpenDota feed page is retried, then given up on", async () => {
+  const { feedPage } = await import("../src/stats/opendota.js");
+  let calls = 0;
+  assert.equal(await feedPage(async () => (++calls < 3 ? Promise.reject(new Error("curl: (28) Connection timed out")) : "ok"), () => {}, [0, 0]), "ok");
+  await assert.rejects(feedPage(async () => Promise.reject(new Error("down")), () => {}, [0, 0]));
+});

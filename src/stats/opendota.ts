@@ -67,6 +67,24 @@ export function toRecord(match: any, p: any, position: number): MatchRecord {
   };
 }
 
+/** OpenDota requests that may fail in a row before a run stops asking. */
+export const OD_GIVE_UP = 5;
+
+const clean = (e: unknown) => (e instanceof Error ? e.message : String(e)).replace(/api_key=[^&\s]+/g, "api_key=***").slice(0, 160);
+
+/** Fetches a feed page, retrying a failure twice (after 10 and 30 seconds). */
+export async function feedPage<T>(fn: () => Promise<T>, log: (s: string) => void, waits = [10_000, 30_000]): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await fn();
+    } catch (e) {
+      if (attempt >= waits.length) throw e;
+      log(`  OpenDota feed page failed (${clean(e)}); retrying in ${waits[attempt] / 1000}s`);
+      await new Promise((r) => setTimeout(r, waits[attempt]));
+    }
+  }
+}
+
 export async function collectOpenDota(wanted: Map<number, Set<number>>, opt: OpenDotaOptions): Promise<OpenDotaResult> {
   const log = opt.log ?? (() => {});
   const key = opt.apiKey ? `&api_key=${opt.apiKey}` : "";
@@ -86,7 +104,15 @@ export async function collectOpenDota(wanted: Map<number, Set<number>>, opt: Ope
   const enough = () => [...wanted.keys()].every((h) => (seen.get(h) ?? 0) >= target(h) * 3);
   while (pages < opt.maxFeedPages && requests < opt.maxRequests && !enough()) {
     const q = `${API}/publicMatches?min_rank=${opt.minRank}${before ? `&less_than_match_id=${before}` : ""}${key}`;
-    const rows: any[] = await get(q, `od_public_${opt.minRank}_${before ?? "latest"}`, 20 * 60 * 1000);
+    // A page that times out or fails is retried twice; after that the scan stops and the build carries on with the
+    // matches found so far (a slow OpenDota once stopped the whole daily build, 28/10/2026).
+    let rows: any[];
+    try {
+      rows = await feedPage(() => get(q, `od_public_${opt.minRank}_${before ?? "latest"}`, 20 * 60 * 1000), log);
+    } catch (e) {
+      log(`OpenDota: match feed page failed (${clean(e)}); continuing with ${candidates.length} candidate matches.`);
+      break;
+    }
     pages++;
     if (!rows.length) break;
     let old = false;
@@ -107,6 +133,7 @@ export async function collectOpenDota(wanted: Map<number, Set<number>>, opt: Ope
   const parsedCount = new Map<number, number>();
   let matchesFetched = 0;
   let budgetHit = false;
+  let failedInRow = 0;
   const unparsed: { id: number; heroes: number[]; duration: number }[] = [];
   const unparsedIds = new Set(readUnparsed());
   for (const c of candidates) {
@@ -122,9 +149,15 @@ export async function collectOpenDota(wanted: Map<number, Set<number>>, opt: Ope
     try {
       match = await get(`${API}/matches/${c.id}${key ? `?${key.slice(1)}` : ""}`, `od_match_${c.id}`, 30 * DAY);
     } catch (e) {
-      log(`  match ${c.id}: ${e instanceof Error ? e.message : e}`);
+      log(`  match ${c.id}: ${clean(e)}`);
+      // OpenDota down or very slow: stop after several failures in a row rather than wait on every match.
+      if (++failedInRow >= OD_GIVE_UP) {
+        log(`OpenDota: ${OD_GIVE_UP} match requests failed in a row; using the ${matchesFetched} matches fetched so far.`);
+        break;
+      }
       continue;
     }
+    failedInRow = 0;
     matchesFetched++;
     if (match.version == null) unparsed.push(c);
     for (const heroId of c.heroes) {
