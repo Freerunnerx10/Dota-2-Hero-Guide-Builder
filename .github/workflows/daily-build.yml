@@ -65,7 +65,13 @@ jobs:
           OPENDOTA_API_KEY: ${{ secrets.OPENDOTA_API_KEY }}
         run: |
           if [ -z "$STRATZ_TOKEN" ]; then echo "::warning::STRATZ_TOKEN secret not set; stats come from OpenDota only."; fi
-          npx tsx src/cli.ts --all-heroes --out cloud/guides --guides-dir previous/cloud/guides
+          # On failure, the last 30 lines of output become one error annotation on the run page (readable via the API
+          # even where job logs aren't).
+          set -o pipefail
+          npx tsx src/cli.ts --all-heroes --out cloud/guides --guides-dir previous/cloud/guides 2>&1 | tee build.log || {
+            echo "::error title=Build failed::$(tail -n 30 build.log | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
+            exit 1
+          }
 
       - name: What changed
         run: |

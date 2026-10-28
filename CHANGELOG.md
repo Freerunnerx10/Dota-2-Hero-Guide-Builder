@@ -95,6 +95,7 @@ Dates are UTC (DD/MM/YYYY).
   - Recent changes from Valve's patch notes.
 
 ### Changed
+- **A failed daily build shows its error on the run page.** The last 30 lines of output become an error note, so the cause can be read without downloading the log. (28/10/2026)
 - **More games behind skills and talents for rarely played roles.** (18/10/2026)
   - A position with under 500 Divine/Immortal games on STRATZ now uses Ancient-and-above games. Kez Mid, for example, goes from about 900 games to several thousand. The guide's source line says "Ancient to Immortal", and matchups stay Divine/Immortal.
   - STRATZ records no talents for Kez or Largo and almost no level-25 talents for Invoker. Heroes whose skill order or talents STRATZ can't supply now get 60 analysed OpenDota games instead of 25, and their games are sent for analysis first.
