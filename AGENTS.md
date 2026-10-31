@@ -25,6 +25,8 @@ Owner runs it on a Windows PC with Steam + Dota 2 installed. Current patch: 7.41
 | `npm run release -- <x.y.z\|patch\|minor\|major>` | Bump `package.json`, turn `[Unreleased]` into the release in CHANGELOG.md, commit and tag. Pushing the tag publishes a GitHub release (`.github/workflows/release.yml`). |
 | `npm test` | Unit tests (offline). `npx tsc --noEmit -p .` must also pass. |
 
+`Publish-Guides.bat` -> `scripts/publish-guides.ps1` (Windows PowerShell 5.1, user32 mouse_event + System.Drawing screen reads; no installs) automates Dota's one-at-a-time publish: click PUBLISH, wait for the list area to dim (dialog up) and brighten (done), find the highlighted row (median line brightness) and click the row below, scrolling one wheel notch at a time. Calibration in `publish-calibration.json` (gitignored). Untested on the owner's PC as of 31/10/2026; keep the file ASCII-only (PS 5.1 reads BOM-less files as ANSI).
+
 After an install the user **fully restarts Steam** (Steam caches the guides folder; only a full restart picks up changed files, checked 16/10/2026), then publishes from Dota 2 → Guides. Dota publishes one guide at a time: there is **no "Publish All"** (checked on the owner's PC 16/10/2026).
 
 Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API_KEY` (optional; without it the free limit is 60/min, 3,000/day).

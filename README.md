@@ -79,7 +79,16 @@ Close Dota 2, then double‑click **Update-Guides.bat** (or run `npm run update`
 4. pulls fresh stats for every guide in your Steam guides folder,
 5. rewrites the guides whose content changed, in place: each keeps its Workshop ID, so publishing it updates the same Workshop guide. Edits made in Dota's guide editor are replaced, so make lasting changes in the tool's notes instead.
 
-When it finishes, the preview page opens in your browser so you can check the guides. Then **fully restart Steam** (exit it from the tray icon, not just Dota): Steam keeps its own copy of your guides and only reads the folder again when it starts. Open Dota 2 > Guides, check the guides, and publish the ones you want on the Workshop. Dota publishes guides one at a time; there is no "publish all". `Preview-Guide-Changes.bat` shows what would change without writing anything.
+When it finishes, the preview page opens in your browser so you can check the guides. Then **fully restart Steam** (exit it from the tray icon, not just Dota): Steam keeps its own copy of your guides and only reads the folder again when it starts. Open Dota 2 > Guides, check the guides, and publish the ones you want on the Workshop. Dota publishes guides one at a time; there is no "publish all", so **Publish-Guides.bat** clicks through them for you (see below). `Preview-Guide-Changes.bat` shows what would change without writing anything.
+
+### Publishing many guides
+
+**Publish-Guides.bat** clicks PUBLISH in Dota, waits for the upload, selects the next guide in the list and repeats, until the end of the list.
+1. Run Dota 2 in **Borderless Window** or **Windowed** mode, open **Guides > My Guides**, untick "Prioritize Recent Guides" and select the first guide to publish.
+2. Double-click **Publish-Guides.bat**. The first time, it asks you to point the mouse at four places (the PUBLISH button, the first, second and last visible guide) and remembers them in `publish-calibration.json`.
+3. Leave the mouse and keyboard alone while it runs. **To stop it, move the mouse to the top-left corner of the screen.**
+
+Options (run from PowerShell): `.\Publish-Guides.bat -Count 3` publishes 3 guides (a good first test), `-DryRun` walks the list without publishing, `-Calibrate` redoes the pointing step. It stops and says why if a guide doesn't start publishing or an upload takes over 3 minutes.
 
 ## Daily Cloud Build
 
