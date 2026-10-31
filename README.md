@@ -83,12 +83,11 @@ When it finishes, the preview page opens in your browser so you can check the gu
 
 ### Publishing many guides
 
-**Publish-Guides.bat** clicks PUBLISH in Dota, waits for the upload, selects the next guide in the list and repeats, until the end of the list.
-1. Run Dota 2 in **Borderless Window** or **Windowed** mode, open **Guides > My Guides**, untick "Prioritize Recent Guides" and select the first guide to publish.
-2. Double-click **Publish-Guides.bat**. The first time, it asks you to point the mouse at four places (the PUBLISH button, the first, second and last visible guide) and remembers them in `publish-calibration.json`.
-3. Leave the mouse and keyboard alone while it runs. **To stop it, move the mouse to the top-left corner of the screen.**
+**Publish-Guides.bat** clicks PUBLISH in Dota, waits for the upload, selects the next guide in the list and repeats, until the end of the list. It finds the Dota 2 window and the buttons by itself; there's nothing to set up.
+1. Run Dota 2 in **Borderless Window** or **Windowed** mode, open **Guides > My Guides**, untick "Prioritize Recent Guides" and click the first guide to publish.
+2. Double-click **Publish-Guides.bat** and leave the mouse and keyboard alone. **To stop it, move the mouse to the top-left corner of the screen.**
 
-Options (run from PowerShell): `.\Publish-Guides.bat -Count 3` publishes 3 guides (a good first test), `-DryRun` walks the list without publishing, `-Calibrate` redoes the pointing step. It stops and says why if a guide doesn't start publishing or an upload takes over 3 minutes.
+Options (run from PowerShell): `.\Publish-Guides.bat -Count 3` publishes 3 guides, `-DryRun` walks the list without publishing. It stops and says why if a guide doesn't start publishing or an upload takes over 3 minutes.
 
 ## Daily Cloud Build
 
