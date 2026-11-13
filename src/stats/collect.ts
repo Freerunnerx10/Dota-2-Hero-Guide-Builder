@@ -82,6 +82,7 @@ export function contextFor(c: Constants, heroId: number): AggContext {
     neutralTiers: c.neutrals,
     pool: c.attributePool(heroId),
     hasSpiritBear: c.heroShortName(heroId) === "lone_druid",
+    itemCost: (item) => c.game?.items?.[item]?.cost ?? 0,
   };
 }
 
@@ -286,7 +287,7 @@ export function carryOver(s: BuildStats, old: BuildStats | undefined): BuildStat
   if (!s.lanes && old.lanes) out.lanes = old.lanes;
   if (!s.trend && old.trend) out.trend = old.trend;
   if (!s.neutralPairs?.length && old.neutralPairs?.length) (out.neutralPairs = old.neutralPairs), kept.push("neutral pairs");
-  if (!s.startingInventory.length && old.startingInventory.length) (out.startingInventory = old.startingInventory), kept.push("starting items");
+  if (!s.startingInventory.length && old.startingInventory.length) (out.startingInventory = old.startingInventory), (out.startingAlt = old.startingAlt), (out.startingAltShare = old.startingAltShare), kept.push("starting items");
   if (!s.items.length && old.items.length) (out.items = old.items), kept.push("items");
   return kept.length ? { ...out, carriedOver: kept } : out;
 }

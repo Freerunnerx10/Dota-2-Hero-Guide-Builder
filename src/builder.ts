@@ -1,4 +1,5 @@
 import type { Constants } from "./constants.js";
+import { fitGold, STARTING_GOLD } from "./starting-kit.js";
 import { CAT_STARTING, ROLE, type Guide, type ItemCategory } from "./guide.js";
 import { HERO_OVERVIEW } from "./ability-notes.js";
 import { recentChangeLines } from "./patch-notes.js";
@@ -155,7 +156,9 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
     { name: "how to read", priority: 4, lines: [
       "",
       "HOW TO READ",
-      "- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.",
+      `- Starting Items: the most common opening that fits your ${STARTING_GOLD} starting gold.`,
+      ...(g.itemCategories.some((cat) => cat.title === CAT_STARTING_ALT) ? ["- 'Alternative Start' is a different opening: buy it instead of the Starting Items, not as well."] : []),
+      "- Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.",
       "- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.",
       `- '${ROLE_ITEMS[stats.position]?.name ?? "Role"} Items' groups are common picks for this position: choose by matchup.`,
     ] },
@@ -455,9 +458,11 @@ function bearParts(c: Constants, stats: BuildStats, floor: number): Set<string> 
 /**
  * Starting items, kept steady against the installed guide: installed items stay in their installed order, an
  * installed item still bought in 30%+ of starting inventories stays, and a new item joins (at the end) from 45%.
+ * The result always fits the starting gold, the new opening's items first, so a kept item can't add a second
+ * opening on top (installed guides from before this check could list two).
  */
-export function steadyStarting(now: string[], prev: string[] | undefined, startPr: Map<string, number>): string[] {
-  if (!prev?.length) return now;
+export function steadyStarting(now: string[], prev: string[] | undefined, startPr: Map<string, number>, cost: (item: string) => number = () => 0): string[] {
+  if (!prev?.length) return fitGold(now, cost);
   const left = [...now];
   const out: string[] = [];
   for (const i of prev) {
@@ -466,15 +471,30 @@ export function steadyStarting(now: string[], prev: string[] | undefined, startP
     else if ((startPr.get(i) ?? 0) >= 0.3 && !now.includes(i)) out.push(i);
   }
   // A new item needs a clear 45% (5 points over the 40% line) to join an installed list.
-  return [...out, ...left.filter((i) => (startPr.get(i) ?? 1) >= 0.45 || prev.includes(i))];
+  return fitGold([...out, ...left.filter((i) => (startPr.get(i) ?? 1) >= 0.45 || prev.includes(i))], cost, now);
 }
 
+// Not "Starting Items — …": titles with " Items — " are role groups, which other passes filter.
+export const CAT_STARTING_ALT = "Alternative Start";
+
 function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions) {
-  const starting = steadyStarting(stats.startingInventory, opt.previous?.starting, new Map(stats.startingItems.map((e) => [e.item, e.pr])));
+  const cost = (i: string) => c.game?.items?.[i]?.cost ?? 0;
+  const startPr = new Map(stats.startingItems.map((e) => [e.item, e.pr]));
+  const starting = steadyStarting(stats.startingInventory, opt.previous?.starting, startPr, cost);
   if (starting.length) g.itemCategories.push({ title: CAT_STARTING, items: starting });
   for (const name of new Set(starting)) {
     const e = stats.startingItems.find((x) => x.item === name);
     tip(c, g, name, "STARTING", e && e.pr >= 0.005 ? `in ${pct(e.pr)} of starting inventories` : "standard start");
+  }
+  // A second opening players use instead of the first (Boots start vs regen start): one or the other, never both.
+  const alt = fitGold(stats.startingAlt ?? [], cost);
+  if (starting.length && alt.length && [...alt].sort().join() !== [...starting].sort().join()) {
+    g.itemCategories.push({ title: CAT_STARTING_ALT, items: alt });
+    const share = stats.startingAltShare ? ` (${pct(stats.startingAltShare)} of games)` : "";
+    for (const name of new Set(alt.filter((i) => !starting.includes(i)))) {
+      const e = stats.startingItems.find((x) => x.item === name);
+      tip(c, g, name, "STARTING", `alternative opening${share}, instead of the Starting Items${e && e.pr >= 0.005 ? ` · in ${pct(e.pr)} of starting inventories` : ""}`);
+    }
   }
 
   // Lone Druid: each phase gets a Spirit Bear group and a Lone Druid group, so it's clear what to buy for whom and when.
@@ -727,7 +747,8 @@ function ensureBoots(c: Constants, g: Guide, pool: ItemStat[]) {
     items.push("item_boots");
     tip(c, g, "item_boots", "BOOTS", "no boots data for this hero and position yet; most heroes buy boots early");
   }
-  g.itemCategories.splice(g.itemCategories[0]?.title === CAT_STARTING ? 1 : 0, 0, { title: noData ? "Boots (no data yet)" : "Boots (usually skipped)", items });
+  const after = g.itemCategories.filter((cat) => cat.title === CAT_STARTING || cat.title === CAT_STARTING_ALT).length;
+  g.itemCategories.splice(after, 0, { title: noData ? "Boots (no data yet)" : "Boots (usually skipped)", items });
 }
 
 function addLateStaples(c: Constants, g: Guide, pool: ItemStat[], heroId: number) {

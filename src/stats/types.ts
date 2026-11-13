@@ -73,7 +73,11 @@ export interface BuildStats {
   pulledAt: string; // ISO time
   matches: number;
   winRate: number;
-  startingInventory: string[]; // most common full starting inventory
+  startingInventory: string[]; // the most common opening that fits the starting gold
+  /** A different opening players use instead (e.g. Boots start vs regen start), when one is common. */
+  startingAlt?: string[];
+  /** Share of games using startingAlt, when known (OpenDota kits only; STRATZ counts items, not kits). */
+  startingAltShare?: number;
   startingItems: { item: string; pr: number; winRate: number }[];
   items: ItemStat[];
   skillOrders: SkillOrder[];

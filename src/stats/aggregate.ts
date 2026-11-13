@@ -1,5 +1,6 @@
 // Turns raw STRATZ and OpenDota data into BuildStats. Pure functions (no network), so they can be tested.
 
+import { kitsFromInventories, kitsFromRates, type Kits } from "../starting-kit.js";
 import type { NeutralTier, Talent } from "../game-data.js";
 import type { StratzHero } from "./stratz.js";
 import type { Benchmarks, BuildStats, LaneStats, ItemStat, MatchRecord, NeutralPair, NeutralStat, SkillOrder, TalentStat, Unit } from "./types.js";
@@ -12,6 +13,8 @@ export interface AggContext {
   neutralTiers: NeutralTier[];
   pool: string; // hero's enhancement pool: strength / agility / intelligence / universal
   hasSpiritBear: boolean;
+  /** Shop price of an item (for fitting the starting items into the starting gold); missing = 0. */
+  itemCost?(item: string): number;
 }
 
 export interface AggMeta {
@@ -55,7 +58,7 @@ export function aggregate(meta: AggMeta, stratz: StratzHero | undefined, records
     pulledAt: meta.pulledAt,
     matches,
     winRate,
-    startingInventory: startingInventory(parsed, stratz, ctx),
+    ...startingKits(parsed, stratz, ctx),
     startingItems: startingItems(parsed, stratz, ctx),
     items,
     skillOrders: (() => {
@@ -209,38 +212,42 @@ function addBearOnlyItems(items: ItemStat[], records: MatchRecord[], ctx: AggCon
 }
 
 // --- Starting items ---------------------------------------------------------------------------------------
-function startingInventory(parsed: MatchRecord[], s: StratzHero | undefined, ctx: AggContext): string[] {
+function startingKits(parsed: MatchRecord[], s: StratzHero | undefined, ctx: AggContext): Pick<BuildStats, "startingInventory" | "startingAlt" | "startingAltShare"> {
+  const kits = startingKitsOf(parsed, s, ctx);
+  if (!kits) return { startingInventory: [] };
+  return { startingInventory: kits.main, ...(kits.alt ? { startingAlt: kits.alt } : {}), ...(kits.altShare ? { startingAltShare: kits.altShare } : {}) };
+}
+
+function startingKitsOf(parsed: MatchRecord[], s: StratzHero | undefined, ctx: AggContext): Kits | undefined {
+  const cost = (i: string) => ctx.itemCost?.(i) ?? 0;
   // STRATZ (thousands of games) unless OpenDota has plenty of analysed games of its own.
   if (s?.matchCount && s.starting.length && parsed.length < OD_SKILL_GAMES) {
-    const fromStratz = stratzStartingInventory(s, ctx);
-    if (fromStratz.length) return fromStratz;
+    const fromStratz = stratzStartingKits(s, ctx);
+    if (fromStratz?.main.length) return fromStratz;
   }
   const inventories = parsed
     .filter((r) => r.purchases)
     .map((r) => r.purchases!.filter((p) => p.time <= 0).map((p) => p.item))
     .filter((inv) => inv.length);
   if (inventories.length >= MIN_SAMPLES) {
-    const counts = new Map<string, { n: number; inv: string[] }>();
-    for (const inv of inventories) {
-      const key = [...inv].sort().join(",");
-      const cur = counts.get(key) ?? { n: 0, inv };
-      cur.n++;
-      counts.set(key, cur);
-    }
-    const best = [...counts.values()].sort((a, b) => b.n - a.n)[0];
-    if (best.n >= 2) return best.inv;
+    const kits = kitsFromInventories(inventories, cost);
+    if (kits) return kits;
   }
-  if (!s?.matchCount) return [];
-  return stratzStartingInventory(s, ctx);
+  if (!s?.matchCount) return undefined;
+  return stratzStartingKits(s, ctx);
 }
 
-/** Items bought at the start in 40%+ of games; a second copy (instance 1) counts on its own, e.g. two Gauntlets. */
-function stratzStartingInventory(s: StratzHero, ctx: AggContext): string[] {
-  return s.starting
-    .filter((x) => !x.wasGiven && x.matchCount / s.matchCount >= 0.4)
+/**
+ * Openings from STRATZ's starting purchases: one entry per copy (instance 1 = a second Tango), each with its own
+ * share of games, fitted into the starting gold (see starting-kit.ts).
+ */
+function stratzStartingKits(s: StratzHero, ctx: AggContext): Kits | undefined {
+  const rates = s.starting
+    .filter((x) => !x.wasGiven)
     .sort((a, b) => (a.instance ?? 0) - (b.instance ?? 0) || b.matchCount - a.matchCount)
-    .map((x) => ctx.itemName(x.itemId))
-    .filter((n): n is string => !!n);
+    .map((x) => ({ item: ctx.itemName(x.itemId) ?? "", pr: Math.min(1, x.matchCount / s.matchCount) }))
+    .filter((x) => x.item);
+  return rates.length ? kitsFromRates(rates, (i) => ctx.itemCost?.(i) ?? 0) : undefined;
 }
 
 function startingItems(parsed: MatchRecord[], s: StratzHero | undefined, ctx: AggContext) {

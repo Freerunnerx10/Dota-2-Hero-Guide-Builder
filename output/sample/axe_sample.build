@@ -8,7 +8,8 @@
 SOURCE: SAMPLE DATA — most played build in SAMPLE DATA (not a real stats pull) pubs, last 8 days. 9419 matches · 49% win rate.
 
 HOW TO READ
-- Starting Items and Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
+- Starting Items: the most common opening that fits your 600 starting gold.
+- Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
 - Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
 - 'Offlane Items' groups are common picks for this position: choose by matchup.
 
@@ -67,12 +68,12 @@ Weak against:
 - Naga Siren: their Ensnare (with Aghanim's Scepter) answers your Counter Helix
 - Phantom Assassin: their Fan of Knives (with Aghanim's Scepter) answers your Counter Helix
 
-Guide and data updated: 18/10/2026 12:17 UTC"
+Guide and data updated: 13/11/2026 22:08 UTC"
 	"GuideRevision"		"1"
 	"AssociatedWorkshopItemID"		"0x0000000000000000"
 	"OriginalCreatorID"		"0x0000000000000000"
 	"GuideFormatVersion"		"2"
-	"TimeUpdated"		"0x000000006AD4B8F3"
+	"TimeUpdated"		"0x000000006AF78A43"
 	"TimePublished"		"0x0000000000000000"
 	"ItemBuild"
 	{

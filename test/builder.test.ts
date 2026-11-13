@@ -332,6 +332,13 @@ test("starting items stay steady against the installed guide", async () => {
     ["item_branches", "item_tango", "item_circlet", "item_faerie_fire"],
   );
   assert.deepEqual(steadyStarting(["item_tango"], undefined, pr), ["item_tango"], "no installed guide: as computed");
+  const cost = (i: string) => ({ item_boots: 500, item_blood_grenade: 50, item_ward_sentry: 50, item_tango: 90, item_branches: 55 })[i] ?? 0;
+  const pr2 = new Map([["item_tango", 0.67], ["item_branches", 0.41], ["item_boots", 1], ["item_blood_grenade", 1], ["item_ward_sentry", 0.7]]);
+  assert.deepEqual(
+    steadyStarting(["item_boots", "item_blood_grenade", "item_ward_sentry"], ["item_blood_grenade", "item_boots", "item_ward_sentry", "item_tango", "item_branches"], pr2, cost),
+    ["item_blood_grenade", "item_boots", "item_ward_sentry"],
+    "an installed list holding two openings is trimmed to the gold, the new opening first",
+  );
 });
 
 test("neutral items, matchups and optional groups don't make a guide count as changed on their own", async () => {
