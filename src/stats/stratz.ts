@@ -192,7 +192,7 @@ export async function sampleHero(token: string): Promise<string[]> {
   const out: string[] = [];
   const ARG_TYPE = "name kind ofType { name kind ofType { name kind } }";
   const root = (await gql(token, `{ __type(name: "HeroStatsQuery") { fields { name args { name defaultValue type { ${ARG_TYPE} } } } } }`)).__type.fields as any[];
-  for (const field of Object.keys(USED_FIELDS)) {
+  for (const field of ["stats"]) {
     const f = root.find((x) => x.name === field);
     if (f) out.push(`args ${field}: ${f.args.map((a: any) => `${a.name}: ${named(a.type)}${a.defaultValue != null ? ` = ${a.defaultValue}` : ""}`).join(", ")}`);
   }
@@ -210,11 +210,11 @@ export async function sampleHero(token: string): Promise<string[]> {
   const now = Math.floor(Date.now() / 1000);
   for (const a of statsArgs) {
     if (/gameVersion/i.test(a)) tries.push([a, `${base}, ${a}: ${/s$/.test(a) ? `[${latest}]` : latest}`]);
-    if (/^(week|day|startDateTime|minTime)$/i.test(a)) tries.push([a, `${base}, ${a}: ${now - 2 * 86400}`]);
+    if (/^week$/i.test(a)) for (const days of [1, 4, 8, 15]) tries.push([`${a} ${days}d ago`, `${base}, ${a}: ${now - days * 86400}`]);
   }
   for (const [label, args] of tries) {
     try {
-      const r = (await gql(token, `{ heroStats { stats(${args}) { matchCount winCount } } }`)).heroStats.stats;
+      const r = (await gql(token, `{ heroStats { stats(${args}) { week matchCount winCount } } }`)).heroStats.stats;
       out.push(`stats ${label} (${args}) -> ${JSON.stringify(r).slice(0, 400)}`);
     } catch (e) {
       out.push(`stats ${label}: ${e instanceof Error ? e.message.slice(0, 300) : e}`);
