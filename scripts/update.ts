@@ -86,6 +86,8 @@ try {
     } else if (stale("knowledge/game/heroes.json", 7)) tryRun("scripts/sync-hero-feed.ts");
   }
 
+  if (!has("skip-sync")) run("scripts/check-game-data.ts"); // stops here if a game file changed layout and nothing was read
+
   step(3, "What changed in the game");
   run("scripts/patch-watch.ts");
 

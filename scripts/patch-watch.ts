@@ -7,6 +7,7 @@ import { writeFile } from "node:fs/promises";
 import { loadGameData, loadPatch, loadTalents } from "../src/game-data.js";
 import { loadHeroFeed } from "../src/hero-feed.js";
 import { writeIfChanged } from "../src/files.js";
+import { notesToReview, reviewedPatch, REVIEWED_FILE } from "../src/notes-review.js";
 
 const FILE = "knowledge/game/fingerprint.json";
 const hash = (v: unknown) => createHash("sha1").update(JSON.stringify(v)).digest("hex").slice(0, 12);
@@ -42,3 +43,13 @@ if (!prev) {
 const notes = patch?.patches[patch.current] ?? [];
 const heroNotes = new Set(notes.filter((n) => n.kind === "hero").map((n) => n.owner));
 console.log(`Valve's ${patch?.current} notes: ${notes.length} lines, ${heroNotes.size} heroes. Guides show each hero's lines under RECENT CHANGES.`);
+
+// Notes a new patch may have made wrong: listed until knowledge/notes-reviewed.json names the current patch.
+if (patch?.current && reviewedPatch() !== patch.current) {
+  const review = notesToReview(patch, feed);
+  if (review.length) {
+    console.log(`\nNotes to review for ${patch.current} (${review.length}); when done, set "patch": "${patch.current}" in ${REVIEWED_FILE}:`);
+    for (const r of review) console.log(`- ${r.where}: ${r.note}\n    ${patch.current}: ${r.changes.join("; ")}`);
+    if (process.env.GITHUB_ACTIONS) console.log(`::warning title=Notes to review::${review.length} hand-written notes talk about things ${patch.current} changed. The list is in CHANGES.md.`);
+  }
+}

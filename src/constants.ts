@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { isCurrentItem, loadGameData, loadIds, loadNeutrals, loadPatch, loadTalents, type Talent } from "./game-data.js";
 import { loadHeroFeed, type FeedAbility, type FeedHero } from "./hero-feed.js";
 import { getJson } from "./http.js";
@@ -157,11 +158,23 @@ export class Constants {
   patchStart(): number | undefined {
     const major = /^\d+\.\d+/.exec(this.latestPatch())?.[0];
     const p = major ? this.patches.find((x) => x.name === major) : undefined;
-    const t = p ? Date.parse(p.date) : NaN;
-    return Number.isFinite(t) ? Math.floor(t / 1000) : undefined;
+    if (p) {
+      const t = Date.parse(p.date);
+      return Number.isFinite(t) ? Math.floor(t / 1000) : undefined;
+    }
+    // OpenDota hasn't listed the patch yet, so it's only days old: the game client's build date is close enough.
+    return major ? clientBuildTime() : undefined;
   }
   /** Primary attribute pool name used by neutral enhancements. */
   attributePool(id: number): string {
     return ({ str: "strength", agi: "agility", int: "intelligence", all: "universal" } as Record<string, string>)[this.primaryAttr(id)] ?? "universal";
   }
+}
+
+/** The game client's build time from knowledge/game/steam.inf (VersionDate + VersionTime, taken as UTC). */
+export function clientBuildTime(file = "knowledge/game/steam.inf"): number | undefined {
+  if (!existsSync(file)) return undefined;
+  const inf = Object.fromEntries(readFileSync(file, "utf8").split(/\r?\n/).map((l) => l.split("=")).filter((p) => p.length === 2));
+  const t = Date.parse(`${inf.VersionDate} ${inf.VersionTime ?? "00:00:00"} UTC`);
+  return Number.isFinite(t) ? Math.floor(t / 1000) : undefined;
 }

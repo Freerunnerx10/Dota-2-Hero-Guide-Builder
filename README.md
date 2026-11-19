@@ -95,6 +95,8 @@ Once a day GitHub pulls fresh stats and builds every guide, then writes a summar
 
 Setup (once): add your STRATZ token as a repository secret named `STRATZ_TOKEN` (Settings > Secrets and variables > Actions). Replace it when the token expires (current token: [date removed]; the first token, if it's still the secret, expires [date removed]). An expired token shows as "no STRATZ data" in the daily summary. The daily schedule starts once the workflow is on the default branch; **Run workflow** on the Actions tab starts one by hand.
 
+**Safety checks and email alerts:** the build stops before publishing anything if the game data or the finished guides look wrong (for example a game file changed layout and no neutral items were read, most guides lack a skill order, or most STRATZ requests failed). The run then shows as failed with the reason, and the last good guides stay in place for Update-Guides-From-Cloud.bat. To get an email when that happens: on GitHub, open your profile picture > **Settings** > **Notifications**, and under **System** > **Actions** tick **Email** and **Only notify for failed workflows**. After a new patch the daily summary also lists **Notes to review**: hand-written notes about things the patch changed. Once they've been checked, set the patch in `knowledge/notes-reviewed.json` and the list goes away.
+
 ## Usage
 
 1. Launch the tool (`npm start -- <hero> [options]`, or `npm start -- --help` for all options).

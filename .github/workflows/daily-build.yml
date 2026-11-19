@@ -2,7 +2,8 @@ name: Daily guide build
 
 # Pulls fresh stats and builds every hero/position guide once a day, so you can see on your phone what changed.
 # Results go to the "data" branch (replaced each day, no history): stats, built guides, CHANGES.md.
-# On the PC, Update-Guides-From-Cloud.bat installs them into your Steam guides folder; then Publish All in Dota.
+# On the PC, Update-Guides-From-Cloud.bat installs them into your Steam guides folder; then publish them from Dota.
+# If a check fails the run stops before publishing: the data branch keeps the last good build.
 # Needs the repository secret STRATZ_TOKEN (Settings > Secrets and variables > Actions). OPENDOTA_API_KEY is optional.
 # GitHub only runs scheduled workflows from the default branch; "Run workflow" on the Actions tab starts one by hand.
 
@@ -45,6 +46,11 @@ jobs:
           npx tsx scripts/sync-hero-feed.ts || echo "::warning::dota2.com hero feed not reachable; using the copy in the repo."
           npx tsx scripts/patch-watch.ts
 
+      # Stops the run (a failed run, which GitHub can email you about) when a game file changed layout and nothing
+      # was read, as with 7.42's neutral items. Nothing is published, so yesterday's guides stay on the data branch.
+      - name: Check the game data looks right
+        run: npx tsx scripts/check-game-data.ts
+
       - name: Check hand-written notes against the game
         run: npx tsx scripts/check-notes.ts
 
@@ -72,6 +78,12 @@ jobs:
             echo "::error title=Build failed::$(tail -n 30 build.log | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')"
             exit 1
           }
+
+      # Same idea for the finished guides: neutral items, skill orders, talents, core items, guide count, STRATZ.
+      - name: Check the guides look right
+        env:
+          STRATZ_TOKEN: ${{ secrets.STRATZ_TOKEN }}
+        run: npx tsx scripts/check-build.ts cloud/guides previous/cloud/guides knowledge/stats/latest.json
 
       - name: What changed
         run: |

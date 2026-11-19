@@ -8,6 +8,7 @@ import { pathToFileURL } from "node:url";
 import { Constants } from "../src/constants.js";
 import { child, nodes, parseOrdered, str } from "../src/kv-ordered.js";
 import { adviceDiffers } from "../src/stability.js";
+import { notesReviewMarkdown } from "../src/notes-review.js";
 
 interface Shape { title: string; hero: string; groups: Map<string, string>; order: Map<number, string> }
 
@@ -82,12 +83,14 @@ export async function summarise(prevDir: string, newDir: string): Promise<string
   }
   const removed = [...before].filter((f) => !after.includes(f)).map((f) => `- ${f.replace(/\.build$/, "")}`);
   const date = new Date().toISOString().slice(0, 10);
+  const review = notesReviewMarkdown(c.patch, c.feed ?? {});
   return [
     `## Daily guide build, ${date}`,
     "",
     `${after.length} guide${after.length === 1 ? "" : "s"} built: **${changed.length} changed**, ${added.length} new, ${same} unchanged${removed.length ? `, ${removed.length} no longer built` : ""}.`,
     dataLine(),
     before.size ? "" : "_First run: nothing to compare with yet._",
+    ...(review ? ["", review] : []),
     ...(changed.length ? ["", "### Changed", ...changed] : []),
     ...(added.length && before.size ? ["", "### New guides (a hero is now played in this position)", ...added] : []),
     ...(removed.length ? ["", "### No longer built (position played too little)", ...removed] : []),
