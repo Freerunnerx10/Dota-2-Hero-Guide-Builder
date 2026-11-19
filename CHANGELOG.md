@@ -96,6 +96,9 @@ Dates are UTC (DD/MM/YYYY).
   - Recent changes from Valve's patch notes.
 
 ### Changed
+- **Stats from the current patch only (OpenDota).** After a patch, games from the old patch would teach removed items and old talents, so OpenDota games from before the current patch came out are no longer used (patch dates from OpenDota's patch list). For the first days of a patch that means fewer games: sections with too little data borrow from other positions or use STRATZ. (19/11/2026)
+- **COUNTERED BY for 7.42's new items**, from their descriptions: Heaven's Halberd and Brick (cast on one enemy), Vile Phial, Mind Breaker and Heavy Blade (work through attacks), Flicker (escape) and Giant's Ring (movement). (19/11/2026)
+- **Stats sources check** now reports which time window STRATZ's hero stats cover and whether they can be limited to the current patch. (19/11/2026)
 - **A failed daily build shows its error on the run page.** The last 30 lines of output become an error note, so the cause can be read without downloading the log. (28/10/2026)
 - **More games behind skills and talents for rarely played roles.** (18/10/2026)
   - A position with under 500 Divine/Immortal games on STRATZ now uses Ancient-and-above games. Kez Mid, for example, goes from about 900 games to several thousand. The guide's source line says "Ancient to Immortal", and matchups stay Divine/Immortal.
@@ -118,6 +121,9 @@ Dates are UTC (DD/MM/YYYY).
 - Late Game — Situational uses a lower pick‑rate bar (8%) than earlier phases, since fewer games reach the late game. (14/10/2026)
 
 ### Fixed
+- **Neutral items for patch 7.42.** 7.42 changed how the game file lists neutral items (four pools of three per tier, one offered from each), so the 19/11 build found no neutral items at all and every guide's neutral groups were empty or wrong. They're read again, with 7.42's four tiers (0:00, 15:00, 30:00, 50:00) and its new items. (19/11/2026)
+- **Item numbers and COUNTERED BY were stuck at mid-October values.** The item values in WHAT IT DOES and the COUNTERED BY sections came from a copy of the game's item file saved on 16/10/2026 that was never updated, so later changes (all of 7.42, and anything since 7.41f) didn't show. It's now refreshed with every game data sync. (19/11/2026)
+- **Notes out of date after 7.42:** Revenant's Brooch is now a neutral item (Tier 3), not a shop item; Ring of Protection no longer builds into Medallion of Courage or Boots of Bearing (now Buckler, Urn of Shadows, Soul Ring and Pavise); Solar Crest no longer upgrades Medallion. (19/11/2026)
 - **Starting items you can actually buy.** The starting items used to list every item 40%+ of players start with, counted one at a time, so two different openings got mixed into one list costing more than the 600 starting gold (Bounty Hunter support: Boots, Blood Grenade, Sentry Ward, Tango and Iron Branch = 745 gold). They're now one opening that fits in 600 gold. When players split between two openings (usually a Boots of Speed start or a regen start), the other one is shown as a new "Alternative Start" group under the starting items: buy one or the other. About a third of guides change. (13/11/2026)
 - **A slow OpenDota stopped the whole daily build** (28/10/2026: a match list request timed out). A failed match list page is now retried twice, then the build carries on with the matches it has. After 5 OpenDota failures in a row, a run stops asking OpenDota for match details and game-length data and keeps the last pull's where needed. (28/10/2026)
 - **Morphling's skill order gave Attribute Shift too many points.** OpenDota records Replicate's swap as a separate skill, and the tool matched it to Attribute Shift by name. Unknown sub-skills are no longer guessed: only known ones are mapped (Morphling, Shadow Fiend, Phoenix, Io), and any other level is filled as usual. (18/10/2026)

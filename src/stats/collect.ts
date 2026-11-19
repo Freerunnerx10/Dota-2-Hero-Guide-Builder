@@ -142,13 +142,19 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
     log("STRATZ_TOKEN not set: using OpenDota only (smaller samples).");
   }
 
+  // OpenDota games from the current patch only: after a patch, older games teach removed items and old talents.
+  const windowStart = Math.floor(Date.now() / 1000) - opt.windowDays * 86400;
+  const patchStart = c.patchStart();
+  const since = Math.max(windowStart, patchStart ?? 0);
+  if (patchStart && patchStart > windowStart) log(`OpenDota: only games since patch ${c.latestPatch()} came out (${new Date(patchStart * 1000).toISOString().slice(0, 16).replace("T", " ")} UTC).`);
+
   const wanted = new Map<number, Set<number>>();
   for (const t of targets) wanted.set(t.heroId, (wanted.get(t.heroId) ?? new Set()).add(t.position));
   const od = await collectOpenDota(wanted, {
     perHero: opt.perHero,
     priority,
     perHeroPriority: opt.perHeroPriority,
-    sinceUnix: Math.floor(Date.now() / 1000) - opt.windowDays * 86400,
+    sinceUnix: since,
     minRank: opt.minRank,
     maxRequests: opt.maxRequests,
     maxFeedPages: opt.maxFeedPages,

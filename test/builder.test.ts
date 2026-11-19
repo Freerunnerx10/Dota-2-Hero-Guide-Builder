@@ -53,7 +53,9 @@ test("Axe overview keeps the published skill order and talent lines", async () =
   for (const prefix of ["1. Battle Hunger |", "ALTERNATIVE ORDER", "Level 10:", "Level 15:", "Level 20:", "Level 25:"]) {
     const a = lines.find((l) => l.startsWith(prefix));
     const b = want.find((l) => l.startsWith(prefix));
-    assert.equal(a, b, prefix);
+    // Talent values come from the current game files and change with patches (7.42: +85 -> +70 AoE).
+    const values = (l?: string) => l?.replace(/^(Level \d+: )[+-]?\d+/, "$1N");
+    assert.equal(values(a), values(b), prefix);
   }
   assert.equal(g.title, published.title);
   assert.equal(lines.at(-1), "Guide and data updated: 14/10/2026 05:12 UTC");
@@ -224,15 +226,15 @@ test("neutral items: one group per tier, the hero's enhancement options, values 
   const g = buildGuide(c, SAMPLE_AXE, 0, "7.41f");
   const cats = Object.fromEntries(g.itemCategories.map((x) => [x.title, x.items]));
   assert.deepEqual(Object.keys(cats).filter((t) => t.startsWith("Neutral Tier")), [
-    "Neutral Tier 1 (0:00)", "Neutral Tier 2 (15:00)", "Neutral Tier 3 (25:00)", "Neutral Tier 4 (35:00)", "Neutral Tier 5 (60:00)",
+    "Neutral Tier 1 (0:00)", "Neutral Tier 2 (15:00)", "Neutral Tier 3 (30:00)", "Neutral Tier 4 (50:00)",
   ]);
   // Tier 3 has no enhancement pick data in the sample: Axe (strength) gets his own options, never Mystical.
-  assert.ok(cats["Neutral Tier 3 (25:00)"].includes("item_enhancement_crude"));
-  assert.ok(!cats["Neutral Tier 3 (25:00)"].includes("item_enhancement_mystical"));
-  // Tier 5: the strength-only enhancement, not the agility one.
-  assert.ok(cats["Neutral Tier 5 (60:00)"].includes("item_enhancement_hulking"));
-  assert.ok(!cats["Neutral Tier 5 (60:00)"].includes("item_enhancement_audacious"));
-  assert.match(g.overview, /Tier 3 \(25:00\): .*enhancement options: Brawny, Tough, Crude/);
+  assert.ok(cats["Neutral Tier 3 (30:00)"].includes("item_enhancement_crude"));
+  assert.ok(!cats["Neutral Tier 3 (30:00)"].includes("item_enhancement_mystical"));
+  // Tier 4 (the last tier since 7.42): the strength-only enhancement, not the agility one.
+  assert.ok(cats["Neutral Tier 4 (50:00)"].includes("item_enhancement_hulking"));
+  assert.ok(!cats["Neutral Tier 4 (50:00)"].includes("item_enhancement_audacious"));
+  assert.match(g.overview, /Tier 3 \(30:00\): .*enhancement options: Brawny, Tough, Crude/);
   // Tooltip: the value at the tier shown, not every level at once.
   const brawny = g.itemTooltips.get("item_enhancement_brawny")!;
   assert.match(brawny, /At Tier 1 \(level 1\):\nStats: \+110 Health\n/);

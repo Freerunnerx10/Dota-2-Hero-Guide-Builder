@@ -61,7 +61,7 @@ export const PAIRS: Record<string, string[]> = {
   gungir: ["Blink Dagger: root the target as you arrive."],
   rod_of_atos: ["Blink Dagger: root a target so it can't leave your disable."],
   ancient_janggo: ["Mekansm: team buff plus heal for a push."],
-  solar_crest: ["Desolator / Medallion: armor reduction on a target for a quick kill."],
+  solar_crest: ["Desolator: armor reduction on a target for a quick kill."],
   medallion_of_courage: ["Solar Crest: it upgrades Medallion."],
   veil_of_discord: ["Dagon / nukers: magic resist reduction before burst."],
   dagon: ["Veil of Discord: Veil first, then Dagon for max damage."],

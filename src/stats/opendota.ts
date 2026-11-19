@@ -197,7 +197,7 @@ export async function collectOpenDota(wanted: Map<number, Set<number>>, opt: Ope
 /** OpenDota's free daily request limit; a parse request counts as 10 requests. */
 const DAILY_LIMIT = 3000;
 const PARSE_COST = 10;
-/** Games this long reach Tier 5 neutral items (60:00), which have the least data. */
+/** Games this long reach the last neutral tier (Tier 4 at 50:00 since 7.42), which has the least data. */
 const LONG_GAME = 50 * 60;
 
 /** Which unanalysed matches to send: games with a priority hero first, then long games, then the heroes with the fewest analysed games. */

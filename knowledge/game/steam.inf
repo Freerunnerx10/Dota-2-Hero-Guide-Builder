@@ -1,10 +1,10 @@
-ClientVersion=6957
-ServerVersion=6957
+ClientVersion=6983
+ServerVersion=6983
 ProductName=dota2_workshop
 appID=570
 ServerAppID=373310
 CustomGameServerAppID=471280
 ToolsAppID=316570
-SourceRevision=11114317
-VersionDate=Oct 09 2026
-VersionTime=22:37:12
+SourceRevision=11256873
+VersionDate=Nov 18 2026
+VersionTime=21:37:20

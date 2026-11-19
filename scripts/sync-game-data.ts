@@ -24,9 +24,13 @@ const info = Object.fromEntries(inf.split(/\r?\n/).map((l) => l.split("=")).filt
 const items = parseKV(itemsTxt).DOTAAbilities as KV;
 const tiers = ((parseKV(neutralTxt).neutral_items as KV)?.neutral_tiers ?? {}) as KV;
 
+// A tier's trinkets: a flat "items" list (7.41), or since 7.42 "item_pools" (pool_a..pool_d, one offered from each).
+const trinketsOf = (def: KV): string[] => [
+  ...Object.keys((def.items ?? {}) as KV),
+  ...Object.values((def.item_pools ?? {}) as KV).flatMap((pool) => Object.keys(((pool as KV).items ?? {}) as KV)),
+];
 const neutralTier = new Map<string, number>();
-for (const [tier, def] of Object.entries(tiers))
-  for (const key of Object.keys(((def as KV).items ?? {}) as KV)) neutralTier.set(key, Number(tier));
+for (const [tier, def] of Object.entries(tiers)) for (const key of trinketsOf(def as KV)) neutralTier.set(key, Number(tier));
 
 const str = (v: string | KV | undefined) => (typeof v === "string" ? v : undefined);
 
@@ -73,6 +77,10 @@ const summary = {
 };
 await mkdir("knowledge/game", { recursive: true });
 await writeIfChanged("knowledge/game/items.json", JSON.stringify(summary, null, 1));
+// The raw item file: item-effects.ts reads each item's values from it (WHAT IT DOES numbers, COUNTERED BY).
+await writeIfChanged("knowledge/game/items.txt", itemsTxt);
+await writeIfChanged("knowledge/game/neutral_items.txt", neutralTxt);
+await writeIfChanged("knowledge/game/steam.inf", inf);
 const count = (s: Source) => Object.values(out).filter((i) => i.source === s).length;
 console.log(`Client ${info.ClientVersion} (${info.VersionDate}): ${count("shop")} shop, ${count("neutral")} neutral, ${count("other")} not obtainable normally.`);
 console.log("iron_talon ->", out.item_iron_talon?.source, "| quelling_blade builds into:", Object.entries(out).filter(([, v]) => v.source !== "other" && v.components?.includes("item_quelling_blade")).map(([k]) => k).join(", "));
@@ -91,7 +99,7 @@ const neutralOut = Object.entries(tiers)
       startTime: str(def.start_time) ?? "",
       trinketOptions: Number(str(def.trinket_options) ?? 0),
       enhancementOptions: Number(str(def.enhancement_options) ?? 0),
-      trinkets: Object.keys((def.items ?? {}) as KV),
+      trinkets: trinketsOf(def as KV),
       enhancements: enh,
     };
   })

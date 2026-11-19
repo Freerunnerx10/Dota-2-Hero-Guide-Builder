@@ -7,7 +7,7 @@ A TypeScript tool that writes and updates **Dota 2 in-game hero guides** (`.buil
 
 Guides are written for beginners: plain-English item and skill tooltips, what each position (Pos 1–5) does, hero notes, counters, neutral items/enhancements, Lone Druid's Spirit Bear items, and recent patch changes.
 
-Owner runs it on a Windows PC with Steam + Dota 2 installed. Current patch: 7.41f.
+Owner runs it on a Windows PC with Steam + Dota 2 installed. Current patch: 7.42 (since 18/11/2026).
 
 ## How it's used
 | Command | What it does |
@@ -36,6 +36,8 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
    - When the client version in `items.json` changes, `update.ts` force-refreshes the hero feed (`sync-hero-feed --force`) and the OpenDota constants (`scripts/refresh-game-text.ts`, otherwise cached for a week).
    - These refreshes are best-effort: a failure keeps the old copy and the update continues.
    - Then `check-notes` runs (see Rules for changes).
+   - `sync-game-data` also saves the raw `items.txt`, `neutral_items.txt` and `steam.inf` in `knowledge/game/`. `item-effects.ts` reads item values from `items.txt` (WHAT IT DOES numbers, COUNTERED BY); before 19/11/2026 nothing refreshed it and it was stuck at 16/10/2026.
+   - `neutral_items.txt`: since 7.42 each tier lists trinkets under `item_pools` (`pool_a`..`pool_d`, `options` 1 each) instead of a flat `items` block; `trinketsOf` reads both. 7.42 has 4 tiers (0:00, 15:00, 30:00, 50:00) plus `madstone_limits`, `craft_cost` and `recraft_cost`.
 2. **Stats** (`src/stats/`): `stratz.ts` (GraphQL) + `opendota.ts` (parsed public matches, shared feed scan, 30-day cache, request budget) → `aggregate.ts` → `BuildStats` per hero/position, saved to `knowledge/stats/latest.json`. `collect.ts` carries the previous pull's sections forward when a new pull has too little data.
 3. **Build** (`src/builder.ts`): `buildGuide(constants, stats, slot, patch)` → `Guide` (items by category, item tooltips, skill order, skill/talent tooltips, overview text).
 4. **Render** (`src/guide.ts`): `renderGuide` → KeyValues text.
@@ -195,5 +197,6 @@ Every change must be recorded in `CHANGELOG.md`, in the same commit as the chang
 - **Cloud build:** the first trial run (OpenDota only, no `STRATZ_TOKEN`) took about 45 minutes and built 312 guides from a median of 12 games per hero/position. It needs STRATZ, and STRATZ's reachability from GitHub's servers is unverified. OpenDota's analysed games do record enhancement picks.
 - **OpenDota analysis requests:** after each pull `collectOpenDota` POSTs `/request/{match_id}` for up to `parseRequests` (default 100) unanalysed feed matches (`pickForParsing`: 50+ min games first, then heroes with the fewest analysed games). Each counts as 10 requests (unverified against current OpenDota docs); the total is capped at 3,000/day. Ids are saved in the cache (`od_unparsed_ids`) so a saved unanalysed copy is re-fetched after 12 h on the PC (the cloud has no cache between runs).
 - **OpenDota failures:** feed pages go through `feedPage` (2 retries, then the scan stops with what it has); match details and `/durations` stop after `OD_GIVE_UP` (5) failures in a row. A timed-out feed page crashed build #22 (28/10/2026). When the build step fails, daily-build.yml posts the last 30 output lines as an error annotation ("Build failed").
+- **Current patch only:** `collectStats` starts the OpenDota window at the current major patch's release (`Constants.patchStart`, from OpenDota's `/constants/patch`; 7.42 = 18/11/2026 21:28 UTC) when that's inside `windowDays`. STRATZ's hero stats have no date argument in our query; which window they cover (rolling week? patch?) is unverified. `sampleHero` (Stats sources check) lists every argument of the used fields and tries `stats` with gameVersion/week-like arguments to find out.
 - **OpenDota:** the parse rate limits skill-order and neutral data. Combos with too few parsed matches carry the previous data forward or omit the section.
 - `meta.config.json` (`patch`, `mmr` label) is a fallback only; the patch normally comes from `knowledge/game/patch.json`.

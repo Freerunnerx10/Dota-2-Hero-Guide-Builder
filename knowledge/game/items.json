@@ -1,7 +1,7 @@
 {
- "clientVersion": "6962",
- "versionDate": "Oct 15 2026",
- "fetchedAt": "2026-10-16T17:03:54.195Z",
+ "clientVersion": "6983",
+ "versionDate": "Nov 18 2026",
+ "fetchedAt": "2026-11-19T11:38:37.995Z",
  "source": "dotabuff/d2vpkr (game files)",
  "items": {
   "item_blink": {
@@ -58,7 +58,8 @@
   },
   "item_javelin": {
    "cost": 900,
-   "source": "shop"
+   "source": "other",
+   "obsolete": true
   },
   "item_mithril_hammer": {
    "cost": 1600,
@@ -69,9 +70,8 @@
    "source": "shop"
   },
   "item_quarterstaff": {
-   "cost": 875,
-   "source": "other",
-   "obsolete": true
+   "cost": 900,
+   "source": "shop"
   },
   "item_quelling_blade": {
    "cost": 100,
@@ -260,6 +260,16 @@
    "cost": 50,
    "source": "shop"
   },
+  "item_bloodslinger": {
+   "cost": 925,
+   "source": "shop",
+   "components": [
+    "item_sobi_mask",
+    "item_mantle",
+    "item_mantle",
+    "item_blood_grenade"
+   ]
+  },
   "item_royale_with_cheese": {
    "cost": 2,
    "source": "other"
@@ -427,10 +437,19 @@
   },
   "item_angels_demise": {
    "cost": 5600,
-   "source": "shop",
+   "source": "other",
    "components": [
     "item_phylactery",
     "item_soul_booster"
+   ],
+   "obsolete": true
+  },
+  "item_caduceus": {
+   "cost": 5400,
+   "source": "shop",
+   "components": [
+    "item_force_staff",
+    "item_phylactery"
    ]
   },
   "item_hand_of_midas": {
@@ -454,8 +473,7 @@
    "source": "shop",
    "components": [
     "item_oblivion_staff",
-    "item_chainmail",
-    "item_orb_of_venom"
+    "item_chainmail"
    ]
   },
   "item_pers": {
@@ -473,8 +491,7 @@
   },
   "item_poor_mans_shield": {
    "cost": 0,
-   "source": "neutral",
-   "neutralTier": 2,
+   "source": "other",
    "components": [],
    "obsolete": true
   },
@@ -520,6 +537,15 @@
     "item_blades_of_attack"
    ]
   },
+  "item_ristuls_devotion": {
+   "cost": 3800,
+   "source": "shop",
+   "components": [
+    "item_vladmir",
+    "item_splintmail",
+    "item_voodoo_mask"
+   ]
+  },
   "item_wraith_pact": {
    "cost": 3800,
    "source": "other",
@@ -562,7 +588,7 @@
    ]
   },
   "item_urn_of_shadows": {
-   "cost": 825,
+   "cost": 875,
    "source": "shop",
    "components": [
     "item_sobi_mask",
@@ -600,12 +626,11 @@
    ]
   },
   "item_bloodthorn": {
-   "cost": 6400,
+   "cost": 6250,
    "source": "shop",
    "components": [
     "item_orchid",
-    "item_oblivion_staff",
-    "item_javelin"
+    "item_oblivion_staff"
    ]
   },
   "item_echo_sabre": {
@@ -635,7 +660,7 @@
    ]
   },
   "item_aether_lens": {
-   "cost": 2275,
+   "cost": 2100,
    "source": "shop",
    "components": [
     "item_energy_booster",
@@ -832,11 +857,19 @@
    ]
   },
   "item_meteor_hammer": {
-   "cost": 2850,
+   "cost": 2750,
    "source": "shop",
    "components": [
     "item_kaya",
     "item_crown"
+   ]
+  },
+  "item_starforge": {
+   "cost": 6000,
+   "source": "shop",
+   "components": [
+    "item_meteor_hammer",
+    "item_ultimate_orb"
    ]
   },
   "item_nullifier": {
@@ -856,7 +889,7 @@
    ]
   },
   "item_kaya": {
-   "cost": 2100,
+   "cost": 2000,
    "source": "shop",
    "components": [
     "item_staff_of_wizardry",
@@ -864,7 +897,7 @@
    ]
   },
   "item_trident": {
-   "cost": 6301,
+   "cost": 6001,
    "source": "other",
    "components": [
     "item_kaya",
@@ -916,11 +949,12 @@
    "source": "shop",
    "components": [
     "item_vanguard",
+    "item_buckler",
     "item_helm_of_iron_will"
    ]
   },
   "item_blade_mail": {
-   "cost": 2400,
+   "cost": 2350,
    "source": "shop",
    "components": [
     "item_broadsword",
@@ -983,7 +1017,7 @@
    "components": [
     "item_demon_edge",
     "item_blitz_knuckles",
-    "item_javelin"
+    "item_quarterstaff"
    ]
   },
   "item_radiance": {
@@ -995,12 +1029,12 @@
    ]
   },
   "item_butterfly": {
-   "cost": 5450,
+   "cost": 5000,
    "source": "shop",
    "components": [
     "item_eagle",
-    "item_claymore",
-    "item_talisman_of_evasion"
+    "item_talisman_of_evasion",
+    "item_quarterstaff"
    ]
   },
   "item_greater_crit": {
@@ -1030,7 +1064,7 @@
    ]
   },
   "item_manta": {
-   "cost": 4650,
+   "cost": 4550,
    "source": "shop",
    "components": [
     "item_yasha",
@@ -1080,7 +1114,7 @@
    ]
   },
   "item_sange_and_yasha": {
-   "cost": 4200,
+   "cost": 4000,
    "source": "shop",
    "components": [
     "item_sange",
@@ -1088,7 +1122,7 @@
    ]
   },
   "item_kaya_and_sange": {
-   "cost": 4200,
+   "cost": 4000,
    "source": "shop",
    "components": [
     "item_kaya",
@@ -1096,7 +1130,7 @@
    ]
   },
   "item_yasha_and_kaya": {
-   "cost": 4200,
+   "cost": 4000,
    "source": "shop",
    "components": [
     "item_yasha",
@@ -1130,7 +1164,7 @@
    ]
   },
   "item_sange": {
-   "cost": 2100,
+   "cost": 2000,
    "source": "shop",
    "components": [
     "item_ogre_axe",
@@ -1147,18 +1181,18 @@
   },
   "item_helm_of_the_overlord": {
    "cost": 5650,
-   "source": "shop",
+   "source": "other",
    "components": [
     "item_helm_of_the_dominator",
     "item_ultimate_orb"
-   ]
+   ],
+   "obsolete": true
   },
   "item_maelstrom": {
    "cost": 2950,
    "source": "shop",
    "components": [
     "item_mithril_hammer",
-    "item_javelin",
     "item_gloves"
    ]
   },
@@ -1181,7 +1215,7 @@
    ]
   },
   "item_yasha": {
-   "cost": 2100,
+   "cost": 2000,
    "source": "shop",
    "components": [
     "item_blade_of_alacrity",
@@ -1189,11 +1223,11 @@
    ]
   },
   "item_mask_of_madness": {
-   "cost": 1900,
+   "cost": 1800,
    "source": "shop",
    "components": [
-    "item_broadsword",
-    "item_lifesteal"
+    "item_lifesteal",
+    "item_quarterstaff"
    ]
   },
   "item_diffusal_blade": {
@@ -1256,12 +1290,13 @@
    "source": "shop"
   },
   "item_orb_of_corrosion": {
-   "cost": 1050,
+   "cost": 880,
    "source": "shop",
    "components": [
-    "item_boots_of_elves",
     "item_orb_of_frost",
-    "item_blight_stone"
+    "item_blight_stone",
+    "item_slippers",
+    "item_slippers"
    ]
   },
   "item_orb_of_frost": {
@@ -1307,8 +1342,7 @@
   },
   "item_medallion_of_courage": {
    "cost": 0,
-   "source": "neutral",
-   "neutralTier": 2,
+   "source": "other",
    "components": [
     "item_chainmail",
     "item_sobi_mask",
@@ -1326,7 +1360,7 @@
    ]
   },
   "item_pavise": {
-   "cost": 1350,
+   "cost": 1250,
    "source": "shop",
    "components": [
     "item_wizard_hat",
@@ -1352,14 +1386,6 @@
     "item_fluffy_hat"
    ]
   },
-  "item_revenants_brooch": {
-   "cost": 3300,
-   "source": "shop",
-   "components": [
-    "item_lesser_crit",
-    "item_voodoo_mask"
-   ]
-  },
   "item_devastator": {
    "cost": 5975,
    "source": "shop",
@@ -1369,7 +1395,7 @@
    ]
   },
   "item_guardian_greaves": {
-   "cost": 4450,
+   "cost": 4350,
    "source": "shop",
    "components": [
     "item_arcane_boots",
@@ -1394,20 +1420,28 @@
    "obsolete": true
   },
   "item_abyssal_blade": {
-   "cost": 6250,
+   "cost": 6150,
    "source": "shop",
    "components": [
     "item_basher",
-    "item_sange"
+    "item_dragon_lance"
    ]
   },
   "item_heavens_halberd": {
-   "cost": 3300,
+   "cost": 2400,
    "source": "shop",
    "components": [
-    "item_talisman_of_evasion",
-    "item_splintmail",
-    "item_ring_of_health"
+    "item_ogre_axe",
+    "item_helm_of_iron_will"
+   ]
+  },
+  "item_skypiercer": {
+   "cost": 6000,
+   "source": "shop",
+   "components": [
+    "item_heavens_halberd",
+    "item_sange",
+    "item_talisman_of_evasion"
    ]
   },
   "item_ring_of_aquila": {
@@ -1508,10 +1542,9 @@
    "cost": 0,
    "source": "other"
   },
-  "item_desolator_2": {
+  "item_stygian_desolator": {
    "cost": 0,
-   "source": "neutral",
-   "neutralTier": 5
+   "source": "other"
   },
   "item_phoenix_ash": {
    "cost": 0,
@@ -1587,7 +1620,8 @@
   },
   "item_mind_breaker": {
    "cost": 0,
-   "source": "other"
+   "source": "neutral",
+   "neutralTier": 4
   },
   "item_third_eye": {
    "cost": 0,
@@ -1607,12 +1641,13 @@
   },
   "item_imp_claw": {
    "cost": 0,
-   "source": "other"
+   "source": "neutral",
+   "neutralTier": 2
   },
   "item_flicker": {
    "cost": 0,
-   "source": "other",
-   "obsolete": true
+   "source": "neutral",
+   "neutralTier": 4
   },
   "item_spy_gadget": {
    "cost": 0,
@@ -1620,8 +1655,7 @@
   },
   "item_spider_legs": {
    "cost": 0,
-   "source": "neutral",
-   "neutralTier": 5
+   "source": "other"
   },
   "item_helm_of_the_undying": {
    "cost": 0,
@@ -1666,8 +1700,7 @@
   },
   "item_essence_ring": {
    "cost": 0,
-   "source": "neutral",
-   "neutralTier": 2
+   "source": "other"
   },
   "item_clumsy_net": {
    "cost": 0,
@@ -1708,12 +1741,12 @@
   "item_demonicon": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 5
+   "neutralTier": 4
   },
   "item_fallen_sky": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 5,
+   "neutralTier": 4,
    "components": [],
    "obsolete": true
   },
@@ -1736,7 +1769,7 @@
   "item_minotaur_horn": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 5
+   "neutralTier": 4
   },
   "item_orb_of_destruction": {
    "cost": 0,
@@ -1765,8 +1798,7 @@
   },
   "item_cloak_of_flames": {
    "cost": 0,
-   "source": "neutral",
-   "neutralTier": 3
+   "source": "other"
   },
   "item_trickster_cloak": {
    "cost": 0,
@@ -1788,11 +1820,12 @@
   "item_psychic_headband": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 3
+   "neutralTier": 2
   },
   "item_ceremonial_robe": {
    "cost": 0,
-   "source": "other"
+   "source": "neutral",
+   "neutralTier": 3
   },
   "item_quicksilver_amulet": {
    "cost": 0,
@@ -1804,7 +1837,8 @@
   },
   "item_giants_ring": {
    "cost": 0,
-   "source": "other"
+   "source": "neutral",
+   "neutralTier": 4
   },
   "item_stormcrafter": {
    "cost": 0,
@@ -1826,7 +1860,7 @@
   "item_heavy_blade": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 5
+   "neutralTier": 4
   },
   "item_unstable_wand": {
    "cost": 0,
@@ -1835,7 +1869,7 @@
   "item_pogo_stick": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 2
+   "neutralTier": 1
   },
   "item_paintball": {
    "cost": 0,
@@ -1844,7 +1878,7 @@
   "item_seeds_of_serenity": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 2
+   "neutralTier": 1
   },
   "item_lance_of_pursuit": {
    "cost": 0,
@@ -1852,8 +1886,7 @@
   },
   "item_occult_bracelet": {
    "cost": 0,
-   "source": "neutral",
-   "neutralTier": 1
+   "source": "other"
   },
   "item_ogre_seal_totem": {
    "cost": 0,
@@ -1864,7 +1897,7 @@
    "source": "shop",
    "components": [
     "item_echo_sabre",
-    "item_diadem"
+    "item_dragon_lance"
    ]
   },
   "item_defiant_shell": {
@@ -1882,8 +1915,7 @@
   },
   "item_dagger_of_ristul": {
    "cost": 0,
-   "source": "neutral",
-   "neutralTier": 1
+   "source": "other"
   },
   "item_ofrenda": {
    "cost": 0,
@@ -1925,10 +1957,14 @@
    "cost": 0,
    "source": "other"
   },
-  "item_duelist_gloves": {
+  "item_revenants_brooch": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 1
+   "neutralTier": 3
+  },
+  "item_duelist_gloves": {
+   "cost": 0,
+   "source": "other"
   },
   "item_ancient_guardian": {
    "cost": 0,
@@ -1936,7 +1972,8 @@
   },
   "item_safety_bubble": {
    "cost": 0,
-   "source": "other"
+   "source": "neutral",
+   "neutralTier": 2
   },
   "item_whisper_of_the_dread": {
    "cost": 0,
@@ -1957,7 +1994,7 @@
   "item_dandelion_amulet": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 4
+   "neutralTier": 3
   },
   "item_martyrs_plate": {
    "cost": 0,
@@ -1974,13 +2011,25 @@
   "item_rattlecage": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 4
+   "neutralTier": 3
   },
   "item_doubloon": {
    "cost": 0,
    "source": "other"
   },
   "item_roshans_banner": {
+   "cost": 0,
+   "source": "other"
+  },
+  "item_stone_of_recall": {
+   "cost": 0,
+   "source": "other"
+  },
+  "item_horn_of_battle": {
+   "cost": 0,
+   "source": "other"
+  },
+  "item_horn_of_battle_greater": {
    "cost": 0,
    "source": "other"
   },
@@ -2066,8 +2115,7 @@
   },
   "item_unrelenting_eye": {
    "cost": 0,
-   "source": "neutral",
-   "neutralTier": 3
+   "source": "other"
   },
   "item_mana_draught": {
    "cost": 0,
@@ -2090,12 +2138,11 @@
   "item_gunpowder_gauntlets": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 3
+   "neutralTier": 2
   },
   "item_searing_signet": {
    "cost": 0,
-   "source": "neutral",
-   "neutralTier": 2
+   "source": "other"
   },
   "item_serrated_shiv": {
    "cost": 0,
@@ -2140,7 +2187,7 @@
   "item_jidi_pollen_bag": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 3
+   "neutralTier": 2
   },
   "item_outworld_staff": {
    "cost": 0,
@@ -2149,17 +2196,16 @@
   "item_dezun_bloodrite": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 5
+   "neutralTier": 4
   },
   "item_giant_maul": {
    "cost": 0,
-   "source": "neutral",
-   "neutralTier": 4
+   "source": "other"
   },
   "item_divine_regalia": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 5
+   "neutralTier": 4
   },
   "item_divine_regalia_broken": {
    "cost": 0,
@@ -2220,32 +2266,31 @@
   "item_riftshadow_prism": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 5
+   "neutralTier": 4
   },
   "item_metamorphic_mandible": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 4
+   "neutralTier": 2
   },
   "item_idol_of_screeauk": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 4
+   "neutralTier": 3
   },
   "item_flayers_bota": {
    "cost": 0,
-   "source": "neutral",
-   "neutralTier": 4
+   "source": "other"
   },
   "item_spellslinger": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 3
+   "neutralTier": 2
   },
   "item_prophets_pendulum": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 4
+   "neutralTier": 3
   },
   "item_stonefeather_satchel": {
    "cost": 0,
@@ -2255,12 +2300,31 @@
   "item_enchanters_bauble": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 4
+   "neutralTier": 3
   },
   "item_harmonizer": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 5
+   "neutralTier": 3
+  },
+  "item_helm_of_the_hivemind": {
+   "cost": 0,
+   "source": "neutral",
+   "neutralTier": 4
+  },
+  "item_claszian_timepiece": {
+   "cost": 0,
+   "source": "other"
+  },
+  "item_brick": {
+   "cost": 0,
+   "source": "neutral",
+   "neutralTier": 2
+  },
+  "item_balmhook": {
+   "cost": 0,
+   "source": "neutral",
+   "neutralTier": 3
   },
   "item_conjurers_catalyst": {
    "cost": 0,
@@ -2303,7 +2367,7 @@
   "item_partisans_brand": {
    "cost": 0,
    "source": "neutral",
-   "neutralTier": 3
+   "neutralTier": 2
   },
   "item_enhancement_nimble": {
    "cost": 0,
@@ -2312,6 +2376,32 @@
   "item_tidehunter_fish": {
    "cost": 0,
    "source": "other"
+  },
+  "item_red_ledger": {
+   "cost": 0,
+   "source": "neutral",
+   "neutralTier": 1
+  },
+  "item_berserkers_hood": {
+   "cost": 0,
+   "source": "other"
+  },
+  "item_vile_phial": {
+   "cost": 0,
+   "source": "neutral",
+   "neutralTier": 3
+  },
+  "item_nothl_sigil": {
+   "cost": 0,
+   "source": "other"
+  },
+  "item_berserkers_sabatons": {
+   "cost": 5950,
+   "source": "shop",
+   "components": [
+    "item_phase_boots",
+    "item_armlet"
+   ]
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "clientVersion": "6962",
+ "clientVersion": "6983",
  "items": {
   "item_blink": {
    "name": "Blink Dagger",
@@ -17,7 +17,7 @@
     {
      "type": "ACTIVE",
      "title": "Overwhelming Blink",
-     "text": "Teleport to a target point up to 1200 units away. After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 50% movement speed slow and 50 attack speed slow for 6 seconds. Overwhelming Blink cannot be used for 3 seconds after taking damage from an enemy hero or Roshan."
+     "text": "Teleport to a target point up to 1200 units away. After teleportation, all enemies in a 800 AoE take damage equal to 100 + 50% of your strength and an additional 100% over time, and have 35% movement speed slow and 70 attack speed slow for 4.5 seconds. Overwhelming Blink cannot be used for 3 seconds after taking damage from an enemy hero or Roshan."
     }
    ]
   },
@@ -277,7 +277,17 @@
     {
      "type": "USE",
      "title": "Throw Grenade",
-     "text": "Throw a grenade at the target area. Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5 seconds. Radius 300."
+     "text": "Throw a grenade at the target area. Enemies in the area will take 50 damage on impact, and be slowed by -15% and take 15 damage every 1s for 5s. Radius 300."
+    }
+   ]
+  },
+  "item_bloodslinger": {
+   "name": "Bloodslinger",
+   "sections": [
+    {
+     "type": "ACTIVE",
+     "title": "Sling Grenade",
+     "text": "Launch a grenade at the target area. Enemies in the area will take 50 damage on impact, and be slowed by -30% and take 15 damage every 1s for 5s. Movement slow decreases over time to -15%. Radius 300."
     }
    ]
   },
@@ -432,7 +442,7 @@
     {
      "type": "PASSIVE",
      "title": "Empower Spell",
-     "text": "The next Unit Target spell you cast on an enemy deals a separate 150 bonus damage to the target and slows them by 30% for 3s."
+     "text": "The next Unit Target spell you cast on an enemy deals a separate 130 bonus damage to the target and slows them by 40% for 2s."
     }
    ]
   },
@@ -443,6 +453,21 @@
      "type": "PASSIVE",
      "title": "Empower Spell",
      "text": "The next Unit Target spell you cast on an enemy deals a separate 250 additional damage, disables their passives, and slows their movement speed by 30% for 4s."
+    }
+   ]
+  },
+  "item_caduceus": {
+   "name": "Caduceus",
+   "sections": [
+    {
+     "type": "ACTIVE",
+     "title": "Force",
+     "text": "Pushes any target unit 600 units in the direction it is facing, and applies one instance of Empower Spell to them."
+    },
+    {
+     "type": "PASSIVE",
+     "title": "Empower Spell",
+     "text": "The next Unit Target spell you cast on an enemy deals a separate 175 bonus damage to the target and slows them by 40% for 2s. The next Unit Target spell you cast on an ally heals them for 200 and increases their movement speed by 20% for 2s."
     }
    ]
   },
@@ -472,7 +497,7 @@
     {
      "type": "PASSIVE",
      "title": "Damage Block",
-     "text": "Gives a 100% chance to block 30 damage from incoming attacks on melee heroes, and 20 damage on ranged. Has a 50% chance to block damage from creeps."
+     "text": "Gives a 100% chance to block 40 damage from incoming attacks on melee heroes, and 25 damage on ranged. Has a 50% chance to block damage from creeps."
     }
    ]
   },
@@ -497,7 +522,17 @@
     {
      "type": "PASSIVE",
      "title": "Vladmir's Aura",
-     "text": "Grants 20% lifesteal, 18% bonus damage, 1 mana regeneration, and 2 armor to nearby allies. Radius: 1200"
+     "text": "Grants 20% lifesteal, 18% bonus damage, 1 mana regeneration, and 1 armor to nearby allies. Radius: 1200"
+    }
+   ]
+  },
+  "item_ristuls_devotion": {
+   "name": "Ristul's Devotion",
+   "sections": [
+    {
+     "type": "PASSIVE",
+     "title": "Ristul's Aura",
+     "text": "Grants 20% lifesteal, 18% spell lifesteal, 18% bonus damage, 1 mana regeneration, and 2 armor to nearby allies. Radius: 1200"
     }
    ]
   },
@@ -507,7 +542,7 @@
     {
      "type": "PASSIVE",
      "title": "Buckler Aura",
-     "text": "Grants 2 armor to allied player units. Radius: 1200"
+     "text": "Grants 1 armor to allied player units. Radius: 1200"
     }
    ]
   },
@@ -567,7 +602,7 @@
     {
      "type": "PASSIVE",
      "title": "Regeneration Aura",
-     "text": "Grants 2 health regeneration to allies. Radius: 1200"
+     "text": "Grants 2 health regeneration to allied player units. Radius: 1200"
     }
    ]
   },
@@ -597,12 +632,7 @@
     {
      "type": "ACTIVE",
      "title": "Soul Rend",
-     "text": "Silences a target for 5 seconds. At the end of the silence, an additional 60% of all damage taken during the silence will be dealt to the target as magical damage. All attacks on the silenced target will deal additional damage equal to 50 if the attacker is a hero, and 25, if the attacker is a creep. Provides True Strike for your attacks and attacks from your controlled units against the silenced target."
-    },
-    {
-     "type": "PASSIVE",
-     "title": "Pierce",
-     "text": "Grants each attack a 40% chance to pierce through evasion and deal 60 bonus magical damage."
+     "text": "Silences a target for 5 seconds. At the end of the silence, an additional 60% of all damage taken during the silence will be dealt to the target as magical damage. All attacks on the silenced target will deal additional damage equal to 50 if the attacker is a hero, and 20, if the attacker is a creep. Provides True Strike for your attacks and attacks from your controlled units against the silenced target."
     }
    ]
   },
@@ -882,7 +912,7 @@
     {
      "type": "ACTIVE",
      "title": "Arctic Blast",
-     "text": "Emits a freezing wave that deals 225 magical damage to enemies and slows their movement by -40% for 4 seconds. Radius: 825"
+     "text": "Emits a freezing wave that deals 225 magical damage to enemies and slows their movement by -30% for 4 seconds. Radius: 840"
     },
     {
      "type": "PASSIVE",
@@ -897,12 +927,12 @@
     {
      "type": "ACTIVE",
      "title": "Bloodpact",
-     "text": "Increases Bloodstone's Spell Lifesteal to 60%. Lasts 5 seconds."
+     "text": "Increases Bloodstone's Spell Lifesteal to 70%. Lasts 5 seconds."
     },
     {
      "type": "PASSIVE",
      "title": "Spell Weakness Aura",
-     "text": "Enemy units take 10% increased damage from spells. Radius: 1200"
+     "text": "Enemy units take 8% increased damage from spells. Radius: 1200"
     }
    ]
   },
@@ -937,7 +967,22 @@
     {
      "type": "ACTIVE",
      "title": "Meteor Hammer",
-     "text": "CHANNELED - After a successful channel, summons a meteor that strikes a 400 AoE, stunning enemies for 0.75 seconds and dealing impact damage. Continues to deal damage over time to enemies units and buildings for 6 seconds. Non-building units are also slowed for 20% for the duration of the burn. Building Impact Damage: 90 Building Over Time Damage: 50 Non-Building Impact Damage: 130 Non-Building Over Time Damage: 50 Channel Duration: 2 seconds. Landing Time: .5 seconds."
+     "text": "CHANNELED - After a 2s channel, summons a meteor after .5s that strikes a 400 AoE, stunning enemies for 0.75s and dealing 150 impact damage. Continues to deal 60 damage per second for 6s. Non-building units are also slowed by 15% for 6s. Deals 75% damage to buildings."
+    }
+   ]
+  },
+  "item_starforge": {
+   "name": "Starforge",
+   "sections": [
+    {
+     "type": "ACTIVE",
+     "title": "Meteor Hammer",
+     "text": "CHANNELED - After a 2s channel, summons a meteor after .5s that strikes a 400 AoE, stunning enemies for 0.75s and dealing 150 impact damage. Continues to deal 60 damage per second for 6s. Non-building units take an additional 15% max health impact damage and are slowed by 15% for 6s. Deals 75% damage to buildings."
+    },
+    {
+     "type": "PASSIVE",
+     "title": "Celestial Flare",
+     "text": "After any of your disables ends on an enemy unit, they burn for 60 damage a second and move 15% slower for 3s. Celestial Flare can trigger from any of your abilities or items. Celestial Flare stacks with Meteor Hammer's Burn."
     }
    ]
   },
@@ -947,7 +992,7 @@
     {
      "type": "ACTIVE",
      "title": "Nullify",
-     "text": "Dispels the target and applies a debuff for 4 seconds. Continuously dispels and slows the target."
+     "text": "Dispels the target and applies a debuff for 4 seconds. Continuously dispels and slows the target, and the target is less susceptible to forced movement effects applied by their allies."
     }
    ]
   },
@@ -1022,7 +1067,12 @@
     {
      "type": "PASSIVE",
      "title": "Damage Block",
-     "text": "Grants a 60% chance to block 75 damage from incoming attacks on melee heroes, and 50 damage on ranged."
+     "text": "Grants a 60% chance to block 75 damage from incoming attacks on melee heroes, and 50 damage on ranged"
+    },
+    {
+     "type": "PASSIVE",
+     "title": "Buckler Aura",
+     "text": "Grants 2 armor to allied player units. Radius: 1200"
     }
    ]
   },
@@ -1112,7 +1162,7 @@
     {
      "type": "PASSIVE",
      "title": "Pierce",
-     "text": "Grants each attack a 80% chance to pierce through evasion and deal 70 bonus magical damage."
+     "text": "Grants each attack a 80% chance to pierce through evasion and deal 70 bonus magical damage if the attacker is a hero or 30 if the attacker is an illusion."
     }
    ]
   },
@@ -1172,7 +1222,7 @@
     {
      "type": "ACTIVE",
      "title": "Mirror Image",
-     "text": "Creates 2 images of your hero that last 18 seconds. Melee images deal 33% damage, while Ranged images deal 25%. Illusions take 300% damage."
+     "text": "Creates 2 images of your hero that last 18 seconds. Melee images deal 33% damage, while Ranged images deal 25%. Illusions take 300% damage and have 35% Item Potency."
     }
    ]
   },
@@ -1192,7 +1242,7 @@
     {
      "type": "TOGGLE",
      "title": "Unholy Strength",
-     "text": "When active, Unholy Strength grants +35 damage, +25 strength and +4 armor, but drains 45 health per second. You cannot die from the health drain when Unholy Strength is activated, nor from the strength loss when Unholy Strength is deactivated."
+     "text": "When active, Unholy Strength grants +35 damage, +25 Strength and +4 armor, but drains 45 health per second. You cannot die from the health drain when Unholy Strength is activated, nor from the strength loss when Unholy Strength is deactivated."
     }
    ]
   },
@@ -1202,7 +1252,7 @@
     {
      "type": "ACTIVE",
      "title": "Shadow Walk",
-     "text": "Makes you invisible for 17 seconds, or until you attack or cast a spell. While Shadow Walk is active, you move 20% faster and can move through units. If attacking to end the invisibility, you gain 175 bonus physical damage on that attack."
+     "text": "Makes you invisible for 17 seconds, or until you attack or cast a spell. While Shadow Walk is active, you move 16% faster and can move through units. If attacking to end the invisibility, you gain 175 bonus physical damage on that attack."
     }
    ]
   },
@@ -1212,7 +1262,7 @@
     {
      "type": "ACTIVE",
      "title": "Shadow Walk",
-     "text": "Makes you invisible for 17 seconds, or until you attack or cast a spell. While invisible, you move 20% faster and can move through units. Attacking to end the invisibility will deal 300 bonus physical damage, disable their passive abilities for 5 seconds, and cap their movement speed to 200."
+     "text": "Makes you invisible for 17 seconds, or until you attack or cast a spell. While invisible, you move 18% faster and can move through units. Attacking to end the invisibility will deal 300 bonus physical damage, disable their passive abilities for 5 seconds, and cap their movement speed to 200."
     }
    ]
   },
@@ -1252,7 +1302,7 @@
     {
      "type": "PASSIVE",
      "title": "Cold Attack",
-     "text": "Attacks lower enemy movement by -25% if they are melee and -50% if they are ranged. Attacks also lower enemy attack speed by -25% and Health Restoration by 50%. Lasts for 3 seconds."
+     "text": "Attacks lower enemy movement by -20% if they are melee and -40% if they are ranged. Attacks also lower enemy attack speed by -25% and Health Restoration by 50%. Lasts for 3 seconds."
     }
    ]
   },
@@ -1292,7 +1342,7 @@
     {
      "type": "ACTIVE",
      "title": "Eternal Chains",
-     "text": "Roots all enemies in a 400 radius for 2 seconds."
+     "text": "Roots all enemies in the target area for 2s. Radius: 400"
     }
    ]
   },
@@ -1337,7 +1387,7 @@
     {
      "type": "PASSIVE",
      "title": "Manabreak",
-     "text": "Each attack burns 40 mana from the target, and deals 1 physical damage per burned mana. Illusions do not burn mana."
+     "text": "Each attack burns 40 mana from the target, and deals 1 physical damage per burned mana."
     }
    ]
   },
@@ -1352,7 +1402,7 @@
     {
      "type": "PASSIVE",
      "title": "Manabreak",
-     "text": "Each attack burns 40 mana from the target, and deals 1 physical damage per burned mana. Illusions do not burn mana."
+     "text": "Each attack burns 40 mana from the target, and deals 1 physical damage per burned mana."
     }
    ]
   },
@@ -1397,7 +1447,7 @@
     {
      "type": "PASSIVE",
      "title": "Poison Attack",
-     "text": "Poisons the target, dealing 12 magical damage per second. Lasts for 3 seconds."
+     "text": "Poisons the target hero, dealing 12 magical damage per second. Lasts for 3 seconds."
     }
    ]
   },
@@ -1477,7 +1527,7 @@
     {
      "type": "ACTIVE",
      "title": "Valor",
-     "text": "Increases armor by 7 or decreases armor by -4 for 8s depending on if cast on an ally or enemy. Cannot be cast on self."
+     "text": "Increases armor by 10 or decreases armor by -6 for 8s depending on if cast on an ally or enemy. Cannot be cast on self."
     }
    ]
   },
@@ -1487,7 +1537,7 @@
     {
      "type": "ACTIVE",
      "title": "Shine",
-     "text": "When cast on an ally, grants them 5 armor, 60 attack speed, 15% movement speed and a 350 physical damage barrier. Does not grant bonus armor, movement or attack speed if used on self. Duration: 7"
+     "text": "When cast on an ally, grants them 5 armor, 60 attack speed, 15% movement speed and a 350 physical damage barrier. Bonus armor, movement and attack speed have 50% effectiveness when cast on self. Duration: 7"
     }
    ]
   },
@@ -1507,7 +1557,7 @@
     {
      "type": "USE",
      "title": "Disguise",
-     "text": "Turns the caster and all allied player-controlled targets in a 1200 radius invisible, and grants 15% bonus movement speed for 45 seconds. While the caster is still disguised, any allies that come within 300 range of them will also get the buff applied to them. Each smoke can only be applied once to allies. Attacking or moving within 1025 range of an enemy hero or tower, will break the invisibility. Disguise grants invisibility that is immune to True Sight. Smoke of Deceit is usable from the backpack and has no cooldown when swapped into the main inventory."
+     "text": "Turns the caster and all allied player-controlled targets in a 1200 radius invisible, and grants 25% bonus movement speed for 50 seconds. While the caster is still disguised, any allies that come within 300 range of them will also get the buff applied to them. Each smoke can only be applied once to allies. Attacking or moving within 1025 range of an enemy hero or tower, will break the invisibility. Disguise grants invisibility that is immune to True Sight. Smoke of Deceit is usable from the backpack and has no cooldown when swapped into the main inventory."
     }
    ]
   },
@@ -1527,17 +1577,7 @@
     {
      "type": "ACTIVE",
      "title": "Spell Weakness",
-     "text": "Cast a 900 radius blast that causes enemy heroes to take 10% increased damage from spells. Can be cast while channeling. Duration: 16 seconds."
-    }
-   ]
-  },
-  "item_revenants_brooch": {
-   "name": "Revenant's Brooch",
-   "sections": [
-    {
-     "type": "PASSIVE",
-     "title": "Phantom Critical",
-     "text": "Grants each attack a 30% chance to deal an additional 80% of the attack's damage as bonus magic damage."
+     "text": "Cast a 900 radius blast that causes enemy heroes to take 8% increased damage from spells. Can be cast while channeling. Duration: 16 seconds."
     }
    ]
   },
@@ -1547,12 +1587,12 @@
     {
      "type": "PASSIVE",
      "title": "Witch Blade",
-     "text": "Causes your next attack to have true strike, apply a poison for 4 seconds, slowing by 25% and dealing 0.75x your intelligence as damage every second."
+     "text": "Causes your next attack to apply a poison for 4 seconds, slowing by 25% and dealing 0.85x your intelligence as damage every second. This attack has True Strike and can affect buildings. Deals 40% damage to buildings."
     },
     {
      "type": "PASSIVE",
      "title": "Magic Corruption",
-     "text": "Your attacks reduce the enemy's Magic resistance by 20% for 4 seconds."
+     "text": "Your attacks reduce the enemy's Magic resistance by 15% for 4 seconds."
     }
    ]
   },
@@ -1567,7 +1607,7 @@
     {
      "type": "PASSIVE",
      "title": "Guardian Aura",
-     "text": "Grants 2.5 health regeneration and 1.5 mana regeneration to allied units. If the wearer's health falls below 25%, their health regeneration is increased to 14.5. Radius: 1200 Movement speed bonuses from multiple pairs of boots do not stack."
+     "text": "Grants 2.5 health regeneration and 1.5 mana regeneration to allied units. Radius: 1200 Movement speed bonuses from multiple pairs of boots do not stack."
     }
    ]
   },
@@ -1587,7 +1627,7 @@
     {
      "type": "ACTIVE",
      "title": "Chop",
-     "text": "Targets a non-player enemy unit to remove 80% of its current HP. If cast on a tree, instantly destroys it."
+     "text": "Targets a non-player enemy unit to remove 45% of its current HP. If cast on a tree, instantly destroys it."
     }
    ]
   },
@@ -1612,7 +1652,22 @@
     {
      "type": "ACTIVE",
      "title": "Disarm",
-     "text": "Prevents a target from attacking for 3.5 seconds."
+     "text": "Prevents a target from attacking for 3 seconds."
+    }
+   ]
+  },
+  "item_skypiercer": {
+   "name": "Skypiercer",
+   "sections": [
+    {
+     "type": "ACTIVE",
+     "title": "Disarm",
+     "text": "Prevents a target from attacking for 3 seconds."
+    },
+    {
+     "type": "PASSIVE",
+     "title": "Riposte",
+     "text": "Whenever you are within 500 range of an enemy hero, Disarm gains 125% cooldown acceleration."
     }
    ]
   },
@@ -1622,7 +1677,7 @@
     {
      "type": "PASSIVE",
      "title": "Aquila Aura",
-     "text": "Grants 1 mana regeneration and 2 armor to nearby allies. Radius: 1200"
+     "text": "Grants 1.75 mana regeneration and 3 armor to nearby allies. Radius: 1200"
     },
     {
      "type": "TOGGLE",
@@ -1636,8 +1691,8 @@
    "sections": [
     {
      "type": "PASSIVE",
-     "title": "Break",
-     "text": "Whenever you attack a hero or are attacked by any unit, the bonus 14 HP regen is lost and the movement speed bonus is reduced to 40 for 13 seconds. Movement speed bonuses from multiple pairs of boots do not stack."
+     "title": "Respite",
+     "text": "Whenever you attack a hero or are attacked by any unit, the health regen bonus is reduced to 2 and the movement speed bonus is reduced to 40 for 13 seconds. Movement speed bonuses from multiple pairs of boots do not stack."
     }
    ]
   },
@@ -1696,8 +1751,8 @@
     }
    ]
   },
-  "item_desolator_2": {
-   "name": "item_desolator_2",
+  "item_stygian_desolator": {
+   "name": "item_stygian_desolator",
    "sections": [
     {
      "type": "PASSIVE",
@@ -1867,7 +1922,7 @@
     {
      "type": "PASSIVE",
      "title": "Silence Strike",
-     "text": "The next attack silences the hit enemy for 1.5 seconds."
+     "text": "The next attack silences the hit enemy for 2 seconds."
     }
    ]
   },
@@ -1952,7 +2007,7 @@
     {
      "type": "ACTIVE",
      "title": "Skitter",
-     "text": "Grants you 20% bonus movement speed, 50% improved turn rate, and free pathing for 12 seconds. Walking over trees causes them to be destroyed."
+     "text": "Grants you 25% bonus movement speed, 50% improved turn rate, and free pathing for 12 seconds. Walking over trees causes them to be destroyed."
     }
    ]
   },
@@ -2032,7 +2087,7 @@
     {
      "type": "ACTIVE",
      "title": "Life Essence",
-     "text": "Increases your current and max health by 240 for 10 seconds."
+     "text": "Increases your current and max health by 240 for 14 seconds."
     }
    ]
   },
@@ -2177,7 +2232,7 @@
     {
      "type": "ACTIVE",
      "title": "Lesser Avatar",
-     "text": "Applies a basic dispel. Grants 60% magic resistance and immunity to reflected and pure damage for 2s. For the duration of the effect, any negative effect from enemy spells has no effect."
+     "text": "Applies a basic dispel. Grants 60% magic resistance and immunity to reflected and pure damage for 3s. For the duration of the effect, any negative effect from enemy spells has no effect."
     }
    ]
   },
@@ -2217,7 +2272,7 @@
     {
      "type": "PASSIVE",
      "title": "Chipper",
-     "text": "Every time you are attacked, you return 30 damage to heroes and 15 damage to creeps."
+     "text": "Every time you are attacked, you return 40 damage to heroes and 20 damage to creeps."
     }
    ]
   },
@@ -2247,7 +2302,7 @@
     {
      "type": "PASSIVE",
      "title": "Lifesteal",
-     "text": "Heals the attacker for 5 HP on each attack."
+     "text": "Heals the attacker for 7 HP on each attack."
     }
    ]
   },
@@ -2287,7 +2342,7 @@
     {
      "type": "PASSIVE",
      "title": "Ceremonial Aura",
-     "text": "Lowers enemy Status Resistance by 10% and Magic Resistance by 10%. Radius: 1200"
+     "text": "Lowers enemy Status Resistance by 10% and Magic Resistance by 10%. Radius: 850"
     }
    ]
   },
@@ -2327,7 +2382,7 @@
     {
      "type": "PASSIVE",
      "title": "Bottled Lightning",
-     "text": "Zaps 2 enemy targets within 700 range, dealing 70 damage and a 40% slow for 0.4 seconds."
+     "text": "Zaps 2 enemy targets within 700 range, dealing 90 damage and a 40% slow for 0.4 seconds."
     }
    ]
   },
@@ -2347,7 +2402,7 @@
     {
      "type": "PASSIVE",
      "title": "Dark Mercy",
-     "text": "Your attacks deal 3 more damage to enemies for each 7% HP they are missing."
+     "text": "Your attacks deal 7 more damage to enemies for each 10% HP they are missing."
     }
    ]
   },
@@ -2382,7 +2437,7 @@
     {
      "type": "ACTIVE",
      "title": "Vault",
-     "text": "Propels your hero forward 300 units. Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source."
+     "text": "Propels your hero forward 350 units. Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source."
     }
    ]
   },
@@ -2402,7 +2457,7 @@
     {
      "type": "ACTIVE",
      "title": "Verdurous Dale",
-     "text": "Target the ground with a 400 radius. Provides health regeneration to all allied units while they are in the area of effect equal to 8 + 25% of the caster's health regeneration at the time of casting. Lasts 8 seconds."
+     "text": "Target the ground with a 400 radius. Provides health regeneration to all allied units while they are in the area of effect equal to 3 + 25% of the caster's health regeneration at the time of casting. Lasts 8 seconds."
     }
    ]
   },
@@ -2422,7 +2477,7 @@
     {
      "type": "PASSIVE",
      "title": "Rites of Eloshar",
-     "text": "Each time the wearer is attacked, they gain a stack of 0.4 mana regen, up to 5 stacks. Stacks last for 5 seconds."
+     "text": "Each time the wearer is attacked, they gain a stack of 0.4 mana regen, up to 8 stacks. Stacks last for 6 seconds."
     }
    ]
   },
@@ -2467,7 +2522,7 @@
     {
      "type": "ACTIVE",
      "title": "Imbrue",
-     "text": "Consume health to temporarily gain 25 damage for 8 seconds."
+     "text": "Consume health to temporarily gain 30 damage for 10 seconds."
     }
    ]
   },
@@ -2571,13 +2626,23 @@
     }
    ]
   },
+  "item_revenants_brooch": {
+   "name": "item_revenants_brooch",
+   "sections": [
+    {
+     "type": "PASSIVE",
+     "title": "Ghastly Strike",
+     "text": "Grants each attack a 15% chance to deal an additional 50% of the attack's damage as bonus magical damage."
+    }
+   ]
+  },
   "item_duelist_gloves": {
    "name": "item_duelist_gloves",
    "sections": [
     {
      "type": "PASSIVE",
      "title": "Boldness",
-     "text": "Grants 20 attack speed as long as there are enemy heroes within 1200 units."
+     "text": "Grants 26 attack speed as long as there are enemy heroes within 1200 units."
     }
    ]
   },
@@ -2597,7 +2662,7 @@
     {
      "type": "PASSIVE",
      "title": "Bubbled Up",
-     "text": "Equipped Hero has a 100 HP Barrier against enemy damage. Barrier fully regenerates after not receiving damage for 8 seconds. Self-inflicted damage bypasses the barrier."
+     "text": "Equipped Hero has a 125 HP Barrier against enemy damage. Barrier fully regenerates after not receiving damage for 8 seconds. Self-inflicted damage bypasses the barrier."
     }
    ]
   },
@@ -2652,7 +2717,7 @@
     {
      "type": "PASSIVE",
      "title": "Magical Damage Block",
-     "text": "Every 12s, blocks up to 300 magic damage from damage instances over 75 damage."
+     "text": "Every 10s, blocks up to 300 magic damage from damage instances over 75 damage."
     }
    ]
   },
@@ -2697,7 +2762,7 @@
     {
      "type": "PASSIVE",
      "title": "Reverberate",
-     "text": "After taking 220 damage from any source, the wearer fires a projectile at up to 2 random enemies in a 600 radius, prioritizing heroes, that deal 90 physical damage and slow the targets movement and attack speed by 100% for 0.2s."
+     "text": "After taking 220 damage from any source, the wearer fires a projectile at up to 2 random enemies in a 600 radius, prioritizing heroes, that deal 110 physical damage and slow the targets movement and attack speed by 100% for 0.2s."
     }
    ]
   },
@@ -2717,7 +2782,37 @@
     {
      "type": "USE",
      "title": "Place Banner",
-     "text": "Creates a banner at the target location. Lane creeps in the area of effect become damage immune while the Banner is up. Lasts 120 seconds. Can be destroyed. Melee hero attacks deal 2x damage to the banner."
+     "text": "Creates a banner at the target location. Lane creeps in the area of effect become damage immune while the Banner is up. Lasts 120 seconds. Can be destroyed. Creeps and illusions deal 25% damage to the banner."
+    }
+   ]
+  },
+  "item_stone_of_recall": {
+   "name": "Stone of Recall",
+   "sections": [
+    {
+     "type": "USE",
+     "title": "Place Stone",
+     "text": "Plants a Stone of Recall at the target location, active the moment it lands. Allied heroes anywhere on the map can channel on the stone to teleport to it. The stone lasts 60 seconds. It is immune to spells and has 6 pip health. Creeps and illusions deal 25% damage to it."
+    }
+   ]
+  },
+  "item_horn_of_battle": {
+   "name": "Horn of Battle",
+   "sections": [
+    {
+     "type": "USE",
+     "title": "Call to Arms",
+     "text": "Target an allied barracks anywhere on the map to summon a wave of mega creeps, including a catapult and a flagbearer, in that lane for your team. Can be used from the backpack."
+    }
+   ]
+  },
+  "item_horn_of_battle_greater": {
+   "name": "Greater Horn of Battle",
+   "sections": [
+    {
+     "type": "USE",
+     "title": "Grand Call to Arms",
+     "text": "Summons a wave of mega creeps, including a catapult and a flagbearer, in every lane for your team. Can be used from the backpack."
     }
    ]
   },
@@ -2747,7 +2842,7 @@
     {
      "type": "PASSIVE",
      "title": "Relentless",
-     "text": "Increases slow resistance by 50%. This bonus is reduced by 10% for every enemy hero within the wearer's attack radius."
+     "text": "Increases slow resistance by 60%. This bonus is reduced by 12% for every enemy hero within the wearer's attack radius."
     }
    ]
   },
@@ -2757,7 +2852,7 @@
     {
      "type": "ACTIVE",
      "title": "Bottoms Up",
-     "text": "Restores 70 + 3% of the caster's maximum mana over 6 seconds. If the hero is attacked by an enemy hero or Roshan, the effect is lost. Hold Control to use on an allied hero."
+     "text": "Restores 90 + 3% of the caster's maximum mana over 6 seconds. If the hero is attacked by an enemy hero or Roshan, the effect is lost. Hold Control to use on an allied hero."
     },
     {
      "type": "PASSIVE",
@@ -2782,7 +2877,7 @@
     {
      "type": "ACTIVE",
      "title": "Hobble",
-     "text": "Hits an enemy for 25 damage, then slows them by 50% and reduces Health Restoration by 40% for 4 seconds. The slow gradually fades over the duration of the spell."
+     "text": "Hits an enemy for 25 damage, then slows them by 65% and reduces Health Restoration by 40% for 4 seconds. The slow gradually fades over the duration of the spell."
     }
    ]
   },
@@ -2802,7 +2897,7 @@
     {
      "type": "PASSIVE",
      "title": "Beat the Crowd",
-     "text": "Your next attack deals an additional 120 magic damage and splashes to units within 250 units for 50% of the original attack's damage plus the additional magic damage."
+     "text": "Your next attack deals an additional 40 magic damage and splashes to units within 250 units for 60% of the original attack's damage plus the additional magic damage."
     }
    ]
   },
@@ -2812,7 +2907,7 @@
     {
      "type": "PASSIVE",
      "title": "Burn Through",
-     "text": "Instances of magic damage from spells over 60 ignites enemies, causing them to take 80 magic damage over 6 seconds. Burn damage against non-hero targets is decreased by 50%."
+     "text": "Instances of magic damage from spells over 60 ignites enemies, causing them to take 75 magic damage over 6 seconds. Burn damage against non-hero targets is decreased by 50%."
     }
    ]
   },
@@ -2822,7 +2917,7 @@
     {
      "type": "PASSIVE",
      "title": "Gut 'Em",
-     "text": "Attacks have a 20% chance to have True Strike and deal 8% of the target's current health as bonus physical damage. Deals a flat bonus of 200 against Roshan."
+     "text": "Attacks have a 30% chance to have True Strike and deal 10% of the target's current health as bonus physical damage. Deals a flat bonus of 200 against Roshan."
     }
    ]
   },
@@ -2872,7 +2967,7 @@
     {
      "type": "ACTIVE",
      "title": "One for the Road",
-     "text": "Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 6 seconds."
+     "text": "Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 8 seconds."
     }
    ]
   },
@@ -2907,7 +3002,7 @@
     {
      "type": "ACTIVE",
      "title": "Pollinate",
-     "text": "Spreads pollen on all enemy units in a 900 unit radius for 9 seconds, decreasing their health restoration by 50% and dealing damage per second, the total equal to 9% of their maximum health."
+     "text": "Spreads pollen on all enemy units in a 900 unit radius for 9 seconds, decreasing their health restoration by 65% and dealing damage per second, the total equal to 9% of their maximum health."
     }
    ]
   },
@@ -2927,7 +3022,7 @@
     {
      "type": "PASSIVE",
      "title": "Blood Invocation",
-     "text": "Spells have a 20% larger Area of Effect, but now additionally cost health equal to 35% of their mana cost."
+     "text": "Spells have a 20% larger Area of Effect, but now additionally cost health equal to 25% of their mana cost."
     }
    ]
   },
@@ -2947,7 +3042,7 @@
     {
      "type": "PASSIVE",
      "title": "Exalted",
-     "text": "Increases outgoing damage by 20%. Dying permanently disables this Neutral Item and the current Enchantment is lost."
+     "text": "Increases outgoing damage by 25%. Dying permanently disables this Neutral Item and the current Enchantment is lost."
     }
    ]
   },
@@ -3002,7 +3097,7 @@
     {
      "type": "PASSIVE",
      "title": "Loaded",
-     "text": "Increases your base damage maximum by 6. When calculating your base damage or creep bounty from last hits, the value is computed 2 times and the highest value is taken."
+     "text": "Increases your base damage maximum by 8. When calculating your base damage or creep bounty from last hits, the value is computed 2 times and the highest value is taken."
     }
    ]
   },
@@ -3012,7 +3107,7 @@
     {
      "type": "ACTIVE",
      "title": "Shield Wall",
-     "text": "Reduce your own movement speed by 20 to provide a 160 physical damage barrier to allied player controlled targets in a 800 unit radius. Lasts for 6 seconds."
+     "text": "Reduce your own movement speed by 20 to provide a 180 physical damage barrier to allied player controlled targets in a 800 unit radius. Lasts for 6 seconds."
     }
    ]
   },
@@ -3022,7 +3117,7 @@
     {
      "type": "ACTIVE",
      "title": "Refract",
-     "text": "Spend 8% of your current life total to create a full health illusion that lasts for 20 seconds. The illusion has 60% outgoing damage and takes 200% of incoming damage."
+     "text": "Spend 4% of your current life total to create a full health strong illusion that lasts for 20 seconds. The illusion has 60% outgoing damage, takes 200% of incoming damage, and has 100% Item Potency."
     }
    ]
   },
@@ -3032,7 +3127,7 @@
     {
      "type": "ACTIVE",
      "title": "Pupate",
-     "text": "Enter into an insect form for 5 seconds, increasing magic resistance by 50% and movement speed by 20%. While an insect, your size is decreased and your armor is reduced by 45%."
+     "text": "Enter into an insect form for 5 seconds, increasing magic resistance by 40% and movement speed by 15%. While an insect, your size is decreased and your armor is reduced by 30%."
     }
    ]
   },
@@ -3042,7 +3137,7 @@
     {
      "type": "ACTIVE",
      "title": "False Flight",
-     "text": "Gain 50% slow resistance, phased movement, and 35% evasion for 6.5 seconds."
+     "text": "Gain 60% slow resistance, phased movement, and 40% evasion for 6.5 seconds."
     }
    ]
   },
@@ -3052,7 +3147,7 @@
     {
      "type": "ACTIVE",
      "title": "Bloodthirst",
-     "text": "Gain 15% base damage and 30 attack speed for 6 seconds."
+     "text": "Gain 15% base damage and 30 attack speed for 9 seconds."
     },
     {
      "type": "PASSIVE",
@@ -3067,7 +3162,7 @@
     {
      "type": "PASSIVE",
      "title": "Salvo",
-     "text": "20% of the mana used to cast abilities is recovered over 10 seconds."
+     "text": "20% of the mana used to cast abilities is recovered over 8 seconds."
     }
    ]
   },
@@ -3077,7 +3172,7 @@
     {
      "type": "PASSIVE",
      "title": "Linger",
-     "text": "30% of incoming damage is delayed over 5 seconds."
+     "text": "30% of incoming damage is delayed over 8 seconds."
     }
    ]
   },
@@ -3087,7 +3182,7 @@
     {
      "type": "TOGGLE",
      "title": "Transmogrify",
-     "text": "Toggle to switch the contents of the Satchel between a pound of Feathers or Rocks. Feathers: increase movement speed by 12 and distance of forced movement effects applied to the wearer by 30%. Rocks: increase armor by 3 and decrease the distance of forced movement effects applied to the wearer by 30%."
+     "text": "Toggle to switch the contents of the Satchel between a pound of Feathers or Rocks. Feathers: increase movement speed by 15 and distance of forced movement effects applied to the wearer by 30%. Rocks: increase armor by 5 and decrease the distance of forced movement effects applied to the wearer by 30%."
     }
    ]
   },
@@ -3107,7 +3202,47 @@
     {
      "type": "PASSIVE",
      "title": "Balance",
-     "text": "Gain 7% spell mana cost reduction for every ability off cooldown and 6% spell amplification for every ability on cooldown."
+     "text": "Gain 7% spell mana cost reduction for every ability off cooldown and 9% Spell Lifesteal for every ability on cooldown."
+    }
+   ]
+  },
+  "item_helm_of_the_hivemind": {
+   "name": "item_helm_of_the_hivemind",
+   "sections": [
+    {
+     "type": "PASSIVE",
+     "title": "Brood Awakening",
+     "text": "Merge consciousness with an unknown monarch, gaining 120 cast range. Bonus cast range is increased by 80 and maximum health is decreased by 8% for every assimilated hero on both teams."
+    }
+   ]
+  },
+  "item_claszian_timepiece": {
+   "name": "item_claszian_timepiece",
+   "sections": [
+    {
+     "type": "PASSIVE",
+     "title": "Compress Time",
+     "text": "Increases Casting Speed by 25%. Whenever you cast a spell with a non-zero cast time, your Cooldown Speed is reduced by 10% for 8 seconds. This debuff stacks."
+    }
+   ]
+  },
+  "item_brick": {
+   "name": "item_brick",
+   "sections": [
+    {
+     "type": "ACTIVE",
+     "title": "Brick",
+     "text": "Tosses a brick at the target enemy, removing 200 from any active barrier and dealing 150 physical damage."
+    }
+   ]
+  },
+  "item_balmhook": {
+   "name": "item_balmhook",
+   "sections": [
+    {
+     "type": "PASSIVE",
+     "title": "Shepherd's Protection",
+     "text": "Targeting a friendly unit with a spell increases their Health Regeneration by 12 for 12 seconds."
     }
    ]
   },
@@ -3117,7 +3252,7 @@
     {
      "type": "PASSIVE",
      "title": "Spellover",
-     "text": "Dealing 200 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius. Hero targets deal 80 damage to their allies, other targets deal 20 damage."
+     "text": "Dealing 150 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius. Hero targets deal 80 damage to their allies, other targets deal 20 damage."
     }
    ]
   },
@@ -3167,7 +3302,7 @@
     {
      "type": "PASSIVE",
      "title": "Brand",
-     "text": "Increases spell damage dealt to player controlled targets by 9%."
+     "text": "Increases spell damage dealt to player controlled targets by 7%."
     }
    ]
   },
@@ -3178,6 +3313,56 @@
      "type": "",
      "title": "",
      "text": "Yummy Fish"
+    }
+   ]
+  },
+  "item_red_ledger": {
+   "name": "item_red_ledger",
+   "sections": [
+    {
+     "type": "ACTIVE",
+     "title": "Most Wanted",
+     "text": "Generates a list of hero bounties. Killing a hero on the list grants 50 gold plus an additional 12 for every level higher the target is than you. Assists award 75% of the bounty."
+    }
+   ]
+  },
+  "item_berserkers_hood": {
+   "name": "item_berserkers_hood",
+   "sections": [
+    {
+     "type": "ACTIVE",
+     "title": "Rage",
+     "text": "Restricts vision to a 30-degree cone in front for 7s. While enraged, you gain 30% Status Resistance and 25 Attack Speed."
+    }
+   ]
+  },
+  "item_vile_phial": {
+   "name": "item_vile_phial",
+   "sections": [
+    {
+     "type": "PASSIVE",
+     "title": "Toxic Tincture",
+     "text": "Attacking the same enemy 4 times within 10 seconds poisons them for 5 seconds, reducing their Health Restoration by 35% and dealing 40 damage per second."
+    }
+   ]
+  },
+  "item_nothl_sigil": {
+   "name": "item_nothl_sigil",
+   "sections": [
+    {
+     "type": "PASSIVE",
+     "title": "Blood from Stone",
+     "text": "Reduces the mana cost of your spells by 30%, and increases their health cost by 150% of the mana saved."
+    }
+   ]
+  },
+  "item_berserkers_sabatons": {
+   "name": "Sabatons of Mordiggian",
+   "sections": [
+    {
+     "type": "TOGGLE",
+     "title": "Mordiggian's Oath",
+     "text": "While active, grants +40 damage, +30 Strength, and +5 armor, and lets you move through units and turn more quickly with 20% increased movement speed on melee heroes and 10% on ranged heroes. Also grants up to 40% slow resistance, scaling down with your current health percentage. Drains 45 health per second. You cannot die from the health drain, nor from the strength loss when deactivated. Movement speed bonuses from multiple pairs of boots do not stack."
     }
    ]
   }

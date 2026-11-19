@@ -77,6 +77,14 @@ const EXTRA_KINDS: Record<string, EffectKind[]> = {
   item_diffusal_blade: ["attack", "targeted_debuff"],
   // Cast on one enemy.
   item_rod_of_atos: ["targeted_debuff"],
+  item_heavens_halberd: ["targeted_debuff"], // active: the target can't attack
+  item_brick: ["targeted_debuff"], // thrown at one enemy
+  // 7.42 neutral items, from their descriptions.
+  item_vile_phial: ["attack"], // poisons through repeated attacks
+  item_mind_breaker: ["attack"], // the next attack silences
+  item_heavy_blade: ["attack"], // bonus magical damage on attack
+  item_flicker: ["escape"], // short random blink
+  item_giants_ring: ["movement"], // walks over any terrain
   item_ethereal_blade: ["targeted_debuff"],
   item_crippling_crossbow: ["targeted_debuff"],
   item_medallion_of_courage: ["targeted_debuff"],

@@ -150,6 +150,16 @@ export class Constants {
   latestPatch(): string {
     return this.patch?.current || this.patches.at(-1)?.name || "";
   }
+  /**
+   * When the current major patch came out (unix seconds), from OpenDota's patch list ("7.42a" counts from 7.42).
+   * Undefined when OpenDota's list doesn't have it yet.
+   */
+  patchStart(): number | undefined {
+    const major = /^\d+\.\d+/.exec(this.latestPatch())?.[0];
+    const p = major ? this.patches.find((x) => x.name === major) : undefined;
+    const t = p ? Date.parse(p.date) : NaN;
+    return Number.isFinite(t) ? Math.floor(t / 1000) : undefined;
+  }
   /** Primary attribute pool name used by neutral enhancements. */
   attributePool(id: number): string {
     return ({ str: "strength", agi: "agility", int: "intelligence", all: "universal" } as Record<string, string>)[this.primaryAttr(id)] ?? "universal";
