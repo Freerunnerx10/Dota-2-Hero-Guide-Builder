@@ -210,9 +210,20 @@ export async function sampleHero(token: string): Promise<string[]> {
   const now = Math.floor(Date.now() / 1000);
   for (const a of statsArgs) {
     if (/gameVersion/i.test(a)) tries.push([a, `${base}, ${a}: ${/s$/.test(a) ? `[${latest}]` : latest}`]);
-    if (/^week$/i.test(a)) for (const days of [1, 4, 8, 15]) tries.push([`${a} ${days}d ago`, `${base}, ${a}: ${now - days * 86400}`]);
+    if (/^week$/i.test(a)) for (const days of [0, 8]) tries.push([`${a} ${days}d ago`, `${base}, ${a}: ${now - days * 86400}`]);
   }
+  // An item query for the newest week: does STRATZ serve a week that's still in progress, and does it hold the patch's new items?
+  tries.push(["itemFullPurchase week now", `heroId: 2, positionIds: [POSITION_3], bracketBasicIds: [DIVINE_IMMORTAL], week: ${now}, matchLimit: 1`]);
   for (const [label, args] of tries) {
+    if (label.startsWith("itemFullPurchase")) {
+      try {
+        const r = (await gql(token, `{ heroStats { itemFullPurchase(${args}) { itemId matchCount } } }`)).heroStats.itemFullPurchase as any[];
+        out.push(`${label} -> ${r.length} rows, item ids ${[...new Set(r.map((x) => x.itemId))].sort((a, b) => b - a).slice(0, 12).join(",")}`);
+      } catch (e) {
+        out.push(`${label}: ${e instanceof Error ? e.message.slice(0, 300) : e}`);
+      }
+      continue;
+    }
     try {
       const r = (await gql(token, `{ heroStats { stats(${args}) { week matchCount winCount } } }`)).heroStats.stats;
       out.push(`stats ${label} (${args}) -> ${JSON.stringify(r).slice(0, 400)}`);
