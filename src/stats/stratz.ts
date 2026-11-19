@@ -14,31 +14,32 @@ const DELAY_MS = 2000; // ~1,800/hour, under the default 2,000/hour
 
 // Fields and arguments this tool uses (checked against the live schema by check-sources).
 export const USED_FIELDS: Record<string, string[]> = {
-  stats: ["heroIds", "bracketBasicIds", "positionIds"],
-  itemStartingPurchase: ["heroId", "bracketBasicIds", "positionIds"],
-  itemFullPurchase: ["heroId", "bracketBasicIds", "positionIds"],
-  itemBootPurchase: ["heroId", "bracketBasicIds", "positionIds"],
-  talent: ["heroId", "bracketBasicIds", "positionIds"],
-  abilityMinLevel: ["heroId", "bracketBasicIds", "positionIds"],
-  abilityMaxLevel: ["heroId", "bracketBasicIds", "positionIds"],
-  itemNeutral: ["heroId", "bracketBasicIds", "positionIds"],
+  stats: ["heroIds", "bracketBasicIds", "positionIds", "week"],
+  itemStartingPurchase: ["heroId", "bracketBasicIds", "positionIds", "week"],
+  itemFullPurchase: ["heroId", "bracketBasicIds", "positionIds", "week"],
+  itemBootPurchase: ["heroId", "bracketBasicIds", "positionIds", "week"],
+  talent: ["heroId", "bracketBasicIds", "positionIds", "week"],
+  abilityMinLevel: ["heroId", "bracketBasicIds", "positionIds", "week"],
+  abilityMaxLevel: ["heroId", "bracketBasicIds", "positionIds", "week"],
+  itemNeutral: ["heroId", "bracketBasicIds", "positionIds", "week"],
   heroVsHeroMatchup: ["heroId", "bracketBasicIds", "take"],
   laneOutcome: ["heroId", "bracketBasicIds", "positionIds", "isWith"],
   matchUp: ["heroId", "bracketBasicIds", "take"],
   winGameVersion: ["heroIds", "positionIds", "take"],
 };
 
-const HERO_QUERY = `
-query HeroBuild($heroId: Short!, $brackets: [RankBracketBasicEnum], $positions: [MatchPlayerPositionType]) {
+/** The build query. `week` (a time in STRATZ's Thursday-to-Thursday week) picks the week; without it STRATZ uses its latest full week. */
+const heroQuery = (week: boolean) => `
+query HeroBuild($heroId: Short!, $brackets: [RankBracketBasicEnum], $positions: [MatchPlayerPositionType]${week ? ", $week: Long" : ""}) {
   heroStats {
-    stats(heroIds: [$heroId], bracketBasicIds: $brackets, positionIds: $positions) { matchCount winCount }
-    itemStartingPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId instance matchCount winCount wasGiven }
-    itemFullPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions, matchLimit: 1) { itemId instance time matchCount winCount }
-    itemBootPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId instance timeAverage matchCount winCount }
-    talent(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { abilityId matchCount winCount }
-    abilityMinLevel(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { abilityId level matchCount winCount }
-    abilityMaxLevel(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { abilityId level matchCount winCount }
-    itemNeutral(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions) { itemId equippedMatchCount equippedMatchWinCount }
+    stats(heroIds: [$heroId], bracketBasicIds: $brackets, positionIds: $positions${week ? ", week: $week" : ""}) { matchCount winCount }
+    itemStartingPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions${week ? ", week: $week" : ""}) { itemId instance matchCount winCount wasGiven }
+    itemFullPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions${week ? ", week: $week" : ""}, matchLimit: 1) { itemId instance time matchCount winCount }
+    itemBootPurchase(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions${week ? ", week: $week" : ""}) { itemId instance timeAverage matchCount winCount }
+    talent(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions${week ? ", week: $week" : ""}) { abilityId matchCount winCount }
+    abilityMinLevel(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions${week ? ", week: $week" : ""}) { abilityId level matchCount winCount }
+    abilityMaxLevel(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions${week ? ", week: $week" : ""}) { abilityId level matchCount winCount }
+    itemNeutral(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions${week ? ", week: $week" : ""}) { itemId equippedMatchCount equippedMatchWinCount }
     lanesVs: laneOutcome(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions, isWith: false) { heroId2 matchCount winCount drawCount lossCount }
     lanesWith: laneOutcome(heroId: $heroId, bracketBasicIds: $brackets, positionIds: $positions, isWith: true) { heroId2 matchCount winCount drawCount lossCount }
     patches: winGameVersion(heroIds: [$heroId], positionIds: $positions, take: 2) { gameVersionId winCount matchCount }
@@ -80,8 +81,9 @@ async function gql(token: string, query: string, variables: Record<string, unkno
   return body.data;
 }
 
-export async function fetchHero(token: string, heroId: number, position: number, bracket: string | string[]): Promise<StratzHero> {
-  const hs = (await gql(token, HERO_QUERY, { heroId, brackets: Array.isArray(bracket) ? bracket : [bracket], positions: [`POSITION_${position}`] })).heroStats;
+export async function fetchHero(token: string, heroId: number, position: number, bracket: string | string[], week?: number): Promise<StratzHero> {
+  const vars = { heroId, brackets: Array.isArray(bracket) ? bracket : [bracket], positions: [`POSITION_${position}`], ...(week ? { week } : {}) };
+  const hs = (await gql(token, heroQuery(!!week), vars)).heroStats;
   const totals = (hs.stats ?? []).reduce((a: any, s: any) => ({ m: a.m + (s.matchCount ?? 0), w: a.w + (s.winCount ?? 0) }), { m: 0, w: 0 });
   // A flat list of rows (item, purchase minute, games, wins). Copies are numbered from 0; later copies of an item
   // (instance 1+) are left out so they don't count the same game twice.

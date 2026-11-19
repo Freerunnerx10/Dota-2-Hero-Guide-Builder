@@ -312,3 +312,14 @@ test("a failing OpenDota feed page is retried, then given up on", async () => {
   assert.equal(await feedPage(async () => (++calls < 3 ? Promise.reject(new Error("curl: (28) Connection timed out")) : "ok"), () => {}, [0, 0]), "ok");
   await assert.rejects(feedPage(async () => Promise.reject(new Error("down")), () => {}, [0, 0]));
 });
+
+test("STRATZ week: the new patch's week until STRATZ's default week is all current patch", async () => {
+  const { stratzWeekFor } = await import("../src/stats/collect.js");
+  const W = 7 * 86400;
+  const patch = Date.parse("2026-11-18T21:28:07Z") / 1000; // 7.42, in the week of Thu 12/11
+  assert.equal(stratzWeekFor(patch, Date.parse("2026-11-19T12:00:00Z") / 1000), 2968 * W + 3600, "week of Thu 19/11, in progress");
+  assert.equal(stratzWeekFor(patch, Date.parse("2026-11-25T12:00:00Z") / 1000), 2968 * W + 3600, "still that week");
+  assert.equal(stratzWeekFor(patch, Date.parse("2026-11-26T12:00:00Z") / 1000), undefined, "26/11: the default week (19-26/11) is all 7.42");
+  assert.equal(stratzWeekFor(Date.parse("2026-11-20T10:00:00Z") / 1000, Date.parse("2026-11-21T10:00:00Z") / 1000), 2968 * W + 3600, "patch inside the week in progress: that week");
+  assert.equal(stratzWeekFor(undefined, Date.now() / 1000), undefined);
+});

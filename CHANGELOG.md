@@ -96,6 +96,7 @@ Dates are UTC (DD/MM/YYYY).
   - Recent changes from Valve's patch notes.
 
 ### Changed
+- **STRATZ stats from the new patch's week.** STRATZ's stats come per week (Thursday to Thursday) and by default cover its last full week, which after a midweek patch is almost all the old patch. For the first week after a patch the tool now asks for the week since the patch instead, falling back to the last full week only if STRATZ has nothing yet. From the second Thursday the default week is all new patch and nothing changes. (19/11/2026)
 - **Stats from the current patch only (OpenDota).** After a patch, games from the old patch would teach removed items and old talents, so OpenDota games from before the current patch came out are no longer used (patch dates from OpenDota's patch list). For the first days of a patch that means fewer games: sections with too little data borrow from other positions or use STRATZ. (19/11/2026)
 - **COUNTERED BY for 7.42's new items**, from their descriptions: Heaven's Halberd and Brick (cast on one enemy), Vile Phial, Mind Breaker and Heavy Blade (work through attacks), Flicker (escape) and Giant's Ring (movement). (19/11/2026)
 - **Stats sources check** now reports which time window STRATZ's hero stats cover and whether they can be limited to the current patch. (19/11/2026)

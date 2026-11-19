@@ -86,6 +86,22 @@ export function contextFor(c: Constants, heroId: number): AggContext {
   };
 }
 
+const WEEK = 7 * 86400;
+/**
+ * The STRATZ week to ask for, or undefined for STRATZ's default. STRATZ's hero stats come per week (Thursday 00:00
+ * UTC to Thursday, counted from 1970), and by default it serves its latest full week (checked 19/11/2026: on
+ * Thursday 19/11 it served 12-19/11). When the current patch came out during that week or the one in progress,
+ * the default week is mostly the old patch, so ask for the first week that starts after the patch came out (which
+ * may still be in progress), or, if that hasn't started, the week in progress.
+ */
+export function stratzWeekFor(patchStart: number | undefined, now: number): number | undefined {
+  if (!patchStart) return undefined;
+  const patchWeek = Math.floor(patchStart / WEEK);
+  const current = Math.floor(now / WEEK);
+  if (patchWeek < current - 1) return undefined; // STRATZ's default week is already all current patch
+  return Math.min(patchWeek + 1, current) * WEEK + 3600; // an hour into the week, to be clearly inside it
+}
+
 export async function collectStats(c: Constants, targets: { heroId: number; position: number }[], opt: CollectOptions = defaultCollectOptions) {
   const log = opt.log;
   const pulledAt = new Date().toISOString();
@@ -95,17 +111,21 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
   const matchups = new Map<number, NonNullable<BuildStats["matchups"]>>();
   const widened = new Set<string>();
   const priority = new Set<number>();
+  const week = stratzWeekFor(c.patchStart(), Date.now() / 1000);
+  if (opt.stratzToken && week) log(`STRATZ: the patch is newer than STRATZ's last full week; asking for the week from ${new Date(week * 1000).toISOString().slice(0, 10)} (current patch only).`);
   if (opt.stratzToken) {
     log(`STRATZ: ${targets.length} hero/position pulls (about ${Math.ceil((targets.length * 2) / 60)} min).`);
     for (const t of targets) {
       outcome.tried++;
       try {
-        let h = await withRetry(() => fetchHero(opt.stratzToken!, t.heroId, t.position, opt.stratzBracket), log);
+        let h = await withRetry(() => fetchHero(opt.stratzToken!, t.heroId, t.position, opt.stratzBracket, week), log);
+        // Nothing for the new patch's week yet: STRATZ's latest full week (the old patch) is better than nothing.
+        if (week && !h.matchCount) h = await withRetry(() => fetchHero(opt.stratzToken!, t.heroId, t.position, opt.stratzBracket), log);
         outcome.ok++;
         // Few games in the main bracket: use Ancient and above for this position (more games, still high rank).
         if (h.matchCount < opt.thinGames && opt.wideBrackets.length) {
           try {
-            const wide = await withRetry(() => fetchHero(opt.stratzToken!, t.heroId, t.position, opt.wideBrackets), log);
+            const wide = await withRetry(() => fetchHero(opt.stratzToken!, t.heroId, t.position, opt.wideBrackets, week && h.matchCount ? week : undefined), log);
             if (wide.matchCount > h.matchCount) (h = wide), widened.add(statsKey(t.heroId, t.position));
           } catch {
             /* keep the main bracket's data */
