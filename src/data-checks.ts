@@ -60,7 +60,7 @@ export interface StatsOutcome {
 }
 
 /** Problems with a finished build: the guides it wrote, yesterday's count and STRATZ's outcome. */
-export function checkBuild(guides: BuiltGuide[], prevCount: number, stratz?: StatsOutcome, stratzExpected = false): string[] {
+export function checkBuild(guides: BuiltGuide[], prevCount: number, stratz?: StatsOutcome, stratzExpected = false, known?: Set<string>): string[] {
   const out: string[] = [];
   if (!guides.length) return ["The build wrote no guides."];
   if (prevCount && guides.length < prevCount * 0.9) out.push(`Only ${guides.length} guides built (yesterday ${prevCount}).`);
@@ -79,5 +79,12 @@ export function checkBuild(guides: BuiltGuide[], prevCount: number, stratz?: Sta
   if (talents < 0.95) out.push(`Only ${pct(talents)} of guides have all 4 talents.`);
   const items = share((t) => /"(Early|Mid) Game[^"]*"\s*\{[^}]*"item"/.test(t));
   if (items < 0.9) out.push(`Only ${pct(items)} of guides have core items.`);
+  // Items the current game doesn't have (removed by a patch, or a neutral item no longer offered).
+  if (known?.size) {
+    const gone = new Map<string, number>();
+    for (const g of guides)
+      for (const m of new Set([...g.text.matchAll(/"item"\s+"(item_[a-z0-9_]+)"/g)].map((x) => x[1]))) if (!known.has(m)) gone.set(m, (gone.get(m) ?? 0) + 1);
+    if (gone.size) out.push(`Guides list items the current game doesn't have: ${[...gone].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([i, n]) => `${i} (${n} guides)`).join(", ")}.`);
+  }
   return out;
 }

@@ -794,7 +794,9 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
     const tier = t.tier;
     const options = enhancementOptions(ctx, tier);
     const ranked = (kind: "trinket" | "enhancement") =>
-      stats.neutrals.filter((n) => n.tier === tier && n.kind === kind && (kind === "trinket" || options.has(n.item))).sort((a, b) => b.pr - a.pr);
+      // Only what the game offers at this tier now: stats carried over from before a patch can hold items it removed
+      // or moved (7.42 dropped Essence Ring, Poor Man's Shield, Giant's Maul and others).
+      stats.neutrals.filter((n) => n.tier === tier && n.kind === kind && (kind === "trinket" ? t.trinkets?.includes(n.item) : options.has(n.item))).sort((a, b) => b.pr - a.pr);
     // The most common item + enhancement pair at this tier (picked together in the same games).
     // With an installed guide, its picks stay while they're within the neutral buffer of what would replace them.
     const before = opt.previous?.neutrals.get(tier);

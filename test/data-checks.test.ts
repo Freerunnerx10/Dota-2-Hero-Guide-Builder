@@ -31,3 +31,9 @@ test("build check: neutral items, skill orders, talents, counts, STRATZ", () => 
   assert.match(checkBuild([guide(true)], 0, { tried: 100, ok: 3, error: "403" }, true).join(), /Only 3 of 100 STRATZ requests worked/);
   assert.deepEqual(checkBuild([guide(true)], 0, { tried: 100, ok: 3 }, false), [], "no STRATZ token: not a problem");
 });
+
+test("build check: items the current game doesn't have", () => {
+  const known = new Set(["item_blink", "item_chipped_vest", "item_enhancement_brawny"]);
+  assert.deepEqual(checkBuild([guide(true)], 0, undefined, false, known), []);
+  assert.match(checkBuild([guide(true)], 0, undefined, false, new Set(["item_blink"])).join(), /item_chipped_vest \(1 guides\)/);
+});
