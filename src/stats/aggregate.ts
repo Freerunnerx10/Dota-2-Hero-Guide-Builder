@@ -137,11 +137,16 @@ export function itemTiming(rows: { min: number; m: number; w: number }[]): { by:
  * - items only OpenDota has are added from OpenDota.
  * STRATZ's win rates and purchase minutes are kept as they are.
  */
+/** OpenDota games a hero/position needs before its item rates may rescale STRATZ's (fewer swing too much). */
+export const RESCALE_GAMES = 30;
+
 export function mergeItems(stratz: ItemStat[], od: ItemStat[], odMatches: number): ItemStat[] {
   const odBy = new Map(od.map((i) => [i.item, i]));
-  const ratios = stratz
+  // With a handful of OpenDota games an item's rate can be far off, and a high ratio pushes every STRATZ item under
+  // the core line: on 21/11 (172 OpenDota matches over 635 hero/positions) only 26% of guides kept core items.
+  const ratios = (odMatches >= RESCALE_GAMES ? stratz : [])
     .map((s) => ({ s, o: odBy.get(s.item) }))
-    .filter((x) => x.o && x.o.pr * odMatches >= MIN_SAMPLES)
+    .filter((x) => x.o && x.o.pr * odMatches >= 2 * MIN_SAMPLES)
     .map((x) => x.s.pr / x.o!.pr)
     .sort((a, b) => a - b);
   const top = Math.max(1, ...stratz.map((s) => s.pr));

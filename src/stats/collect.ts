@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import type { Constants } from "../constants.js";
 import { aggregate, fillNeutrals, fillPairs, neutralPairsFromRecords, neutralsFromRecords, skillOrderFromStratz, type AggContext } from "./aggregate.js";
-import { collectOpenDota, fetchPowerCurve, OD_GIVE_UP } from "./opendota.js";
+import { collectOpenDota, fetchPowerCurve, OD_GIVE_UP, odRateState, waitOnRateLimit } from "./opendota.js";
 import { fetchHero, fetchMatchups, type StratzHero } from "./stratz.js";
 import type { BuildStats, MatchRecord, NeutralPair, NeutralStat, TalentStat } from "./types.js";
 
@@ -189,7 +189,7 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
   for (const heroId of new Set(targets.map((t) => t.heroId))) {
     if (curveFails >= OD_GIVE_UP) break; // OpenDota down: keep last pull's game-length data
     try {
-      curves.set(heroId, await fetchPowerCurve(heroId, opt.openDotaKey));
+      curves.set(heroId, await waitOnRateLimit(() => fetchPowerCurve(heroId, opt.openDotaKey), log, odRateState));
       curveFails = 0;
     } catch (e) {
       curveFails++;

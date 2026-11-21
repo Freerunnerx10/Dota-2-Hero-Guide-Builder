@@ -70,6 +70,26 @@ export function toRecord(match: any, p: any, position: number): MatchRecord {
 /** OpenDota requests that may fail in a row before a run stops asking. */
 export const OD_GIVE_UP = 5;
 
+/**
+ * OpenDota's per-minute limit (HTTP 429, "minute rate limit exceeded") is shared by everyone on the same IP, so a
+ * GitHub runner can hit it even at our own pace. On a 429, wait a minute and try again, up to `maxWaits` times per
+ * run (`state` is shared across calls); other errors are thrown straight away. The 21/11 build gave up after five
+ * 429s with 172 matches.
+ */
+export async function waitOnRateLimit<T>(fn: () => Promise<T>, log: (s: string) => void, state: { waits: number }, maxWaits = 8, waitMs = 60_000): Promise<T> {
+  for (;;) {
+    try {
+      return await fn();
+    } catch (e) {
+      if (!/HTTP 429/.test(String(e instanceof Error ? e.message : e)) || state.waits >= maxWaits) throw e;
+      state.waits++;
+      log(`  OpenDota minute limit reached; waiting ${Math.round(waitMs / 1000)}s (${state.waits}/${maxWaits}).`);
+      await new Promise((r) => setTimeout(r, waitMs));
+    }
+  }
+}
+export const odRateState = { waits: 0 };
+
 const clean = (e: unknown) => (e instanceof Error ? e.message : String(e)).replace(/api_key=[^&\s]+/g, "api_key=***").slice(0, 160);
 
 /** Fetches a feed page, retrying a failure twice (after 10 and 30 seconds). */
@@ -147,7 +167,7 @@ export async function collectOpenDota(wanted: Map<number, Set<number>>, opt: Ope
     if (isCached(`od_match_${c.id}`) && unparsedIds.has(c.id) && (cacheAgeMs(`od_match_${c.id}`) ?? 0) > 12 * 3600 * 1000) dropCache(`od_match_${c.id}`);
     let match: any;
     try {
-      match = await get(`${API}/matches/${c.id}${key ? `?${key.slice(1)}` : ""}`, `od_match_${c.id}`, 30 * DAY);
+      match = await waitOnRateLimit(() => get(`${API}/matches/${c.id}${key ? `?${key.slice(1)}` : ""}`, `od_match_${c.id}`, 30 * DAY), log, odRateState);
     } catch (e) {
       log(`  match ${c.id}: ${clean(e)}`);
       // OpenDota down or very slow: stop after several failures in a row rather than wait on every match.

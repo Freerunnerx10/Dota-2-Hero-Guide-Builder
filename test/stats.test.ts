@@ -137,6 +137,20 @@ test("STRATZ item pick rates are checked against OpenDota, and items STRATZ lack
   const thin = new Map(mergeItems(stratz, [], 0).map((i) => [i.item, i.pr]));
   assert.equal(thin.get("item_blink"), 1);
   assert.ok(Math.abs(thin.get("item_black_king_bar")! - 0.75 / 1.35) < 1e-9);
+  // A handful of OpenDota games (under RESCALE_GAMES) can't pull every item under the core line.
+  const few = new Map(mergeItems(stratz, [it("item_blink", 0.3), it("item_black_king_bar", 0.2), it("item_blade_mail", 0.1)], 10).map((i) => [i.item, i.pr]));
+  assert.equal(few.get("item_blink"), 1, "rescaled only so nothing is over 100%");
+});
+
+test("OpenDota minute limit: wait and retry, other errors straight through", async () => {
+  const { waitOnRateLimit } = await import("../src/stats/opendota.js");
+  const state = { waits: 0 };
+  let calls = 0;
+  const got = await waitOnRateLimit(async () => (++calls < 3 ? Promise.reject(new Error("x -> HTTP 429")) : "ok"), () => {}, state, 8, 1);
+  assert.equal(got, "ok");
+  assert.equal(state.waits, 2);
+  await assert.rejects(waitOnRateLimit(() => Promise.reject(new Error("x -> HTTP 500")), () => {}, state, 8, 1), /500/);
+  await assert.rejects(waitOnRateLimit(() => Promise.reject(new Error("x -> HTTP 429")), () => {}, { waits: 8 }, 8, 1), /429/, "no waits left");
 });
 
 test("skill order from STRATZ first-skilled and maxed levels (Axe's usual build)", async () => {
