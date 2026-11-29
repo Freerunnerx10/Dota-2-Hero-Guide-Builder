@@ -161,7 +161,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
       "- Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.",
       "- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.",
       `- '${ROLE_ITEMS[stats.position]?.name ?? "Role"} Items — Laning' are common lane picks for this position, and Losing Lane is what to buy if the lane goes badly. Mid Game — Situational ends with this position's common mid game picks: choose by matchup.`,
-      ...(c.neutrals.some((t) => t.pools?.length) ? ["- Neutral Tier groups: the game offers one random item from each of its item groups, so take the listed item when it's offered, otherwise pick from what is."] : []),
+      ...(c.neutrals.some((t) => t.pools?.length) ? ["- Neutral Tier groups: the game offers one random item from each of its item groups, so you won't see every listed item. Items are listed best first: take the highest one you're offered."] : []),
     ] },
     { name: "build plan", priority: 9, lines: section("BUILD PLAN (the core items, in order)", buildPlanLines(c, g, stats)) },
     { name: "your job", priority: 9, lines: section(`YOUR JOB (Pos ${stats.position} ${posLabel})`, (ROLE_NOTES[stats.position] ?? []).map((l) => `- ${l}`)) },
@@ -922,7 +922,10 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
     const poolOf = (i: string) => t.pools?.findIndex((p) => p.includes(i)) ?? -1;
     const onePerPool = <T extends { item: string }>(list: T[]) =>
       list.filter((n, k) => poolOf(n.item) < 0 || !list.slice(0, k).some((m) => poolOf(m.item) === poolOf(n.item)));
-    const trinkets = onePerPool(withPair(steady(onePerPool(ranked("trinket")), opt.neutralsPerTier), ranked("trinket"), pair?.trinket));
+    // With pools, the best item of every pool that has picks (up to one per pool), so whatever the game offers,
+    // the group shows which of the offered items players prefer: take the highest-listed one you're offered.
+    const perTier = t.pools?.length ? Math.max(opt.neutralsPerTier, t.pools.length) : opt.neutralsPerTier;
+    const trinkets = onePerPool(withPair(steady(onePerPool(ranked("trinket")), perTier), ranked("trinket"), pair?.trinket));
     const enh = withPair(steady(ranked("enhancement"), 1), ranked("enhancement"), pair?.enhancement);
     // No pick data: the hero's own options for this tier, attribute pool first (it holds the attribute-specific ones).
     const fallback = enh.length ? [] : [...Object.keys(t.enhancements[pool] ?? {}), ...Object.keys(t.enhancements.global ?? {})].filter((i, k, a) => a.indexOf(i) === k);
@@ -935,7 +938,7 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
     for (const n of trinkets) {
       tip(c, g, n.item, "NEUTRAL", `Tier ${tier} · ${n.pooled ? `popular with ${posLabel} (all heroes): ` : ""}${pct(n.pr)} picked · ${pct(n.winRate)} WR`);
       const mates = t.pools?.[poolOf(n.item)]?.filter((i) => i !== n.item && c.item(i)) ?? [];
-      if (mates.length) g.itemTooltips.set(n.item, `${g.itemTooltips.get(n.item)}\n\nOFFERED\nThe game offers one random item from each of the ${t.pools!.length} item groups. This one shares a group with ${mates.map(name).join(" and ")}, so only one of the ${mates.length + 1} can be offered. If it isn't offered, pick from what is.`);
+      if (mates.length) g.itemTooltips.set(n.item, `${g.itemTooltips.get(n.item)}\n\nOFFERED\nThe game offers one random item from each of the ${t.pools!.length} item groups. This one shares a group with ${mates.map(name).join(" and ")}, so only one of the ${mates.length + 1} can be offered. If it isn't, take the next item in this tier's list that you are offered.`);
     }
     for (const n of enh) shownEnh.set(n.item, [...(shownEnh.get(n.item) ?? []), { tier, pr: n.pr, winRate: n.winRate, pooled: n.pooled }]);
     for (const i of fallback) shownEnh.set(i, [...(shownEnh.get(i) ?? []), { tier }]);
