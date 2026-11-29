@@ -139,7 +139,9 @@ test("STRATZ item pick rates are checked against OpenDota, and items STRATZ lack
   assert.ok(Math.abs(thin.get("item_black_king_bar")! - 0.75 / 1.35) < 1e-9);
   // A handful of OpenDota games (under RESCALE_GAMES) can't pull every item under the core line.
   const few = new Map(mergeItems(stratz, [it("item_blink", 0.3), it("item_black_king_bar", 0.2), it("item_blade_mail", 0.1)], 10).map((i) => [i.item, i.pr]));
-  assert.equal(few.get("item_blink"), 1, "rescaled only so nothing is over 100%");
+  assert.equal(few.get("item_blink"), 1, "rescaled only so nothing is over 100%");  // An item only OpenDota saw, in 10 of 40 games, is too thin to add.
+  const lucky = mergeItems(stratz, [...od, it("item_ristuls_devotion", 0.25)], 40).map((i) => i.item);
+  assert.ok(!lucky.includes("item_ristuls_devotion"));
 });
 
 test("OpenDota minute limit: wait and retry, other errors straight through", async () => {

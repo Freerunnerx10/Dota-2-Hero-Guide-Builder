@@ -85,6 +85,27 @@ function upgradeText(c: Constants, hero: string, key: string): string {
   return lines.join("\n");
 }
 
+/**
+ * One short reason to buy an item on this hero, for the overview's BUILD PLAN: the hero's own note about the item,
+ * what Aghanim's Scepter or Shard changes (from the game data), or the item's general use. "" when there is none.
+ */
+export function itemReason(c: Constants, hero: string, name: string, heroNote?: string): string {
+  const key = name.replace(/^item_/, "");
+  const first = (t: string) => (t.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? t).trim();
+  const own = HERO_ITEM_NOTES[hero]?.[key] || heroNote;
+  if (own) return first(own);
+  if (key === "ultimate_scepter" || key === "aghanims_shard") {
+    const shard = key === "aghanims_shard";
+    const a = (c.heroFeed(hero)?.abilities ?? []).find((x) => (shard ? x.grantedByShard || x.shard : x.grantedByScepter || x.scepter));
+    if (a) {
+      if (shard ? a.grantedByShard : a.grantedByScepter) return `Adds ${a.title}.`;
+      const text = first(shard ? a.shard : a.scepter);
+      return text.startsWith(a.title) ? text : `${a.title}: ${text}`;
+    }
+  }
+  return first(ITEM_NOTES[key]?.[0] || CORE_WHY[name] || "");
+}
+
 export type ItemKind = "STARTING" | "CORE" | "SITUATIONAL" | "STAPLE" | "BOOTS" | "NEUTRAL" | "ROLE" | "LOSING LANE";
 
 /** When to buy each "Losing Lane" item (the regen and survival group). */

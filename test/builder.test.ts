@@ -413,3 +413,41 @@ test("MATCHUPS lists the heroes this hero wins most with", async () => {
   const g = buildGuide(c, stats, 0, c.latestPatch());
   assert.match(g.overview, /Good with \(on your team\):\n- Crystal Maiden: 58% WR in 250 matches together/);
 });
+
+test("item groups in play order, one Blink upgrade, parts of shown items dropped, and a build plan", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const { groupRank } = await import("../src/builder.js");
+  const it = (item: string, pr: number, avgMinute: number) => ({ item, pr, winRate: 0.5, avgMinute, unit: "hero" as const });
+  const stats = { ...SAMPLE_AXE, items: [...SAMPLE_AXE.items, it("item_soul_booster", 0.3, 26), it("item_octarine_core", 0.25, 30)] };
+  const g = buildGuide(c, stats, 0, "7.41f");
+  const titles = g.itemCategories.map((x) => x.title);
+  const ranks = titles.map(groupRank);
+  assert.deepEqual(ranks, [...ranks].sort((a, b) => a - b), `groups out of order: ${titles.join(" | ")}`);
+  const at = (re: RegExp) => titles.findIndex((t) => re.test(t));
+  assert.ok(at(/^Losing Lane/) < at(/ Items — Laning$/) && at(/ Items — Laning$/) < at(/^Early Game \(/), "lane groups sit together before the core");
+  assert.ok(at(/^Mid Game — Situational/) < at(/ Items — Mid Game$/));
+  const items = g.itemCategories.flatMap((x) => x.items);
+  assert.ok(items.includes("item_octarine_core"));
+  assert.ok(!items.includes("item_soul_booster"), "Soul Booster is bought on the way to Octarine Core");
+  const superLate = g.itemCategories.find((x) => x.title === "Super Late & Turbo")!.items;
+  assert.equal(superLate.filter((i) => /_blink$/.test(i) && i !== "item_blink").length, 1, "one Blink upgrade");
+  assert.match(g.overview, /BUILD PLAN[^\n]*\n- In lane: [^\n]+\n- Next: Blade Mail \(about \d+ min\): [^\n]+\n- Then: Blink Dagger/);
+  assert.match(g.overview, /Aghanim's Shard \(about \d+ min\): Berserker's Call applies/, "no repeated ability name");
+});
+
+test("7.42 neutral pools: never two trinkets the game can't offer together", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const tier1 = c.neutrals.find((t) => t.tier === 1)!;
+  assert.ok(tier1.pools?.length, "neutrals.json has the trinket pools");
+  const [a, b] = tier1.pools![0];
+  const other = tier1.pools![1][0];
+  const neutrals = [
+    { tier: 1, kind: "trinket" as const, item: a, pr: 0.4, winRate: 0.5 },
+    { tier: 1, kind: "trinket" as const, item: b, pr: 0.35, winRate: 0.5 },
+    { tier: 1, kind: "trinket" as const, item: other, pr: 0.1, winRate: 0.5 },
+  ];
+  const g = buildGuide(c, { ...SAMPLE_AXE, neutrals, neutralPairs: [] }, 0, "7.41f");
+  const t1 = g.itemCategories.find((x) => x.title.startsWith("Neutral Tier 1"))!.items;
+  assert.ok(t1.includes(a) && t1.includes(other) && !t1.includes(b), t1.join(", "));
+  assert.match(g.itemTooltips.get(a)!, /OFFERED\nThe game offers one random item from each of the 4 item groups/);
+});

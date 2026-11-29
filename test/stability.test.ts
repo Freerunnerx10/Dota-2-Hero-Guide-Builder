@@ -75,3 +75,9 @@ test("install keeps guides whose advice didn't change, and rewrites the rest", a
   assert.equal((await installGuides([real], dir, { now: 1_760_172_800 }))[0].status, "updated");
   assert.match(await readFile(join(dir, file), "utf8"), /Guide and data updated: 16\/10\/2026/);
 });
+
+test("build plan minutes count as stat minutes, not as a new guide", () => {
+  const g = (min: number) => `"guidedata"\n{\n\t"Overview"\t\t"BUILD PLAN\n- Next: Blink Dagger (about ${min} min): jump in."\n}\n`;
+  assert.equal(adviceDiffers(g(19), g(21)), false);
+  assert.equal(adviceDiffers(g(19), g(23)), true);
+});

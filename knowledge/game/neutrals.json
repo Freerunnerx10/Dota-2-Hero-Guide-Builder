@@ -1,5 +1,5 @@
 {
- "clientVersion": "6983",
+ "clientVersion": "6997",
  "tiers": [
   {
    "tier": 1,
@@ -19,6 +19,28 @@
     "item_kobold_cup",
     "item_stonefeather_satchel",
     "item_pogo_stick"
+   ],
+   "pools": [
+    [
+     "item_chipped_vest",
+     "item_ash_legion_shield",
+     "item_possessed_mask"
+    ],
+    [
+     "item_dormant_curio",
+     "item_red_ledger",
+     "item_weighted_dice"
+    ],
+    [
+     "item_polliwog_charm",
+     "item_seeds_of_serenity",
+     "item_foragers_kit"
+    ],
+    [
+     "item_kobold_cup",
+     "item_stonefeather_satchel",
+     "item_pogo_stick"
+    ]
    ],
    "enhancements": {
     "global": {
@@ -61,6 +83,28 @@
     "item_partisans_brand",
     "item_spellslinger",
     "item_mana_draught"
+   ],
+   "pools": [
+    [
+     "item_psychic_headband",
+     "item_safety_bubble",
+     "item_metamorphic_mandible"
+    ],
+    [
+     "item_jidi_pollen_bag",
+     "item_brick",
+     "item_crippling_crossbow"
+    ],
+    [
+     "item_imp_claw",
+     "item_gunpowder_gauntlets",
+     "item_defiant_shell"
+    ],
+    [
+     "item_partisans_brand",
+     "item_spellslinger",
+     "item_mana_draught"
+    ]
    ],
    "enhancements": {
     "global": {
@@ -108,6 +152,28 @@
     "item_serrated_shiv",
     "item_revenants_brooch"
    ],
+   "pools": [
+    [
+     "item_prophets_pendulum",
+     "item_dandelion_amulet",
+     "item_idol_of_screeauk"
+    ],
+    [
+     "item_balmhook",
+     "item_rattlecage",
+     "item_stormcrafter"
+    ],
+    [
+     "item_enchanters_bauble",
+     "item_ceremonial_robe",
+     "item_harmonizer"
+    ],
+    [
+     "item_vile_phial",
+     "item_serrated_shiv",
+     "item_revenants_brooch"
+    ]
+   ],
    "enhancements": {
     "global": {
      "item_enhancement_quickened": 3,
@@ -153,6 +219,28 @@
     "item_giants_ring",
     "item_demonicon",
     "item_riftshadow_prism"
+   ],
+   "pools": [
+    [
+     "item_fallen_sky",
+     "item_flicker",
+     "item_minotaur_horn"
+    ],
+    [
+     "item_mind_breaker",
+     "item_divine_regalia",
+     "item_heavy_blade"
+    ],
+    [
+     "item_helm_of_the_hivemind",
+     "item_dezun_bloodrite",
+     "item_conjurers_catalyst"
+    ],
+    [
+     "item_giants_ring",
+     "item_demonicon",
+     "item_riftshadow_prism"
+    ]
    ],
    "enhancements": {
     "global": {

@@ -31,6 +31,8 @@ export interface NeutralTier {
   trinketOptions: number;
   enhancementOptions: number;
   trinkets: string[];
+  /** Since 7.42: trinket pools; the game offers one random trinket from each (absent for older layouts). */
+  pools?: string[][];
   /** pool ("global", "strength", "agility", "intelligence", "universal") -> item -> level */
   enhancements: Record<string, Record<string, number>>;
 }

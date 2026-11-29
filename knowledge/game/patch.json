@@ -1,1115 +1,7 @@
 {
- "current": "7.42",
- "clientVersion": "6983",
+ "current": "7.42a",
+ "clientVersion": "6997",
  "patches": {
-  "7.41e": [
-   {
-    "kind": "general",
-    "owner": "",
-    "sub": "Artifacts_Title",
-    "seq": 0,
-    "text": "Artifacts"
-   },
-   {
-    "kind": "general",
-    "owner": "",
-    "sub": "druid_bear1",
-    "seq": 0,
-    "text": "Base Armor decreased by 1"
-   },
-   {
-    "kind": "general",
-    "owner": "",
-    "sub": "druid_bear1_lone_druid_spirit_bear_demolish",
-    "seq": 0,
-    "text": "Bonus Building Damage decreased from 30% to 20%"
-   },
-   {
-    "kind": "general",
-    "owner": "",
-    "sub": "Enchantments_Title",
-    "seq": 0,
-    "text": "Enchantments"
-   },
-   {
-    "kind": "general",
-    "owner": "",
-    "sub": "General_Tormentor",
-    "seq": 0,
-    "text": "Now disjoints projectiles when moving between chasms"
-   },
-   {
-    "kind": "general",
-    "owner": "",
-    "sub": "General_Tormentor_Title",
-    "seq": 0,
-    "text": "Tormentor"
-   },
-   {
-    "kind": "general",
-    "owner": "",
-    "sub": "General_Twin_Gates",
-    "seq": 0,
-    "text": "Channeling the Twin Gate can now be interrupted by root"
-   },
-   {
-    "kind": "general",
-    "owner": "",
-    "sub": "General_Twin_Gates_Title",
-    "seq": 0,
-    "text": "Twin Gates"
-   },
-   {
-    "kind": "item",
-    "owner": "abyssal_blade",
-    "sub": "",
-    "seq": 0,
-    "text": "Strength bonus increased from +26 to +30"
-   },
-   {
-    "kind": "hero",
-    "owner": "abyssal_underlord",
-    "sub": "abyssal_underlord_dark_portal",
-    "seq": 0,
-    "text": "Gate channeling can now be interrupted by root"
-   },
-   {
-    "kind": "hero",
-    "owner": "ancient_apparition",
-    "sub": "ancient_apparition_ice_blast",
-    "seq": 0,
-    "text": "Cooldown decreased from 60/50/40s to 50/45/40s"
-   },
-   {
-    "kind": "hero",
-    "owner": "axe",
-    "sub": "axe_battle_hunger",
-    "seq": 0,
-    "text": "Damage per second decreased from 12/18/24/30 to 12/16/20/24"
-   },
-   {
-    "kind": "hero",
-    "owner": "axe",
-    "sub": "hero",
-    "seq": 0,
-    "text": "Base Agility decreased from 20 to 18"
-   },
-   {
-    "kind": "hero",
-    "owner": "bane",
-    "sub": "bane_fiends_grip",
-    "seq": 0,
-    "text": "Aghanim's Scepter cooldown reduction decreased from 45s to 40s"
-   },
-   {
-    "kind": "hero",
-    "owner": "bane",
-    "sub": "bane_ichor_of_nyctasha",
-    "seq": 0,
-    "text": "Max Terrors per hero increased from 5 to 6"
-   },
-   {
-    "kind": "hero",
-    "owner": "bane",
-    "sub": "bane_ichor_of_nyctasha",
-    "seq": 2,
-    "text": "Status Resistance per Terror decreased from 5% to 4%"
-   },
-   {
-    "kind": "hero",
-    "owner": "bane",
-    "sub": "bane_nightmare",
-    "seq": 0,
-    "text": "Duration decreased from 3.5/4.5/5.5/6.5s to 3/4/5/6s"
-   },
-   {
-    "kind": "hero",
-    "owner": "bane",
-    "sub": "bane_nightmare",
-    "seq": 2,
-    "text": "Now completely disables the target's sight, instead of overriding the vision range value"
-   },
-   {
-    "kind": "hero",
-    "owner": "batrider",
-    "sub": "batrider_smoldering_resin",
-    "seq": 0,
-    "text": "No longer applies when attacking allies"
-   },
-   {
-    "kind": "hero",
-    "owner": "beastmaster",
-    "sub": "talent",
-    "seq": 0,
-    "text": "Level 20 Talent Damage to Beastmaster and his summons decreased from +30 to +25"
-   },
-   {
-    "kind": "hero",
-    "owner": "beastmaster",
-    "sub": "talent",
-    "seq": 2,
-    "text": "Level 25 Talent Primal Roar Cooldown Reduction decreased from 25s to 20s"
-   },
-   {
-    "kind": "item",
-    "owner": "butterfly",
-    "sub": "",
-    "seq": 0,
-    "text": "Agility bonus decreased from +35 to +30"
-   },
-   {
-    "kind": "item",
-    "owner": "butterfly",
-    "sub": "",
-    "seq": 2,
-    "text": "Damage bonus increased from +25 to +30"
-   },
-   {
-    "kind": "hero",
-    "owner": "centaur",
-    "sub": "centaur_double_edge",
-    "seq": 0,
-    "text": "Aghanim's Shard Buff duration decreased from 15s to 12s"
-   },
-   {
-    "kind": "hero",
-    "owner": "centaur",
-    "sub": "centaur_return",
-    "seq": 0,
-    "text": "Strength Return Damage decreased from 16/24/32/40% to 14/21/28/35%"
-   },
-   {
-    "kind": "hero",
-    "owner": "chaos_knight",
-    "sub": "chaos_knight_chaos_bolt",
-    "seq": 0,
-    "text": "Bolt Speed increased from 700 to 900"
-   },
-   {
-    "kind": "item",
-    "owner": "chasm_stone",
-    "sub": "",
-    "seq": 0,
-    "text": "Cost increased from 800 to 900"
-   },
-   {
-    "kind": "item",
-    "owner": "conjurers_catalyst",
-    "sub": "",
-    "seq": 0,
-    "text": "Spellover non-hero explosion damage decreased from 30 to 20"
-   },
-   {
-    "kind": "item",
-    "owner": "conjurers_catalyst",
-    "sub": "",
-    "seq": 2,
-    "text": "Spellover damage threshold on illusions now only considers pre-amplification damage"
-   },
-   {
-    "kind": "item",
-    "owner": "conjurers_catalyst_info",
-    "sub": "",
-    "seq": 0,
-    "text": "From 39 to 26 with Dormant Curio"
-   },
-   {
-    "kind": "item",
-    "owner": "crellas_crozier",
-    "sub": "",
-    "seq": 0,
-    "text": "Rite of Rumusque movement speed steal duration increased from 1.5s to 2s"
-   },
-   {
-    "kind": "item",
-    "owner": "crellas_crozier",
-    "sub": "",
-    "seq": 2,
-    "text": "Rite of Rumusque Putrefaction Aura effect increased from 75% to 90%"
-   },
-   {
-    "kind": "hero",
-    "owner": "death_prophet",
-    "sub": "hero",
-    "seq": 0,
-    "text": "Agility gain increased from 2.0 to 2.3"
-   },
-   {
-    "kind": "hero",
-    "owner": "death_prophet",
-    "sub": "hero",
-    "seq": 2,
-    "text": "Damage gain per level increased from 3.6 to 3.7"
-   },
-   {
-    "kind": "hero",
-    "owner": "doom_bringer",
-    "sub": "doom_bringer_infernal_blade",
-    "seq": 0,
-    "text": "Base Burn Damage increased from 15/30/45/60 to 18/34/50/66"
-   },
-   {
-    "kind": "hero",
-    "owner": "doom_bringer",
-    "sub": "doom_bringer_infernal_blade",
-    "seq": 2,
-    "text": "Max HP As Damage rescaled from 1/2/3/4% to 0.5/1.75/3/4.25%"
-   },
-   {
-    "kind": "hero",
-    "owner": "doom_bringer",
-    "sub": "hero",
-    "seq": 0,
-    "text": "Attack Range decreased from 200 to 175"
-   },
-   {
-    "kind": "hero",
-    "owner": "dragon_knight",
-    "sub": "dragon_knight_wyrms_wrath",
-    "seq": 0,
-    "text": "AoE Bonus increased from 25/50/75/100 to 30/60/90/120"
-   },
-   {
-    "kind": "hero",
-    "owner": "drow_ranger",
-    "sub": "drow_ranger_multishot",
-    "seq": 0,
-    "text": "Mana Cost increased from 50/70/90/110 to 70/85/100/115"
-   },
-   {
-    "kind": "hero",
-    "owner": "drow_ranger",
-    "sub": "drow_ranger_multishot",
-    "seq": 2,
-    "text": "Arrow Range rescaled from 1.75x Drow Ranger's Attack Range to 475 + 1x Drow Ranger's Attack Range"
-   },
-   {
-    "kind": "hero",
-    "owner": "drow_ranger",
-    "sub": "drow_ranger_multishot",
-    "seq": 3,
-    "text": "Arrow Base Damage Bonus decreased from 100/120/140/160% to 80/100/120/140%"
-   },
-   {
-    "kind": "hero",
-    "owner": "earth_spirit",
-    "sub": "hero",
-    "seq": 0,
-    "text": "Base Intelligence decreased from 18 to 17"
-   },
-   {
-    "kind": "hero",
-    "owner": "earth_spirit",
-    "sub": "talent",
-    "seq": 0,
-    "text": "Level 20 Talent Magnetize Damage & Duration decreased from +30% to +25%"
-   },
-   {
-    "kind": "hero",
-    "owner": "elder_titan",
-    "sub": "elder_titan_ancestral_spirit",
-    "seq": 0,
-    "text": "Return Astral Spirit and Move Astral Spirit sub-abilities no longer break Elder Titan's invisibility when used"
-   },
-   {
-    "kind": "hero",
-    "owner": "elder_titan",
-    "sub": "elder_titan_momentum",
-    "seq": 0,
-    "text": "Bonus Speed to Armor increased from 5% + 0.5% per level to 7% + 0.5% per level"
-   },
-   {
-    "kind": "hero",
-    "owner": "ember_spirit",
-    "sub": "hero",
-    "seq": 0,
-    "text": "Base Movement Speed decreased from 300 to 295"
-   },
-   {
-    "kind": "item",
-    "owner": "enchanters_bauble",
-    "sub": "",
-    "seq": 0,
-    "text": "Enchant recraft bonus decreased from 40% to 35%"
-   },
-   {
-    "kind": "item",
-    "owner": "enchanters_bauble_info",
-    "sub": "",
-    "seq": 0,
-    "text": "From 52% to 45.5% with Dormant Curio"
-   },
-   {
-    "kind": "item",
-    "owner": "enhancement_feverish",
-    "sub": "",
-    "seq": 0,
-    "text": "No longer increases Mana Cost/Lost by 7%"
-   },
-   {
-    "kind": "item",
-    "owner": "enhancement_feverish",
-    "sub": "",
-    "seq": 2,
-    "text": "Now decreases maximum mana by 20%"
-   },
-   {
-    "kind": "item",
-    "owner": "enhancement_greedy",
-    "sub": "",
-    "seq": 0,
-    "text": "GPM Bonus decreased from +75/100 to +65/90"
-   },
-   {
-    "kind": "item",
-    "owner": "essence_distiller",
-    "sub": "",
-    "seq": 0,
-    "text": "When in Stash, no longer grants charges from nearby hero deaths"
-   },
-   {
-    "kind": "item",
-    "owner": "foragers_kit",
-    "sub": "",
-    "seq": 0,
-    "text": "Forage time decreased from 1s to 0.75s"
-   },
-   {
-    "kind": "hero",
-    "owner": "grimstroke",
-    "sub": "grimstroke_dark_portrait",
-    "seq": 0,
-    "text": "No longer has illusion vision penalty"
-   },
-   {
-    "kind": "item",
-    "owner": "gungir",
-    "sub": "",
-    "seq": 0,
-    "text": "Recipe cost decreased from 400 to 300. Total cost unchanged at 4650g"
-   },
-   {
-    "kind": "hero",
-    "owner": "gyrocopter",
-    "sub": "gyrocopter_homing_missile",
-    "seq": 0,
-    "text": "Mana Cost decreased from 120/130/140/150 to 120"
-   },
-   {
-    "kind": "hero",
-    "owner": "gyrocopter",
-    "sub": "gyrocopter_homing_missile",
-    "seq": 2,
-    "text": "Cooldown decreased from 30/24/18/12s to 26/21/16/11s"
-   },
-   {
-    "kind": "hero",
-    "owner": "gyrocopter",
-    "sub": "gyrocopter_rocket_barrage",
-    "seq": 0,
-    "text": "Mana Cost decreased from 85 to 75"
-   },
-   {
-    "kind": "item",
-    "owner": "hand_of_midas",
-    "sub": "",
-    "seq": 0,
-    "text": "Attack Speed bonus increased from +35 to +40"
-   },
-   {
-    "kind": "item",
-    "owner": "heavens_halberd",
-    "sub": "",
-    "seq": 0,
-    "text": "Disarm cooldown decreased from 16s to 15s"
-   },
-   {
-    "kind": "item",
-    "owner": "heavy_blade",
-    "sub": "",
-    "seq": 0,
-    "text": "Cleanse cooldown decreased from 40s to 30s"
-   },
-   {
-    "kind": "hero",
-    "owner": "hoodwink",
-    "sub": "hoodwink_hunters_boomerang",
-    "seq": 0,
-    "text": "Cooldown increased from 18s to 20s"
-   },
-   {
-    "kind": "hero",
-    "owner": "hoodwink",
-    "sub": "hoodwink_mistwoods_wayfarer",
-    "seq": 0,
-    "text": "Redirect Chance decreased from 14% + 1% per level to 14.25% + 0.75% per level"
-   },
-   {
-    "kind": "hero",
-    "owner": "hoodwink",
-    "sub": "hoodwink_sharpshooter",
-    "seq": 0,
-    "text": "Mana Cost increased from 100/150/200 to 150/200/250"
-   },
-   {
-    "kind": "item",
-    "owner": "hurricane_pike",
-    "sub": "",
-    "seq": 0,
-    "text": "Hurricane Thrust buff duration decreased from 6s to 5s"
-   },
-   {
-    "kind": "hero",
-    "owner": "invoker",
-    "sub": "invoker_ghost_walk",
-    "seq": 0,
-    "text": "Duration decreased from 60s to 50s"
-   },
-   {
-    "kind": "hero",
-    "owner": "invoker",
-    "sub": "invoker_ghost_walk",
-    "seq": 2,
-    "text": "Aghanim's Shard no longer increases radius"
-   },
-   {
-    "kind": "hero",
-    "owner": "jakiro",
-    "sub": "hero",
-    "seq": 0,
-    "text": "Intelligence gain increased from 3.0 to 3.3"
-   },
-   {
-    "kind": "item",
-    "owner": "kaya",
-    "sub": "",
-    "seq": 0,
-    "text": "Mana Regen Amplification decreased from 30% to 20%"
-   },
-   {
-    "kind": "item",
-    "owner": "kaya_and_sange",
-    "sub": "",
-    "seq": 0,
-    "text": "Mana Regen Amplification decreased from 40% to 30%"
-   },
-   {
-    "kind": "hero",
-    "owner": "keeper_of_the_light",
-    "sub": "keeper_of_the_light_chakra_magic",
-    "seq": 0,
-    "text": "Cooldown increased from 19/16/13/10s to 20/17/14/11s"
-   },
-   {
-    "kind": "hero",
-    "owner": "keeper_of_the_light",
-    "sub": "keeper_of_the_light_radiant_bind",
-    "seq": 0,
-    "text": "Cast Range decreased from 850 to 750"
-   },
-   {
-    "kind": "hero",
-    "owner": "legion_commander",
-    "sub": "hero",
-    "seq": 0,
-    "text": "Base Strength increased from 24 to 25"
-   },
-   {
-    "kind": "hero",
-    "owner": "legion_commander",
-    "sub": "hero",
-    "seq": 2,
-    "text": "Damage at level 1 increased from 57-61 to 58-62"
-   },
-   {
-    "kind": "hero",
-    "owner": "legion_commander",
-    "sub": "hero",
-    "seq": 3,
-    "text": "Strength gain decreased from 3.1 to 3.0"
-   },
-   {
-    "kind": "hero",
-    "owner": "legion_commander",
-    "sub": "hero",
-    "seq": 4,
-    "text": "Base Attack Speed increased from 100 to 105"
-   },
-   {
-    "kind": "hero",
-    "owner": "legion_commander",
-    "sub": "talent",
-    "seq": 0,
-    "text": "Level 25 Talent Duel Refreshes Cooldown On Victory replaced with Duel Advances Cooldown by 30s On Victory"
-   },
-   {
-    "kind": "hero",
-    "owner": "lina",
-    "sub": "hero",
-    "seq": 0,
-    "text": "Base Agility decreased from 23 to 21"
-   },
-   {
-    "kind": "hero",
-    "owner": "lone_druid",
-    "sub": "talent",
-    "seq": 0,
-    "text": "Level 15 Talent Savage Roar Cooldown Reduction decreased from 5s to 4s"
-   },
-   {
-    "kind": "hero",
-    "owner": "lone_druid",
-    "sub": "talent",
-    "seq": 2,
-    "text": "Level 20 Talent Savage Roar Radius decreased from +150 to +125"
-   },
-   {
-    "kind": "hero",
-    "owner": "magnataur",
-    "sub": "magnataur_horn_toss",
-    "seq": 0,
-    "text": "Damage increased from 300 to 325"
-   },
-   {
-    "kind": "hero",
-    "owner": "mars",
-    "sub": "hero",
-    "seq": 0,
-    "text": "Intelligence gain increased from 2.2 to 2.4"
-   },
-   {
-    "kind": "item",
-    "owner": "mask_of_madness",
-    "sub": "",
-    "seq": 0,
-    "text": "Berserk movement speed bonus on ranged heroes decreased from 8% to 6%"
-   },
-   {
-    "kind": "item",
-    "owner": "mask_of_madness",
-    "sub": "",
-    "seq": 2,
-    "text": "Berserk now provides 15% slow resistance for ranged heroes and 30% for melee heroes, instead of 30% for any hero"
-   },
-   {
-    "kind": "hero",
-    "owner": "medusa",
-    "sub": "medusa_split_shot",
-    "seq": 0,
-    "text": "Toggling on/off no longer breaks invisibility and can be done while silenced"
-   },
-   {
-    "kind": "item",
-    "owner": "meteor_hammer",
-    "sub": "",
-    "seq": 0,
-    "text": "Mana Regen Amplification decreased from 35% to 25%"
-   },
-   {
-    "kind": "hero",
-    "owner": "morphling",
-    "sub": "morphling_replicate",
-    "seq": 0,
-    "text": "Cooldown decreased from 140/100/60s to 125/90/55s"
-   },
-   {
-    "kind": "hero",
-    "owner": "morphling",
-    "sub": "morphling_replicate",
-    "seq": 2,
-    "text": "Aghanim's Scepter illusion no longer has illusion vision penalty"
-   },
-   {
-    "kind": "hero",
-    "owner": "muerta",
-    "sub": "muerta_gunslinger",
-    "seq": 0,
-    "text": "Toggling on/off no longer breaks invisibility"
-   },
-   {
-    "kind": "hero",
-    "owner": "necrolyte",
-    "sub": "necrolyte_death_seeker",
-    "seq": 0,
-    "text": "Cast Range decreased from 750 to 600"
-   },
-   {
-    "kind": "hero",
-    "owner": "necrolyte",
-    "sub": "necrolyte_sadist",
-    "seq": 0,
-    "text": "HP/Mana Regen decreased from 3.7 + 0.3 per level to 3.8 + 0.2 per level"
-   },
-   {
-    "kind": "hero",
-    "owner": "nevermore",
-    "sub": "hero",
-    "seq": 0,
-    "text": "Base Intelligence decreased from 18 to 16"
-   },
-   {
-    "kind": "hero",
-    "owner": "nevermore",
-    "sub": "nevermore_shadowraze1",
-    "seq": 0,
-    "text": "Stack duration decreased from 7s to 6s"
-   },
-   {
-    "kind": "hero",
-    "owner": "nevermore",
-    "sub": "talent",
-    "seq": 0,
-    "text": "Level 25 Talent Shadowraze Applies Attack Damage no longer applies attack modifiers or procs"
-   },
-   {
-    "kind": "hero",
-    "owner": "night_stalker",
-    "sub": "night_stalker_crippling_fear",
-    "seq": 0,
-    "text": "Radius decreased from 375 to 350"
-   },
-   {
-    "kind": "hero",
-    "owner": "obsidian_destroyer",
-    "sub": "obsidian_destroyer_objurgation",
-    "seq": 0,
-    "text": "Now has an instant cast and no longer cancels movement"
-   },
-   {
-    "kind": "hero",
-    "owner": "obsidian_destroyer",
-    "sub": "obsidian_destroyer_objurgation",
-    "seq": 2,
-    "text": "Barrier increased from 120/180/240/300 to 150/200/250/300"
-   },
-   {
-    "kind": "hero",
-    "owner": "obsidian_destroyer",
-    "sub": "obsidian_destroyer_objurgation",
-    "seq": 3,
-    "text": "Cooldown decreased from 36/34/32/30 to 36/33/30/27s"
-   },
-   {
-    "kind": "hero",
-    "owner": "obsidian_destroyer",
-    "sub": "obsidian_destroyer_objurgation_info",
-    "seq": 0,
-    "text": "Used to have 0.2s cast point"
-   },
-   {
-    "kind": "hero",
-    "owner": "omniknight",
-    "sub": "omniknight_hammer_of_purity",
-    "seq": 0,
-    "text": "Heal Amount improved from 35% over 5s to 40% over 4s"
-   },
-   {
-    "kind": "hero",
-    "owner": "oracle",
-    "sub": "oracle_false_promise",
-    "seq": 0,
-    "text": "Cast Range increased from 700/800/900 to 800/850/900"
-   },
-   {
-    "kind": "hero",
-    "owner": "oracle",
-    "sub": "oracle_fates_edict",
-    "seq": 0,
-    "text": "Fate's Edict that was cast on Oracle or his ally is now dispellable by enemies"
-   },
-   {
-    "kind": "item",
-    "owner": "orb_of_corrosion",
-    "sub": "",
-    "seq": 0,
-    "text": "Corrosion health restoration reduction increased from 16% to 18%"
-   },
-   {
-    "kind": "item",
-    "owner": "orb_of_frost",
-    "sub": "",
-    "seq": 0,
-    "text": "Frost no longer applies when attacking allies"
-   },
-   {
-    "kind": "item",
-    "owner": "orb_of_frost",
-    "sub": "",
-    "seq": 2,
-    "text": "Frost health restoration reduction increased from 13% to 15%"
-   },
-   {
-    "kind": "item",
-    "owner": "orb_of_venom",
-    "sub": "",
-    "seq": 0,
-    "text": "Poison Attack damage per second increased from 10 to 12"
-   },
-   {
-    "kind": "hero",
-    "owner": "phantom_assassin",
-    "sub": "phantom_assassin_blur",
-    "seq": 0,
-    "text": "Now cannot be dispelled"
-   },
-   {
-    "kind": "hero",
-    "owner": "phantom_lancer",
-    "sub": "phantom_lancer_juxtapose",
-    "seq": 0,
-    "text": "Aghanim's Shard cooldown increased from 15s to 18s"
-   },
-   {
-    "kind": "hero",
-    "owner": "puck",
-    "sub": "puck_illusory_orb",
-    "seq": 0,
-    "text": "Cooldown increased from 11/10/9/8s to 12/11/10/9s"
-   },
-   {
-    "kind": "hero",
-    "owner": "pugna",
-    "sub": "hero",
-    "seq": 0,
-    "text": "Base Intelligence increased from 26 to 27"
-   },
-   {
-    "kind": "hero",
-    "owner": "pugna",
-    "sub": "hero",
-    "seq": 2,
-    "text": "Damage at level 1 increased from 47-54 to 48-55"
-   },
-   {
-    "kind": "hero",
-    "owner": "queenofpain",
-    "sub": "queenofpain_shadow_strike",
-    "seq": 0,
-    "text": "Mana Cost decreased from 100/110/120/130 to 100/105/110/115"
-   },
-   {
-    "kind": "hero",
-    "owner": "queenofpain",
-    "sub": "queenofpain_sonic_wave",
-    "seq": 0,
-    "text": "Damage from two Sonic Waves cast in quick succession now stack"
-   },
-   {
-    "kind": "item",
-    "owner": "rapier",
-    "sub": "",
-    "seq": 0,
-    "text": "Spell Amplification from multiple Divine Rapiers no longer stacks"
-   },
-   {
-    "kind": "hero",
-    "owner": "rattletrap",
-    "sub": "rattletrap_power_cogs",
-    "seq": 0,
-    "text": "Mana Burn decreased from 40/80/120/160 to 40/75/110/145"
-   },
-   {
-    "kind": "hero",
-    "owner": "rattletrap",
-    "sub": "rattletrap_power_cogs",
-    "seq": 2,
-    "text": "Cogs Travel Distance decreased from 1000 to 850/900/950/1000"
-   },
-   {
-    "kind": "hero",
-    "owner": "rattletrap",
-    "sub": "rattletrap_power_cogs",
-    "seq": 3,
-    "text": "Cogs Day/Night Vision decreased from 1600/600 to 800/400"
-   },
-   {
-    "kind": "hero",
-    "owner": "rattletrap",
-    "sub": "rattletrap_power_cogs",
-    "seq": 4,
-    "text": "Cogs no longer block creep camps"
-   },
-   {
-    "kind": "item",
-    "owner": "refresher_shard",
-    "sub": "",
-    "seq": 0,
-    "text": "No longer provides +12 Health Regen, +6 Mana Regen, or +20 Damage"
-   },
-   {
-    "kind": "hero",
-    "owner": "ringmaster",
-    "sub": "ringmaster_impalement",
-    "seq": 0,
-    "text": "Damage per Second (Creeps) rescaled from 85/90/95/100 to 60/75/90/105"
-   },
-   {
-    "kind": "item",
-    "owner": "satanic",
-    "sub": "",
-    "seq": 0,
-    "text": "Unholy Rage cooldown increased from 30s to 40s"
-   },
-   {
-    "kind": "item",
-    "owner": "shivas_guard",
-    "sub": "",
-    "seq": 0,
-    "text": "Recipe cost decreased from 1350 to 1250. Total cost unchanged at 4500g"
-   },
-   {
-    "kind": "item",
-    "owner": "skadi",
-    "sub": "",
-    "seq": 0,
-    "text": "Cold Attack attack speed slow increased from 20% to 25%"
-   },
-   {
-    "kind": "item",
-    "owner": "smoke_of_deceit",
-    "sub": "",
-    "seq": 0,
-    "text": "Disguise now has a fixed duration and is not affected by buff duration amplification"
-   },
-   {
-    "kind": "hero",
-    "owner": "snapfire",
-    "sub": "snapfire_firesnap_cookie",
-    "seq": 0,
-    "text": "Impact Damage decreased from 75/150/225/300 to 60/130/200/270"
-   },
-   {
-    "kind": "hero",
-    "owner": "snapfire",
-    "sub": "snapfire_mortimer_kisses",
-    "seq": 0,
-    "text": "Damage per glob decreased from 180/270/360 to 170/250/330"
-   },
-   {
-    "kind": "hero",
-    "owner": "snapfire",
-    "sub": "snapfire_scatterblast",
-    "seq": 0,
-    "text": "Initial Blast Width is no longer increased by bonuses to AoE"
-   },
-   {
-    "kind": "hero",
-    "owner": "snapfire",
-    "sub": "snapfire_scatterblast",
-    "seq": 2,
-    "text": "Point Blank Damage Bonus decreased from 30% to 25%"
-   },
-   {
-    "kind": "hero",
-    "owner": "snapfire",
-    "sub": "talent",
-    "seq": 0,
-    "text": "Level 10 Talent Mortimer Kisses Burn DPS decreased from +35 to +30"
-   },
-   {
-    "kind": "hero",
-    "owner": "snapfire",
-    "sub": "talent",
-    "seq": 2,
-    "text": "Level 15 Talent -3s Firesnap Cookie Cooldown replaced with +125 Cast Range"
-   },
-   {
-    "kind": "hero",
-    "owner": "snapfire",
-    "sub": "talent",
-    "seq": 3,
-    "text": "Level 25 Talent Mortimer Kisses Launched decreased from +8 to +6"
-   },
-   {
-    "kind": "hero",
-    "owner": "sniper",
-    "sub": "sniper_concussive_grenade",
-    "seq": 0,
-    "text": "Can now be cast while rooted, but will not knock Sniper back if he is under the effect of root"
-   },
-   {
-    "kind": "hero",
-    "owner": "spectre",
-    "sub": "spectre_haunt",
-    "seq": 0,
-    "text": "Illusion Damage rescaled from 30/50/70% to 35/50/65%"
-   },
-   {
-    "kind": "hero",
-    "owner": "spectre",
-    "sub": "talent",
-    "seq": 0,
-    "text": "Level 25 Talent All Spectre Illusion Damage decreased from +15% to +12%"
-   },
-   {
-    "kind": "item",
-    "owner": "spirit_vessel",
-    "sub": "",
-    "seq": 0,
-    "text": "When in Stash, no longer grants charges from nearby hero deaths"
-   },
-   {
-    "kind": "hero",
-    "owner": "templar_assassin",
-    "sub": "templar_assassin_trap_teleport",
-    "seq": 0,
-    "text": "Can now be now interrupted by root"
-   },
-   {
-    "kind": "hero",
-    "owner": "tiny",
-    "sub": "hero",
-    "seq": 0,
-    "text": "Base Health Regen decreased by 1.0"
-   },
-   {
-    "kind": "hero",
-    "owner": "treant",
-    "sub": "hero",
-    "seq": 0,
-    "text": "Base Attack Speed decreased from 100 to 90"
-   },
-   {
-    "kind": "hero",
-    "owner": "treant",
-    "sub": "treant_leech_seed",
-    "seq": 0,
-    "text": "Root duration decreased from 0.9/1.1/1.3/1.5s to 0.75/1.0/1.25/1.5s"
-   },
-   {
-    "kind": "hero",
-    "owner": "treant",
-    "sub": "treant_living_armor",
-    "seq": 0,
-    "text": "Mana Cost increased from 65/70/75/80 to 80"
-   },
-   {
-    "kind": "hero",
-    "owner": "troll_warlord",
-    "sub": "hero",
-    "seq": 0,
-    "text": "Base Agility increased from 23 to 24"
-   },
-   {
-    "kind": "hero",
-    "owner": "troll_warlord",
-    "sub": "hero",
-    "seq": 2,
-    "text": "Damage on level 1 increased from 50-58 to 51-59"
-   },
-   {
-    "kind": "hero",
-    "owner": "troll_warlord",
-    "sub": "troll_warlord_battle_trance",
-    "seq": 0,
-    "text": "Now also grants 35% Slow Resistance"
-   },
-   {
-    "kind": "hero",
-    "owner": "troll_warlord",
-    "sub": "troll_warlord_switch_stance",
-    "seq": 0,
-    "text": "Toggling between stances no longer breaks invisibility"
-   },
-   {
-    "kind": "hero",
-    "owner": "undying",
-    "sub": "hero",
-    "seq": 0,
-    "text": "Base Movement Speed decreased from 300 to 295"
-   },
-   {
-    "kind": "hero",
-    "owner": "undying",
-    "sub": "undying_flesh_golem",
-    "seq": 0,
-    "text": "Bonus Movement Speed increased from 20 to 25"
-   },
-   {
-    "kind": "item",
-    "owner": "urn_of_shadows",
-    "sub": "",
-    "seq": 0,
-    "text": "Mana Regen bonus decreased from +1.25 to +1"
-   },
-   {
-    "kind": "item",
-    "owner": "urn_of_shadows",
-    "sub": "",
-    "seq": 2,
-    "text": "When in Stash, no longer grants charges from nearby hero deaths"
-   },
-   {
-    "kind": "item",
-    "owner": "veil_of_discord",
-    "sub": "",
-    "seq": 0,
-    "text": "Spell Weakness mana cost decreased from 50 to 25"
-   },
-   {
-    "kind": "hero",
-    "owner": "vengefulspirit",
-    "sub": "vengefulspirit_command_aura",
-    "seq": 0,
-    "text": "Aghanim's Scepter illusion no longer has illusion vision penalty"
-   },
-   {
-    "kind": "hero",
-    "owner": "venomancer",
-    "sub": "venomancer_snakebite",
-    "seq": 0,
-    "text": "Initial Damage increased from 40/60/80/100 to 40/70/100/130"
-   },
-   {
-    "kind": "hero",
-    "owner": "visage",
-    "sub": "visage_stone_form_self_cast",
-    "seq": 0,
-    "text": "No longer breaks Visage's invisibility when used to order Familiars to execute"
-   },
-   {
-    "kind": "hero",
-    "owner": "weaver",
-    "sub": "weaver_threads_of_fate",
-    "seq": 0,
-    "text": "Thread Break Distance increased from 900 to 890 + 10 per hero level"
-   },
-   {
-    "kind": "hero",
-    "owner": "witch_doctor",
-    "sub": "witch_doctor_maledict",
-    "seq": 0,
-    "text": "Level 20 Talent Maledict bursts deal 75% damage in a 800 AoE now considers illusions as creep targets and bursts from them will not deal damage"
-   },
-   {
-    "kind": "item",
-    "owner": "yasha_and_kaya",
-    "sub": "",
-    "seq": 0,
-    "text": "Mana Regen Amplification decreased from 40% to 30%"
-   },
-   {
-    "kind": "hero",
-    "owner": "zuus",
-    "sub": "zuus_lightning_hands",
-    "seq": 0,
-    "text": "Toggling on/off no longer breaks invisibility and can be done while silenced"
-   },
-   {
-    "kind": "hero",
-    "owner": "zuus",
-    "sub": "zuus_lightning_hands",
-    "seq": 2,
-    "text": "Bonus Attack Speed decreased from 30 to 20"
-   },
-   {
-    "kind": "hero",
-    "owner": "zuus",
-    "sub": "zuus_thundergods_wrath",
-    "seq": 0,
-    "text": "Damage decreased from 300/475/650 to 275/425/575"
-   }
-  ],
   "7.41f": [
    {
     "kind": "general",
@@ -2098,7 +990,7 @@
     "owner": "",
     "sub": "General_changes",
     "seq": 2,
-    "text": "Now gold bounty upgrade alternates between +1 min gold bounty and +1 max bounty every minute"
+    "text": "Now gold bounty upgrade alternates between +1 min gold bounty and +1 max bounty every cycle"
    },
    {
     "kind": "general",
@@ -8370,7 +7262,7 @@
     "owner": "horn_of_battle_greater",
     "sub": "",
     "seq": 3,
-    "text": "Global Cast Range. No Mana Cost. No cooldown"
+    "text": "Global Cast Range. No Mana Cost. Cooldown: 30s"
    },
    {
     "kind": "item",
@@ -8636,7 +7528,7 @@
     "owner": "juggernaut",
     "sub": "juggernaut_blade_fury",
     "seq": 5,
-    "text": "Keeps attacking units even if the stop/hold command is issued and while stunned. Buildings are not automatically attacked"
+    "text": "Keeps attacking units even if the stop/hold command is issued. Buildings are not automatically attacked"
    },
    {
     "kind": "hero",
@@ -8839,7 +7731,7 @@
     "owner": "kez",
     "sub": "kez_raptor_dance",
     "seq": 3,
-    "text": "Base Damage increased from 40/70/100 to 40/80/120"
+    "text": "Base Damage increased from 40/70/100 to 50/100/150"
    },
    {
     "kind": "hero",
@@ -14433,6 +13325,680 @@
     "sub": "zuus_cloud_info",
     "seq": 0,
     "text": "As a part of the comprehensive Pip Health Standardization"
+   }
+  ],
+  "7.42a": [
+   {
+    "kind": "general",
+    "owner": "",
+    "sub": "druid_bear1_lone_druid_spirit_bear_summon_druid",
+    "seq": 0,
+    "text": "Now Lone Druid drops Everlasting items (Divine Rapier, Gem of True Sight) before his spirit is stored with the Spirit Bear"
+   },
+   {
+    "kind": "general",
+    "owner": "",
+    "sub": "General_Global_Mechanics",
+    "seq": 0,
+    "text": "Vector-targeted abilities that are reflected will now reflect in the opposite direction of the initial cast (Walrus Kick, Nightmare, and Rebound. Dead Shot already did this)"
+   },
+   {
+    "kind": "general",
+    "owner": "",
+    "sub": "General_Global_Mechanics",
+    "seq": 2,
+    "text": "Damaging neutral creeps while under the effect of Smoke of Deceit will now make them attempt to flee"
+   },
+   {
+    "kind": "general",
+    "owner": "",
+    "sub": "General_Global_Mechanics_Title",
+    "seq": 0,
+    "text": "Global Mechanics"
+   },
+   {
+    "kind": "general",
+    "owner": "",
+    "sub": "npc_dota_neutral_radigull",
+    "seq": 0,
+    "text": "Eggstremism Fuse Duration increased from 2s to 2.5s"
+   },
+   {
+    "kind": "hero",
+    "owner": "abaddon",
+    "sub": "abaddon_aphotic_shield",
+    "seq": 0,
+    "text": "Cooldown increased from 12/10/8/6s to 13/11/9/7s"
+   },
+   {
+    "kind": "hero",
+    "owner": "abaddon",
+    "sub": "abaddon_withering_mist",
+    "seq": 0,
+    "text": "Max Health Restoration Reduction decreased from 40% + 1% per level to 35% + 1% per level"
+   },
+   {
+    "kind": "hero",
+    "owner": "abaddon",
+    "sub": "talent",
+    "seq": 0,
+    "text": "Level 10 Talent Curse of Avernus DPS decreased from +25 to +20"
+   },
+   {
+    "kind": "hero",
+    "owner": "beastmaster",
+    "sub": "beastmaster_summon_thunderhide",
+    "seq": 0,
+    "text": "Thunderhide Base Health decreased from 2200 to 2100"
+   },
+   {
+    "kind": "hero",
+    "owner": "beastmaster",
+    "sub": "beastmaster_summon_thunderhide",
+    "seq": 2,
+    "text": "Thunderhide Base Magic Resistance decreased from 35% to 30%"
+   },
+   {
+    "kind": "hero",
+    "owner": "beastmaster",
+    "sub": "beastmaster_summon_thunderhide",
+    "seq": 3,
+    "text": "Slam Slow Duration decreased from 4s (3s for heroes) to 2s"
+   },
+   {
+    "kind": "item",
+    "owner": "bloodslinger",
+    "sub": "",
+    "seq": 0,
+    "text": "Sling Grenade Health Cost increased from 75 to 100"
+   },
+   {
+    "kind": "hero",
+    "owner": "brewmaster",
+    "sub": "brewmaster_thunder_clap",
+    "seq": 0,
+    "text": "Movement Slow rescaled from 15/30/45/60% to 20/30/40/50%"
+   },
+   {
+    "kind": "hero",
+    "owner": "brewmaster",
+    "sub": "brewmaster_thunder_clap",
+    "seq": 2,
+    "text": "Attack Slow rescaled from 15/30/45/60 to 20/30/40/50"
+   },
+   {
+    "kind": "hero",
+    "owner": "bristleback",
+    "sub": "hero",
+    "seq": 0,
+    "text": "Base Intelligence increased from 14 to 15"
+   },
+   {
+    "kind": "hero",
+    "owner": "bristleback",
+    "sub": "talent",
+    "seq": 0,
+    "text": "Level 25 Talent Bristleback Damage Threshold Reduction increased from 30 to 35"
+   },
+   {
+    "kind": "hero",
+    "owner": "broodmother",
+    "sub": "broodmother_spawn_spiderlings",
+    "seq": 0,
+    "text": "Mana cost increased from 100 to 100/125/150"
+   },
+   {
+    "kind": "hero",
+    "owner": "centaur",
+    "sub": "talent",
+    "seq": 0,
+    "text": "Level 10 Talent Health Regen increased from +4 to +4.5"
+   },
+   {
+    "kind": "hero",
+    "owner": "centaur",
+    "sub": "talent",
+    "seq": 2,
+    "text": "Level 20 Talent Stampede Cooldown Reduction increased from 25s to 30s"
+   },
+   {
+    "kind": "hero",
+    "owner": "chaos_knight",
+    "sub": "chaos_knight_armageddon",
+    "seq": 0,
+    "text": "Now is refreshed on Phantasm cast"
+   },
+   {
+    "kind": "hero",
+    "owner": "chaos_knight",
+    "sub": "chaos_knight_armageddon",
+    "seq": 2,
+    "text": "Now can be used only once per Phantasm cast"
+   },
+   {
+    "kind": "hero",
+    "owner": "dazzle",
+    "sub": "dazzle_nothl_projection",
+    "seq": 0,
+    "text": "Aghanim's Shard bonus cast range and leash range decreased from 250/500 to 200/450"
+   },
+   {
+    "kind": "hero",
+    "owner": "dazzle",
+    "sub": "dazzle_nothl_projection_info",
+    "seq": 0,
+    "text": "Total Cast Range: from 700 to 650; Total Leash Range: from 2100 to 2050"
+   },
+   {
+    "kind": "hero",
+    "owner": "dazzle",
+    "sub": "hero",
+    "seq": 0,
+    "text": "Base Intelligence reduced from 25 to 23"
+   },
+   {
+    "kind": "hero",
+    "owner": "dazzle",
+    "sub": "hero",
+    "seq": 2,
+    "text": "Damage at level 1 decreased from 47-53 to 46-52"
+   },
+   {
+    "kind": "hero",
+    "owner": "dazzle",
+    "sub": "talent",
+    "seq": 0,
+    "text": "Level 10 Talent Shadow Wave Cast Range decreased from +125 to +100"
+   },
+   {
+    "kind": "hero",
+    "owner": "enigma",
+    "sub": "talent",
+    "seq": 0,
+    "text": "Level 20 Talent Eidolon Damage decreased from +30 to +25"
+   },
+   {
+    "kind": "hero",
+    "owner": "faceless_void",
+    "sub": "faceless_void_time_dilation",
+    "seq": 0,
+    "text": "Bonus DPS per Stack increased from 6/8/10/12 to 9/10/11/12"
+   },
+   {
+    "kind": "hero",
+    "owner": "furion",
+    "sub": "talent",
+    "seq": 0,
+    "text": "Level 10 Talent Wrath of Nature Base Damage increased from +25 to +30"
+   },
+   {
+    "kind": "hero",
+    "owner": "grimstroke",
+    "sub": "grimstroke_dark_artistry",
+    "seq": 0,
+    "text": "Base Damage rescaled from 100/160/220/280 to 110/160/210/260"
+   },
+   {
+    "kind": "hero",
+    "owner": "grimstroke",
+    "sub": "grimstroke_dark_portrait",
+    "seq": 0,
+    "text": "Illusion Bonus Movespeed decreased from 30% to 25%"
+   },
+   {
+    "kind": "hero",
+    "owner": "grimstroke",
+    "sub": "grimstroke_soul_chain",
+    "seq": 0,
+    "text": "Cast Range rescaled from 700/800/900 to 800"
+   },
+   {
+    "kind": "hero",
+    "owner": "gyrocopter",
+    "sub": "gyrocopter_flak_cannon",
+    "seq": 0,
+    "text": "Cooldown decreased from 25s to 24s"
+   },
+   {
+    "kind": "item",
+    "owner": "horn_of_battle_greater",
+    "sub": "",
+    "seq": 0,
+    "text": "Now correctly states that it summons Super Creeps when used, and Mega Creeps when all enemy barracks are destroyed"
+   },
+   {
+    "kind": "hero",
+    "owner": "huskar",
+    "sub": "huskar_burning_spear",
+    "seq": 0,
+    "text": "Max Health Burn increased from 0.5% to 0.6%"
+   },
+   {
+    "kind": "hero",
+    "owner": "huskar",
+    "sub": "huskar_life_break",
+    "seq": 0,
+    "text": "Cooldown decreased from 16/14/12s to 15/13/11s"
+   },
+   {
+    "kind": "hero",
+    "owner": "huskar",
+    "sub": "huskar_life_break",
+    "seq": 2,
+    "text": "Magic Resistance while leaping increased from 60% to 80%"
+   },
+   {
+    "kind": "hero",
+    "owner": "juggernaut",
+    "sub": "juggernaut_bladeform",
+    "seq": 0,
+    "text": "Max Stacks increased from 10 to 12"
+   },
+   {
+    "kind": "hero",
+    "owner": "juggernaut",
+    "sub": "juggernaut_healing_ward",
+    "seq": 0,
+    "text": "Mana Cost decreased from 120 to 110"
+   },
+   {
+    "kind": "hero",
+    "owner": "kez",
+    "sub": "hero",
+    "seq": 0,
+    "text": "Base Intelligence decreased from 20 to 18"
+   },
+   {
+    "kind": "hero",
+    "owner": "kez",
+    "sub": "hero",
+    "seq": 2,
+    "text": "Intelligence gain increased from 1.7 to 1.9"
+   },
+   {
+    "kind": "hero",
+    "owner": "kez",
+    "sub": "kez_talon_toss",
+    "seq": 0,
+    "text": "Damage increased from 60/120/180/240 to 80/140/200/260"
+   },
+   {
+    "kind": "hero",
+    "owner": "largo",
+    "sub": "largo_amphibian_rhapsody",
+    "seq": 0,
+    "text": "Max Stacks rescaled from 5 to 4/5/6"
+   },
+   {
+    "kind": "hero",
+    "owner": "lina",
+    "sub": "hero",
+    "seq": 0,
+    "text": "Base Strength increased from 20 to 21"
+   },
+   {
+    "kind": "hero",
+    "owner": "lina",
+    "sub": "hero",
+    "seq": 2,
+    "text": "Agility gain increased from 2.4 to 2.6"
+   },
+   {
+    "kind": "hero",
+    "owner": "lina",
+    "sub": "lina_flame_cloak",
+    "seq": 0,
+    "text": "Magic Resistance increased from 35% to 40%"
+   },
+   {
+    "kind": "hero",
+    "owner": "lina",
+    "sub": "lina_flame_cloak",
+    "seq": 2,
+    "text": "Duration increased from 7s to 8s"
+   },
+   {
+    "kind": "hero",
+    "owner": "lone_druid",
+    "sub": "hero",
+    "seq": 0,
+    "text": "Moving Aghanim's Scepter from Lone Druid to Spirit Bear and vice versa puts the item on a 6s cooldown, preventing it from being used"
+   },
+   {
+    "kind": "hero",
+    "owner": "lycan",
+    "sub": "lycan_pack_hunter",
+    "seq": 0,
+    "text": "Now marks can only be applied by Lycan's units within 1200 units of him"
+   },
+   {
+    "kind": "hero",
+    "owner": "lycan",
+    "sub": "lycan_pack_hunter",
+    "seq": 2,
+    "text": "Still benefit from attacking marked units even outside of this radius"
+   },
+   {
+    "kind": "hero",
+    "owner": "lycan",
+    "sub": "lycan_pack_hunter",
+    "seq": 3,
+    "text": "Can now be dispelled"
+   },
+   {
+    "kind": "hero",
+    "owner": "medusa",
+    "sub": "medusa_stone_gaze",
+    "seq": 0,
+    "text": "Duration decreased from 5/5.5/6s to 4.5/5/5.5s"
+   },
+   {
+    "kind": "hero",
+    "owner": "meepo",
+    "sub": "hero",
+    "seq": 0,
+    "text": "Base Movement Speed decreased from 310 to 305"
+   },
+   {
+    "kind": "hero",
+    "owner": "meepo",
+    "sub": "hero",
+    "seq": 2,
+    "text": "Agility gain decreased from 2.1 to 2.0"
+   },
+   {
+    "kind": "hero",
+    "owner": "meepo",
+    "sub": "meepo_divided_we_stand",
+    "seq": 0,
+    "text": "Experience penalty time increased from 5s to 10s"
+   },
+   {
+    "kind": "hero",
+    "owner": "morphling",
+    "sub": "hero",
+    "seq": 0,
+    "text": "Aghanim's Scepter no longer triggers additional casts on certain abilities"
+   },
+   {
+    "kind": "hero",
+    "owner": "morphling",
+    "sub": "hero",
+    "seq": 2,
+    "text": "Chen's Holy Persuasion"
+   },
+   {
+    "kind": "hero",
+    "owner": "morphling",
+    "sub": "hero",
+    "seq": 3,
+    "text": "Enchantress' Enchant"
+   },
+   {
+    "kind": "hero",
+    "owner": "morphling",
+    "sub": "hero",
+    "seq": 4,
+    "text": "Phantom Assassin's Phantom Strike"
+   },
+   {
+    "kind": "hero",
+    "owner": "morphling",
+    "sub": "hero",
+    "seq": 5,
+    "text": "Snapfire's Gobble Up"
+   },
+   {
+    "kind": "hero",
+    "owner": "morphling",
+    "sub": "hero",
+    "seq": 6,
+    "text": "Spirit Breaker's Charge of Darkness"
+   },
+   {
+    "kind": "hero",
+    "owner": "morphling",
+    "sub": "hero",
+    "seq": 7,
+    "text": "Spirit Breaker's Planar Pocket"
+   },
+   {
+    "kind": "hero",
+    "owner": "morphling",
+    "sub": "hero",
+    "seq": 8,
+    "text": "Underlord’s Fiend’s Gate Portal"
+   },
+   {
+    "kind": "hero",
+    "owner": "morphling",
+    "sub": "morphling_replicate",
+    "seq": 0,
+    "text": "No longer allows Morphling to Multicast when morphed into Ogre Magi"
+   },
+   {
+    "kind": "hero",
+    "owner": "naga_siren",
+    "sub": "naga_siren_eelskin",
+    "seq": 0,
+    "text": "Evasion per Naga increased from 4% + 0.1% per level to 5% + 0.1% per level"
+   },
+   {
+    "kind": "hero",
+    "owner": "naga_siren",
+    "sub": "naga_siren_eelskin",
+    "seq": 2,
+    "text": "Radius increased from 900 to 1200"
+   },
+   {
+    "kind": "hero",
+    "owner": "necrolyte",
+    "sub": "necrolyte_reapers_scythe",
+    "seq": 0,
+    "text": "Cooldown decreased from 100s to 95s"
+   },
+   {
+    "kind": "hero",
+    "owner": "omniknight",
+    "sub": "hero",
+    "seq": 0,
+    "text": "Agility Gain decreased from 1.7 to 1.5"
+   },
+   {
+    "kind": "hero",
+    "owner": "phantom_assassin",
+    "sub": "phantom_assassin_phantom_strike",
+    "seq": 0,
+    "text": "Bonus Attack Speed decreased from 80/120/160/200 to 75/100/125/150"
+   },
+   {
+    "kind": "hero",
+    "owner": "phantom_assassin",
+    "sub": "phantom_assassin_stifling_dagger",
+    "seq": 0,
+    "text": "Attack Damage decreased from 30/45/60/75% to 25/40/55/70%"
+   },
+   {
+    "kind": "hero",
+    "owner": "phantom_lancer",
+    "sub": "phantom_lancer_illusory_armaments",
+    "seq": 0,
+    "text": "Damage decreased from 17% + 2% per 3 levels to 15% + 2% per 3 levels"
+   },
+   {
+    "kind": "hero",
+    "owner": "primal_beast",
+    "sub": "primal_beast_colossal",
+    "seq": 0,
+    "text": "Slow Resistance per 100 Max Health decreased from 1% to 0.75%"
+   },
+   {
+    "kind": "hero",
+    "owner": "riki",
+    "sub": "hero",
+    "seq": 0,
+    "text": "Base Agility decreased from 30 to 26"
+   },
+   {
+    "kind": "hero",
+    "owner": "riki",
+    "sub": "hero",
+    "seq": 2,
+    "text": "Damage at level 1 decreased from 52-56 to 48-52"
+   },
+   {
+    "kind": "hero",
+    "owner": "riki",
+    "sub": "riki_backstab",
+    "seq": 0,
+    "text": "Bonus XP Hero Kill decreased from 130/260/390 to 100/200/300"
+   },
+   {
+    "kind": "hero",
+    "owner": "riki",
+    "sub": "riki_backstab",
+    "seq": 2,
+    "text": "Bonus XP Assist decreased from 100 to 50"
+   },
+   {
+    "kind": "hero",
+    "owner": "riki",
+    "sub": "riki_smoke_screen",
+    "seq": 0,
+    "text": "Cooldown increased from 15/14/13/12s to 16/15/14/13s"
+   },
+   {
+    "kind": "item",
+    "owner": "safety_bubble",
+    "sub": "",
+    "seq": 0,
+    "text": "Bubbled Up damage taken by barrier on illusions now is amplified by the illusion's incoming damage taken percentage"
+   },
+   {
+    "kind": "hero",
+    "owner": "sand_king",
+    "sub": "sandking_burrowstrike",
+    "seq": 0,
+    "text": "Aghanim's Scepter Stinger damage decreased from 75% to 70%"
+   },
+   {
+    "kind": "hero",
+    "owner": "shadow_demon",
+    "sub": "shadow_demon_disruption",
+    "seq": 0,
+    "text": "Bonus Base Damage decreased from 20/35/50/65 to 15/30/45/60"
+   },
+   {
+    "kind": "hero",
+    "owner": "shadow_shaman",
+    "sub": "shadow_shaman_shackles",
+    "seq": 0,
+    "text": "Cooldown increased from 14/13/12/11s to 15/14/13/12s"
+   },
+   {
+    "kind": "hero",
+    "owner": "shredder",
+    "sub": "hero",
+    "seq": 0,
+    "text": "Attacks that miss Timbersaw (due to evasion, blindness, or uphill disadvantage) now provide Reactive Armor stacks"
+   },
+   {
+    "kind": "item",
+    "owner": "skadi",
+    "sub": "",
+    "seq": 0,
+    "text": "All Attributes bonus decreased from +35 to +32"
+   },
+   {
+    "kind": "hero",
+    "owner": "skeleton_king",
+    "sub": "hero",
+    "seq": 0,
+    "text": "Agility gain decreased from 1.7 to 1.5"
+   },
+   {
+    "kind": "hero",
+    "owner": "skeleton_king",
+    "sub": "skeleton_king_bone_guard",
+    "seq": 0,
+    "text": "Mana Cost increased from 70/80/90/100 to 70/85/100/115"
+   },
+   {
+    "kind": "hero",
+    "owner": "snapfire",
+    "sub": "snapfire_firesnap_cookie",
+    "seq": 0,
+    "text": "Cooldown decreased from 18/17/16/15s to 17/16/15/14s"
+   },
+   {
+    "kind": "hero",
+    "owner": "snapfire",
+    "sub": "snapfire_lil_shredder",
+    "seq": 0,
+    "text": "Mana Cost decreased from 70/80/90/100 to 60/65/70/75"
+   },
+   {
+    "kind": "hero",
+    "owner": "sven",
+    "sub": "sven_gods_strength",
+    "seq": 0,
+    "text": "Slow Resistance decreased from 40% to 30%"
+   },
+   {
+    "kind": "hero",
+    "owner": "sven",
+    "sub": "sven_wrath_of_god",
+    "seq": 0,
+    "text": "Damage per Strength rescaled from 0.08 + 0.02 per level to 0.15 + 0.01 per level"
+   },
+   {
+    "kind": "hero",
+    "owner": "sven",
+    "sub": "sven_wrath_of_god_info",
+    "seq": 0,
+    "text": "From 0.1-0.68 to 0.16-0.45"
+   },
+   {
+    "kind": "hero",
+    "owner": "troll_warlord",
+    "sub": "troll_warlord_battle_trance",
+    "seq": 0,
+    "text": "Movement Speed Bonus decreased from 35% to 30%"
+   },
+   {
+    "kind": "hero",
+    "owner": "troll_warlord",
+    "sub": "troll_warlord_berserkers_rage",
+    "seq": 0,
+    "text": "Bonus Move Speed decreased from 15/25/35/45 to 15/20/25/30"
+   },
+   {
+    "kind": "hero",
+    "owner": "visage",
+    "sub": "hero",
+    "seq": 0,
+    "text": "Intelligence gain decreased from 2.9 to 2.6"
+   },
+   {
+    "kind": "hero",
+    "owner": "visage",
+    "sub": "hero",
+    "seq": 2,
+    "text": "Damage gain per level decreased from 3.1 to 3.0"
+   },
+   {
+    "kind": "hero",
+    "owner": "visage",
+    "sub": "visage_silent_as_the_grave",
+    "seq": 0,
+    "text": "Cooldown increased from 45.75s - 0.75s per level to 45.5s - 0.5s per level"
+   },
+   {
+    "kind": "hero",
+    "owner": "visage",
+    "sub": "visage_silent_as_the_grave_info",
+    "seq": 0,
+    "text": "From 45-23.25s to 45-30.5s"
    }
   ]
  }

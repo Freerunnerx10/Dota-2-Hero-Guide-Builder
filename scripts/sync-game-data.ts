@@ -100,6 +100,8 @@ const neutralOut = Object.entries(tiers)
       trinketOptions: Number(str(def.trinket_options) ?? 0),
       enhancementOptions: Number(str(def.enhancement_options) ?? 0),
       trinkets: trinketsOf(def as KV),
+      // Since 7.42: the game offers one random trinket from each pool, so two trinkets of one pool never show together.
+      ...(def.item_pools ? { pools: Object.values(def.item_pools as KV).map((pool) => Object.keys(((pool as KV).items ?? {}) as KV)) } : {}),
       enhancements: enh,
     };
   })

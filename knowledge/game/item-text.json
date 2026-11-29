@@ -1,5 +1,5 @@
 {
- "clientVersion": "6983",
+ "clientVersion": "6997",
  "items": {
   "item_blink": {
    "name": "Blink Dagger",
@@ -2802,7 +2802,7 @@
     {
      "type": "USE",
      "title": "Call to Arms",
-     "text": "Target an allied barracks anywhere on the map to summon a wave of mega creeps, including a catapult and a flagbearer, in that lane for your team. Can be used from the backpack."
+     "text": "Target an allied barracks anywhere on the map to summon a wave of Super Creeps, or Mega Creeps, if all enemy barracks are destroyed, including a catapult and a flagbearer, in that lane for your team. Can be used from the backpack."
     }
    ]
   },
@@ -2812,7 +2812,7 @@
     {
      "type": "USE",
      "title": "Grand Call to Arms",
-     "text": "Summons a wave of mega creeps, including a catapult and a flagbearer, in every lane for your team. Can be used from the backpack."
+     "text": "Summons a wave of Super Creeps, or Mega Creeps, if all enemy barracks are destroyed, including a catapult and a flagbearer, in every lane for your team. Can be used from the backpack."
     }
    ]
   },

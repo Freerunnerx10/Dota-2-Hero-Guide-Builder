@@ -140,6 +140,9 @@ export function itemTiming(rows: { min: number; m: number; w: number }[]): { by:
 /** OpenDota games a hero/position needs before its item rates may rescale STRATZ's (fewer swing too much). */
 export const RESCALE_GAMES = 30;
 
+/** Games an item seen only by OpenDota needs before it's added to STRATZ's list. */
+export const OD_ONLY_GAMES = 20;
+
 export function mergeItems(stratz: ItemStat[], od: ItemStat[], odMatches: number): ItemStat[] {
   const odBy = new Map(od.map((i) => [i.item, i]));
   // With a handful of OpenDota games an item's rate can be far off, and a high ratio pushes every STRATZ item under
@@ -152,7 +155,9 @@ export function mergeItems(stratz: ItemStat[], od: ItemStat[], odMatches: number
   const top = Math.max(1, ...stratz.map((s) => s.pr));
   const scale = Math.max(top, ratios.length >= 3 ? ratios[Math.floor(ratios.length / 2)] : 1);
   const have = new Set(stratz.map((s) => s.item));
-  return [...stratz.map((s) => ({ ...s, pr: s.pr / scale })), ...od.filter((o) => !have.has(o.item))];
+  // Items only OpenDota saw need OD_ONLY_GAMES games: with ~40 analysed games one lucky item showed as
+  // "28% picked, 100% WR" (Ristul's Devotion on Abaddon Pos 3, 29/11/2026).
+  return [...stratz.map((s) => ({ ...s, pr: s.pr / scale })), ...od.filter((o) => !have.has(o.item) && (!stratz.length || o.pr * odMatches >= OD_ONLY_GAMES))];
 }
 
 function itemsFromRecords(parsed: MatchRecord[], ctx: AggContext, unitOf: (i: string) => Unit): ItemStat[] {

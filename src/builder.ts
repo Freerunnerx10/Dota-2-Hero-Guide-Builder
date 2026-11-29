@@ -3,7 +3,7 @@ import { fitGold, STARTING_GOLD } from "./starting-kit.js";
 import { CAT_STARTING, ROLE, type Guide, type ItemCategory } from "./guide.js";
 import { HERO_OVERVIEW } from "./ability-notes.js";
 import { recentChangeLines } from "./patch-notes.js";
-import { abilityTooltip, itemTooltip, pct, statLine } from "./describe.js";
+import { abilityTooltip, itemReason, itemTooltip, pct, statLine } from "./describe.js";
 import { HERO_NOTES, ROLE_NOTES } from "./hero-notes.js";
 import { HERO_ITEM_NOTES } from "./item-pairs.js";
 import { fitsHero, ITEM_FIT, ROLE_ITEMS } from "./role-items.js";
@@ -161,7 +161,9 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
       "- Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.",
       "- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.",
       `- '${ROLE_ITEMS[stats.position]?.name ?? "Role"} Items' groups are common picks for this position: choose by matchup.`,
+      ...(c.neutrals.some((t) => t.pools?.length) ? ["- Neutral Tier groups: the game offers one random item from each of its item groups, so take the listed item when it's offered, otherwise pick from what is."] : []),
     ] },
+    { name: "build plan", priority: 9, lines: section("BUILD PLAN (the core items, in order)", buildPlanLines(c, g, stats)) },
     { name: "your job", priority: 9, lines: section(`YOUR JOB (Pos ${stats.position} ${posLabel})`, (ROLE_NOTES[stats.position] ?? []).map((l) => `- ${l}`)) },
     { name: "playstyle", priority: 10, lines: section("PLAYSTYLE", heroNoteLines(g.hero, "playstyle")) },
     { name: "laning", priority: 8, lines: section("LANING", heroNoteLines(g.hero, "laning")) },
@@ -195,6 +197,31 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
     for (const m of [g.itemTooltips, g.abilityTooltips]) for (const [k, v] of m) m.set(k, fitTooltip(v, opt.maxTooltipChars));
   }
   return g;
+}
+
+/**
+ * The core build in plain words: the laning items, then each mid and late core item with roughly when it's bought
+ * and why, then where to look next. Lone Druid has his own Spirit Bear section instead.
+ */
+export function buildPlanLines(c: Constants, g: Guide, stats: BuildStats): string[] {
+  if (g.hero === "lone_druid") return [];
+  const name = (i: string) => c.item(i)?.dname ?? i.replace(/^item_/, "").replace(/_/g, " ");
+  const minute = new Map(stats.items.map((e) => [e.item, e.avgMinute]));
+  const core = (phase: string) => g.itemCategories.find((cat) => CORE_TITLE.test(cat.title) && cat.title.startsWith(phase))?.items ?? [];
+  const note = (i: string) => (HERO_NOTES[g.hero] ?? []).find((n) => n.section === "item" && n.ref === i.replace(/^item_/, ""))?.text;
+  const step = (i: string) => {
+    const m = minute.get(i);
+    const why = itemReason(c, g.hero, i, note(i));
+    return `${name(i)}${m != null ? ` (about ${Math.round(m)} min)` : ""}${why ? `: ${why}` : ""}`;
+  };
+  const early = core("Early Game");
+  const later = [...core("Mid Game"), ...core("Late Game")];
+  if (!early.length && !later.length) return [];
+  const lines = early.length ? [`- In lane: ${early.map(name).join(", ")}.`] : [];
+  later.forEach((i, k) => lines.push(`- ${k ? "Then" : "Next"}: ${step(i)}`));
+  const sit = g.itemCategories.find((cat) => /^(Mid|Late) Game — Situational/.test(cat.title));
+  if (sit) lines.push(`- After that: pick from '${sit.title}' by what the game needs (hover an item for when to buy it).`);
+  return lines;
 }
 
 function heroNoteLines(hero: string, section: string): string[] {
@@ -557,6 +584,70 @@ function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions
   if (opt.lateStaples) addLateStaples(c, g, pool, stats.heroId);
   addSuperLateSituational(c, g, stats, pool, opt);
   dropPartsOfCore(c, g);
+  dropPartsOfShown(c, g, pool);
+  orderGroups(g);
+}
+
+/** Phase of an item group: 0 laning/early, 1 mid, 2 late, 3 super late; -1 for groups outside the timeline. */
+function groupPhase(title: string): number {
+  if (/^Neutral Tier|^Losing Lane|^Boots|^Alternative Start|^#DOTA/.test(title)) return -1;
+  return /Super Late/.test(title) ? 3 : /Late Game/.test(title) ? 2 : /Mid Game/.test(title) ? 1 : /Early Game| — Laning/.test(title) ? 0 : -1;
+}
+
+/**
+ * A situational item that's mostly bought on the way to another item the guide shows at the same time or later
+ * (Soul Booster when Octarine Core is listed, Buckler and Ring of Basilius when Vladmir's Offering is) is dropped:
+ * players buy it as a step, not as a choice of its own. "Mostly" = it isn't bought in over 1.5x as many games.
+ */
+function dropPartsOfShown(c: Constants, g: Guide, pool: ItemStat[]) {
+  const items = c.game?.items ?? {};
+  const pr = new Map(pool.map((e) => [e.item, e.pr]));
+  const partsOf = (i: string, out = new Set<string>()): Set<string> => {
+    for (const p of items[i]?.components ?? []) if (p && !out.has(p)) out.add(p), partsOf(p, out);
+    return out;
+  };
+  const shown = g.itemCategories.flatMap((cat) => cat.items.map((item) => ({ item, phase: groupPhase(cat.title) }))).filter((x) => x.phase >= 0);
+  const drop = new Set<string>();
+  for (const cat of g.itemCategories) {
+    if (!/Situational/.test(cat.title)) continue;
+    const phase = groupPhase(cat.title);
+    for (const i of cat.items) {
+      const own = pr.get(i) ?? 0;
+      if (shown.some((w) => w.item !== i && w.phase >= phase && (pr.get(w.item) ?? 0) > 0 && own <= 1.5 * pr.get(w.item)! && partsOf(w.item).has(i))) drop.add(i);
+    }
+  }
+  if (!drop.size) return;
+  for (const cat of g.itemCategories) if (/Situational/.test(cat.title)) cat.items = cat.items.filter((i) => !drop.has(i));
+  g.itemCategories = g.itemCategories.filter((cat) => cat.items.length);
+  const left = new Set(g.itemCategories.flatMap((cat) => cat.items));
+  for (const i of drop) if (!left.has(i)) g.itemTooltips.delete(i);
+}
+
+/**
+ * Item groups in the order you need them: the opening, what to do in lane (Losing Lane and the role's laning
+ * options next to each other), then each phase's core and situational items with the role's options for that
+ * phase, the super-late groups, and the neutral tiers last. The sort is stable, so Lone Druid's Spirit Bear and
+ * Lone Druid groups keep their order within a phase.
+ */
+export function groupRank(title: string): number {
+  if (title === CAT_STARTING) return 0;
+  if (title === CAT_STARTING_ALT) return 1;
+  if (/^Boots/.test(title)) return 2;
+  if (/^Losing Lane/.test(title)) return 3;
+  if (/ Items — Laning$/.test(title)) return 4;
+  if (/^Neutral Tier (\d)/.test(title)) return 20 + Number(/^Neutral Tier (\d)/.exec(title)![1]);
+  if (/^Super Late & Turbo — Situational/.test(title)) return 14;
+  if (/^Super Late/.test(title)) return 13;
+  if (/Situational \(any time\)/.test(title)) return 12;
+  if (/ Items — Mid Game$/.test(title)) return 8;
+  if (/Late Game/.test(title)) return 10;
+  if (/Mid Game/.test(title)) return 7;
+  if (/Early Game/.test(title)) return 5;
+  return 15;
+}
+
+function orderGroups(g: Guide) {
+  g.itemCategories = g.itemCategories.map((cat, k) => ({ cat, k })).sort((a, b) => groupRank(a.cat.title) - groupRank(b.cat.title) || a.k - b.k).map((x) => x.cat);
 }
 
 /**
@@ -595,7 +686,13 @@ function addLosingLane(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat
   if (!items.length) return;
   const at = g.itemCategories.findIndex((x) => /^(?:.* — )?Mid Game/.test(x.title));
   g.itemCategories.splice(at < 0 ? g.itemCategories.length : at, 0, { title: "Losing Lane — Regen & Survival", items });
-  for (const i of items) tip(c, g, i, "LOSING LANE", "buy these if your lane is going badly");
+  for (const i of items) {
+    const e = pool.find((x) => x.item === i);
+    tip(c, g, i, "LOSING LANE", `buy these if your lane is going badly${e ? ` · ${statLine(e)}` : ""}`);
+  }
+  // Listed once: an early situational item that's also a Losing Lane item (Wraith Band, Infused Raindrop) stays here.
+  for (const cat of g.itemCategories) if (/^(?:.* — )?Early Game — Situational/.test(cat.title)) cat.items = cat.items.filter((i) => !items.includes(i));
+  g.itemCategories = g.itemCategories.filter((cat) => cat.items.length);
 }
 
 /** A hero buys an item "regularly" at this share of games; below it, the stats say the hero skips it. */
@@ -753,14 +850,10 @@ function ensureBoots(c: Constants, g: Guide, pool: ItemStat[]) {
 
 function addLateStaples(c: Constants, g: Guide, pool: ItemStat[], heroId: number) {
   const byName = new Map(pool.map((e) => [e.item, e]));
-  const wanted = new Set(Object.values(SUPER_BLINKS).filter((b) => byName.has(b)));
+  // One Blink upgrade, not all three: the one this hero's players buy most, else the one for its attribute.
+  const bought = Object.values(SUPER_BLINKS).filter((b) => byName.has(b)).sort((a, b) => byName.get(b)!.pr - byName.get(a)!.pr);
   const attr = c.primaryAttr(heroId);
-  if (attr in SUPER_BLINKS) wanted.add(SUPER_BLINKS[attr]);
-  else {
-    wanted.add(SUPER_BLINKS.str);
-    wanted.add(SUPER_BLINKS.agi);
-  }
-  if (c.isMelee(heroId)) wanted.add(SUPER_BLINKS.str);
+  const wanted = new Set([bought[0] ?? SUPER_BLINKS[attr] ?? (c.isMelee(heroId) ? SUPER_BLINKS.str : SUPER_BLINKS.agi)]);
   const present = new Set(g.itemCategories.flatMap((cat) => cat.items));
   const items: string[] = [];
   for (const name of [
@@ -812,22 +905,32 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
     const pair = keptPair || pairs[0];
     const withPair = <T extends { item: string }>(list: T[], all: T[], item?: string) =>
       item && !list.some((n) => n.item === item) && all.find((n) => n.item === item) ? [...list, all.find((n) => n.item === item)!] : list;
-    const trinkets = withPair(steady(ranked("trinket"), opt.neutralsPerTier), ranked("trinket"), pair?.trinket);
+    // 7.42+: one random trinket is offered from each pool, so never recommend two from the same pool.
+    const poolOf = (i: string) => t.pools?.findIndex((p) => p.includes(i)) ?? -1;
+    const onePerPool = <T extends { item: string }>(list: T[]) =>
+      list.filter((n, k) => poolOf(n.item) < 0 || !list.slice(0, k).some((m) => poolOf(m.item) === poolOf(n.item)));
+    const trinkets = onePerPool(withPair(steady(onePerPool(ranked("trinket")), opt.neutralsPerTier), ranked("trinket"), pair?.trinket));
     const enh = withPair(steady(ranked("enhancement"), 1), ranked("enhancement"), pair?.enhancement);
     // No pick data: the hero's own options for this tier, attribute pool first (it holds the attribute-specific ones).
     const fallback = enh.length ? [] : [...Object.keys(t.enhancements[pool] ?? {}), ...Object.keys(t.enhancements.global ?? {})].filter((i, k, a) => a.indexOf(i) === k);
     // No trinket pick data (Tier 5 unlocks so late that few games reach it): list the tier's trinkets so the
     // guide still shows what you can pick. The game offers a random few of them.
     const trinketFallback = trinkets.length ? [] : (t.trinkets ?? []).filter((i) => c.item(i));
-    const offered = t.trinketOptions ? `the game offers ${t.trinketOptions} of these at random` : "the game offers a few of these at random";
+    const offered = t.pools?.length ? `the game offers one random item from each of its ${t.pools.length} item groups` : t.trinketOptions ? `the game offers ${t.trinketOptions} of these at random` : "the game offers a few of these at random";
     for (const i of trinketFallback) tip(c, g, i, "NEUTRAL", `Tier ${tier} option · no pick data yet; ${offered}`);
     const posLabel = `Pos ${stats.position} players`;
-    for (const n of trinkets) tip(c, g, n.item, "NEUTRAL", `Tier ${tier} · ${n.pooled ? `popular with ${posLabel} (all heroes): ` : ""}${pct(n.pr)} picked · ${pct(n.winRate)} WR`);
+    for (const n of trinkets) {
+      tip(c, g, n.item, "NEUTRAL", `Tier ${tier} · ${n.pooled ? `popular with ${posLabel} (all heroes): ` : ""}${pct(n.pr)} picked · ${pct(n.winRate)} WR`);
+      const mates = t.pools?.[poolOf(n.item)]?.filter((i) => i !== n.item && c.item(i)) ?? [];
+      if (mates.length) g.itemTooltips.set(n.item, `${g.itemTooltips.get(n.item)}\n\nOFFERED\nThe game offers one random item from each of the ${t.pools!.length} item groups. This one shares a group with ${mates.map(name).join(" and ")}, so only one of the ${mates.length + 1} can be offered. If it isn't offered, pick from what is.`);
+    }
     for (const n of enh) shownEnh.set(n.item, [...(shownEnh.get(n.item) ?? []), { tier, pr: n.pr, winRate: n.winRate, pooled: n.pooled }]);
     for (const i of fallback) shownEnh.set(i, [...(shownEnh.get(i) ?? []), { tier }]);
-    if (pair) {
-      const stat = `(${pct(pair.pr)} of pairs, ${pct(pair.winRate)} WR${pair.pooled ? `, all Pos ${stats.position}` : ""})`;
-      for (const [item, other] of [[pair.trinket, pair.enhancement], [pair.enhancement, pair.trinket]])
+    // A pair whose trinket shares an item group with a better-picked one isn't shown: it can't appear alongside it.
+    const pairShown = pair && trinkets.some((n) => n.item === pair.trinket) ? pair : undefined;
+    if (pairShown) {
+      const stat = `(${pct(pair!.pr)} of pairs, ${pct(pair!.winRate)} WR${pair!.pooled ? `, all Pos ${stats.position}` : ""})`;
+      for (const [item, other] of [[pair!.trinket, pair!.enhancement], [pair!.enhancement, pair!.trinket]])
         bestWith.set(item, [...(bestWith.get(item) ?? []), `- Tier ${tier}: ${name(other)} ${stat}`]);
     }
     const items = [...trinkets.map((n) => n.item), ...trinketFallback, ...enh.map((n) => n.item), ...fallback];
@@ -840,7 +943,7 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
     ];
     const pairStat = pair ? `(${pct(pair.pr)} of pairs, ${pct(pair.winRate)} WR${pair.pooled ? `, all Pos ${stats.position}` : ""})` : "";
     const sameAsTop = pair && trinkets[0]?.item === pair.trinket && enh[0]?.item === pair.enhancement;
-    const best = !pair ? "" : sameAsTop ? `; most often picked together ${pairStat}` : `; most picked pair: ${name(pair.trinket)} + ${name(pair.enhancement)} ${pairStat}`;
+    const best = !pairShown ? "" : sameAsTop ? `; most often picked together ${pairStat}` : `; most picked pair: ${name(pair.trinket)} + ${name(pair.enhancement)} ${pairStat}`;
     if (parts.length) lines.push(`Tier ${tier}${t.startTime ? ` (${t.startTime})` : ""}: ${parts.join(" + ")}${best}`);
   }
   for (const [item, tiers] of shownEnh) enhancementTip(c, g, item, tiers, pool);
