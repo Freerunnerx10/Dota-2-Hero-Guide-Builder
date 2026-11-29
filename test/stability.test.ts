@@ -81,3 +81,9 @@ test("build plan minutes count as stat minutes, not as a new guide", () => {
   assert.equal(adviceDiffers(g(19), g(21)), false);
   assert.equal(adviceDiffers(g(19), g(23)), true);
 });
+
+test("a new group order counts as a change, even for groups that are otherwise noisy", () => {
+  const g = (...titles: string[]) => `"guidedata"\n{\n${titles.map((t) => `\t\t\t"${t}"\n\t\t\t{\n\t\t\t\t"item"\t\t"item_tango"\n\t\t\t}\n`).join("")}}\n`;
+  assert.equal(adviceDiffers(g("Losing Lane — Regen & Survival", "Offlane Items — Laning"), g("Offlane Items — Laning", "Losing Lane — Regen & Survival")), true);
+  assert.equal(adviceDiffers(g("Losing Lane — Regen & Survival", "Offlane Items — Laning"), g("Losing Lane — Regen & Survival")), false, "a noisy group coming and going alone doesn't");
+});

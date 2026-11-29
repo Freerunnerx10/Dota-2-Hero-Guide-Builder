@@ -11,7 +11,7 @@ HOW TO READ
 - Starting Items: the most common opening that fits your 600 starting gold.
 - Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.
 - Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
-- 'Offlane Items' groups are common picks for this position: choose by matchup.
+- 'Offlane Items — Laning' are common lane picks for this position, and Losing Lane is what to buy if the lane goes badly. Mid Game — Situational ends with this position's common mid game picks: choose by matchup.
 - Neutral Tier groups: the game offers one random item from each of its item groups, so take the listed item when it's offered, otherwise pick from what is.
 
 BUILD PLAN (the core items, in order)
@@ -76,12 +76,12 @@ Weak against:
 - Naga Siren: their Ensnare (with Aghanim's Scepter) answers your Counter Helix
 - Phantom Assassin: their Fan of Knives (with Aghanim's Scepter) answers your Counter Helix
 
-Guide and data updated: 29/11/2026 11:28 UTC"
+Guide and data updated: 29/11/2026 11:53 UTC"
 	"GuideRevision"		"1"
 	"AssociatedWorkshopItemID"		"0x0000000000000000"
 	"OriginalCreatorID"		"0x0000000000000000"
 	"GuideFormatVersion"		"2"
-	"TimeUpdated"		"0x000000006B0C0C72"
+	"TimeUpdated"		"0x000000006B0C123B"
 	"TimePublished"		"0x0000000000000000"
 	"ItemBuild"
 	{
@@ -95,18 +95,18 @@ Guide and data updated: 29/11/2026 11:28 UTC"
 				"item"		"item_branches"
 				"item"		"item_tango"
 			}
+			"Offlane Items — Laning"
+			{
+				"item"		"item_helm_of_iron_will"
+				"item"		"item_orb_of_corrosion"
+				"item"		"item_ring_of_health"
+			}
 			"Losing Lane — Regen & Survival"
 			{
 				"item"		"item_flask"
 				"item"		"item_enchanted_mango"
 				"item"		"item_bracer"
 				"item"		"item_infused_raindrop"
-			}
-			"Offlane Items — Laning"
-			{
-				"item"		"item_helm_of_iron_will"
-				"item"		"item_orb_of_corrosion"
-				"item"		"item_ring_of_health"
 			}
 			"Early Game (0-12 min)"
 			{
@@ -128,10 +128,6 @@ Guide and data updated: 29/11/2026 11:28 UTC"
 			{
 				"item"		"item_ultimate_scepter"
 				"item"		"item_lotus_orb"
-			}
-			"Offlane Items — Mid Game"
-			{
-				"item"		"item_vanguard"
 				"item"		"item_crimson_guard"
 				"item"		"item_pipe"
 				"item"		"item_heavens_halberd"
@@ -607,26 +603,6 @@ Perseverance, Vanguard
 
 COUNTERED BY
 No direct counter: it only gives attributes or health."
-			"item_vanguard"		"ROLE · Offlane option · 12% picked · 50% WR · avg min 11
-
-WHAT IT DOES
-Stats: +250 Health, +4.5 Health Regeneration
-PASSIVE - Damage Block: Grants a 60% chance to block 50 damage from incoming attacks on melee heroes, and 25 damage on ranged.
-
-USE IT FOR
-Damage block and health.
-
-BUY IT WHEN
-Buy vs mixed right-click harass.
-
-PAIRS WITH
-- Crimson Guard: both block damage; stack them on a tank.
-
-BUILDS INTO
-Crimson Guard
-
-COUNTERED BY
-- Armor: Orb of Blight, Orb of Corrosion, Desolator, Assault Cuirass; heroes: Slardar (Corrosive Haze), Dazzle (Weave), Templar Assassin (Meld). Armor reduction lowers it; magic damage ignores armor."
 			"item_crimson_guard"		"ROLE · Offlane option · 8% picked · 54% WR · avg min 22
 
 WHAT IT DOES

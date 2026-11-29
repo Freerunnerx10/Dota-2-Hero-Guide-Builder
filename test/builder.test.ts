@@ -71,7 +71,7 @@ test("item groups, talents in the ability order, and tooltips", () => {
   const cats = Object.fromEntries(g.itemCategories.map((x) => [x.title, x.items]));
   assert.deepEqual(cats["Early Game (0-12 min)"], ["item_magic_wand", "item_phase_boots"]);
   assert.deepEqual(cats["Mid Game (12-35 min)"], ["item_blade_mail", "item_blink"]);
-  assert.deepEqual(cats["Mid Game — Situational"], ["item_lotus_orb"]);
+  assert.equal(cats["Mid Game — Situational"][0], "item_lotus_orb", "the hero's own picks first, then the role's");
   assert.ok(cats["Neutral Tier 1 (0:00)"]?.includes("item_enhancement_brawny"));
   assert.equal(g.abilityOrder.get(10), "special_bonus_unique_axe_8");
   assert.equal(g.abilityOrder.get(25), "special_bonus_unique_axe_2");
@@ -175,7 +175,8 @@ test("role item groups, late situational and super-late situational", async () =
   const titles = g.itemCategories.map((x) => x.title);
   assert.ok(titles.indexOf("Losing Lane — Regen & Survival") < titles.findIndex((t) => t.startsWith("Mid Game")), "right after the early game");
   assert.match(g.itemTooltips.get("item_flask")!, /^LOSING LANE · /);
-  assert.ok(cats["Offlane Items — Mid Game"]?.includes("item_crimson_guard"));
+  assert.ok(cats["Mid Game — Situational"]?.includes("item_crimson_guard"), "the role's mid game picks join Mid Game — Situational");
+  assert.ok(!titles.some((t) => / Items — Mid Game$/.test(t)));
   assert.deepEqual(cats["Late Game — Situational"]?.slice(0, 2), ["item_shivas_guard", "item_assault"], "late items at a lower pick-rate bar");
   assert.ok(cats["Super Late & Turbo — Situational"]?.length);
   const shown = g.itemCategories.filter((x) => !/Starting|Neutral/.test(x.title)).flatMap((x) => x.items);
@@ -424,8 +425,7 @@ test("item groups in play order, one Blink upgrade, parts of shown items dropped
   const ranks = titles.map(groupRank);
   assert.deepEqual(ranks, [...ranks].sort((a, b) => a - b), `groups out of order: ${titles.join(" | ")}`);
   const at = (re: RegExp) => titles.findIndex((t) => re.test(t));
-  assert.ok(at(/^Losing Lane/) < at(/ Items — Laning$/) && at(/ Items — Laning$/) < at(/^Early Game \(/), "lane groups sit together before the core");
-  assert.ok(at(/^Mid Game — Situational/) < at(/ Items — Mid Game$/));
+  assert.ok(at(/ Items — Laning$/) < at(/^Losing Lane/) && at(/^Losing Lane/) < at(/^Early Game \(/), "lane groups sit together before the core");
   const items = g.itemCategories.flatMap((x) => x.items);
   assert.ok(items.includes("item_octarine_core"));
   assert.ok(!items.includes("item_soul_booster"), "Soul Booster is bought on the way to Octarine Core");

@@ -132,7 +132,17 @@ export function refreshDue(oldText: string, days = 7, now = Date.now()): boolean
  * True when newText says something different from oldText (beyond small stat drift). Neutral items and matchups
  * are left out of the comparison unless `all` is set (`installGuides` sets it once a guide is a week old).
  */
+/** Item group titles in order (the Items block of a guide). */
+function groupTitles(text: string): string[] {
+  return [...text.matchAll(/^\t\t\t"([^"\n]+)"\n\t\t\t\{/gm)].map((m) => m[1]);
+}
+
 export function adviceDiffers(oldText: string, newText: string, rule: ChangeRule = DEFAULT_CHANGE_RULE, all = false): boolean {
+  // A new layout counts even where the groups are noisy: the groups both guides have, in a different order.
+  const before = groupTitles(oldText);
+  const after = groupTitles(newText);
+  const common = (list: string[], other: string[]) => list.filter((t) => other.includes(t)).join("|");
+  if (common(before, after) !== common(after, before)) return true;
   const a = skeleton(all ? oldText : withoutNoisy(oldText));
   const b = skeleton(all ? newText : withoutNoisy(newText));
   if (a.shape !== b.shape || a.numbers.length !== b.numbers.length) return true;

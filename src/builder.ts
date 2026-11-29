@@ -160,7 +160,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
       ...(g.itemCategories.some((cat) => cat.title === CAT_STARTING_ALT) ? ["- 'Alternative Start' is a different opening: buy it instead of the Starting Items, not as well."] : []),
       "- Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.",
       "- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.",
-      `- '${ROLE_ITEMS[stats.position]?.name ?? "Role"} Items' groups are common picks for this position: choose by matchup.`,
+      `- '${ROLE_ITEMS[stats.position]?.name ?? "Role"} Items — Laning' are common lane picks for this position, and Losing Lane is what to buy if the lane goes badly. Mid Game — Situational ends with this position's common mid game picks: choose by matchup.`,
       ...(c.neutrals.some((t) => t.pools?.length) ? ["- Neutral Tier groups: the game offers one random item from each of its item groups, so take the listed item when it's offered, otherwise pick from what is."] : []),
     ] },
     { name: "build plan", priority: 9, lines: section("BUILD PLAN (the core items, in order)", buildPlanLines(c, g, stats)) },
@@ -624,17 +624,16 @@ function dropPartsOfShown(c: Constants, g: Guide, pool: ItemStat[]) {
 }
 
 /**
- * Item groups in the order you need them: the opening, what to do in lane (Losing Lane and the role's laning
- * options next to each other), then each phase's core and situational items with the role's options for that
- * phase, the super-late groups, and the neutral tiers last. The sort is stable, so Lone Druid's Spirit Bear and
+ * Item groups in the order you need them: the opening, what to do in lane (the role's laning options, then
+ * Losing Lane), then each phase's core and situational items, the super-late groups, and the neutral tiers last. The sort is stable, so Lone Druid's Spirit Bear and
  * Lone Druid groups keep their order within a phase.
  */
 export function groupRank(title: string): number {
   if (title === CAT_STARTING) return 0;
   if (title === CAT_STARTING_ALT) return 1;
   if (/^Boots/.test(title)) return 2;
-  if (/^Losing Lane/.test(title)) return 3;
-  if (/ Items — Laning$/.test(title)) return 4;
+  if (/ Items — Laning$/.test(title)) return 3;
+  if (/^Losing Lane/.test(title)) return 4;
   if (/^Neutral Tier (\d)/.test(title)) return 20 + Number(/^Neutral Tier (\d)/.exec(title)![1]);
   if (/^Super Late & Turbo — Situational/.test(title)) return 14;
   if (/^Super Late/.test(title)) return 13;
@@ -735,20 +734,34 @@ function roleTip(c: Constants, g: Guide, item: string, role: string, pool: ItemS
   tip(c, g, item, "ROLE", e ? `${role} option · ${statLine(e)}` : `${role} option · a common pick for this role`);
 }
 
-/** "Offlane Items — Laning" / "— Mid Game": what a player in this position usually picks from, by matchup. */
+/** A Mid Game — Situational group holds at most this many items once the role's mid game picks are added. */
+const MID_SIT_MAX = 10;
+
+/**
+ * "Offlane Items — Laning": what a player in this position usually picks from in lane, by matchup. The role's mid
+ * game picks go at the end of "Mid Game — Situational" rather than a group of their own, so each phase is one
+ * place to look (owner's request, 29/11/2026).
+ */
 function addRoleItems(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[], opt: BuilderOptions) {
   const role = ROLE_ITEMS[stats.position];
   if (!role) return;
-  for (const [phase, list] of [["Laning", role.laning], ["Mid Game", role.mid]] as const) {
-    const items = rolePicks(c, g, stats, pool, list, opt.roleItemsPerGroup, opt, `${role.name} Items — ${phase}`);
-    if (!items.length) continue;
+  const laning = rolePicks(c, g, stats, pool, role.laning, opt.roleItemsPerGroup, opt, `${role.name} Items — Laning`);
+  if (laning.length) {
     // Wards go together: show both kinds side by side, even if one is already in the starting items.
     const WARDS = ["item_ward_observer", "item_ward_sentry"];
-    const ward = items.findIndex((i) => WARDS.includes(i));
-    if (ward >= 0) for (const w of WARDS) if (!items.includes(w)) items.splice(ward + 1, 0, w);
-    g.itemCategories.push({ title: `${role.name} Items — ${phase}`, items });
-    for (const i of items) roleTip(c, g, i, role.name, pool);
+    const ward = laning.findIndex((i) => WARDS.includes(i));
+    if (ward >= 0) for (const w of WARDS) if (!laning.includes(w)) laning.splice(ward + 1, 0, w);
+    g.itemCategories.push({ title: `${role.name} Items — Laning`, items: laning });
+    for (const i of laning) roleTip(c, g, i, role.name, pool);
   }
+  const prefix = g.hero === "lone_druid" ? "Lone Druid — " : "";
+  let sit = g.itemCategories.find((cat) => cat.title === `${prefix}Mid Game — Situational`);
+  const room = Math.max(3, MID_SIT_MAX - (sit?.items.length ?? 0));
+  const mid = rolePicks(c, g, stats, pool, role.mid, Math.min(opt.roleItemsPerGroup, room), opt, `${prefix}Mid Game — Situational`);
+  if (!mid.length) return;
+  if (!sit) g.itemCategories.push((sit = { title: `${prefix}Mid Game — Situational`, items: [] }));
+  sit.items.push(...mid);
+  for (const i of mid) roleTip(c, g, i, role.name, pool);
 }
 
 const SUPER_LATE_SIT = "Super Late & Turbo — Situational";
