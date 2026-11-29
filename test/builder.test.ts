@@ -451,3 +451,24 @@ test("7.42 neutral pools: never two trinkets the game can't offer together", asy
   assert.ok(t1.includes(a) && t1.includes(other) && !t1.includes(b), t1.join(", "));
   assert.match(g.itemTooltips.get(a)!, /OFFERED\nThe game offers one random item from each of the 4 item groups/);
 });
+
+test("skill orders the game can't follow are repaired, and stale talents are never picked", async () => {
+  const { repairOrder } = await import("../src/builder.js");
+  const { skillOrderProblems } = await import("../src/data-checks.js");
+  const levels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18];
+  // Io Pos 2 on 29/11/2026: the ultimate skipped at 12, so Tether got a fifth point at 16.
+  const seq = ["s", "t", "s", "o", "s", "r", "s", "o", "o", "o", "t", "t", "t", "t", "r"].map((x) => ({ s: "wisp_spirits", t: "wisp_tether", o: "wisp_overcharge", r: "wisp_relocate" })[x]!);
+  const g = { hero: "wisp", abilityOrder: new Map(levels.map((l, i) => [l, seq[i]])) } as unknown as Parameters<typeof repairOrder>[0];
+  const text = () => `"Hero" "wisp"\n"AbilityOrder"\n{\n${[...g.abilityOrder].map(([l, a]) => `"${l}" "${a}"`).join("\n")}\n}`;
+  assert.match(skillOrderProblems(text()).join(), /level 16: wisp_tether can't be at level 5/);
+  repairOrder(g, "wisp_relocate", ["wisp_spirits", "wisp_overcharge", "wisp_tether"]);
+  assert.deepEqual(skillOrderProblems(text()), []);
+  assert.equal(g.abilityOrder.get(16), "wisp_relocate");
+  // A talent the hero doesn't have at that level (replaced by a patch) is reported.
+  assert.match(skillOrderProblems(`"Hero" "axe"\n"AbilityOrder"\n{\n"10" "special_bonus_hp_150"\n}`, { axe: [{ name: "special_bonus_hp_175", level: 10 }] }).join(), /isn't a level 10 talent/);
+  // Carried-over stats with an old talent: the guide picks a current one.
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const real = c.talents("axe").filter((t) => t.level === 10);
+  const stale = buildGuide(c, { ...SAMPLE_AXE, talents: [{ name: "special_bonus_hp_150", level: 10, pr: 0.9, winRate: 0.5 }, { name: real[1].name, level: 10, pr: 0.1, winRate: 0.5 }] }, 0, "7.41f");
+  assert.equal(stale.abilityOrder.get(10), real[1].name);
+});

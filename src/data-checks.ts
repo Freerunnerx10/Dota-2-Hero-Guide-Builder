@@ -60,7 +60,34 @@ export interface StatsOutcome {
 }
 
 /** Problems with a finished build: the guides it wrote, yesterday's count and STRATZ's outcome. */
-export function checkBuild(guides: BuiltGuide[], prevCount: number, stratz?: StatsOutcome, stratzExpected = false, known?: Set<string>): string[] {
+/** The hero's current talents (knowledge/game/talents.json), to check each guide's talent picks. */
+export type HeroTalents = Record<string, { name: string; level: number }[]>;
+
+/**
+ * Skill order problems the game can't follow, so it highlights nothing at that level: a talent the hero doesn't
+ * have at that level (e.g. replaced by a patch), or a skill taken too early (level k of a skill needs hero level
+ * 2k-1) or more than 4 times. Invoker's orbs go higher, so he is skipped for the count.
+ */
+export function skillOrderProblems(text: string, talents?: HeroTalents): string[] {
+  const hero = /"Hero"\s*"(\w+)"/.exec(text)?.[1] ?? "";
+  const body = /"AbilityOrder"\s*\{([^}]*)\}/.exec(text)?.[1] ?? "";
+  const out: string[] = [];
+  const taken = new Map<string, number>();
+  const heroTalents = talents?.[hero];
+  for (const [, lvl, ab] of body.matchAll(/"(\d+)"\s+"([a-z0-9_]+)"/g)) {
+    const level = Number(lvl);
+    if (ab.startsWith("special_bonus")) {
+      if (heroTalents?.length && !heroTalents.some((t) => t.name === ab && t.level === level)) out.push(`level ${level}: ${ab} isn't a level ${level} talent of this hero now`);
+      continue;
+    }
+    const k = (taken.get(ab) ?? 0) + 1;
+    taken.set(ab, k);
+    if (2 * k - 1 > level || (k > 4 && hero !== "invoker")) out.push(`level ${level}: ${ab} can't be at level ${k} yet`);
+  }
+  return out;
+}
+
+export function checkBuild(guides: BuiltGuide[], prevCount: number, stratz?: StatsOutcome, stratzExpected = false, known?: Set<string>, heroTalents?: HeroTalents): string[] {
   const out: string[] = [];
   if (!guides.length) return ["The build wrote no guides."];
   if (prevCount && guides.length < prevCount * 0.9) out.push(`Only ${guides.length} guides built (yesterday ${prevCount}).`);
@@ -86,5 +113,8 @@ export function checkBuild(guides: BuiltGuide[], prevCount: number, stratz?: Sta
       for (const m of new Set([...g.text.matchAll(/"item"\s+"(item_[a-z0-9_]+)"/g)].map((x) => x[1]))) if (!known.has(m)) gone.set(m, (gone.get(m) ?? 0) + 1);
     if (gone.size) out.push(`Guides list items the current game doesn't have: ${[...gone].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([i, n]) => `${i} (${n} guides)`).join(", ")}.`);
   }
+  const badSkills = guides.map((g) => ({ name: g.name, problems: skillOrderProblems(g.text, heroTalents) })).filter((x) => x.problems.length);
+  if (badSkills.length)
+    out.push(`${badSkills.length} guides have skill orders the game can't follow: ${badSkills.slice(0, 5).map((x) => `${x.name} (${x.problems[0]})`).join("; ")}.`);
   return out;
 }

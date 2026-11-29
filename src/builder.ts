@@ -1025,8 +1025,33 @@ export function mainSkills(c: Constants, hero: string, sequence: string[]): stri
   return sequence.map((a) => (own.has(a) ? a : SUB_SKILL[a] && own.has(SUB_SKILL[a]) ? SUB_SKILL[a] : ""));
 }
 
+/**
+ * Makes the skill order one the game can follow, or it highlights nothing at that level: a skill can reach level k
+ * at hero level 2k-1 at the earliest and has 4 levels, the ultimate gets a point at 6, 12 and 18. Stats can break
+ * this (Io Pos 2 on 29/11/2026: the ultimate skipped at 12, so Tether got a fifth point at 16); the point goes to
+ * the ultimate if it's behind, else the next skill that can take it. Invoker's orbs go past 4, so he's left alone.
+ */
+export function repairOrder(g: Guide, ult: string | undefined, priority: string[]) {
+  if (g.hero === "invoker") return;
+  const count = new Map<string, number>();
+  for (const level of ABILITY_LEVELS) {
+    const ab = g.abilityOrder.get(level);
+    if (!ab) continue;
+    const legal = (a: string) => {
+      const k = (count.get(a) ?? 0) + 1;
+      return a === ult ? k <= Math.min(3, Math.floor(level / 6)) : k <= 4 && 2 * k - 1 <= level;
+    };
+    const pick = legal(ab) ? ab : [...(ult ? [ult] : []), ...priority].find(legal) ?? ab;
+    g.abilityOrder.set(level, pick);
+    count.set(pick, (count.get(pick) ?? 0) + 1);
+  }
+}
+
 function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt: BuilderOptions = defaultOptions) {
-  let [main, alt] = stats.skillOrders.map((o) => ({ ...o, sequence: mainSkills(c, g.hero, o.sequence) }));
+  // Only orders made of skills the hero has now (a patch can remove or rename one); all of them if none qualify.
+  const have = new Set((c.heroFeed(g.hero)?.abilities ?? []).map((a) => a.name));
+  const live = stats.skillOrders.filter((o) => !have.size || o.sequence.every((a) => have.has(a)));
+  let [main, alt] = (live.length ? live : stats.skillOrders).map((o) => ({ ...o, sequence: mainSkills(c, g.hero, o.sequence) }));
   // No order at all: still explain every skill.
   if (!main?.sequence.length)
     for (const a of c.heroFeed(g.hero)?.abilities ?? [])
@@ -1068,6 +1093,7 @@ function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes, o
       g.abilityOrder.set(level, pick);
       points.set(pick, (points.get(pick) ?? 0) + 1);
     }
+    repairOrder(g, ult, priority);
 
     const display = (internal: string) => c.feedAbility(internal)?.title ?? c.abilityDisplay(internal);
     const levelsOf = new Map<string, number[]>();
@@ -1098,7 +1124,10 @@ function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes, o
 function addTalents(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt: BuilderOptions = defaultOptions) {
   const title = (name: string) => c.talent(name)?.title ?? c.abilityDisplay(name);
   for (const level of TALENT_LEVELS) {
-    const opts = stats.talents.filter((t) => t.level === level).sort((a, b) => b.pr - a.pr);
+    // Only talents the hero has now: a talent a patch replaced (7.42: Gyrocopter's level 10 +150 Health became
+    // +175, a new talent) can linger in carried-over stats, and the game then highlights nothing at that level.
+    const current = new Set(c.talents(g.hero).filter((t) => t.level === level).map((t) => t.name));
+    const opts = stats.talents.filter((t) => t.level === level && (!current.size || current.has(t.name))).sort((a, b) => b.pr - a.pr);
     if (!opts.length) {
       // No pick data for this level from any position: keep the installed guide's talent, else the first option,
       // so every level still has a talent picked. The overview and tooltip say there's no pick data.

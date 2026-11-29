@@ -19,9 +19,16 @@ test("game data check: catches the 7.42 neutral layout change and sudden drops",
   assert.match(checkGameData({ ...good, patch: undefined }).join(), /No current patch/);
 });
 
+// A skill order the game can follow: three skills in turn, the ultimate at 6/12/18, talents at 10/15/20/25.
+const ORDER: [number, string][] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 25].map((l, _, all) => {
+  if ([10, 15, 20, 25].includes(l)) return [l, "special_bonus_x"];
+  if ([6, 12, 18].includes(l)) return [l, "axe_culling_blade"];
+  const basic = all.filter((x) => x <= l && ![6, 10, 12, 15, 18, 20, 25].includes(x)).length - 1;
+  return [l, ["axe_berserkers_call", "axe_battle_hunger", "axe_counter_helix"][basic % 3]];
+});
 const guide = (neutral: boolean) => ({
   name: "x.build",
-  text: `"Early Game (0-12 min)"\n{\n"item"\t\t"item_blink"\n}\n"Neutral Tier 1 (0:00)"\n{\n${neutral ? `"item"\t\t"item_chipped_vest"\n` : ""}"item"\t\t"item_enhancement_brawny"\n}\n"AbilityOrder"\n{\n${Array.from({ length: 25 }, (_, i) => `"${i + 1}"\t\t"${[10, 15, 20, 25].includes(i + 1) ? "special_bonus_x" : "axe_counter_helix"}"`).join("\n")}\n}`,
+  text: `"Early Game (0-12 min)"\n{\n"item"\t\t"item_blink"\n}\n"Neutral Tier 1 (0:00)"\n{\n${neutral ? `"item"\t\t"item_chipped_vest"\n` : ""}"item"\t\t"item_enhancement_brawny"\n}\n"AbilityOrder"\n{\n${ORDER.map(([l, a]) => `"${l}"\t\t"${a}"`).join("\n")}\n}`,
 });
 
 test("build check: neutral items, skill orders, talents, counts, STRATZ", () => {

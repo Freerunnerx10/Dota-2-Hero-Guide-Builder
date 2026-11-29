@@ -20,11 +20,16 @@ function knownItems(): Set<string> | undefined {
   return known;
 }
 
+function heroTalents() {
+  const file = "knowledge/game/talents.json";
+  return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).heroes : undefined;
+}
+
 export function runCheckBuild(dir: string, prevDir?: string, statsFile = "knowledge/stats/latest.json"): string[] {
   const list = (d: string) => (existsSync(d) ? readdirSync(d).filter((f) => f.endsWith(".build")) : []);
   const guides = list(dir).map((name) => ({ name, text: readFileSync(join(dir, name), "utf8") }));
   const stratz = existsSync(statsFile) ? JSON.parse(readFileSync(statsFile, "utf8")).stratz : undefined;
-  return checkBuild(guides, prevDir ? list(prevDir).length : 0, stratz, !!process.env.STRATZ_TOKEN, knownItems());
+  return checkBuild(guides, prevDir ? list(prevDir).length : 0, stratz, !!process.env.STRATZ_TOKEN, knownItems(), heroTalents());
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
