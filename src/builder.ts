@@ -288,8 +288,11 @@ export function matchups(c: Constants, hero: string): { strong: string[]; weak: 
 }
 
 /** MATCHUPS from STRATZ win rates, with the skill reason (from the counter data) where there is one. */
-function winRateMatchupLines(c: Constants, hero: string, m: NonNullable<BuildStats["matchups"]>, bracket: string): string[] {
+function winRateMatchupLines(c: Constants, hero: string, all: NonNullable<BuildStats["matchups"]>, bracket: string): string[] {
   liveData(c);
+  // A hero newer than the game data on this PC (STRATZ already lists Bex) is left out rather than crashing the run.
+  const known = <T extends { heroId: number }>(list: T[] | undefined) => list?.filter((x) => !!c.hero(x.heroId));
+  const m = { ...all, best: known(all.best)!, worst: known(all.worst)!, allies: known(all.allies) };
   const line = (x: (typeof m.best)[number], strong: boolean) => {
     const other = c.heroShortName(x.heroId);
     const e = strong ? edges(hero, other) : edges(other, hero);
