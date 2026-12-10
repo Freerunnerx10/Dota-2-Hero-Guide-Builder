@@ -106,6 +106,11 @@ test("positions: new ones worth a guide, and fading ones", async () => {
   const r = positionReport([{ heroId: 14, position: 3 }, { heroId: 14, position: 2 }], stats, () => 30);
   assert.deepEqual(r.newPositions.map((n) => n.position), [4], "Pos 4 is 25%; Pos 5 at 12% is under the 15% bar");
   assert.deepEqual(r.fading.map((n) => n.position), [2], "Pos 2 is 3% of games");
+  // A hero with no guides at all (Bex, id 150): its main positions come back as new, marked newHero.
+  const withBex = new Map([...stats, mk(150, 2, 400), mk(150, 5, 500), mk(150, 1, 20)]);
+  const nb = positionReport([{ heroId: 14, position: 3 }], withBex, () => 30, [150]);
+  assert.deepEqual(nb.newPositions.filter((n) => n.heroId === 150).map((n) => [n.position, n.newHero]), [[5, true], [2, true]]);
+  assert.ok(!nb.fading.some((n) => n.heroId === 150), "nothing fades for a hero with no guides");
 });
 
 test("daily summary says why STRATZ data is missing", async () => {

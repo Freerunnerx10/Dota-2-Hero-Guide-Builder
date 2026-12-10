@@ -106,6 +106,16 @@ export function findSteamGuidesDir(): { dir?: string; problem?: string } {
 
 export const steamGuidesDir = (): string | undefined => findSteamGuidesDir().dir;
 
+/**
+ * Heroes the owner doesn't want guides for (local.config.json "skipHeroes", short names like "meepo"), so
+ * --add-new-positions doesn't build them back after their guides were removed on purpose.
+ */
+export function skippedHeroes(): string[] {
+  if (!existsSync(LOCAL_CONFIG)) return [];
+  const list = JSON.parse(readFileSync(LOCAL_CONFIG, "utf8")).skipHeroes;
+  return Array.isArray(list) ? list.map((h: string) => String(h).toLowerCase().replace(/^npc_dota_hero_/, "")) : [];
+}
+
 /** Remembers the guides folder for later runs (local.config.json, not committed). */
 export function saveGuidesDir(dir: string) {
   const cfg = existsSync(LOCAL_CONFIG) ? JSON.parse(readFileSync(LOCAL_CONFIG, "utf8")) : {};

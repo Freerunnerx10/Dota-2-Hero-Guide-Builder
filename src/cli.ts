@@ -7,7 +7,7 @@ import { DEFAULT_CHANGE_RULE, readPrevious } from "./stability.js";
 import { positionReport, type PositionNote } from "./position-report.js";
 import { Constants } from "./constants.js";
 import { guideFilename, renderGuide, type Guide } from "./guide.js";
-import { findSteamGuidesDir, installGuides, saveGuidesDir, scanInstalled } from "./install.js";
+import { findSteamGuidesDir, installGuides, saveGuidesDir, scanInstalled, skippedHeroes } from "./install.js";
 import { collectStats, defaultCollectOptions, loadStats, statsKey } from "./stats/collect.js";
 import type { BuildStats } from "./stats/types.js";
 
@@ -30,7 +30,8 @@ Usage: npm start -- [hero ...] [options]
   --max-tooltip N        cap each item/skill tooltip at N characters (drops trailing sections, counters first)
   --min-change N         with --install: rewrite a guide only if a pick/win rate moved N+ points (default 5)
                          or anything else changed (items, skills, talents, text, game values)
-  --add-new-positions    with --installed: also build guides for positions a hero is now played in (15%+ of its
+  --add-new-positions    with --installed: also build guides for heroes you have none for (e.g. a new hero; skip some
+                         with "skipHeroes" in local.config.json) and for positions a hero is now played in (15%+ of its
                          games) that you have no guide for. Without it they are only listed.
   --force-update         with --install: rewrite every guide, even unchanged ones, and ignore the buffers
                          that keep items in their group (useful right after a big patch or a tool fix)
@@ -91,10 +92,15 @@ async function main() {
   }
   if (!targets.length) throw new Error("Nothing to build: name heroes, or use --all-heroes or --installed.");
 
-  // With --installed, also look at the other positions of the same heroes, to spot new or fading positions.
+  // With --installed, also look at the other positions of the same heroes, to spot new or fading positions. With
+  // --add-new-positions, heroes with no guide at all (a new hero like Bex) are looked at too, minus skipHeroes.
   const installedTargets = fromInstalled ? [...targets] : [];
+  const skip = new Set(skippedHeroes());
+  const otherHeroes = fromInstalled && flag("add-new-positions")
+    ? c.allHeroIds().filter((id) => !targets.some((t) => t.heroId === id) && !skip.has(c.heroShortName(id)))
+    : [];
   const pullTargets = fromInstalled
-    ? [...new Set(targets.map((t) => t.heroId))].flatMap((heroId) => positions.map((position) => ({ heroId, position })))
+    ? [...new Set([...targets.map((t) => t.heroId), ...otherHeroes])].flatMap((heroId) => positions.map((position) => ({ heroId, position })))
     : targets;
 
   // Stats.
@@ -102,8 +108,8 @@ async function main() {
     ? loadStats()
     : await collectStats(c, pullTargets, { ...defaultCollectOptions, maxRequests: +(val("max-requests") ?? defaultCollectOptions.maxRequests), parseRequests: +(val("parse-requests") ?? defaultCollectOptions.parseRequests) });
   const minMatchesFor = (s: BuildStats) => +(val("min-matches") ?? (s.sources.includes("STRATZ") ? 30 : 8));
-  const report = fromInstalled ? positionReport(installedTargets, stats, minMatchesFor) : { newPositions: [], fading: [] };
-  const label = (n: PositionNote) => `${c.hero(n.heroId).localized_name} ${POSITION_LABELS[n.position]} (Pos ${n.position}, ${Math.round(n.share * 100)}% of its games)`;
+  const report = fromInstalled ? positionReport(installedTargets, stats, minMatchesFor, otherHeroes) : { newPositions: [], fading: [] };
+  const label = (n: PositionNote) => `${c.hero(n.heroId).localized_name} ${POSITION_LABELS[n.position]} (Pos ${n.position}, ${Math.round(n.share * 100)}% of its games${n.newHero ? "; no guides for this hero yet" : ""})`;
   if (report.newPositions.length) {
     console.log(`\nPositions now worth a guide that you don't have (${report.newPositions.length}):`);
     for (const n of report.newPositions) console.log(`  + ${label(n)}`);

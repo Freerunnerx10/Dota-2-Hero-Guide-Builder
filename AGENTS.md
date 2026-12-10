@@ -89,7 +89,7 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
 - **Item text:** `itemWhat` in describe.ts takes stat numbers from the game files (`gameValue` in item-effects.ts) and descriptions from `knowledge/game/item-text.json` (built by `sync-game-data` from the game's localisation plus values). OpenDota constants supply only the stat labels and a fallback.
 - **Positions** (`src/position-report.ts`): with `--installed`, the CLI pulls stats for all five positions of each installed hero.
   - It reports new positions (15%+ of the hero's games, no guide) and fading ones (under 5%).
-  - `--add-new-positions` builds the new ones.
+  - `--add-new-positions` builds the new ones, and also looks at every hero with no installed guide (`otherHeroes` in cli.ts; `positionReport` marks them `newHero`), minus `skipHeroes` in local.config.json (`skippedHeroes` in install.ts), so a newly released hero (Bex, 10/12/2026) is picked up by the usual update. On a full PC pull this adds those heroes' stats requests.
 - **Invoker** (`src/invoker.ts`):
   - `INVOKER_RECIPES` holds each spell's orb recipe. Recipes aren't in the game files; `validate.ts` checks every orb is named in the spell's description.
   - `addInvoker` in builder.ts adds the overview section and recipe lists on the orb and Invoke tooltips.
