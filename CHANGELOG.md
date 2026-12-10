@@ -100,6 +100,7 @@ Dates are UTC (DD/MM/YYYY).
   - Recent changes from Valve's patch notes.
 
 ### Changed
+- **Neutral tiers list every item and every enchantment, most picked first.** The game offers one random item from each of a tier's 4 groups, so a guide listing one item per group could miss every offer (a Crystal Maiden game was offered none of the 4 listed items). Each tier group now lists all the tier's items, the most picked first and items without pick data after them, then every enchantment the hero can pick at that tier, most picked first. Take the highest-listed item and enchantment you're offered. (10/12/2026)
 - **Item groups are in the order you need them, in every guide:** Starting Items, the role's laning items (e.g. Carry Items — Laning), Losing Lane, Early Game, Mid Game, Late Game, Super Late & Turbo, and the neutral tiers last. The role's mid game picks are now at the end of Mid Game — Situational instead of a separate group that came after Late Game. Installing now counts a new group order as a change, so every guide picks up the new layout. (29/11/2026)
 - **Situational groups leave out items bought on the way to another listed item**, e.g. Soul Booster when Octarine Core is listed, or Buckler and Ring of Basilius when Vladmir's Offering is. Losing Lane items (Wraith Band, Infused Raindrop) are listed once, in Losing Lane. (29/11/2026)
 - **Super Late & Turbo shows one Blink upgrade**, the one the hero's players buy most (or the one for its attribute), not all three. (29/11/2026)

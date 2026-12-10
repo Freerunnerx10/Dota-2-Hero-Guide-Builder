@@ -161,7 +161,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
       "- Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.",
       "- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.",
       `- '${ROLE_ITEMS[stats.position]?.name ?? "Role"} Items — Laning' are common lane picks for this position, and Losing Lane is what to buy if the lane goes badly. Mid Game — Situational ends with this position's common mid game picks: choose by matchup.`,
-      ...(c.neutrals.some((t) => t.pools?.length) ? ["- Neutral Tier groups: the game offers one random item from each of its item groups, so you won't see every listed item. Items are listed best first: take the highest one you're offered."] : []),
+      ...(c.neutrals.some((t) => t.pools?.length) ? ["- Neutral Tier groups: the game offers one random item from each of its item groups, so each Neutral Tier group lists every item of the tier, most picked first, then every enchantment you can pick, most picked first. Take the highest-listed item and enchantment you're offered."] : []),
     ] },
     { name: "build plan", priority: 9, lines: section("BUILD PLAN (the core items, in order)", buildPlanLines(c, g, stats)) },
     { name: "your job", priority: 9, lines: section(`YOUR JOB (Pos ${stats.position} ${posLabel})`, (ROLE_NOTES[stats.position] ?? []).map((l) => `- ${l}`)) },
@@ -909,44 +909,34 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
     // The most common item + enhancement pair at this tier (picked together in the same games).
     // With an installed guide, its picks stay while they're within the neutral buffer of what would replace them.
     const before = opt.previous?.neutrals.get(tier);
-    const steady = <T extends { item: string; pr: number }>(all: T[], n: number): T[] => {
-      const fresh = all.slice(0, n);
-      if (!before) return fresh;
-      const cut = (fresh.at(-1)?.pr ?? 0) - opt.buffers.neutral;
-      const kept = all.filter((x) => before.includes(x.item) && x.pr >= cut).slice(0, n);
-      return [...kept, ...all.filter((x) => !kept.includes(x))].slice(0, n).sort((a, b) => b.pr - a.pr);
-    };
     const pairs = (stats.neutralPairs ?? []).filter((p) => p.tier === tier && options.has(p.enhancement) && t.trinkets?.includes(p.trinket));
     const keptPair = before && pairs.find((p) => before.includes(p.trinket) && before.includes(p.enhancement) && p.pr >= (pairs[0]?.pr ?? 0) - opt.buffers.neutral);
     const pair = keptPair || pairs[0];
-    const withPair = <T extends { item: string }>(list: T[], all: T[], item?: string) =>
-      item && !list.some((n) => n.item === item) && all.find((n) => n.item === item) ? [...list, all.find((n) => n.item === item)!] : list;
-    // 7.42+: one random trinket is offered from each pool, so never recommend two from the same pool.
+    // 7.42+: the game offers one random item from each of a tier's item groups (pools), so any item can be the one
+    // you're offered. The group lists every item the tier has, most picked first, then the rest; and every
+    // enchantment the hero can pick at that tier, most picked first. Take the highest-listed one you're offered
+    // (owner's request, 10/12/2026: a Crystal Maiden game offered none of the 4 items the guide listed).
     const poolOf = (i: string) => t.pools?.findIndex((p) => p.includes(i)) ?? -1;
-    const onePerPool = <T extends { item: string }>(list: T[]) =>
-      list.filter((n, k) => poolOf(n.item) < 0 || !list.slice(0, k).some((m) => poolOf(m.item) === poolOf(n.item)));
-    // With pools, the best item of every pool that has picks (up to one per pool), so whatever the game offers,
-    // the group shows which of the offered items players prefer: take the highest-listed one you're offered.
-    const perTier = t.pools?.length ? Math.max(opt.neutralsPerTier, t.pools.length) : opt.neutralsPerTier;
-    const trinkets = onePerPool(withPair(steady(onePerPool(ranked("trinket")), perTier), ranked("trinket"), pair?.trinket));
-    const enh = withPair(steady(ranked("enhancement"), 1), ranked("enhancement"), pair?.enhancement);
-    // No pick data: the hero's own options for this tier, attribute pool first (it holds the attribute-specific ones).
-    const fallback = enh.length ? [] : [...Object.keys(t.enhancements[pool] ?? {}), ...Object.keys(t.enhancements.global ?? {})].filter((i, k, a) => a.indexOf(i) === k);
-    // No trinket pick data (Tier 5 unlocks so late that few games reach it): list the tier's trinkets so the
-    // guide still shows what you can pick. The game offers a random few of them.
-    const trinketFallback = trinkets.length ? [] : (t.trinkets ?? []).filter((i) => c.item(i));
+    const picked = ranked("trinket");
+    const trinkets = picked;
+    const trinketFallback = (t.trinkets ?? []).filter((i) => c.item(i) && !picked.some((n) => n.item === i));
+    const enh = ranked("enhancement");
+    // Enchantments without pick data: the hero's attribute pool first (it holds the attribute-specific ones).
+    const fallback = [...Object.keys(t.enhancements[pool] ?? {}), ...Object.keys(t.enhancements.global ?? {})]
+      .filter((i, k, a) => a.indexOf(i) === k && options.has(i) && !enh.some((n) => n.item === i));
     const offered = t.pools?.length ? `the game offers one random item from each of its ${t.pools.length} item groups` : t.trinketOptions ? `the game offers ${t.trinketOptions} of these at random` : "the game offers a few of these at random";
     for (const i of trinketFallback) tip(c, g, i, "NEUTRAL", `Tier ${tier} option · no pick data yet; ${offered}`);
     const posLabel = `Pos ${stats.position} players`;
     for (const n of trinkets) {
       tip(c, g, n.item, "NEUTRAL", `Tier ${tier} · ${n.pooled ? `popular with ${posLabel} (all heroes): ` : ""}${pct(n.pr)} picked · ${pct(n.winRate)} WR`);
-      const mates = t.pools?.[poolOf(n.item)]?.filter((i) => i !== n.item && c.item(i)) ?? [];
-      if (mates.length) g.itemTooltips.set(n.item, `${g.itemTooltips.get(n.item)}\n\nOFFERED\nThe game offers one random item from each of the ${t.pools!.length} item groups. This one shares a group with ${mates.map(name).join(" and ")}, so only one of the ${mates.length + 1} can be offered. If it isn't, take the next item in this tier's list that you are offered.`);
+    }
+    for (const i of [...trinkets.map((n) => n.item), ...trinketFallback]) {
+      const mates = t.pools?.[poolOf(i)]?.filter((x) => x !== i && c.item(x)) ?? [];
+      if (mates.length) g.itemTooltips.set(i, `${g.itemTooltips.get(i)}\n\nOFFERED\nThe game offers one random item from each of the ${t.pools!.length} item groups. This one shares a group with ${mates.map(name).join(" and ")}, so only one of the ${mates.length + 1} can be offered. Take the highest-listed item in this tier that you are offered.`);
     }
     for (const n of enh) shownEnh.set(n.item, [...(shownEnh.get(n.item) ?? []), { tier, pr: n.pr, winRate: n.winRate, pooled: n.pooled }]);
     for (const i of fallback) shownEnh.set(i, [...(shownEnh.get(i) ?? []), { tier }]);
-    // A pair whose trinket shares an item group with a better-picked one isn't shown: it can't appear alongside it.
-    const pairShown = pair && trinkets.some((n) => n.item === pair.trinket) ? pair : undefined;
+    const pairShown = pair;
     if (pairShown) {
       const stat = `(${pct(pair!.pr)} of pairs, ${pct(pair!.winRate)} WR${pair!.pooled ? `, all Pos ${stats.position}` : ""})`;
       for (const [item, other] of [[pair!.trinket, pair!.enhancement], [pair!.enhancement, pair!.trinket]])
@@ -956,9 +946,9 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
     if (items.length) g.itemCategories.push({ title: `Neutral Tier ${tier}${t.startTime ? ` (${t.startTime})` : ""}`, items } satisfies ItemCategory);
     const parts = [
       ...[trinkets[0]].filter(Boolean).map((n) => `${name(n!.item)} (${pct(n!.pr)}, ${pct(n!.winRate)} WR${n!.pooled ? `, all Pos ${stats.position}` : ""})`),
-      ...enh.map((n) => `${name(n.item)} (${pct(n.pr)}, ${pct(n.winRate)} WR${n.pooled ? `, all Pos ${stats.position}` : ""})`),
-      ...(trinketFallback.length ? [`item options: ${trinketFallback.map(name).join(", ")}`] : []),
-      ...(fallback.length ? [`enhancement options: ${fallback.map(name).join(", ")}`] : []),
+      ...enh.slice(0, 1).map((n) => `${name(n.item)} (${pct(n.pr)}, ${pct(n.winRate)} WR${n.pooled ? `, all Pos ${stats.position}` : ""})`),
+      ...(!trinkets.length && trinketFallback.length ? [`item options: ${trinketFallback.map(name).join(", ")}`] : []),
+      ...(!enh.length && fallback.length ? [`enhancement options: ${fallback.map(name).join(", ")}`] : []),
     ];
     const pairStat = pair ? `(${pct(pair.pr)} of pairs, ${pct(pair.winRate)} WR${pair.pooled ? `, all Pos ${stats.position}` : ""})` : "";
     const sameAsTop = pair && trinkets[0]?.item === pair.trinket && enh[0]?.item === pair.enhancement;

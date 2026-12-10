@@ -435,7 +435,7 @@ test("item groups in play order, one Blink upgrade, parts of shown items dropped
   assert.match(g.overview, /Aghanim's Shard \(about \d+ min\): Berserker's Call applies/, "no repeated ability name");
 });
 
-test("7.42 neutral pools: never two trinkets the game can't offer together", async () => {
+test("7.42 neutral pools: every item and enchantment of the tier, most picked first", async () => {
   const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
   const tier1 = c.neutrals.find((t) => t.tier === 1)!;
   assert.ok(tier1.pools?.length, "neutrals.json has the trinket pools");
@@ -448,7 +448,12 @@ test("7.42 neutral pools: never two trinkets the game can't offer together", asy
   ];
   const g = buildGuide(c, { ...SAMPLE_AXE, neutrals, neutralPairs: [] }, 0, "7.41f");
   const t1 = g.itemCategories.find((x) => x.title.startsWith("Neutral Tier 1"))!.items;
-  assert.ok(t1.includes(a) && t1.includes(other) && !t1.includes(b), t1.join(", "));
+  const trinkets = t1.filter((i) => !i.startsWith("item_enhancement_"));
+  assert.deepEqual(trinkets.slice(0, 3), [a, b, other], "picked items first, most picked first");
+  assert.equal(trinkets.length, tier1.trinkets.filter((i) => c.item(i)).length, "then every other item of the tier");
+  const enh = t1.filter((i) => i.startsWith("item_enhancement_"));
+  assert.ok(enh.length >= 2, "every enchantment the hero can pick at the tier");
+  assert.ok(t1.indexOf(enh[0]) > t1.indexOf(trinkets.at(-1)!), "enchantments after the items");
   assert.match(g.itemTooltips.get(a)!, /OFFERED\nThe game offers one random item from each of the 4 item groups/);
 });
 
