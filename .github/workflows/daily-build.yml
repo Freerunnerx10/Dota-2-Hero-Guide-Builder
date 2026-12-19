@@ -61,6 +61,7 @@ jobs:
             git archive FETCH_HEAD cloud/guides | tar -x -C previous
             mkdir -p knowledge/stats
             git show FETCH_HEAD:knowledge/stats/latest.json > knowledge/stats/latest.json || true
+            cp knowledge/stats/latest.json previous/latest.json 2>/dev/null || true
           else
             echo "No previous build yet."
           fi
@@ -83,7 +84,7 @@ jobs:
       - name: Check the guides look right
         env:
           STRATZ_TOKEN: ${{ secrets.STRATZ_TOKEN }}
-        run: npx tsx scripts/check-build.ts cloud/guides previous/cloud/guides knowledge/stats/latest.json
+        run: npx tsx scripts/check-build.ts cloud/guides previous/cloud/guides knowledge/stats/latest.json previous/latest.json
 
       - name: What changed
         run: |

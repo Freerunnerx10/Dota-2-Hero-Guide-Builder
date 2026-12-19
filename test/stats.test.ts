@@ -340,7 +340,8 @@ test("STRATZ week: the new patch's week until STRATZ's default week is all curre
   const patch = Date.parse("2026-11-18T21:28:07Z") / 1000; // 7.42, in the week of Thu 12/11
   assert.equal(stratzWeekFor(patch, Date.parse("2026-11-19T12:00:00Z") / 1000), 2968 * W + 3600, "week of Thu 19/11, in progress");
   assert.equal(stratzWeekFor(patch, Date.parse("2026-11-25T12:00:00Z") / 1000), 2968 * W + 3600, "still that week");
-  assert.equal(stratzWeekFor(patch, Date.parse("2026-11-26T12:00:00Z") / 1000), undefined, "26/11: the default week (19-26/11) is all 7.42");
+  assert.equal(stratzWeekFor(patch, Date.parse("2026-11-26T12:00:00Z") / 1000), 2968 * W + 3600, "26/11: the last full week (19-26/11) is all 7.42");
+  assert.equal(stratzWeekFor(patch, Date.parse("2026-12-19T07:00:00Z") / 1000), 2971 * W + 3600, "Sat 19/12: the last full week, 10-17/12, not the week in progress");
   assert.equal(stratzWeekFor(Date.parse("2026-11-20T10:00:00Z") / 1000, Date.parse("2026-11-21T10:00:00Z") / 1000), 2968 * W + 3600, "patch inside the week in progress: that week");
-  assert.equal(stratzWeekFor(undefined, Date.now() / 1000), undefined);
+  assert.equal(stratzWeekFor(undefined, Date.parse("2026-12-19T07:00:00Z") / 1000), 2971 * W + 3600, "no patch date: still the last full week");
 });

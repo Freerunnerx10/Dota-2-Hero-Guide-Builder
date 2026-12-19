@@ -88,18 +88,21 @@ export function contextFor(c: Constants, heroId: number): AggContext {
 
 const WEEK = 7 * 86400;
 /**
- * The STRATZ week to ask for, or undefined for STRATZ's default. STRATZ's hero stats come per week (Thursday 00:00
- * UTC to Thursday, counted from 1970), and by default it serves its latest full week (checked 19/11/2026: on
- * Thursday 19/11 it served 12-19/11). When the current patch came out during that week or the one in progress,
+ * The STRATZ week to ask for. STRATZ's hero stats come per week (Thursday 00:00 UTC to Thursday, counted from
+ * 1970). Normally the last full week; its default was that on 19/11/2026 but the week in progress on 19/12/2026. When the current patch came out during that week or the one in progress,
  * the default week is mostly the old patch, so ask for the first week that starts after the patch came out (which
  * may still be in progress), or, if that hasn't started, the week in progress.
  */
-export function stratzWeekFor(patchStart: number | undefined, now: number): number | undefined {
-  if (!patchStart) return undefined;
-  const patchWeek = Math.floor(patchStart / WEEK);
+export function stratzWeekFor(patchStart: number | undefined, now: number): number {
   const current = Math.floor(now / WEEK);
-  if (patchWeek < current - 1) return undefined; // STRATZ's default week is already all current patch
-  return Math.min(patchWeek + 1, current) * WEEK + 3600; // an hour into the week, to be clearly inside it
+  const lastFull = (current - 1) * WEEK + 3600; // an hour into the week, to be clearly inside it
+  // STRATZ's default isn't always the last full week: on Saturday 19/12/2026 it served the week in progress (about
+  // 180,000 games in all against 1,170,000 the day before), and 42 positions fell under the line. So the last full
+  // week is asked for by number.
+  if (!patchStart) return lastFull;
+  const patchWeek = Math.floor(patchStart / WEEK);
+  if (patchWeek < current - 1) return lastFull; // the last full week is already all current patch
+  return Math.min(patchWeek + 1, current) * WEEK + 3600;
 }
 
 export async function collectStats(c: Constants, targets: { heroId: number; position: number }[], opt: CollectOptions = defaultCollectOptions) {
@@ -112,7 +115,7 @@ export async function collectStats(c: Constants, targets: { heroId: number; posi
   const widened = new Set<string>();
   const priority = new Set<number>();
   const week = stratzWeekFor(c.patchStart(), Date.now() / 1000);
-  if (opt.stratzToken && week) log(`STRATZ: the patch is newer than STRATZ's last full week; asking for the week from ${new Date(week * 1000).toISOString().slice(0, 10)} (current patch only).`);
+  if (opt.stratzToken) log(`STRATZ: asking for the week from ${new Date((week - 3600) * 1000).toISOString().slice(0, 10)}.`);
   if (opt.stratzToken) {
     log(`STRATZ: ${targets.length} hero/position pulls (about ${Math.ceil((targets.length * 2) / 60)} min).`);
     for (const t of targets) {
