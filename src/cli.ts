@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { buildGuide, defaultOptions, footerLine, POSITION_LABELS } from "./builder.js";
 import { writePreviewSite, type PreviewEntry } from "./preview.js";
 import { DEFAULT_CHANGE_RULE, readPrevious } from "./stability.js";
-import { positionReport, type PositionNote } from "./position-report.js";
+import { FADING_POSITION_SHARE as FADING_SHARE, positionReport, type PositionNote } from "./position-report.js";
 import { Constants } from "./constants.js";
 import { guideFilename, renderGuide, type Guide } from "./guide.js";
 import { findSteamGuidesDir, installGuides, saveGuidesDir, scanInstalled, skippedHeroes } from "./install.js";
@@ -123,7 +123,14 @@ async function main() {
     for (const n of report.fading) console.log(`  - ${label(n)}`);
   }
 
-  // Keep positions the hero is really played in (not needed for guides you already have).
+  // The installed (or, in the cloud, yesterday's) copy of each guide, so the builder keeps items and picks steady.
+  const installed = guidesDir && existsSync(guidesDir) && !flag("force-update") ? await scanInstalled(guidesDir) : [];
+
+  // Keep positions the hero is really played in (not needed for guides you already have). A position that had a
+  // guide last time stays until it's under the fading line (FADING_SHARE), so a position near the 10% line
+  // doesn't drop out and come back from day to day (68 of 350 cloud guides dropped out at once on 19/12/2026).
+  const hadGuide = new Set(installed.map((g) => `${g.hero}:${g.position}`));
+  const droppedPositions: string[] = [];
   const chosen: BuildStats[] = [];
   const missing: string[] = [];
   for (const heroId of [...new Set(targets.map((t) => t.heroId))]) {
@@ -131,17 +138,21 @@ async function main() {
     const total = mine.reduce((sum, s) => sum + s.matches, 0);
     for (const s of mine) {
       const minMatches = minMatchesFor(s);
-      if (!fromInstalled && (s.matches < minMatches || (total && s.matches / total < minShare))) continue;
+      const share = total ? s.matches / total : 1;
+      const line = hadGuide.has(`${c.heroShortName(heroId)}:${s.position}`) ? Math.min(minShare, FADING_SHARE) : minShare;
+      if (!fromInstalled && (s.matches < minMatches || share < line)) {
+        if (hadGuide.has(`${c.heroShortName(heroId)}:${s.position}`)) droppedPositions.push(`${c.hero(heroId).localized_name} Pos ${s.position} (${s.matches} games, ${Math.round(share * 100)}%)`);
+        continue;
+      }
       chosen.push(s);
     }
     for (const t of targets.filter((t) => t.heroId === heroId && !stats.has(statsKey(heroId, t.position))))
       missing.push(`${c.hero(heroId).localized_name} ${POSITION_LABELS[t.position]}`);
   }
+  if (droppedPositions.length) console.warn(`Dropped ${droppedPositions.length} positions that had a guide last time: ${droppedPositions.slice(0, 20).join(", ")}${droppedPositions.length > 20 ? ", …" : ""}`);
   if (missing.length)
     console.warn(`No stats for ${missing.length} hero/positions, so those guides are left as they are: ${missing.slice(0, 8).join(", ")}${missing.length > 8 ? ", …" : ""}`);
 
-  // The installed copy of each guide, so the builder keeps items and picks steady between updates.
-  const installed = guidesDir && existsSync(guidesDir) && !flag("force-update") ? await scanInstalled(guidesDir) : [];
   const previousOf = (hero: string, position: number) => {
     const same = installed.filter((g) => g.hero === hero && g.position === position);
     const pick = same.find((g) => !/^0x0+$/i.test(g.meta.workshopId)) ?? same[0];
