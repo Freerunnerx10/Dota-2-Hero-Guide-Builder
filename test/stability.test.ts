@@ -47,9 +47,9 @@ test("skill order and talents keep the installed pick while it is still close", 
     talents: SAMPLE_AXE.talents.map((t) => (t.name === "special_bonus_unique_axe_4" ? { ...t, pr: x } : t.name === "special_bonus_strength_15" ? { ...t, pr: y } : t)),
   });
   const kept = buildGuide(c, talents(0.47, 0.53), 0, "7.41f", { ...defaultOptions, previous: readPrevious(before) }, at);
-  assert.equal(kept.abilityOrder.get(20), "special_bonus_unique_axe_4", "within 10 points: keep");
+  assert.equal(kept.abilityOrder.get(29), "special_bonus_unique_axe_4", "within 10 points: keep");
   const switched = buildGuide(c, talents(0.4, 0.6), 0, "7.41f", { ...defaultOptions, previous: readPrevious(before) }, at);
-  assert.equal(switched.abilityOrder.get(20), "special_bonus_strength_15", "20 points behind: switch");
+  assert.equal(switched.abilityOrder.get(29), "special_bonus_strength_15", "20 points behind: switch");
 });
 
 test("only real advice changes count", () => {

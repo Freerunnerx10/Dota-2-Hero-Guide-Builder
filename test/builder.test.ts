@@ -50,7 +50,9 @@ test("Axe overview keeps the published skill order and talent lines", async () =
   const g = buildGuide(c, axe, 0, "7.41f", undefined, new Date("2026-10-14T05:12:00Z"));
   const lines = g.overview.split("\n");
   const want = published.text.split("\n");
-  for (const prefix of ["1. Battle Hunger |", "ALTERNATIVE ORDER", "Level 10:", "Level 15:", "Level 20:", "Level 25:"]) {
+  // The skill line is laid out on 7.40's skill levels (1-14, then 18), so it differs from the older published guide.
+  assert.ok(lines.includes("1. Battle Hunger | 2. Counter Helix | 3. Counter Helix | 4. Berserker's Call | 5. Counter Helix | 6. Culling Blade | 7. Counter Helix | 8. Berserker's Call | 9. Berserker's Call | 10. Berserker's Call | 11. Battle Hunger | 12. Culling Blade | 13. Battle Hunger | 14. Battle Hunger | 18. Culling Blade"));
+  for (const prefix of ["ALTERNATIVE ORDER", "Level 10:", "Level 15:", "Level 20:", "Level 25:"]) {
     const a = lines.find((l) => l.startsWith(prefix));
     const b = want.find((l) => l.startsWith(prefix));
     // Talent values come from the current game files and change with patches (7.42: +85 -> +70 AoE).
@@ -73,8 +75,9 @@ test("item groups, talents in the ability order, and tooltips", () => {
   assert.deepEqual(cats["Mid Game (12-35 min)"], ["item_blade_mail", "item_blink"]);
   assert.equal(cats["Mid Game — Situational"][0], "item_lotus_orb", "the hero's own picks first, then the role's");
   assert.ok(cats["Neutral Tier 1 (0:00)"]?.includes("item_enhancement_brawny"));
-  assert.equal(g.abilityOrder.get(10), "special_bonus_unique_axe_8");
-  assert.equal(g.abilityOrder.get(25), "special_bonus_unique_axe_2");
+  assert.equal(g.abilityOrder.get(27), "special_bonus_unique_axe_8", "level 10 talent at key 27 (7.40 layout)");
+  assert.ok(!g.abilityOrder.get(10)?.startsWith("special_bonus"), "level 10 is a skill point");
+  assert.equal(g.abilityOrder.get(30), "special_bonus_unique_axe_2");
   assert.ok(g.itemTooltips.get("item_blink")!.includes("ON AXE"), "hero item note");
   assert.ok(g.itemTooltips.get("item_lotus_orb")!.includes("GOOD AGAINST"), "counter section");
 });
@@ -391,7 +394,7 @@ test("every talent level gets a talent, even with no pick data", async () => {
   const stats = structuredClone(SAMPLE_AXE);
   stats.talents = stats.talents.filter((t) => t.level !== 25);
   const g = buildGuide(c, stats, 0, c.latestPatch());
-  const t25 = g.abilityOrder.get(25)!;
+  const t25 = g.abilityOrder.get(30)!;
   assert.ok(t25?.startsWith("special_bonus"), "level 25 still has a talent");
   assert.match(g.abilityTooltips.get(t25)!, /no pick data yet/);
   assert.match(g.overview, /Level 25: .+ \(no pick data yet\)/);
@@ -461,22 +464,24 @@ test("7.42 neutral pools: every item and enchantment of the tier, most picked fi
 test("skill orders the game can't follow are repaired, and stale talents are never picked", async () => {
   const { repairOrder } = await import("../src/builder.js");
   const { skillOrderProblems } = await import("../src/data-checks.js");
-  const levels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18];
-  // Io Pos 2 on 29/11/2026: the ultimate skipped at 12, so Tether got a fifth point at 16.
+  const levels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18];
+  // Io Pos 2 on 29/11/2026: the ultimate skipped at 12, so Tether got a fifth point (here at 14).
   const seq = ["s", "t", "s", "o", "s", "r", "s", "o", "o", "o", "t", "t", "t", "t", "r"].map((x) => ({ s: "wisp_spirits", t: "wisp_tether", o: "wisp_overcharge", r: "wisp_relocate" })[x]!);
   const g = { hero: "wisp", abilityOrder: new Map(levels.map((l, i) => [l, seq[i]])) } as unknown as Parameters<typeof repairOrder>[0];
   const text = () => `"Hero" "wisp"\n"AbilityOrder"\n{\n${[...g.abilityOrder].map(([l, a]) => `"${l}" "${a}"`).join("\n")}\n}`;
-  assert.match(skillOrderProblems(text()).join(), /level 16: wisp_tether can't be at level 5/);
+  assert.match(skillOrderProblems(text()).join(), /level 14: wisp_tether can't be at level 5/);
   repairOrder(g, "wisp_relocate", ["wisp_spirits", "wisp_overcharge", "wisp_tether"]);
   assert.deepEqual(skillOrderProblems(text()), []);
-  assert.equal(g.abilityOrder.get(16), "wisp_relocate");
+  assert.equal(g.abilityOrder.get(14), "wisp_relocate");
   // A talent the hero doesn't have at that level (replaced by a patch) is reported.
   assert.match(skillOrderProblems(`"Hero" "axe"\n"AbilityOrder"\n{\n"10" "special_bonus_hp_150"\n}`, { axe: [{ name: "special_bonus_hp_175", level: 10 }] }).join(), /isn't a level 10 talent/);
+  // 7.40 layout: talent tiers at keys 27-30.
+  assert.deepEqual(skillOrderProblems(`"Hero" "axe"\n"AbilityOrder"\n{\n"27" "special_bonus_hp_175"\n}`, { axe: [{ name: "special_bonus_hp_175", level: 10 }] }), []);
   // Carried-over stats with an old talent: the guide picks a current one.
   const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
   const real = c.talents("axe").filter((t) => t.level === 10);
   const stale = buildGuide(c, { ...SAMPLE_AXE, talents: [{ name: "special_bonus_hp_150", level: 10, pr: 0.9, winRate: 0.5 }, { name: real[1].name, level: 10, pr: 0.1, winRate: 0.5 }] }, 0, "7.41f");
-  assert.equal(stale.abilityOrder.get(10), real[1].name);
+  assert.equal(stale.abilityOrder.get(27), real[1].name);
 });
 
 test("Aghanim's Blessing only where players buy it or Scepter is common, and never without Scepter", async () => {

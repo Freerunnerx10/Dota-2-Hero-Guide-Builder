@@ -51,7 +51,8 @@ export function previewHtml(c: Constants, buildText: string, fileName: string): 
     .sort((a, b) => a.level - b.level)
     .map(({ level, name }) => {
       const talent = name.startsWith("special_bonus");
-      return `<button class="skill${talent ? " talent" : ""}"${tipAttr(abilityTips.get(name))}><b>${level}</b>${talent ? "" : `<img src="${CDN}/abilities/${name}.png" alt="" loading="lazy" onerror="this.remove()">`}<span>${esc(abilityName(name))}</span></button>`;
+      const shown = talent && level >= 27 && level <= 30 ? [10, 15, 20, 25][level - 27] : level; // talent tier keys since 7.40
+      return `<button class="skill${talent ? " talent" : ""}"${tipAttr(abilityTips.get(name))}><b>${shown}</b>${talent ? "" : `<img src="${CDN}/abilities/${name}.png" alt="" loading="lazy" onerror="this.remove()">`}<span>${esc(abilityName(name))}</span></button>`;
     })
     .join("");
   const skillTipsHtml = [...abilityTips]

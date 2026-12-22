@@ -23,8 +23,24 @@ interface Notes {
   talents: string[];
 }
 
-const ABILITY_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18];
+/**
+ * Levels the guide gives a skill point to. Since 7.40 talents have their own talent points, so every level from 1
+ * gives a skill point: the 3 basics are maxed by 14 and the ultimate takes 6, 12 and 18 (15 to 17 go to the
+ * Attribute Bonus on their own). The old layout skipped 10 and 15 for talents, so the game had nothing to
+ * highlight for the skill point at those levels (owner's report, 22/12/2026).
+ */
+const ABILITY_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18];
 const TALENT_LEVELS = [10, 15, 20, 25];
+/**
+ * Where a talent tier goes in AbilityOrder: keys 27 to 30 for the level 10/15/20/25 tiers, out of the way of the
+ * skill points (the layout other guide tools write since 7.40; e.g. darvels/metagrid's ValveGuideSerializer).
+ */
+export const talentKey = (tier: number) => 27 + TALENT_LEVELS.indexOf(tier);
+/** The talent tier (10/15/20/25) an AbilityOrder key holds, for both the new (27-30) and the old (10/15/...) layout. */
+export const talentTierOf = (key: number) => (key >= 27 && key <= 30 ? TALENT_LEVELS[key - 27] : TALENT_LEVELS.includes(key) ? key : undefined);
+/** The talent an installed guide picked for a tier, whichever layout it was written in. */
+const previousTalent = (prev: Map<number, string> | undefined, tier: number) =>
+  prev?.get(talentKey(tier)) ?? (prev?.get(tier)?.startsWith("special_bonus") ? prev.get(tier) : undefined);
 const EARLY_END = 12;
 const MID_END = 35;
 const SUPER_BLINKS: Record<string, string> = {
@@ -1079,6 +1095,23 @@ export function repairOrder(g: Guide, ult: string | undefined, priority: string[
   }
 }
 
+/**
+ * A skill order (one entry per skill point, in order) laid out on ABILITY_LEVELS: the ultimate (the 6th point) at
+ * 6, 12 and 18, the other points in order on the rest. Orders saved before 7.40's layout (skill points skipping 10
+ * and 15) come out right too. Invoker has no fixed ultimate levels and keeps his order as it is.
+ */
+export function onLevels(hero: string, seq: string[]): string[] {
+  const ult = seq[5];
+  if (hero === "invoker" || !ult || seq.filter((a) => a === ult).length > 3) return seq;
+  const rest = seq.filter((a) => a !== ult);
+  const out: string[] = [];
+  for (const level of ABILITY_LEVELS) {
+    if (level === 6 || level === 12 || level === 18) out.push(ult);
+    else if (rest.length) out.push(rest.shift()!);
+  }
+  return out;
+}
+
 function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt: BuilderOptions = defaultOptions) {
   // Only orders made of skills the hero has now (a patch can remove or rename one); all of them if none qualify.
   const have = new Set((c.heroFeed(g.hero)?.abilities ?? []).map((a) => a.name));
@@ -1091,11 +1124,11 @@ function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes, o
   // Keep the installed main order while it is still close to the most popular one.
   const prevOrder = opt.previous?.abilityOrder;
   if (main && alt && prevOrder) {
-    const follows = (seq: string[]) => seq.length > 0 && seq.every((ab, i) => prevOrder.get(ABILITY_LEVELS[i]) === ab);
+    const follows = (seq: string[]) => seq.length > 0 && onLevels(g.hero, seq).every((ab, i) => prevOrder.get(ABILITY_LEVELS[i]) === ab);
     if (!follows(main.sequence) && follows(alt.sequence) && alt.pr >= main.pr - opt.buffers.skillOrder) [main, alt] = [alt, main];
   }
   if (main?.sequence.length) {
-    const prefix = main.sequence;
+    const prefix = onLevels(g.hero, main.sequence);
     const points = new Map<string, number>();
     const firstSeen = new Map<string, number>();
     prefix.forEach((ab, i) => {
@@ -1165,19 +1198,19 @@ function addTalents(c: Constants, g: Guide, stats: BuildStats, notes: Notes, opt
       // so every level still has a talent picked. The overview and tooltip say there's no pick data.
       const choices = c.talents(g.hero).filter((t) => t.level === level);
       if (!choices.length) continue;
-      const installed = choices.find((t) => t.name === opt.previous?.abilityOrder.get(level));
+      const installed = choices.find((t) => t.name === previousTalent(opt.previous?.abilityOrder, level));
       const pick = installed ?? choices[0];
       const other = choices.find((t) => t !== pick);
-      g.abilityOrder.set(level, pick.name);
+      g.abilityOrder.set(talentKey(level), pick.name);
       g.abilityTooltips.set(pick.name, `TALENT · level ${level} · no pick data yet\n\nWHAT IT DOES\n${pick.title}\n\nOTHER OPTION\n${other?.title ?? "none"}\n\nNo games with this talent level were found, so this is ${installed ? "the talent this guide already showed" : "the first of the two options"}. Pick the one that suits your game.`);
       notes.talents.push(`Level ${level}: ${pick.title} (no pick data yet). Other option: ${other?.title ?? "none"}`);
       continue;
     }
     // Keep the installed talent while it is still close to the most popular one.
-    const kept = opts.find((t) => t.name === opt.previous?.abilityOrder.get(level));
+    const kept = opts.find((t) => t.name === previousTalent(opt.previous?.abilityOrder, level));
     if (kept && kept !== opts[0] && kept.pr >= opts[0].pr - opt.buffers.talent) opts.splice(opts.indexOf(kept), 1), opts.unshift(kept);
     const [chosen, other] = opts;
-    g.abilityOrder.set(level, chosen.name);
+    g.abilityOrder.set(talentKey(level), chosen.name);
     const alt = other ? `${title(other.name)} (${pct(other.pr)} picked, ${pct(other.winRate)} WR)` : "none";
     const from = chosen.fromPosition ? ` (from Pos ${chosen.fromPosition} games: this position has no data for this level)` : "";
     g.abilityTooltips.set(

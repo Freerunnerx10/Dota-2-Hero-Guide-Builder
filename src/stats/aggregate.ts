@@ -526,7 +526,8 @@ function neutralsFromStratz(s: StratzHero | undefined, ctx: AggContext): Neutral
 
 // --- Skill order from STRATZ ----------------------------------------------------------------------------------
 /** Hero levels that get a skill point in a guide's order (10, 15, 17, 19, 20 and up are talents or attributes). */
-const SKILL_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14, 16, 18];
+/** Skill points since 7.40 (talents have their own points): every level, ultimate at 6/12/18. */
+const SKILL_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18];
 
 /**
  * A typical skill order from STRATZ's per-ability data: the level each ability usually gets its first point and the

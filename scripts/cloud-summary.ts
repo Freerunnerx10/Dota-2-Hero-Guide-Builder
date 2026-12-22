@@ -35,10 +35,15 @@ export function describeChange(c: Constants, before: string, after: string): str
   }
   for (const [i, g] of a.groups) if (!b.groups.has(i)) lines.push(`dropped ${item(i)} (was ${g})`);
   const levels = [...new Set([...a.order.keys(), ...b.order.keys()])].sort((x, y) => x - y);
-  const skills = levels.filter((l) => a.order.get(l) !== b.order.get(l) && ![10, 15, 20, 25].includes(l));
+  // Talents sit at keys 27-30 since 7.40 (tiers 10/15/20/25); older guides used the tier level as the key.
+  const isTalent = (o: Map<number, string>, l: number) => !!o.get(l)?.startsWith("special_bonus");
+  const talentAt = (o: Map<number, string>, tier: number) => o.get(27 + [10, 15, 20, 25].indexOf(tier)) ?? (isTalent(o, tier) ? o.get(tier) : undefined);
+  const skills = levels.filter((l) => !isTalent(a.order, l) && !isTalent(b.order, l) && a.order.get(l) !== b.order.get(l));
   if (skills.length) lines.push(`skill order changed at level ${skills.join(", ")}`);
-  for (const l of [10, 15, 20, 25])
-    if (a.order.get(l) && b.order.get(l) && a.order.get(l) !== b.order.get(l)) lines.push(`level ${l} talent: ${skill(a.order.get(l)!)} → ${skill(b.order.get(l)!)}`);
+  for (const l of [10, 15, 20, 25]) {
+    const [x, y] = [talentAt(a.order, l), talentAt(b.order, l)];
+    if (x && y && x !== y) lines.push(`level ${l} talent: ${skill(x)} → ${skill(y)}`);
+  }
   if (!lines.length) lines.push("text or numbers changed (tooltips, notes or game values)");
   return lines;
 }

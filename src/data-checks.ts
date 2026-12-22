@@ -77,7 +77,9 @@ export function skillOrderProblems(text: string, talents?: HeroTalents): string[
   for (const [, lvl, ab] of body.matchAll(/"(\d+)"\s+"([a-z0-9_]+)"/g)) {
     const level = Number(lvl);
     if (ab.startsWith("special_bonus")) {
-      if (heroTalents?.length && !heroTalents.some((t) => t.name === ab && t.level === level)) out.push(`level ${level}: ${ab} isn't a level ${level} talent of this hero now`);
+      // Talent tiers are stored at keys 27-30 (levels 10/15/20/25) since 7.40; older guides used the level itself.
+      const tier = level >= 27 && level <= 30 ? [10, 15, 20, 25][level - 27] : level;
+      if (heroTalents?.length && !heroTalents.some((t) => t.name === ab && t.level === tier)) out.push(`level ${tier}: ${ab} isn't a level ${tier} talent of this hero now`);
       continue;
     }
     const k = (taken.get(ab) ?? 0) + 1;
