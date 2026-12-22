@@ -584,10 +584,11 @@ function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions
   if (ld) addBearUntimed(c, g, stats, opt);
   ensureBoots(c, g, pool);
   addRoleItems(c, g, stats, pool, opt);
-  if (opt.lateStaples) addLateStaples(c, g, pool, stats.heroId);
+  if (opt.lateStaples) addLateStaples(c, g, pool, stats.heroId, trustStats(stats, pool));
   addSuperLateSituational(c, g, stats, pool, opt);
   dropPartsOfCore(c, g);
   dropPartsOfShown(c, g, pool);
+  dropOrphanBlessing(g);
   orderGroups(g);
 }
 
@@ -616,6 +617,7 @@ function dropPartsOfShown(c: Constants, g: Guide, pool: ItemStat[]) {
     const phase = groupPhase(cat.title);
     for (const i of cat.items) {
       const own = pr.get(i) ?? 0;
+      if (i === "item_ultimate_scepter") continue; // Scepter is its own buy, not just a step to Blessing
       if (shown.some((w) => w.item !== i && w.phase >= phase && (pr.get(w.item) ?? 0) > 0 && own <= 1.5 * pr.get(w.item)! && partsOf(w.item).has(i))) drop.add(i);
     }
   }
@@ -864,25 +866,46 @@ function ensureBoots(c: Constants, g: Guide, pool: ItemStat[]) {
   g.itemCategories.splice(after, 0, { title: noData ? "Boots (no data yet)" : "Boots (usually skipped)", items });
 }
 
-function addLateStaples(c: Constants, g: Guide, pool: ItemStat[], heroId: number) {
+/** A Super Late staple is listed when this hero's players buy it in at least this share of games. */
+const STAPLE_MIN_PR = 0.01;
+/** Aghanim's Blessing is also listed where Aghanim's Scepter is a common buy: the upgrade then matters to many. */
+const BLESSING_SCEPTER_PR = 0.2;
+
+/**
+ * "Super Late & Turbo": end-game buys for when the game goes long. Each is listed only where this hero's players
+ * really buy it (STAPLE_MIN_PR of games); before 22/12/2026 the five were added to every guide, so Aghanim's
+ * Blessing showed for heroes that rarely buy Aghanim's Scepter (32 guides had Blessing and no Scepter). With too few
+ * games to tell (`trusted` false), only Black King Bar and Aghanim's Shard are added, as the safest late buys.
+ */
+function addLateStaples(c: Constants, g: Guide, pool: ItemStat[], heroId: number, trusted = true) {
   const byName = new Map(pool.map((e) => [e.item, e]));
-  // One Blink upgrade, not all three: the one this hero's players buy most, else the one for its attribute.
-  const bought = Object.values(SUPER_BLINKS).filter((b) => byName.has(b)).sort((a, b) => byName.get(b)!.pr - byName.get(a)!.pr);
-  const attr = c.primaryAttr(heroId);
-  const wanted = new Set([bought[0] ?? SUPER_BLINKS[attr] ?? (c.isMelee(heroId) ? SUPER_BLINKS.str : SUPER_BLINKS.agi)]);
+  const pr = (i: string) => byName.get(i)?.pr ?? 0;
+  // One Blink upgrade, not all three: the one this hero's players buy most.
+  const blink = Object.values(SUPER_BLINKS).filter((b) => pr(b) > 0).sort((a, b) => pr(b) - pr(a))[0];
   const present = new Set(g.itemCategories.flatMap((cat) => cat.items));
+  const wanted = (name: string) => {
+    if (!trusted) return name === "item_black_king_bar" || name === "item_aghanims_shard";
+    if (name === "item_ultimate_scepter_2") return pr(name) >= STAPLE_MIN_PR || pr("item_ultimate_scepter") >= BLESSING_SCEPTER_PR;
+    return pr(name) >= STAPLE_MIN_PR;
+  };
   const items: string[] = [];
-  for (const name of [
-    "item_black_king_bar", "item_aghanims_shard",
-    ...Object.values(SUPER_BLINKS).filter((b) => wanted.has(b)),
-    "item_ultimate_scepter_2", "item_moon_shard",
-  ]) {
-    if (present.has(name)) continue;
+  for (const name of ["item_black_king_bar", "item_aghanims_shard", ...(blink ? [blink] : []), "item_ultimate_scepter_2", "item_moon_shard"]) {
+    if (present.has(name) || !wanted(name)) continue;
     items.push(name);
     const e = byName.get(name);
-    tip(c, g, name, "STAPLE", e ? statLine(e) : "super-late pickup, rarely reached in pubs");
+    const stat = e ? statLine(e) : "super-late pickup, rarely reached in pubs";
+    tip(c, g, name, "STAPLE", name === "item_ultimate_scepter_2" ? `${stat} · the upgrade of Aghanim's Scepter: buy it once you have Scepter and need its slot back` : stat);
   }
   if (items.length) g.itemCategories.push({ title: "Super Late & Turbo", items });
+}
+
+/** Aghanim's Blessing is never listed without Aghanim's Scepter somewhere in the guide: it is Scepter's upgrade. */
+function dropOrphanBlessing(g: Guide) {
+  const all = g.itemCategories.flatMap((cat) => cat.items);
+  if (!all.includes("item_ultimate_scepter_2") || all.includes("item_ultimate_scepter")) return;
+  for (const cat of g.itemCategories) cat.items = cat.items.filter((i) => i !== "item_ultimate_scepter_2");
+  g.itemCategories = g.itemCategories.filter((cat) => cat.items.length);
+  g.itemTooltips.delete("item_ultimate_scepter_2");
 }
 
 /**

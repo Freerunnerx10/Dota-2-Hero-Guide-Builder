@@ -419,7 +419,7 @@ test("item groups in play order, one Blink upgrade, parts of shown items dropped
   const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
   const { groupRank } = await import("../src/builder.js");
   const it = (item: string, pr: number, avgMinute: number) => ({ item, pr, winRate: 0.5, avgMinute, unit: "hero" as const });
-  const stats = { ...SAMPLE_AXE, items: [...SAMPLE_AXE.items, it("item_soul_booster", 0.3, 26), it("item_octarine_core", 0.25, 30)] };
+  const stats = { ...SAMPLE_AXE, items: [...SAMPLE_AXE.items, it("item_soul_booster", 0.3, 26), it("item_octarine_core", 0.25, 30), it("item_overwhelming_blink", 0.03, 45), it("item_swift_blink", 0.012, 47), it("item_ultimate_scepter_2", 0.004, 50)] };
   const g = buildGuide(c, stats, 0, "7.41f");
   const titles = g.itemCategories.map((x) => x.title);
   const ranks = titles.map(groupRank);
@@ -430,7 +430,8 @@ test("item groups in play order, one Blink upgrade, parts of shown items dropped
   assert.ok(items.includes("item_octarine_core"));
   assert.ok(!items.includes("item_soul_booster"), "Soul Booster is bought on the way to Octarine Core");
   const superLate = g.itemCategories.find((x) => x.title === "Super Late & Turbo")!.items;
-  assert.equal(superLate.filter((i) => /_blink$/.test(i) && i !== "item_blink").length, 1, "one Blink upgrade");
+  assert.deepEqual(superLate.filter((i) => /_blink$/.test(i) && i !== "item_blink"), ["item_overwhelming_blink"], "one Blink upgrade, the most bought");
+  assert.ok(!superLate.includes("item_moon_shard"), "Moon Shard isn't bought by this hero's players");
   assert.match(g.overview, /BUILD PLAN[^\n]*\n- In lane: [^\n]+\n- Next: Blade Mail \(about \d+ min\): [^\n]+\n- Then: Blink Dagger/);
   assert.match(g.overview, /Aghanim's Shard \(about \d+ min\): Berserker's Call applies/, "no repeated ability name");
 });
@@ -476,4 +477,21 @@ test("skill orders the game can't follow are repaired, and stale talents are nev
   const real = c.talents("axe").filter((t) => t.level === 10);
   const stale = buildGuide(c, { ...SAMPLE_AXE, talents: [{ name: "special_bonus_hp_150", level: 10, pr: 0.9, winRate: 0.5 }, { name: real[1].name, level: 10, pr: 0.1, winRate: 0.5 }] }, 0, "7.41f");
   assert.equal(stale.abilityOrder.get(10), real[1].name);
+});
+
+test("Aghanim's Blessing only where players buy it or Scepter is common, and never without Scepter", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const it = (item: string, pr: number, avgMinute: number) => ({ item, pr, winRate: 0.5, avgMinute, unit: "hero" as const });
+  const without = (s: string) => SAMPLE_AXE.items.filter((x) => x.item !== s);
+  const all = (stats: typeof SAMPLE_AXE) => buildGuide(c, stats, 0, "7.41f").itemCategories.flatMap((x) => x.items);
+  // Rarely bought, Scepter uncommon: no Blessing.
+  const rare = all({ ...SAMPLE_AXE, items: [...without("item_ultimate_scepter"), it("item_ultimate_scepter", 0.08, 30), it("item_ultimate_scepter_2", 0.004, 50)] });
+  assert.ok(!rare.includes("item_ultimate_scepter_2"));
+  // Scepter a common buy: Blessing listed as its upgrade.
+  const common = buildGuide(c, { ...SAMPLE_AXE, items: [...without("item_ultimate_scepter"), it("item_ultimate_scepter", 0.35, 25)] }, 0, "7.41f");
+  assert.ok(common.itemCategories.flatMap((x) => x.items).includes("item_ultimate_scepter_2"));
+  assert.match(common.itemTooltips.get("item_ultimate_scepter_2")!, /upgrade of Aghanim's Scepter/);
+  // Blessing bought but Scepter shown nowhere (e.g. too rare): Blessing left out.
+  const orphan = all({ ...SAMPLE_AXE, items: [...without("item_ultimate_scepter"), it("item_ultimate_scepter_2", 0.02, 50)] });
+  assert.ok(!orphan.includes("item_ultimate_scepter_2"));
 });
