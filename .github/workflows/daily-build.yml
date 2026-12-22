@@ -98,6 +98,8 @@ jobs:
           rm -rf publish && mkdir -p publish/knowledge/stats
           cp -r cloud publish/cloud
           cp knowledge/stats/latest.json publish/knowledge/stats/latest.json
+          # The game data this build used (fresh hero skill text, items, talents), so the PC's cloud update matches it.
+          cp -r knowledge/game publish/knowledge/game
           printf '# Daily build output\n\nWritten by .github/workflows/daily-build.yml and replaced every day. See cloud/CHANGES.md.\n' > publish/README.md
           cd publish
           git init -q -b data

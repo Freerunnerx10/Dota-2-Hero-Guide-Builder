@@ -2,12 +2,12 @@ import { existsSync, readFileSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { buildGuide, defaultOptions, footerLine, POSITION_LABELS } from "./builder.js";
-import { writePreviewSite, type PreviewEntry } from "./preview.js";
+import { writePreviewSite, type DeleteEntry, type PreviewEntry } from "./preview.js";
 import { DEFAULT_CHANGE_RULE, readPrevious } from "./stability.js";
 import { FADING_POSITION_SHARE as FADING_SHARE, positionReport, type PositionNote } from "./position-report.js";
 import { Constants } from "./constants.js";
 import { guideFilename, renderGuide, type Guide } from "./guide.js";
-import { findSteamGuidesDir, installGuides, saveGuidesDir, scanInstalled, skippedHeroes } from "./install.js";
+import { findSteamGuidesDir, installGuides, saveGuidesDir, scanInstalled, skippedHeroes, skipRules, type InstalledGuide } from "./install.js";
 import { collectStats, defaultCollectOptions, loadStats, statsKey } from "./stats/collect.js";
 import type { BuildStats } from "./stats/types.js";
 
@@ -68,13 +68,31 @@ async function main() {
   // A folder given by hand is remembered for later runs (unless it's a build folder, as in the cloud build).
   if (val("guides-dir") && /[\\/]570[\\/]remote[\\/]guides[\\/]?$/i.test(val("guides-dir")!)) saveGuidesDir(val("guides-dir")!);
 
+  // Heroes and single positions the owner doesn't want (local.config.json "skipHeroes": "meepo", "antimage:2").
+  const skip = skipRules(skippedHeroes(), (n) => {
+    const h = c.heroByName(n) ?? c.allHeroIds().map((id) => c.hero(id)).find((x) => c.heroShortName(x.id) === n.toLowerCase());
+    return h ? c.heroShortName(h.id) : undefined;
+  });
+  if (skip.unknown.length) console.warn(`skipHeroes in local.config.json: unknown hero name(s) ${skip.unknown.join(", ")}`);
+  // Installed guides to delete by hand (the tool never deletes): shown on the preview page and printed at the end.
+  const toDelete: DeleteEntry[] = [];
+  const isPublished = (g: InstalledGuide) => !!g.meta.workshopId && !/^0x0+$/i.test(g.meta.workshopId) && g.meta.workshopId !== "0";
+  const markDelete = (g: InstalledGuide, reason: string) => {
+    if (!toDelete.some((d) => d.file === g.file)) toDelete.push({ file: g.file, hero: g.hero, title: g.title, reason, published: isPublished(g) });
+  };
+
   // Which hero+position guides to make.
   let targets: { heroId: number; position: number }[] = [];
   const fromInstalled = flag("installed");
+  const installedAll = fromInstalled && guidesDir ? await scanInstalled(guidesDir) : [];
   if (fromInstalled) {
     if (!guidesDir) throw noGuidesDir();
     const byShort = new Map(c.allHeroIds().map((id) => [c.heroShortName(id), id]));
-    for (const g of await scanInstalled(guidesDir)) {
+    for (const g of installedAll) {
+      if (skip.skips(g.hero, g.position)) {
+        markDelete(g, `On your skip list (skipHeroes in local.config.json), so it is no longer updated.`);
+        continue;
+      }
       const heroId = byShort.get(g.hero);
       if (heroId && g.position && positions.includes(g.position) && !targets.some((t) => t.heroId === heroId && t.position === g.position))
         targets.push({ heroId, position: g.position });
@@ -95,9 +113,8 @@ async function main() {
   // With --installed, also look at the other positions of the same heroes, to spot new or fading positions. With
   // --add-new-positions, heroes with no guide at all (a new hero like Bex) are looked at too, minus skipHeroes.
   const installedTargets = fromInstalled ? [...targets] : [];
-  const skip = new Set(skippedHeroes());
   const otherHeroes = fromInstalled && flag("add-new-positions")
-    ? c.allHeroIds().filter((id) => !targets.some((t) => t.heroId === id) && !skip.has(c.heroShortName(id)))
+    ? c.allHeroIds().filter((id) => !targets.some((t) => t.heroId === id) && !skip.heroes.has(c.heroShortName(id)))
     : [];
   const pullTargets = fromInstalled
     ? [...new Set([...targets.map((t) => t.heroId), ...otherHeroes])].flatMap((heroId) => positions.map((position) => ({ heroId, position })))
@@ -109,6 +126,7 @@ async function main() {
     : await collectStats(c, pullTargets, { ...defaultCollectOptions, maxRequests: +(val("max-requests") ?? defaultCollectOptions.maxRequests), parseRequests: +(val("parse-requests") ?? defaultCollectOptions.parseRequests) });
   const minMatchesFor = (s: BuildStats) => +(val("min-matches") ?? (s.sources.includes("STRATZ") ? 30 : 8));
   const report = fromInstalled ? positionReport(installedTargets, stats, minMatchesFor, otherHeroes) : { newPositions: [], fading: [] };
+  report.newPositions = report.newPositions.filter((n) => !skip.skips(c.heroShortName(n.heroId), n.position));
   const label = (n: PositionNote) => `${c.hero(n.heroId).localized_name} ${POSITION_LABELS[n.position]} (Pos ${n.position}, ${Math.round(n.share * 100)}% of its games${n.newHero ? "; no guides for this hero yet" : ""})`;
   if (report.newPositions.length) {
     console.log(`\nPositions now worth a guide that you don't have (${report.newPositions.length}):`);
@@ -121,6 +139,9 @@ async function main() {
   if (report.fading.length) {
     console.log(`\nGuides for positions the hero is rarely played in now (${report.fading.length}); they are still updated, from fewer games:`);
     for (const n of report.fading) console.log(`  - ${label(n)}`);
+    for (const n of report.fading)
+      for (const g of installedAll.filter((x) => x.hero === c.heroShortName(n.heroId) && x.position === n.position))
+        markDelete(g, `Rarely played now: ${POSITION_LABELS[n.position]} is ${Math.round(n.share * 100)}% of this hero's games (under ${Math.round(FADING_SHARE * 100)}%). It is still updated until you delete it, and isn't built again afterwards.`);
   }
 
   // The installed (or, in the cloud, yesterday's) copy of each guide, so the builder keeps items and picks steady.
@@ -190,6 +211,10 @@ async function main() {
     for (const r of results) {
       if (r.status !== "unchanged") console.log(`  ${r.status.padEnd(12)} ${r.file}${/^0x0+$/i.test(r.workshopId) ? "" : `  (Workshop ${BigInt(r.workshopId)})`}`);
       if (r.duplicates.length) console.log(`  note: ${r.file} also has copies ${r.duplicates.join(", ")} — left untouched`);
+      for (const d of r.duplicates) {
+        const g = installedAll.find((x) => x.file === d);
+        if (g) markDelete(g, `Duplicate: another copy of this hero and position (${r.file}) is the one being updated.`);
+      }
     }
     console.log(
       flag("dry-run")
@@ -209,7 +234,12 @@ async function main() {
     );
   }
 
-  if (preview.length) {
+  if (toDelete.length) {
+    console.log(`\nGuides to delete by hand (${toDelete.length}); the preview page lists them with how to do it:`);
+    for (const d of toDelete) console.log(`  x ${d.file}  ${d.reason}`);
+  }
+
+  if (preview.length || toDelete.length) {
     const when = footerLine().replace("Guide and data updated: ", "");
     const note = flag("install")
       ? `${flag("dry-run") ? "Dry run (nothing written)" : "Last update"}: ${when}. Click a guide to see it as it looks in game.`
@@ -217,7 +247,7 @@ async function main() {
     const extra = report.newPositions.length && !flag("add-new-positions")
       ? ` New positions worth a guide: ${report.newPositions.map((n) => `${c.hero(n.heroId).localized_name} Pos ${n.position}`).join(", ")} (run with --add-new-positions).`
       : "";
-    const index = await writePreviewSite(c, preview, "output/preview", "Guide Previews", note + extra);
+    const index = await writePreviewSite(c, preview, "output/preview", "Guide Previews", note + extra, toDelete);
     console.log(`Preview of every guide: ${index}`);
   }
 }

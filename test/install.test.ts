@@ -156,3 +156,13 @@ test("the Steam account that last signed in is found from loginusers.vdf", async
 }`);
   assert.equal(mostRecentAccount(root), "39734273");
 });
+
+test("skip list: whole heroes and single positions", async () => {
+  const { skipRules } = await import("../src/install.js");
+  const names: Record<string, string> = { meepo: "meepo", antimage: "antimage", "anti-mage": "antimage" };
+  const r = skipRules(["meepo", "Anti-Mage:2", "antimage pos 3", "nobody:1"], (n) => names[n.toLowerCase()]);
+  assert.ok(r.skips("meepo", 1) && r.skips("meepo"));
+  assert.ok(r.skips("antimage", 2));
+  assert.ok(!r.skips("antimage", 1));
+  assert.deepEqual(r.unknown, ["antimage pos 3", "nobody:1"]);
+});

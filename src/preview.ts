@@ -165,7 +165,7 @@ const STATUS_LABEL: Record<string, string> = {
   updated: "Updated", new: "New", unchanged: "Unchanged", "would-update": "Would update", "would-create": "Would create", built: "Built", saved: "Saved",
 };
 
-export function previewIndexHtml(rows: Row[], heading: string, note: string): string {
+export function previewIndexHtml(rows: Row[], heading: string, note: string, deleteSection = ""): string {
   const counts = new Map<string, number>();
   for (const r of rows) counts.set(r.status, (counts.get(r.status) ?? 0) + 1);
   const limit = WORKSHOP_DESCRIPTION_MAX_BYTES - OVERVIEW_MARGIN_BYTES;
@@ -217,9 +217,14 @@ input[type=search]{font:inherit;font-size:14px;flex:1 1 200px;min-width:0;paddin
 .note{grid-column:1/-1;font-size:12.5px;color:var(--warn)}
 .empty{color:var(--muted);padding:20px 0;display:none}
 .head{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr);gap:12px;padding:0 15px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-@media (max-width:760px){.row{grid-template-columns:1fr 1fr}.who{grid-column:1/-1}.head{display:none}}
+.del{background:var(--panel);border:1px solid var(--bad);border-radius:10px;padding:12px 14px;margin:0 0 18px}
+.del h2{font-size:16px;margin:0 0 4px;color:var(--bad)}.del p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.del-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,2fr) minmax(0,1.4fr);gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.why{font-size:13px}.file{display:flex;flex-direction:column;gap:2px;font-size:12px;min-width:0}.file code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:760px){.row{grid-template-columns:1fr 1fr}.who{grid-column:1/-1}.head{display:none}.del-row{grid-template-columns:1fr}}
 </style></head><body><main>
 <header><h1>${esc(heading)}</h1><p>${esc(note)}</p></header>
+${deleteSection}
 <div class="tools">${chips}<input type="search" placeholder="Search heroes or titles" aria-label="Search heroes or titles"></div>
 <div class="list"><div class="head" aria-hidden="true"><span>Guide</span><span>Status</span><span>Overview size (Steam limit 8,000)</span><span>Longest tooltip</span></div>${body}</div><p class="empty">No guides match.</p>
 </main>
@@ -232,7 +237,22 @@ document.querySelector("input[type=search]").addEventListener("input",e=>{q=e.ta
 }
 
 /** Writes outDir/index.html plus one preview page per guide. Returns the index path. */
-export async function writePreviewSite(c: Constants, entries: PreviewEntry[], outDir: string, heading: string, note: string): Promise<string> {
+/** An installed guide the owner should delete by hand (the tool never deletes files in the Steam folder). */
+export interface DeleteEntry { file: string; hero: string; title: string; reason: string; published: boolean }
+
+/** The "Guides to delete" panel at the top of the index page: what, why, and how. Empty string when none. */
+export function deleteSectionHtml(c: Constants, list: DeleteEntry[]): string {
+  if (!list.length) return "";
+  const rows = [...list]
+    .sort((a, b) => a.hero.localeCompare(b.hero) || a.file.localeCompare(b.file))
+    .map((d) => `<div class="del-row"><div class="who"><img src="${CDN}/heroes/${esc(d.hero)}.png" alt="" loading="lazy" onerror="this.remove()"><div><b>${esc(c.heroFeed(d.hero)?.title ?? d.hero)}</b><span>${esc(d.title)}</span></div></div><div class="why">${esc(d.reason)}</div><div class="file"><code>${esc(d.file)}</code>${d.published ? `<span class="pub">Published on the Workshop</span>` : `<span class="pub muted">Not published</span>`}</div></div>`)
+    .join("\n");
+  return `<section class="del"><h2>Guides to delete (${list.length})</h2>
+<p>The tool never deletes guides. To remove one: in Dota 2 open Guides, then My Guides, select the guide and press DELETE. If it was published, also check your Workshop items in Steam (your profile, Workshop Items) and delete it there, or it stays public. Then fully restart Steam.</p>
+${rows}</section>`;
+}
+
+export async function writePreviewSite(c: Constants, entries: PreviewEntry[], outDir: string, heading: string, note: string, toDelete: DeleteEntry[] = []): Promise<string> {
   await mkdir(join(outDir, "guides"), { recursive: true });
   const rows: Row[] = [];
   for (const e of entries) {
@@ -241,6 +261,6 @@ export async function writePreviewSite(c: Constants, entries: PreviewEntry[], ou
     rows.push(summarise(c, e, page));
   }
   const index = join(outDir, "index.html");
-  await writeFile(index, previewIndexHtml(rows, heading, note));
+  await writeFile(index, previewIndexHtml(rows, heading, note, deleteSectionHtml(c, toDelete)));
   return index;
 }

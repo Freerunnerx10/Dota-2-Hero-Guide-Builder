@@ -1,7 +1,11 @@
 @echo off
-rem Shows what an update would change, without writing anything.
+rem Gets the latest tool, then shows what an update would change, without writing any guides.
+rem Runs inside one block, and the code update runs from a copy, so git pull can safely change these files.
 cd /d "%~dp0"
-call npm run update -- --dry-run %*
-if exist "output\preview\index.html" start "" "output\preview\index.html"
-echo.
-pause
+(
+  copy /y "scripts\get-latest-code.cmd" "%TEMP%\dota-guides-get-code.cmd" >nul && call "%TEMP%\dota-guides-get-code.cmd" && call npm run update -- --dry-run %*
+  if exist "output\preview\index.html" start "" "output\preview\index.html"
+  echo.
+  pause
+  exit /b
+)

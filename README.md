@@ -72,7 +72,7 @@ Dota 2 Guide Builder creates and updates in‑game hero guide files (.build) for
 
 ## One-Click Update
 
-Close Dota 2, then double‑click **Update-Guides.bat** (or run `npm run update`). It:
+Close Dota 2, then double‑click **Update-Guides.bat** (or run `npm run update`). The .bat files first get the latest version of the tool (`git pull`; the tool's own generated files are reset so they can't block it, and it stops with a list if your own changes clash). Then it:
 
 1. refreshes the game data (items, neutral tiers, talents, ids, patch notes). After a game update it also refreshes all hero ability text and item descriptions straight away,
 2. reports what changed in the game since the last run,
@@ -80,7 +80,7 @@ Close Dota 2, then double‑click **Update-Guides.bat** (or run `npm run update`
 4. pulls fresh stats for every guide in your Steam guides folder,
 5. rewrites the guides whose content changed, in place: each keeps its Workshop ID, so publishing it updates the same Workshop guide. Edits made in Dota's guide editor are replaced, so make lasting changes in the tool's notes instead.
 
-When it finishes, the preview page opens in your browser so you can check the guides. Then **fully restart Steam** (exit it from the tray icon, not just Dota): Steam keeps its own copy of your guides and only reads the folder again when it starts. Open Dota 2 > Guides, check the guides, and publish the ones you want on the Workshop. Dota publishes guides one at a time; there is no "publish all", so **Publish-Guides.bat** clicks through them for you (see below). `Preview-Guide-Changes.bat` shows what would change without writing anything.
+When it finishes, the preview page opens in your browser so you can check the guides. A red **Guides to delete** box at the top lists any installed guide you should remove, with the reason: a duplicate copy, a guide on your skip list, or a position the hero is now rarely played in (under 5% of its games). The tool never deletes guides itself; the box says how. Then **fully restart Steam** (exit it from the tray icon, not just Dota): Steam keeps its own copy of your guides and only reads the folder again when it starts. Open Dota 2 > Guides, check the guides, and publish the ones you want on the Workshop. Dota publishes guides one at a time; there is no "publish all", so **Publish-Guides.bat** clicks through them for you (see below). `Preview-Guide-Changes.bat` shows what would change without writing anything.
 
 ### Publishing many guides
 
@@ -92,7 +92,7 @@ Options (run from PowerShell): `.\Publish-Guides.bat -Count 3` publishes 3 guide
 
 ## Daily Cloud Build
 
-Once a day GitHub pulls fresh stats and builds every guide, then writes a summary of what changed: open the latest **Daily guide build** run on the Actions tab (works on a phone). To install those guides, close Dota 2 on your PC and double‑click **Update-Guides-From-Cloud.bat** (or run `npm run update -- --cloud`), fully restart Steam, then publish from Dota.
+Once a day GitHub pulls fresh stats and builds every guide, then writes a summary of what changed: open the latest **Daily guide build** run on the Actions tab (works on a phone). To install those guides, close Dota 2 on your PC and double‑click **Update-Guides-From-Cloud.bat** (or run `npm run update -- --cloud`), fully restart Steam, then publish from Dota. It uses the cloud build's stats and its game data (hero skill text, items, talents), so your guides match the cloud build.
 
 Setup (once): add your STRATZ token as a repository secret named `STRATZ_TOKEN` (Settings > Secrets and variables > Actions). Replace it when the token expires (current token: [date removed]; the first token, if it's still the secret, expires [date removed]). An expired token shows as "no STRATZ data" in the daily summary. The daily schedule starts once the workflow is on the default branch; **Run workflow** on the Actions tab starts one by hand.
 
@@ -108,7 +108,7 @@ Setup (once): add your STRATZ token as a repository secret named `STRATZ_TOKEN` 
 6. The tool writes `<hero>_<id>.build` files to the `output/guides` folder, and with `--install` updates `Steam/userdata/<id>/570/remote/guides/`. It finds Steam wherever it's installed and, with several Steam accounts, picks the one that last signed in. If it can't tell, it lists the folders: pass the right one once with `--guides-dir "<folder>"` (also works on the .bat files, e.g. `Update-Guides.bat --guides-dir "D:\Steam\userdata\123\570\remote\guides"`) and it's remembered in `local.config.json`.
 7. Every run writes a preview page, `output/preview/index.html`, listing every guide with what changed and its size; click a guide to see it as it looks in game. The `.bat` launchers open it when they finish. `npm run preview` previews your whole Steam guides folder, `npm run preview -- <file.build>` a single guide, and `npm run sample-guide` builds a sample Axe guide (marked SAMPLE DATA) in `output/sample/`.
 8. If long tooltips turn out to be cut off in game, add `--max-tooltip 1000` (or another length) to drop the last sections of long tooltips, counters first.
-9. The update also checks your heroes' other positions, and heroes you have no guides for yet (such as a newly released hero), and lists any now played often enough to deserve a guide; add `--add-new-positions` (e.g. `Update-Guides.bat --add-new-positions`) to build them. To keep a hero out, list it in `local.config.json` as `"skipHeroes": ["meepo"]` (the hero's short name).
+9. The update also checks your heroes' other positions, and heroes you have no guides for yet (such as a newly released hero), and lists any now played often enough to deserve a guide; add `--add-new-positions` (e.g. `Update-Guides.bat --add-new-positions`) to build them. To keep a hero or one position out, list it in `local.config.json`, e.g. `"skipHeroes": ["meepo", "antimage:2"]` (`"Anti-Mage:2"` works too). Skipped guides already installed are no longer updated and show under **Guides to delete**.
 10. Guides stay steady between updates: a guide is only rewritten when its advice changes, and items near the 50% core line keep their group until they clearly cross it. Use `--min-change 3` to react to smaller shifts, or `--force-update` to rewrite everything (e.g. after a big patch).
 11. Run `npm test` to check the notes, counters, stats and installer.
 12. `npm start -- --version` shows the version; `npm run release -- <version>` cuts a release (see [CHANGELOG.md](CHANGELOG.md)).

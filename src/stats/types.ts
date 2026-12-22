@@ -38,6 +38,8 @@ export interface NeutralStat {
   item: string;
   pr: number;
   winRate: number;
+  /** Games behind the win rate (picks of this item). Older saved stats lack it. */
+  games?: number;
   /** From all heroes in this position (the hero itself had no picks for this tier): shown as "popular with Pos N". */
   pooled?: boolean;
 }
@@ -59,6 +61,8 @@ export interface NeutralPair {
   /** Share of this tier's picks that were this pair. */
   pr: number;
   winRate: number;
+  /** Games behind the win rate. Older saved stats lack it. */
+  games?: number;
   pooled?: boolean;
 }
 

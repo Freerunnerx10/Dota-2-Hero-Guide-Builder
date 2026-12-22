@@ -3,7 +3,7 @@ import { fitGold, STARTING_GOLD } from "./starting-kit.js";
 import { CAT_STARTING, ROLE, type Guide, type ItemCategory } from "./guide.js";
 import { HERO_OVERVIEW } from "./ability-notes.js";
 import { recentChangeLines } from "./patch-notes.js";
-import { abilityTooltip, itemReason, itemTooltip, pct, statLine } from "./describe.js";
+import { abilityTooltip, itemReason, itemTooltip, MIN_WR_GAMES, pct, statLine, wrPart } from "./describe.js";
 import { HERO_NOTES, ROLE_NOTES } from "./hero-notes.js";
 import { HERO_ITEM_NOTES } from "./item-pairs.js";
 import { fitsHero, ITEM_FIT, ROLE_ITEMS } from "./role-items.js";
@@ -938,7 +938,7 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
   const lines: string[] = [];
   const name = (i: string) => c.item(i)?.dname ?? i.replace(/^item_(enhancement_)?/, "").replace(/_/g, " ").replace(/\b\w/g, (x) => x.toUpperCase());
   /** enhancement -> tiers it is shown at, with pick data if any */
-  const shownEnh = new Map<string, { tier: number; pr?: number; winRate?: number; pooled?: boolean }[]>();
+  const shownEnh = new Map<string, { tier: number; pr?: number; winRate?: number; games?: number; pooled?: boolean }[]>();
   /** item -> "MOST PICKED WITH" lines */
   const bestWith = new Map<string, string[]>();
   /** enchantment -> "WHY" lines, one per tier it's listed at */
@@ -972,17 +972,17 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
     for (const i of trinketFallback) tip(c, g, i, "NEUTRAL", `Tier ${tier} option · no pick data yet; ${offered}`);
     const posLabel = `Pos ${stats.position} players`;
     for (const n of trinkets) {
-      tip(c, g, n.item, "NEUTRAL", `Tier ${tier} · ${n.pooled ? `popular with ${posLabel} (all heroes): ` : ""}${pct(n.pr)} picked · ${pct(n.winRate)} WR`);
+      tip(c, g, n.item, "NEUTRAL", `Tier ${tier} · ${n.pooled ? `popular with ${posLabel} (all heroes): ` : ""}${pct(n.pr)} picked${wrDot(n)}`);
     }
     for (const i of [...trinkets.map((n) => n.item), ...trinketFallback]) {
       const mates = t.pools?.[poolOf(i)]?.filter((x) => x !== i && c.item(x)) ?? [];
       if (mates.length) g.itemTooltips.set(i, `${g.itemTooltips.get(i)}\n\nOFFERED\nThe game offers one random item from each of the ${t.pools!.length} item groups. This one shares a group with ${mates.map(name).join(" and ")}, so only one of the ${mates.length + 1} can be offered. Take the highest-listed item in this tier that you are offered.`);
     }
-    for (const n of enh) shownEnh.set(n.item, [...(shownEnh.get(n.item) ?? []), { tier, pr: n.pr, winRate: n.winRate, pooled: n.pooled }]);
+    for (const n of enh) shownEnh.set(n.item, [...(shownEnh.get(n.item) ?? []), { tier, pr: n.pr, winRate: n.winRate, games: n.games, pooled: n.pooled }]);
     for (const i of fallback) shownEnh.set(i, [...(shownEnh.get(i) ?? []), { tier }]);
     const pairShown = pair;
     if (pairShown) {
-      const stat = `(${pct(pair!.pr)} of pairs, ${pct(pair!.winRate)} WR${pair!.pooled ? `, all Pos ${stats.position}` : ""})`;
+      const stat = `(${pct(pair!.pr)} of pairs${wrPart(pair!.winRate, pair!.games)}${pair!.pooled ? `, all Pos ${stats.position}` : ""})`;
       for (const [item, other] of [[pair!.trinket, pair!.enhancement], [pair!.enhancement, pair!.trinket]])
         bestWith.set(item, [...(bestWith.get(item) ?? []), `- Tier ${tier}: ${name(other)} ${stat}`]);
     }
@@ -1001,18 +1001,18 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
     enh.forEach((n, k) => {
       const next = enh[k + 1];
       const line = k === 0
-        ? `Tier ${tier}: first choice. ${n.pooled ? `${posLabel} (all heroes)` : "This hero's players"} pick it in ${pct(n.pr)} of crafts (${pct(n.winRate)} WR)${next ? `, ahead of ${name(next.item)} (${pct(next.pr)})` : ""}.`
-        : `Tier ${tier}: option ${k + 1}, picked in ${pct(n.pr)} of crafts (${pct(n.winRate)} WR). Take it if ${name(enh[0].item)} doesn't suit your game.`;
+        ? `Tier ${tier}: first choice. ${n.pooled ? `${posLabel} (all heroes)` : "This hero's players"} pick it in ${pct(n.pr)} of crafts${wrParen(n)}${next ? `, ahead of ${name(next.item)} (${pct(next.pr)})` : ""}.`
+        : `Tier ${tier}: option ${k + 1}, picked in ${pct(n.pr)} of crafts${wrParen(n)}. Take it if ${name(enh[0].item)} doesn't suit your game.`;
       enhWhy.set(n.item, [...(enhWhy.get(n.item) ?? []), line]);
     });
     for (const i of fallback) enhWhy.set(i, [...(enhWhy.get(i) ?? []), `Tier ${tier}: no pick data yet. Pick by what you need: see WHAT IT DOES.`]);
     const parts = [
-      ...[trinkets[0]].filter(Boolean).map((n) => `${name(n!.item)} (${pct(n!.pr)}, ${pct(n!.winRate)} WR${n!.pooled ? `, all Pos ${stats.position}` : ""})`),
-      ...enh.slice(0, 1).map((n) => `${name(n.item)} (${pct(n.pr)}, ${pct(n.winRate)} WR${n.pooled ? `, all Pos ${stats.position}` : ""})`),
+      ...[trinkets[0]].filter(Boolean).map((n) => `${name(n!.item)} (${pct(n!.pr)}${wrPart(n!.winRate, n!.games)}${n!.pooled ? `, all Pos ${stats.position}` : ""})`),
+      ...enh.slice(0, 1).map((n) => `${name(n.item)} (${pct(n.pr)}${wrPart(n.winRate, n.games)}${n.pooled ? `, all Pos ${stats.position}` : ""})`),
       ...(!trinkets.length && trinketFallback.length ? [`item options: ${trinketFallback.map(name).join(", ")}`] : []),
       ...(!enh.length && fallback.length ? [`enhancement options: ${fallback.map(name).join(", ")}`] : []),
     ];
-    const pairStat = pair ? `(${pct(pair.pr)} of pairs, ${pct(pair.winRate)} WR${pair.pooled ? `, all Pos ${stats.position}` : ""})` : "";
+    const pairStat = pair ? `(${pct(pair.pr)} of pairs${wrPart(pair.winRate, pair.games)}${pair.pooled ? `, all Pos ${stats.position}` : ""})` : "";
     const sameAsTop = pair && trinkets[0]?.item === pair.trinket && enh[0]?.item === pair.enhancement;
     const best = !pairShown ? "" : sameAsTop ? `; most often picked together ${pairStat}` : `; most picked pair: ${name(pair.trinket)} + ${name(pair.enhancement)} ${pairStat}`;
     if (parts.length) lines.push(`Tier ${tier}${t.startTime ? ` (${t.startTime})` : ""}: ${parts.join(" + ")}${best}`);
@@ -1058,12 +1058,17 @@ export function valuesAtLevel(what: string, level: number): string {
     .join("\n");
 }
 
+/** " · N% WR" for a neutral pick when enough games back it (MIN_WR_GAMES), else nothing. */
+const wrDot = (n: { winRate: number; games?: number }) => (n.games != null && n.games >= MIN_WR_GAMES ? ` · ${pct(n.winRate)} WR` : "");
+/** " (N% WR)" for a neutral pick when enough games back it, else nothing. */
+const wrParen = (n: { winRate: number; games?: number }) => (n.games != null && n.games >= MIN_WR_GAMES ? ` (${pct(n.winRate)} WR)` : "");
+
 /** Enhancement tooltip: the values at each tier it's shown at, and the tiers that offer stronger versions. */
-function enhancementTip(c: Constants, g: Guide, item: string, shown: { tier: number; pr?: number; winRate?: number; pooled?: boolean }[], pool: string) {
+function enhancementTip(c: Constants, g: Guide, item: string, shown: { tier: number; pr?: number; winRate?: number; games?: number; pooled?: boolean }[], pool: string) {
   const first = shown[0];
   const header =
     first.pr != null
-      ? `Tier ${first.tier} enhancement · ${first.pooled ? "popular with this position (all heroes): " : ""}${pct(first.pr)} picked · ${pct(first.winRate)} WR`
+      ? `Tier ${first.tier} enhancement · ${first.pooled ? "popular with this position (all heroes): " : ""}${pct(first.pr)} picked${wrDot({ winRate: first.winRate ?? 0, games: first.games })}`
       : `Tier ${first.tier} enhancement option (no pick data yet)`;
   tip(c, g, item, "NEUTRAL", header);
   const base = g.itemTooltips.get(item)!;

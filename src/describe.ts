@@ -11,6 +11,10 @@ const clean = (s = "") => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 const clip = (s: string, n = 260) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
 const joinVals = (v?: string[] | string | number) => (Array.isArray(v) ? v.join("/") : String(v ?? ""));
 export const pct = (x = 0) => `${Math.round(x * 100)}%`;
+/** Win rates from fewer games than this are left out: a handful of games can show 75% or 20% by chance. */
+export const MIN_WR_GAMES = 30;
+/** ", N% WR" when `games` is known and at least MIN_WR_GAMES, else "". */
+export const wrPart = (winRate: number, games?: number) => (games != null && games >= MIN_WR_GAMES ? `, ${pct(winRate)} WR` : "");
 
 export interface Stats {
   pr: number;

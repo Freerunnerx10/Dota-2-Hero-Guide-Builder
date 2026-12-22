@@ -107,13 +107,32 @@ export function findSteamGuidesDir(): { dir?: string; problem?: string } {
 export const steamGuidesDir = (): string | undefined => findSteamGuidesDir().dir;
 
 /**
- * Heroes the owner doesn't want guides for (local.config.json "skipHeroes", short names like "meepo"), so
- * --add-new-positions doesn't build them back after their guides were removed on purpose.
+ * Heroes or single positions the owner doesn't want guides for (local.config.json "skipHeroes"): "meepo" skips the
+ * hero, "antimage:2" or "Anti-Mage:2" only that position. --add-new-positions doesn't build them back after their
+ * guides were removed on purpose, installed copies are no longer updated, and the preview page lists them to delete.
  */
 export function skippedHeroes(): string[] {
   if (!existsSync(LOCAL_CONFIG)) return [];
   const list = JSON.parse(readFileSync(LOCAL_CONFIG, "utf8")).skipHeroes;
   return Array.isArray(list) ? list.map((h: string) => String(h).toLowerCase().replace(/^npc_dota_hero_/, "")) : [];
+}
+
+/**
+ * Splits skipHeroes entries into whole heroes and single positions ("hero:N"). `shortOf` turns a typed name
+ * (short name or "Anti-Mage") into the hero's short name; unknown names are returned so the CLI can warn.
+ */
+export function skipRules(list: string[], shortOf: (name: string) => string | undefined) {
+  const heroes = new Set<string>();
+  const positions = new Set<string>();
+  const unknown: string[] = [];
+  for (const raw of list) {
+    const m = /^(.*?)(?:\s*[:#]\s*(?:pos\s*)?([1-5]))?$/i.exec(raw.trim());
+    const short = m && shortOf(m[1].trim());
+    if (!short) unknown.push(raw);
+    else if (m![2]) positions.add(`${short}:${m![2]}`);
+    else heroes.add(short);
+  }
+  return { heroes, positions, unknown, skips: (hero: string, position?: number) => heroes.has(hero) || (position != null && positions.has(`${hero}:${position}`)) };
 }
 
 /** Remembers the guides folder for later runs (local.config.json, not committed). */

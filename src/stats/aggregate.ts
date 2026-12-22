@@ -412,7 +412,7 @@ export function neutralPairsFromRecords(parsed: MatchRecord[], ctx: AggContext):
   }
   return [...counts.values()]
     .filter((x) => (perTier.get(x.tier) ?? 0) >= MIN_SAMPLES)
-    .map((x) => ({ tier: x.tier, trinket: x.trinket, enhancement: x.enhancement, pr: x.n / perTier.get(x.tier)!, winRate: x.w / x.n }))
+    .map((x) => ({ tier: x.tier, trinket: x.trinket, enhancement: x.enhancement, pr: x.n / perTier.get(x.tier)!, winRate: x.w / x.n, games: x.n }))
     .sort((a, b) => a.tier - b.tier || b.pr - a.pr);
 }
 
@@ -511,7 +511,7 @@ export function neutralsFromRecords(parsed: MatchRecord[], ctx: AggContext): Neu
     }
     for (const tier of new Set([...picked.keys()].map((k) => Number(k.split("|")[0])))) seenTier.set(tier, (seenTier.get(tier) ?? 0) + 1);
   }
-  return [...counts.values()].map((c) => ({ tier: c.tier, kind: c.kind, item: c.item, pr: c.n / Math.max(1, seenTier.get(c.tier) ?? 1), winRate: c.w / c.n }));
+  return [...counts.values()].map((c) => ({ tier: c.tier, kind: c.kind, item: c.item, pr: c.n / Math.max(1, seenTier.get(c.tier) ?? 1), winRate: c.w / c.n, games: c.n }));
 }
 
 function neutralsFromStratz(s: StratzHero | undefined, ctx: AggContext): NeutralStat[] {
@@ -521,7 +521,7 @@ function neutralsFromStratz(s: StratzHero | undefined, ctx: AggContext): Neutral
   const rows = s.neutrals.map((n) => ({ item: ctx.itemName(n.itemId) ?? "", m: n.matchCount ?? 0, w: n.winCount ?? 0 })).filter((r) => tierOf.has(r.item) && r.m);
   const tierTotal = new Map<number, number>();
   for (const r of rows) tierTotal.set(tierOf.get(r.item)!, (tierTotal.get(tierOf.get(r.item)!) ?? 0) + r.m);
-  return rows.map((r) => ({ tier: tierOf.get(r.item)!, kind: "trinket", item: r.item, pr: r.m / tierTotal.get(tierOf.get(r.item)!)!, winRate: r.w / r.m }));
+  return rows.map((r) => ({ tier: tierOf.get(r.item)!, kind: "trinket", item: r.item, pr: r.m / tierTotal.get(tierOf.get(r.item)!)!, winRate: r.w / r.m, games: r.m }));
 }
 
 // --- Skill order from STRATZ ----------------------------------------------------------------------------------

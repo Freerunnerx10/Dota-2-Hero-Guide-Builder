@@ -38,9 +38,9 @@ const axe: BuildStats = {
     { name: "special_bonus_unique_axe_5", level: 25, pr: 0.19, winRate: 0.7 },
   ],
   neutrals: [
-    { tier: 1, kind: "trinket", item: "item_chipped_vest", pr: 0.4, winRate: 0.52 },
+    { tier: 1, kind: "trinket", item: "item_chipped_vest", pr: 0.4, winRate: 0.52, games: 40 },
     { tier: 1, kind: "enhancement", item: "item_enhancement_mystical", pr: 0.7, winRate: 0.5 }, // not offered to strength heroes
-    { tier: 1, kind: "enhancement", item: "item_enhancement_brawny", pr: 0.6, winRate: 0.53 },
+    { tier: 1, kind: "enhancement", item: "item_enhancement_brawny", pr: 0.6, winRate: 0.53, games: 12 },
   ],
   samples: { stratzMatches: 9419, openDotaMatches: 40, parsedMatches: 25 },
 };
@@ -65,7 +65,8 @@ test("Axe overview keeps the published skill order and talent lines", async () =
   assert.ok(g.overview.includes("YOUR JOB (Pos 3 Offlane)"));
   assert.ok(g.overview.includes("PLAYSTYLE\n- Berserker's Call forces nearby enemies"));
   assert.ok(g.overview.includes("- Berserker's Call (big disable): Black King Bar"));
-  assert.ok(g.overview.includes("Tier 1 (0:00): Chipped Vest (40%, 52% WR) + Brawny (60%, 53% WR)"), "only enhancements Axe can get");
+  // Brawny's win rate comes from 12 games, under MIN_WR_GAMES, so only its pick rate is shown.
+  assert.ok(g.overview.includes("Tier 1 (0:00): Chipped Vest (40%, 52% WR) + Brawny (60%)"), "only enhancements Axe can get");
 });
 
 test("item groups, talents in the ability order, and tooltips", () => {

@@ -1,7 +1,11 @@
 @echo off
-rem Updates every guide in your Steam guides folder. Close Dota 2 first.
+rem Gets the latest tool, then updates every guide in your Steam guides folder. Close Dota 2 first.
+rem Runs inside one block, and the code update runs from a copy, so git pull can safely change these files.
 cd /d "%~dp0"
-call npm run update -- %*
-if exist "output\preview\index.html" start "" "output\preview\index.html"
-echo.
-pause
+(
+  copy /y "scripts\get-latest-code.cmd" "%TEMP%\dota-guides-get-code.cmd" >nul && call "%TEMP%\dota-guides-get-code.cmd" && call npm run update -- %*
+  if exist "output\preview\index.html" start "" "output\preview\index.html"
+  echo.
+  pause
+  exit /b
+)

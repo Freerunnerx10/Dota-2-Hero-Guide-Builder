@@ -19,12 +19,39 @@ const run = (script: string, extra: string[] = []) => {
   if (r.status !== 0) throw new Error(`${script} failed (exit ${r.status}).`);
 };
 
-/** Copies knowledge/stats/latest.json from the "data" branch written by the daily cloud build. */
-function useCloudStats() {
-  // maxBuffer: the stats file is several MB, over spawnSync's 1 MB default.
-  const git = (...a: string[]) => spawnSync("git", a, { encoding: "utf8", maxBuffer: 512 * 1024 * 1024 });
+// maxBuffer: the stats file is several MB, over spawnSync's 1 MB default.
+const git = (...a: string[]) => spawnSync("git", a, { encoding: "utf8", maxBuffer: 512 * 1024 * 1024 });
+let cloudFetched = false;
+/** Fetches the "data" branch written by the daily cloud build (once per run); it is then FETCH_HEAD. */
+function fetchCloud() {
+  if (cloudFetched) return;
   const fetched = git("fetch", "--depth", "1", "origin", "data");
   if (fetched.status !== 0) throw new Error(`Could not fetch the cloud build (git fetch origin data): ${fetched.stderr.trim() || "is git installed and the repo cloned?"}`);
+  cloudFetched = true;
+}
+
+/**
+ * Copies the game data the daily cloud build used (knowledge/game) so guides built here match the cloud build:
+ * the same hero skill text, items and talents. Returns false when the cloud build has none yet (older builds).
+ */
+function useCloudGameData(): boolean {
+  fetchCloud();
+  const listed = git("ls-tree", "--name-only", "FETCH_HEAD", "knowledge/game/");
+  const files = listed.status === 0 ? listed.stdout.split("\n").map((l) => l.trim()).filter(Boolean) : [];
+  if (!files.length) return false;
+  mkdirSync("knowledge/game", { recursive: true });
+  for (const f of files) {
+    const shown = spawnSync("git", ["show", `FETCH_HEAD:${f}`], { maxBuffer: 512 * 1024 * 1024 });
+    if (shown.status !== 0) throw new Error(`Could not read ${f} from the cloud build.`);
+    writeFileSync(f, shown.stdout);
+  }
+  console.log(`Using the cloud build's game data (${files.length} files: hero skill text, items, talents, neutral items).`);
+  return true;
+}
+
+/** Copies knowledge/stats/latest.json from the "data" branch written by the daily cloud build. */
+function useCloudStats() {
+  fetchCloud();
   const shown = git("show", "FETCH_HEAD:knowledge/stats/latest.json");
   if (shown.error) throw new Error(`Could not read the cloud build's stats: ${shown.error.message}`);
   if (shown.status !== 0) throw new Error(`The cloud build has no stats yet (${shown.stderr.trim() || "git show failed"}). Run the daily build once from GitHub's Actions tab.`);
@@ -73,7 +100,9 @@ try {
 
   step(2, "Game data");
   if (has("skip-sync")) console.log("Skipped (--skip-sync).");
-  else {
+  else if (has("cloud") && useCloudGameData()) {
+    // Same game data as the cloud build, so nothing to sync here.
+  } else {
     const before = clientVersion();
     run("scripts/sync-game-data.ts");
     run("scripts/sync-talents.ts");
