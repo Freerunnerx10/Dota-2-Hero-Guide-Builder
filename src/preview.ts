@@ -218,7 +218,7 @@ input[type=search]{font:inherit;font-size:14px;flex:1 1 200px;min-width:0;paddin
 .empty{color:var(--muted);padding:20px 0;display:none}
 .head{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,1fr);gap:12px;padding:0 15px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .del{background:var(--panel);border:1px solid var(--bad);border-radius:10px;padding:12px 14px;margin:0 0 18px}
-.del h2{font-size:16px;margin:0 0 4px;color:var(--bad)}.del p{margin:0 0 10px;font-size:13px;color:var(--muted)}
+.del h2{font-size:16px;margin:0 0 8px;color:var(--bad)}.del p{margin:0 0 10px;font-size:13px;color:var(--muted)}
 .del-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,2fr) minmax(0,1.4fr);gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
 .why{font-size:13px}.file{display:flex;flex-direction:column;gap:2px;font-size:12px;min-width:0}.file code{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:760px){.row{grid-template-columns:1fr 1fr}.who{grid-column:1/-1}.head{display:none}.del-row{grid-template-columns:1fr}}
@@ -248,7 +248,6 @@ export function deleteSectionHtml(c: Constants, list: DeleteEntry[]): string {
     .map((d) => `<div class="del-row"><div class="who"><img src="${CDN}/heroes/${esc(d.hero)}.png" alt="" loading="lazy" onerror="this.remove()"><div><b>${esc(c.heroFeed(d.hero)?.title ?? d.hero)}</b><span>${esc(d.title)}</span></div></div><div class="why">${esc(d.reason)}</div><div class="file"><code>${esc(d.file)}</code>${d.published ? `<span class="pub">Published on the Workshop</span>` : `<span class="pub muted">Not published</span>`}</div></div>`)
     .join("\n");
   return `<section class="del"><h2>Guides to delete (${list.length})</h2>
-<p>The tool never deletes guides. To remove one: in Dota 2 open Guides, then My Guides, select the guide and press DELETE. If it was published, also check your Workshop items in Steam (your profile, Workshop Items) and delete it there, or it stays public. Then fully restart Steam.</p>
 ${rows}</section>`;
 }
 

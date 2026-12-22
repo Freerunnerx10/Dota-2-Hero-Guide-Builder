@@ -241,13 +241,9 @@ async function main() {
 
   if (preview.length || toDelete.length) {
     const when = footerLine().replace("Guide and data updated: ", "");
-    const note = flag("install")
-      ? `${flag("dry-run") ? "Dry run (nothing written)" : "Last update"}: ${when}. Click a guide to see it as it looks in game.`
-      : `Built ${when} into ${outDir}. Click a guide to see it as it looks in game.`;
-    const extra = report.newPositions.length && !flag("add-new-positions")
-      ? ` New positions worth a guide: ${report.newPositions.map((n) => `${c.hero(n.heroId).localized_name} Pos ${n.position}`).join(", ")} (run with --add-new-positions).`
-      : "";
-    const index = await writePreviewSite(c, preview, "output/preview", "Guide Previews", note + extra, toDelete);
+    // Just the time (owner's request 22/12/2026); new positions are printed in the console.
+    const note = flag("install") ? `${flag("dry-run") ? "Dry run (nothing written)" : "Last update"}: ${when}` : `Built ${when} into ${outDir}`;
+    const index = await writePreviewSite(c, preview, "output/preview", "Guide Previews", note, toDelete);
     console.log(`Preview of every guide: ${index}`);
   }
 }
