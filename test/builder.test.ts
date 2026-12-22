@@ -74,7 +74,7 @@ test("item groups, talents in the ability order, and tooltips", () => {
   assert.deepEqual(cats["Early Game (0-12 min)"], ["item_magic_wand", "item_phase_boots"]);
   assert.deepEqual(cats["Mid Game (12-35 min)"], ["item_blade_mail", "item_blink"]);
   assert.equal(cats["Mid Game — Situational"][0], "item_lotus_orb", "the hero's own picks first, then the role's");
-  assert.ok(cats["Neutral Tier 1 (0:00)"]?.includes("item_enhancement_brawny"));
+  assert.ok(cats["Neutral Tier 1 — Enchantment"]?.includes("item_enhancement_brawny"));
   assert.equal(g.abilityOrder.get(27), "special_bonus_unique_axe_8", "level 10 talent at key 27 (7.40 layout)");
   assert.ok(!g.abilityOrder.get(10)?.startsWith("special_bonus"), "level 10 is a skill point");
   assert.equal(g.abilityOrder.get(30), "special_bonus_unique_axe_2");
@@ -229,15 +229,21 @@ test("neutral items: one group per tier, the hero's enhancement options, values 
   const { valuesAtLevel } = await import("../src/builder.js");
   const g = buildGuide(c, SAMPLE_AXE, 0, "7.41f");
   const cats = Object.fromEntries(g.itemCategories.map((x) => [x.title, x.items]));
-  assert.deepEqual(Object.keys(cats).filter((t) => t.startsWith("Neutral Tier")), [
-    "Neutral Tier 1 (0:00)", "Neutral Tier 2 (15:00)", "Neutral Tier 3 (30:00)", "Neutral Tier 4 (50:00)",
-  ]);
+  // Each tier: Best (picked items), Other Items, Enchantment; the first row carries the start time.
+  const neutralTitles = Object.keys(cats).filter((t) => t.startsWith("Neutral Tier"));
+  for (const [tier, time] of [[1, "0:00"], [2, "15:00"], [3, "30:00"], [4, "50:00"]]) {
+    const rows = neutralTitles.filter((t) => t.startsWith(`Neutral Tier ${tier}`));
+    assert.ok(rows[0].startsWith(`Neutral Tier ${tier} (${time}) — `), rows[0]);
+    assert.equal(rows.at(-1), `Neutral Tier ${tier} — Enchantment`);
+  }
+  const enchant = (tier: number) => cats[`Neutral Tier ${tier} — Enchantment`];
   // Tier 3 has no enhancement pick data in the sample: Axe (strength) gets his own options, never Mystical.
-  assert.ok(cats["Neutral Tier 3 (30:00)"].includes("item_enhancement_crude"));
-  assert.ok(!cats["Neutral Tier 3 (30:00)"].includes("item_enhancement_mystical"));
+  assert.ok(enchant(3).includes("item_enhancement_crude"));
+  assert.ok(!enchant(3).includes("item_enhancement_mystical"));
   // Tier 4 (the last tier since 7.42): the strength-only enhancement, not the agility one.
-  assert.ok(cats["Neutral Tier 4 (50:00)"].includes("item_enhancement_hulking"));
-  assert.ok(!cats["Neutral Tier 4 (50:00)"].includes("item_enhancement_audacious"));
+  assert.ok(enchant(4).includes("item_enhancement_hulking"));
+  assert.ok(!enchant(4).includes("item_enhancement_audacious"));
+  assert.match(g.itemTooltips.get("item_enhancement_hulking")!, /WHY\nTier 4: no pick data yet/);
   assert.match(g.overview, /Tier 3 \(30:00\): .*enhancement options: Brawny, Tough, Crude/);
   // Tooltip: the value at the tier shown, not every level at once.
   const brawny = g.itemTooltips.get("item_enhancement_brawny")!;
@@ -451,7 +457,9 @@ test("7.42 neutral pools: every item and enchantment of the tier, most picked fi
     { tier: 1, kind: "trinket" as const, item: other, pr: 0.1, winRate: 0.5 },
   ];
   const g = buildGuide(c, { ...SAMPLE_AXE, neutrals, neutralPairs: [] }, 0, "7.41f");
-  const t1 = g.itemCategories.find((x) => x.title.startsWith("Neutral Tier 1"))!.items;
+  const t1 = g.itemCategories.filter((x) => x.title.startsWith("Neutral Tier 1")).flatMap((x) => x.items);
+  const best = g.itemCategories.find((x) => x.title === "Neutral Tier 1 (0:00) — Best")!.items;
+  assert.deepEqual(best, [a, b, other], "Best: the picked items, most picked first (at most 4)");
   const trinkets = t1.filter((i) => !i.startsWith("item_enhancement_"));
   assert.deepEqual(trinkets.slice(0, 3), [a, b, other], "picked items first, most picked first");
   assert.equal(trinkets.length, tier1.trinkets.filter((i) => c.item(i)).length, "then every other item of the tier");

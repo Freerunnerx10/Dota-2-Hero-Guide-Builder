@@ -177,7 +177,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
       "- Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.",
       "- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.",
       `- '${ROLE_ITEMS[stats.position]?.name ?? "Role"} Items — Laning' are common lane picks for this position, and Losing Lane is what to buy if the lane goes badly. Mid Game — Situational ends with this position's common mid game picks: choose by matchup.`,
-      ...(c.neutrals.some((t) => t.pools?.length) ? ["- Neutral Tier groups: the game offers one random item from each of its item groups, so each Neutral Tier group lists every item of the tier, most picked first, then every enchantment you can pick, most picked first. Take the highest-listed item and enchantment you're offered."] : []),
+      ...(c.neutrals.some((t) => t.pools?.length) ? ["- Neutral Tier groups: the game offers one item from each of its 4 item groups, and your options are fixed when the game starts: see them in the shop's Neutrals tab. Each tier has three rows: Best (the 4 items players pick most), Other Items (the rest, in order, for when none of the best is offered to you) and Enchantment (best first; hover it for why). Take the highest-listed item you're offered."] : []),
     ] },
     { name: "build plan", priority: 9, lines: section("BUILD PLAN (the core items, in order)", buildPlanLines(c, g, stats)) },
     { name: "your job", priority: 9, lines: section(`YOUR JOB (Pos ${stats.position} ${posLabel})`, (ROLE_NOTES[stats.position] ?? []).map((l) => `- ${l}`)) },
@@ -929,6 +929,9 @@ function dropOrphanBlessing(g: Guide) {
  * Enhancements are limited to the ones this hero can be offered (the global pool plus its attribute's pool). A tier with
  * no enhancement pick data lists the hero's options from the game files instead. Returns the overview lines.
  */
+/** Items in a tier's "Best" group: as many as the game offers (one from each of its 4 item groups). */
+const NEUTRAL_BEST = 4;
+
 function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions): string[] {
   const ctx = contextFor(c, stats.heroId);
   const pool = c.attributePool(stats.heroId);
@@ -938,6 +941,8 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
   const shownEnh = new Map<string, { tier: number; pr?: number; winRate?: number; pooled?: boolean }[]>();
   /** item -> "MOST PICKED WITH" lines */
   const bestWith = new Map<string, string[]>();
+  /** enchantment -> "WHY" lines, one per tier it's listed at */
+  const enhWhy = new Map<string, string[]>();
   for (const t of [...c.neutrals].sort((a, b) => a.tier - b.tier)) {
     const tier = t.tier;
     const options = enhancementOptions(ctx, tier);
@@ -981,8 +986,26 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
       for (const [item, other] of [[pair!.trinket, pair!.enhancement], [pair!.enhancement, pair!.trinket]])
         bestWith.set(item, [...(bestWith.get(item) ?? []), `- Tier ${tier}: ${name(other)} ${stat}`]);
     }
-    const items = [...trinkets.map((n) => n.item), ...trinketFallback, ...enh.map((n) => n.item), ...fallback];
-    if (items.length) g.itemCategories.push({ title: `Neutral Tier ${tier}${t.startTime ? ` (${t.startTime})` : ""}`, items } satisfies ItemCategory);
+    // Three short rows per tier instead of one long mixed one (owner's request, 22/12/2026): the 4 items players
+    // pick most ("Best"), every other item of the tier in order ("Other Items", for when none of the best is among
+    // your 4 options), and the enchantments best first. Your options are fixed when the game starts (7.42) and shown
+    // in the shop's Neutrals tab, so you can plan from the first minute.
+    const head = `Neutral Tier ${tier}${t.startTime ? ` (${t.startTime})` : ""}`;
+    const top = trinkets.slice(0, NEUTRAL_BEST).map((n) => n.item);
+    const others = [...trinkets.slice(NEUTRAL_BEST).map((n) => n.item), ...trinketFallback];
+    if (top.length) g.itemCategories.push({ title: `${head} — Best`, items: top } satisfies ItemCategory);
+    if (others.length) g.itemCategories.push({ title: top.length ? `Neutral Tier ${tier} — Other Items` : `${head} — Items`, items: others } satisfies ItemCategory);
+    const enchants = [...enh.map((n) => n.item), ...fallback];
+    if (enchants.length) g.itemCategories.push({ title: `Neutral Tier ${tier} — Enchantment`, items: enchants } satisfies ItemCategory);
+    // WHY for each enchantment: its place at this tier and what the hero's players pick instead.
+    enh.forEach((n, k) => {
+      const next = enh[k + 1];
+      const line = k === 0
+        ? `Tier ${tier}: first choice. ${n.pooled ? `${posLabel} (all heroes)` : "This hero's players"} pick it in ${pct(n.pr)} of crafts (${pct(n.winRate)} WR)${next ? `, ahead of ${name(next.item)} (${pct(next.pr)})` : ""}.`
+        : `Tier ${tier}: option ${k + 1}, picked in ${pct(n.pr)} of crafts (${pct(n.winRate)} WR). Take it if ${name(enh[0].item)} doesn't suit your game.`;
+      enhWhy.set(n.item, [...(enhWhy.get(n.item) ?? []), line]);
+    });
+    for (const i of fallback) enhWhy.set(i, [...(enhWhy.get(i) ?? []), `Tier ${tier}: no pick data yet. Pick by what you need: see WHAT IT DOES.`]);
     const parts = [
       ...[trinkets[0]].filter(Boolean).map((n) => `${name(n!.item)} (${pct(n!.pr)}, ${pct(n!.winRate)} WR${n!.pooled ? `, all Pos ${stats.position}` : ""})`),
       ...enh.slice(0, 1).map((n) => `${name(n.item)} (${pct(n.pr)}, ${pct(n.winRate)} WR${n.pooled ? `, all Pos ${stats.position}` : ""})`),
@@ -995,6 +1018,10 @@ function addNeutrals(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOpti
     if (parts.length) lines.push(`Tier ${tier}${t.startTime ? ` (${t.startTime})` : ""}: ${parts.join(" + ")}${best}`);
   }
   for (const [item, tiers] of shownEnh) enhancementTip(c, g, item, tiers, pool);
+  for (const [item, why] of enhWhy) {
+    const tipText = g.itemTooltips.get(item);
+    if (tipText) g.itemTooltips.set(item, `${tipText}\n\nWHY\n${why.join("\n")}`);
+  }
   // "BEST WITH": the item or enhancement most often picked alongside this one.
   for (const [item, notes] of bestWith) {
     const tipText = g.itemTooltips.get(item);
