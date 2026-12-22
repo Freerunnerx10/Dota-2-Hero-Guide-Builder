@@ -141,7 +141,7 @@ async function main() {
     for (const n of report.fading) console.log(`  - ${label(n)}`);
     for (const n of report.fading)
       for (const g of installedAll.filter((x) => x.hero === c.heroShortName(n.heroId) && x.position === n.position))
-        markDelete(g, `Rarely played now: ${POSITION_LABELS[n.position]} is ${Math.round(n.share * 100)}% of this hero's games (under ${Math.round(FADING_SHARE * 100)}%). It is still updated until you delete it, and isn't built again afterwards.`);
+        markDelete(g, `Rarely played now: ${POSITION_LABELS[n.position]} is ${(n.share * 100).toFixed(1)}% of this hero's games (under ${Math.round(FADING_SHARE * 100)}%). It is still updated until you delete it, and isn't built again afterwards.`);
   }
 
   // The installed (or, in the cloud, yesterday's) copy of each guide, so the builder keeps items and picks steady.
