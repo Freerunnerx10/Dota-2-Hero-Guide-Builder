@@ -9,12 +9,11 @@ export interface AbilityDetail {
 export const ABILITY_DETAILS: Record<string, AbilityDetail> = {
   // ===== Abaddon =====
   abaddon_death_coil: {
-    use: "Damage an enemy or heal an ally, paid for with your own health. Poke in lane, top up a teammate in a fight, or finish a kill.",
+    use: "Damage and slow an enemy, or heal an ally and speed them up, paid for with your own health. Poke in lane, top up a teammate in a fight, or finish a kill.",
     notes: [
-      "The health cost is Pure damage and can never kill you.",
-      "Aphotic Shield absorbs every damage type, so with your shield up the Mist Coil cost comes out of the shield before your health.",
-      "While Borrowed Time is active the shield absorbs nothing, so the cost is healed back instead.",
-      "Shard: Mist Coil also makes you attack an enemy target, which can proc Curse of Avernus.",
+      "The health cost can never kill you.",
+      "The cost comes out of Aphotic Shield and other barriers before your health.",
+      "Aghanim's Scepter: Mist Coil hits every unit around the target, and you attack each enemy it hits, which can apply Curse of Avernus.",
     ],
   },
   abaddon_aphotic_shield: {
@@ -308,7 +307,7 @@ export const ABILITY_DETAILS: Record<string, AbilityDetail> = {
   },
   chen_holy_persuasion: {
     use: "Take control of a neutral creep and receive its bounty. Use it to farm and to push with strong creeps.",
-    notes: ["Persuaded creeps have their health set to 400.", "Going over the unit limit kills the oldest creep.", "With the Shard, ancient creeps can be targeted."],
+    notes: ["Cast it on yourself to bring all your creeps to you after a short delay.", "Going over the unit limit kills the oldest creep.", "With the Shard, ancient creeps can be targeted."],
   },
   chen_divine_favor: {
     use: "Aura that grants regeneration; cast it on allies for armor and better healing. On yourself it buffs all your units.",
@@ -646,11 +645,11 @@ export const ABILITY_DETAILS: Record<string, AbilityDetail> = {
   },
   gyrocopter_homing_missile: {
     use: "A missile that locks on, then stuns. Enemies can destroy it before it lands, so use it from out of reach. Great to start a fight or finish a target.",
-    notes: ["Only heroes, illusions, towers and the fountain can damage the missile.", "It follows and hits invisible units."],
+    notes: ["Creeps and illusions deal only a quarter of their damage to the missile.", "It follows and hits invisible units."],
   },
   gyrocopter_flak_cannon: {
     use: "Your attacks hit all enemies around you for a few attacks. Use it to farm and in team fights.",
-    notes: ["Only the main target gets attack bonuses like crits."],
+    notes: ["The extra targets get weaker attack effects, but no critical strikes or lifesteal."],
   },
   gyrocopter_call_down: {
     use: "Three missile strikes that slow and damage an area. Use it in team fights and to zone enemies.",
@@ -738,7 +737,7 @@ export const ABILITY_DETAILS: Record<string, AbilityDetail> = {
   // ===== Juggernaut =====
   juggernaut_blade_fury: {
     use: "Spin: you are debuff immune with high magic resistance. Use it to dodge disables, to escape, and to farm.",
-    notes: ["You can use items, but your attack damage is negated while spinning.", "It applies a strong dispel when it ends."],
+    notes: ["You can use items, but you cannot attack while spinning (Aghanim's Scepter lets you attack).", "It applies a basic dispel when it starts and when it ends."],
   },
   juggernaut_healing_ward: {
     use: "A mobile ward that heals nearby allies by percent of max health. Place it behind your team in fights and pushes.",
@@ -769,7 +768,7 @@ export const ABILITY_DETAILS: Record<string, AbilityDetail> = {
   },
   // ===== Kez =====
   kez_echo_slash: {
-    use: "Katana: slash forward in a line, slowing and hitting enemies, then slash the same area again after a short delay. Heroes take bonus damage. Use it to start trades and to clear creeps.",
+    use: "Katana: slash forward in a line, slowing and hitting enemies, then slash the same area again after a short delay. Use it to start trades and to clear creeps.",
     notes: ["It destroys trees and does not cleave.", "Using it also puts its Sai partner, Falcon Rush, on cooldown."],
   },
   kez_grappling_claw: {
@@ -786,7 +785,7 @@ export const ABILITY_DETAILS: Record<string, AbilityDetail> = {
   },
   kez_raptor_dance: {
     use: "Katana ultimate: after a short uncontrollable wind-up you spin and slash everything around you for damage based on max health, healing you. Use it when you are on top of the enemy team.",
-    notes: ["You are invulnerable for 0.2s at the start and get a basic dispel.", "Lifesteal is 20% against creeps and illusions."],
+    notes: ["You are invulnerable for 0.2s at the start and get a basic dispel.", "Lifesteal is lower against illusions and does not work on creeps."],
   },
   kez_falcon_rush: {
     use: "Sai: rush at enemy targets to land echoing secondary attacks, with phasing and slow resistance. Use it to chase and to trade.",
@@ -967,7 +966,7 @@ export const ABILITY_DETAILS: Record<string, AbilityDetail> = {
   },
   luna_moon_glaive: {
     use: "Passive: your attacks bounce between enemies. Use it to farm and to hit groups.",
-    notes: ["It only procs critical strikes, not other attack modifiers."],
+    notes: ["Bounces are full attacks with less damage, but they do not crit or lifesteal."],
   },
   luna_lunar_orbit: {
     use: "Glaives orbit you and damage enemies who touch them. Use it to hold enemies off while you fight.",
@@ -1145,7 +1144,7 @@ export const ABILITY_DETAILS: Record<string, AbilityDetail> = {
     notes: ["Destroying one tree lets units walk out."],
   },
   furion_teleportation: {
-    use: "Teleport to any point on the map. Use it to farm or defend anywhere, and get a barrier on arrival.",
+    use: "Teleport to any point on the map. Use it to farm or defend anywhere.",
     notes: ["Mana and cooldown are only spent when the cast completes."],
   },
   furion_force_of_nature: {
@@ -1193,7 +1192,7 @@ export const ABILITY_DETAILS: Record<string, AbilityDetail> = {
     notes: ["It cannot be blocked by Linken's Sphere."],
   },
   nyx_assassin_jolt: {
-    use: "Mind Flare: damage based on the target's max mana, plus damage they took from you. Use it to burst a mana-heavy hero.",
+    use: "Mind Flare: damage based on the target's max mana, and it burns some of that mana. Use it to burst a mana-heavy hero.",
   },
   nyx_assassin_spiked_carapace: {
     use: "Reflects and negates damage dealt to you and stuns the attackers. Use it when you are about to be hit.",
@@ -1277,7 +1276,7 @@ export const ABILITY_DETAILS: Record<string, AbilityDetail> = {
     notes: ["Souls from enemies that are still alive are lost when it ends."],
   },
   nevermore_dark_lord: {
-    use: "Passive aura that lowers nearby enemies' armor. Makes your whole team's right-click damage stronger.",
+    use: "Passive aura that lowers nearby enemies' armor and magic resistance. Makes your whole team's damage stronger.",
     notes: ["It does not affect enemies who cannot see you."],
   },
   nevermore_requiem: {
@@ -1667,7 +1666,7 @@ export const ABILITY_DETAILS: Record<string, AbilityDetail> = {
     notes: ["Break stops new stacks."],
   },
   troll_warlord_battle_trance: {
-    use: "Ultimate: you keep attacking the nearest enemy, with lifesteal, speed and slow resistance. Use it to win a fight.",
+    use: "Ultimate: you keep attacking the nearest enemy, with lifesteal, speed and status resistance, and you cannot be slowed while attacking. Use it to win a fight.",
     notes: ["You cannot die from damage while it lasts, but Culling Blade still kills."],
   },
   // ===== Timbersaw =====
@@ -1756,7 +1755,7 @@ export const ABILITY_DETAILS: Record<string, AbilityDetail> = {
   },
   phoenix_supernova: {
     use: "Ultimate: become a sun that stuns when it explodes. Use it when enemies cannot kill the egg.",
-    notes: ["Only attacks from heroes can damage the egg."],
+    notes: ["Creeps and illusions deal only a quarter of their damage to the sun."],
   },
   // ===== Pangolier =====
   pangolier_swashbuckle: {

@@ -99,7 +99,7 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
 - `src/hero-notes.ts`: `ROLE_NOTES` (Pos 1–5) and `HERO_NOTES` (every hero; `section` = playstyle/laning/item/ability).
 - `src/item-notes.ts`, `item-pairs.ts`, `situational.ts`, `knowledge.ts`, `ability-notes.ts`: hand-written item/skill guidance.
 - `src/patch-notes.ts`: RECENT CHANGES from Valve's patch notes.
-- `src/notes-review.ts`: after a patch, hand-written notes (HERO_NOTES, ABILITY_DETAILS, ABILITY_USE, ITEM_NOTES, BUY_IF, HERO_ITEM_NOTES) that mention something whose behaviour Valve's notes say changed (number-only lines skipped). Listed in CHANGES.md ("Notes to review") and by patch-watch until `knowledge/notes-reviewed.json` `patch` equals the current patch; update that file when the review is done. 7.42: 335 notes, not yet reviewed (19/11/2026).
+- `src/notes-review.ts`: after a patch, hand-written notes (HERO_NOTES, ABILITY_DETAILS, ABILITY_USE, ITEM_NOTES, BUY_IF, HERO_ITEM_NOTES) that mention something whose behaviour Valve's notes say changed (number-only lines skipped). Listed in CHANGES.md ("Notes to review") and by patch-watch until `knowledge/notes-reviewed.json` `patch` equals the current patch; update that file when the review is done. 7.42 and 7.42a: 340 notes reviewed against the game text (22/12/2026).
 - `src/constants.ts`: one object that loads all game data; use `Constants.load()`.
 - `knowledge/abilities/*.md`, `knowledge/ITEMS.md`: generated reference reports (game text + wiki notes) for writing notes.
 - `output/guides/`: generated guides. `knowledge/stats/`: last pull.

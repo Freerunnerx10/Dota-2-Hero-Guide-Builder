@@ -278,7 +278,7 @@ export const HERO_NOTES: Record<string, HeroNote[]> = {
   hoodwink: [
     { section: "playstyle", text: "Bushwhack stuns enemies that are near a tree: throw it when enemies stand by trees." },
     { section: "playstyle", text: "Sharpshooter charges up a big shot that breaks and slows the target: fire it from the trees after a disable, at full charge." },
-    { section: "playstyle", text: "Scurry lets you walk through trees and makes enemy attacks more likely to hit trees instead of you: use it to escape." },
+    { section: "playstyle", text: "Scurry makes you faster and lets you walk through units and trees: use it to escape or to chase." },
   ],
   // Huskar
   huskar: [
@@ -300,7 +300,7 @@ export const HERO_NOTES: Record<string, HeroNote[]> = {
   ],
   // Juggernaut
   juggernaut: [
-    { section: "playstyle", text: "Blade Fury makes you debuff immune and damages enemies around you: use it to farm, to escape, or to remove disables (it applies a strong dispel when it ends)." },
+    { section: "playstyle", text: "Blade Fury makes you debuff immune and damages enemies around you: use it to farm, to escape, or to remove disables (it applies a basic dispel when it starts and when it ends)." },
     { section: "playstyle", text: "Omnislash makes you invulnerable while you slash nearby enemies: use it when the target has no allies nearby to share the slashes." },
     { section: "playstyle", text: "Healing Ward heals all nearby allies based on their max health: drop it before or during fights." },
   ],
@@ -454,7 +454,7 @@ export const HERO_NOTES: Record<string, HeroNote[]> = {
   nevermore: [
     { section: "playstyle", text: "Your three Shadowrazes hit at different distances: learn the ranges to farm creep waves and hit heroes." },
     { section: "playstyle", text: "Requiem of Souls releases your collected souls as damaging lines and makes enemies near you run away: Blink into the enemy team, then cast it." },
-    { section: "playstyle", text: "Presence of the Dark Lord lowers enemy armour around you, making your attacks stronger." },
+    { section: "playstyle", text: "Presence of the Dark Lord lowers the armour and magic resistance of enemies around you, making your attacks and spells stronger." },
   ],
   // Night Stalker
   night_stalker: [

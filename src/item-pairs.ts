@@ -115,7 +115,7 @@ export const HERO_ITEM_NOTES: Record<string, Record<string, string>> = {
     refresher: "A second Epicenter and Burrowstrike.",
   },
   storm_spirit: {
-    bloodthorn: "Silence stops escapes and guarantees crits after Overload.",
+    bloodthorn: "Silence stops escapes, and your attacks on the silenced target always hit and deal bonus damage.",
     orchid: "Silence stops escapes with spells.",
   },
   tiny: {
@@ -415,7 +415,7 @@ export const HERO_ITEM_NOTES: Record<string, Record<string, string>> = {
     black_king_bar: "Lets you channel your position and your hawks' root without being disabled.",
   },
   bloodseeker: {
-    bloodthorn: "Stops escapes and guarantees crits on a Ruptured target.",
+    bloodthorn: "Silence stops a Ruptured target from using escape spells; your attacks on it always hit.",
     orchid: "Silence stops escapes with spells while Rupture ticks on a runner.",
     black_king_bar: "Keeps you alive so Thirst and Rupture can finish the fight.",
   },
@@ -450,7 +450,7 @@ export const HERO_ITEM_NOTES: Record<string, Record<string, string>> = {
   },
   clinkz: {
     orchid: "Silence stops a target from using escapes while Clinkz bursts it.",
-    bloodthorn: "Silence and crits to burst a target.",
+    bloodthorn: "Silence, bonus damage on every hit and attacks that always hit, to burst a target.",
     black_king_bar: "Lets you stay in a fight rather than being disabled.",
   },
   crystal_maiden: {
@@ -547,7 +547,7 @@ export const HERO_ITEM_NOTES: Record<string, Record<string, string>> = {
     travel_boots: "Alchemist farms very fast; Travel Boots let you rotate between camps and lanes.",
     assault: "Cuts armor on top of Acid Spray's armor reduction.",
     abyssal_blade: "Bash chance and stun to hold a target after your Unstable Concoction.",
-    bloodthorn: "Silence and crits to kill a single target quickly.",
+    bloodthorn: "Silence and bonus damage on every hit to kill a single target quickly.",
     quelling_blade: "Alchemist is melee, so the Blade helps last-hit early.",
   },
   ancient_apparition: {
@@ -584,7 +584,7 @@ export const HERO_ITEM_NOTES: Record<string, Record<string, string>> = {
     hydras_breath: "Tempest Double copies your items, so two of you poison and shoot.",
     skadi: "Slow and health, doubled by Tempest Double in a fight.",
     sheepstick: "Tempest Double copies your items, so two of you can threaten a Hex.",
-    bloodthorn: "Silence and crits, doubled by Tempest Double in a fight.",
+    bloodthorn: "Silence and bonus damage on every hit, doubled by Tempest Double in a fight.",
     orchid: "Silence, doubled by Tempest Double in a fight.",
     blink: "Blink to start a fight; your Double follows up with the same items.",
     hurricane_pike: "Escape tool; your Double can act as a distraction.",
