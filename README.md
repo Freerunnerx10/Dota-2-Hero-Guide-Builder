@@ -92,7 +92,7 @@ Options (run from PowerShell): `.\Publish-Guides.bat -Count 3` publishes 3 guide
 
 ## Daily Cloud Build
 
-Once a day GitHub pulls fresh stats and builds every guide, then writes a summary of what changed: open the latest **Daily guide build** run on the Actions tab (works on a phone). To install those guides, close Dota 2 on your PC and double‑click **Update-Guides-From-Cloud.bat** (or run `npm run update -- --cloud`), fully restart Steam, then publish from Dota. It uses the cloud build's stats and its game data (hero skill text, items, talents), so your guides match the cloud build.
+Once a day GitHub pulls fresh stats and builds every guide, then writes a summary of what changed: open the latest **Daily guide build** run on the Actions tab (works on a phone). To install those guides, close Dota 2 on your PC and double‑click **Update-Guides-From-Cloud.bat** (or run `npm run update -- --cloud`), fully restart Steam, then publish from Dota. It uses the cloud build's stats and its game data (hero skill text, items, talents), so your guides match the cloud build. It also adds guides for new heroes and new positions every time (the same as `--add-new-positions`).
 
 Setup (once): add your STRATZ token as a repository secret named `STRATZ_TOKEN` (Settings > Secrets and variables > Actions). Replace it when the token expires (current token: [date removed]; the first token, if it's still the secret, expires [date removed]). An expired token shows as "no STRATZ data" in the daily summary. The daily schedule starts once the workflow is on the default branch; **Run workflow** on the Actions tab starts one by hand.
 

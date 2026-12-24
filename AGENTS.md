@@ -21,7 +21,7 @@ Owner runs it on a Windows PC with Steam + Dota 2 installed. Current patch: 7.42
 | `npm run check-notes` | Check hand-written notes, counters and item lists against the current game (`src/validate.ts`). Step 4 of every update. |
 | `npm run sample-guide` | Build a sample Axe guide from SAMPLE DATA (no stats pull) to `output/sample/`, plus an HTML preview. |
 | `npm run preview [-- <file.build or folder>]` | One guide → an `.html` next to it. A folder (default: the Steam guides folder) → `output/preview/index.html`. Every CLI run also writes that index (`src/preview.ts`, `writePreviewSite`) with each guide's status from the run. |
-| `Update-Guides-From-Cloud.bat` / `npm run update -- --cloud` | Install guides from the daily cloud build's stats and game data (`data` branch: `knowledge/stats/latest.json`, `knowledge/game/`) instead of pulling stats and syncing game data on the PC. |
+| `Update-Guides-From-Cloud.bat` (always adds `--add-new-positions`) / `npm run update -- --cloud` | Install guides from the daily cloud build's stats and game data (`data` branch: `knowledge/stats/latest.json`, `knowledge/game/`) instead of pulling stats and syncing game data on the PC. |
 | `npm run release -- <x.y.z\|patch\|minor\|major>` | Bump `package.json`, turn `[Unreleased]` into the release in CHANGELOG.md, commit and tag. Pushing the tag publishes a GitHub release (`.github/workflows/release.yml`). |
 | `npm test` | Unit tests (offline). `npx tsc --noEmit -p .` must also pass. |
 
