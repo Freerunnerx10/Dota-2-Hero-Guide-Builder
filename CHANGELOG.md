@@ -102,6 +102,7 @@ Dates are UTC (DD/MM/YYYY).
   - Recent changes from Valve's patch notes.
 
 ### Changed
+- **Shorter README:** cut to what you need to set up, update and publish. Release and download badges replaced with ones that say what the project is, plus live daily build and test status. (24/12/2026)
 - **Update-Guides-From-Cloud.bat adds new guides every time:** one double-click now gets the latest tool, uses the cloud build's game data and stats, updates every installed guide and adds guides for new heroes and positions, with no `--add-new-positions` needed. (24/12/2026)
 - **Neutral item win rates only from 30+ games:** a neutral item, enchantment or pair shows its win rate only when 30 or more games are behind it; otherwise just how often it is picked. A handful of games could show 75% or 20% by chance. (22/12/2026)
 - **Cloud update uses the cloud build's game data:** the daily build now saves the game data it used (hero skill text, items, talents, neutral items), and Update-Guides-From-Cloud installs guides with it, so guides on your PC match the cloud build. Before, the PC could use skill text from before 7.42 (e.g. Blade Fury's old strong dispel). (22/12/2026)

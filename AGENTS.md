@@ -161,6 +161,7 @@ Environment variables: `STRATZ_TOKEN` (required for STRATZ stats), `OPENDOTA_API
 - **PC side:** `update.ts --cloud` copies `knowledge/stats/latest.json` and `knowledge/game/*` from `origin/data` (`git fetch origin data`; `useCloudGameData`, skipping the local game-data sync; older data branches without `knowledge/game` fall back to syncing) and passes `--no-pull`. The repo's committed `knowledge/game/heroes.json` can be stale (the sandbox can't reach dota2.com; on 22/12/2026 it was pre-7.42), so this keeps PC guides on the cloud's fresh text.
 
 ## Releases
+- The owner doesn't make releases (24/12/2026); the README doesn't mention them. The tooling below stays in case that changes.
 - `scripts/release.ts` holds the version bump, the CHANGELOG rename (`releaseChangelog`) and the notes extraction (`changelogSection`, used by release.yml).
 - Release from the default branch after merging. The working tree must be clean.
 
@@ -183,7 +184,7 @@ Every change must be recorded in `CHANGELOG.md`, in the same commit as the chang
 - Removing a feature or data source goes under **Removed** with the reason.
 - Fixing wrong game information goes under **Fixed** and names the item or ability.
 - When a version is released, rename `[Unreleased]` to `[x.y.z] - DD/MM/YYYY` and start a new empty `[Unreleased]` above it.
-- If the change affects how the tool is used, update `README.md` too (keep its layout, logo and UTF-8 BOM).
+- If the change affects how the tool is used, update `README.md` too. Keep it short and plain (owner's request 24/12/2026: no release info, no flag lists; details belong here), with its logo and UTF-8 BOM.
 
 ## Rules for changes
 - **Accuracy:** anything a guide states about an ability or item must match the current game text in `knowledge/game/heroes.json` / `items.json`.
@@ -203,7 +204,7 @@ Every change must be recorded in `CHANGELOG.md`, in the same commit as the chang
   - Allowed: game files via d2vpkr, dota2.com feed, Fandom wiki API.
   - **Do not use Dota2ProTracker.** Its terms forbid automated access.
 - Don't delete user files in the Steam folder; the installer only updates or creates.
-- Keep the README layout and logo. The README has a UTF-8 BOM; preserve it.
+- Keep the README short, with its logo. The README has a UTF-8 BOM; preserve it.
 - Run `npm test` and `npx tsc --noEmit -p .` before committing, and add the change to `CHANGELOG.md`.
 
 ## Known gaps / unverified
