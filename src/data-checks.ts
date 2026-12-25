@@ -76,6 +76,13 @@ export function skillOrderProblems(text: string, talents?: HeroTalents): string[
   const heroTalents = talents?.[hero];
   for (const [, lvl, ab] of body.matchAll(/"(\d+)"\s+"([a-z0-9_]+)"/g)) {
     const level = Number(lvl);
+    if (ab === "special_bonus_attributes") {
+      // The Attribute Bonus: a skill point with 7 levels, all taken by level 22.
+      const k = (taken.get(ab) ?? 0) + 1;
+      taken.set(ab, k);
+      if (k > 7 || level > 22) out.push(`level ${level}: Attribute Bonus can't be taken here`);
+      continue;
+    }
     if (ab.startsWith("special_bonus")) {
       // Talent tiers are stored at keys 27-30 (levels 10/15/20/25) since 7.40; older guides used the level itself.
       const tier = level >= 27 && level <= 30 ? [10, 15, 20, 25][level - 27] : level;
@@ -104,7 +111,7 @@ export function checkBuild(guides: BuiltGuide[], prevCount: number, stratz?: Sta
   const levels = (t: string) => (/"AbilityOrder"\s*\{([^}]*)\}/.exec(t)?.[1].match(/"\d+"\s+"[a-z]/g) ?? []).length;
   const skills = share((t) => levels(t) >= 15);
   if (skills < 0.95) out.push(`Only ${pct(skills)} of guides have a full skill order.`);
-  const talents = share((t) => (/"AbilityOrder"\s*\{([^}]*)\}/.exec(t)?.[1].match(/special_bonus/g) ?? []).length >= 4);
+  const talents = share((t) => (/"AbilityOrder"\s*\{([^}]*)\}/.exec(t)?.[1].match(/special_bonus_(?!attributes")/g) ?? []).length >= 4);
   if (talents < 0.95) out.push(`Only ${pct(talents)} of guides have all 4 talents.`);
   const items = share((t) => /"(Early|Mid) Game[^"]*"\s*\{[^}]*"item"/.test(t));
   if (items < 0.9) out.push(`Only ${pct(items)} of guides have core items.`);

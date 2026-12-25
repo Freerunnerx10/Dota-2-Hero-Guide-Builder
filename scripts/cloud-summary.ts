@@ -26,7 +26,7 @@ export function describeChange(c: Constants, before: string, after: string): str
   const a = shape(before);
   const b = shape(after);
   const item = (i: string) => c.item(i)?.dname ?? i.replace(/^item_(enhancement_)?/, "").replace(/_/g, " ");
-  const skill = (s: string) => (s.startsWith("special_bonus") ? c.talent(s)?.title ?? s : c.feedAbility(s)?.title ?? c.abilityDisplay(s));
+  const skill = (s: string) => (s === "special_bonus_attributes" ? "Attribute Bonus" : s.startsWith("special_bonus") ? c.talent(s)?.title ?? s : c.feedAbility(s)?.title ?? c.abilityDisplay(s));
   const lines: string[] = [];
   for (const [i, g] of b.groups) {
     const was = a.groups.get(i);
@@ -36,7 +36,7 @@ export function describeChange(c: Constants, before: string, after: string): str
   for (const [i, g] of a.groups) if (!b.groups.has(i)) lines.push(`dropped ${item(i)} (was ${g})`);
   const levels = [...new Set([...a.order.keys(), ...b.order.keys()])].sort((x, y) => x - y);
   // Talents sit at keys 27-30 since 7.40 (tiers 10/15/20/25); older guides used the tier level as the key.
-  const isTalent = (o: Map<number, string>, l: number) => !!o.get(l)?.startsWith("special_bonus");
+  const isTalent = (o: Map<number, string>, l: number) => !!o.get(l)?.startsWith("special_bonus") && o.get(l) !== "special_bonus_attributes";
   const talentAt = (o: Map<number, string>, tier: number) => o.get(27 + [10, 15, 20, 25].indexOf(tier)) ?? (isTalent(o, tier) ? o.get(tier) : undefined);
   const skills = levels.filter((l) => !isTalent(a.order, l) && !isTalent(b.order, l) && a.order.get(l) !== b.order.get(l));
   if (skills.length) lines.push(`skill order changed at level ${skills.join(", ")}`);

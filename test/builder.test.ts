@@ -518,3 +518,12 @@ test("Aghanim's Blessing only where players buy it or Scepter is common, and nev
   const orphan = all({ ...SAMPLE_AXE, items: [...without("item_ultimate_scepter"), it("item_ultimate_scepter_2", 0.02, 50)] });
   assert.ok(!orphan.includes("item_ultimate_scepter_2"));
 });
+
+test("every level up to 22 has a skill point: the Attribute Bonus takes the ones abilities can't", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const g = buildGuide(c, SAMPLE_AXE, 0, "7.41f");
+  for (let level = 1; level <= 22; level++) assert.ok(g.abilityOrder.get(level), `level ${level} has a skill point`);
+  assert.equal(g.abilityOrder.get(15), "special_bonus_attributes");
+  assert.equal([...g.abilityOrder.values()].filter((a) => a === "special_bonus_attributes").length, 7);
+  assert.ok(g.abilityOrder.get(18) && g.abilityOrder.get(18) !== "special_bonus_attributes", "ultimate at 18");
+});

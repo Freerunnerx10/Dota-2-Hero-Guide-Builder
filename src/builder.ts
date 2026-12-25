@@ -25,8 +25,8 @@ interface Notes {
 
 /**
  * Levels the guide gives a skill point to. Since 7.40 talents have their own talent points, so every level from 1
- * gives a skill point: the 3 basics are maxed by 14 and the ultimate takes 6, 12 and 18 (15 to 17 go to the
- * Attribute Bonus on their own). The old layout skipped 10 and 15 for talents, so the game had nothing to
+ * gives a skill point: the 3 basics are maxed by 14 and the ultimate takes 6, 12 and 18 (15 to 17 and 19 to 22 get the
+ * Attribute Bonus, see addAttributeBonus). The old layout skipped 10 and 15 for talents, so the game had nothing to
  * highlight for the skill point at those levels (owner's report, 22/12/2026).
  */
 const ABILITY_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18];
@@ -40,7 +40,14 @@ export const talentKey = (tier: number) => 27 + TALENT_LEVELS.indexOf(tier);
 export const talentTierOf = (key: number) => (key >= 27 && key <= 30 ? TALENT_LEVELS[key - 27] : TALENT_LEVELS.includes(key) ? key : undefined);
 /** The talent an installed guide picked for a tier, whichever layout it was written in. */
 const previousTalent = (prev: Map<number, string> | undefined, tier: number) =>
-  prev?.get(talentKey(tier)) ?? (prev?.get(tier)?.startsWith("special_bonus") ? prev.get(tier) : undefined);
+  prev?.get(talentKey(tier)) ?? (isTalent(prev?.get(tier)) ? prev!.get(tier) : undefined);
+/** The Attribute Bonus (+2 all attributes): an ordinary skill point since 7.40, not a talent. */
+export const ATTRIBUTE_BONUS = "special_bonus_attributes";
+/** A talent (special_bonus_*), not the Attribute Bonus. */
+export const isTalent = (name?: string) => !!name && name.startsWith("special_bonus") && name !== ATTRIBUTE_BONUS;
+/** Skill points the abilities can't take go to the Attribute Bonus: 7 levels, all taken by level 22 (Valve's 7.40 notes). */
+const ATTRIBUTE_LEVELS = 7;
+const LAST_SKILL_LEVEL = 22;
 const EARLY_END = 12;
 const MID_END = 35;
 const SUPER_BLINKS: Record<string, string> = {
@@ -1285,6 +1292,17 @@ export function repairOrder(g: Guide, ult: string | undefined, priority: string[
 }
 
 /**
+ * Every level up to 22 gives a skill point since 7.40, so the levels the abilities can't take (15-17 and 19-22 for
+ * most heroes) get the Attribute Bonus. Before 26/12/2026 they were left empty and the game highlighted nothing
+ * there (owner's Winter Wyvern Pos 4 report, 25/12/2026).
+ */
+function addAttributeBonus(g: Guide) {
+  let n = [...g.abilityOrder.values()].filter((a) => a === ATTRIBUTE_BONUS).length;
+  for (let level = 1; level <= LAST_SKILL_LEVEL && n < ATTRIBUTE_LEVELS; level++)
+    if (!g.abilityOrder.has(level)) (g.abilityOrder.set(level, ATTRIBUTE_BONUS), n++);
+}
+
+/**
  * A skill order (one entry per skill point, in order) laid out on ABILITY_LEVELS: the ultimate (the 6th point) at
  * 6, 12 and 18, the other points in order on the rest. Orders saved before 7.40's layout (skill points skipping 10
  * and 15) come out right too. Invoker has no fixed ultimate levels and keeps his order as it is.
@@ -1321,8 +1339,9 @@ function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes, o
     const points = new Map<string, number>();
     const firstSeen = new Map<string, number>();
     prefix.forEach((ab, i) => {
-      const level = ABILITY_LEVELS[i];
-      if (level === undefined || !ab) return;
+      // Invoker's orbs take a point at every level, so his order runs on consecutive levels.
+      const level = g.hero === "invoker" ? i + 1 : ABILITY_LEVELS[i];
+      if (level === undefined || level > LAST_SKILL_LEVEL || !ab) return;
       g.abilityOrder.set(level, ab);
       points.set(ab, (points.get(ab) ?? 0) + 1);
       if (!firstSeen.has(ab)) firstSeen.set(ab, level);
@@ -1348,6 +1367,7 @@ function addAbilities(c: Constants, g: Guide, stats: BuildStats, notes: Notes, o
       points.set(pick, (points.get(pick) ?? 0) + 1);
     }
     repairOrder(g, ult, priority);
+    addAttributeBonus(g);
 
     const display = (internal: string) => c.feedAbility(internal)?.title ?? c.abilityDisplay(internal);
     const levelsOf = new Map<string, number[]>();

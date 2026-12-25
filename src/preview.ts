@@ -22,7 +22,7 @@ export function previewHtml(c: Constants, buildText: string, fileName: string): 
   const abilityTips = new Map(nodes(child(abilities, "AbilityTooltips")).map((n) => [n.key, str(n.value)]));
 
   const itemName = (k: string) => c.item(k)?.dname ?? k.replace(/^item_(enhancement_)?/, "").replace(/_/g, " ").replace(/\b\w/g, (x) => x.toUpperCase());
-  const abilityName = (k: string) => (k.startsWith("special_bonus") ? c.talent?.(k)?.title ?? k : c.ability(k)?.dname ?? k);
+  const abilityName = (k: string) => (k === "special_bonus_attributes" ? "Attribute Bonus" : k.startsWith("special_bonus") ? c.talent?.(k)?.title ?? k : c.ability(k)?.dname ?? k);
   const catName = (k: string) => (k.startsWith("#DOTA_Item_Build_") ? k.slice(17).replace(/_/g, " ") : k);
 
   // Size checks against Steam's documented Workshop limits (and the longest tooltips, which have no documented limit).
@@ -50,7 +50,7 @@ export function previewHtml(c: Constants, buildText: string, fileName: string): 
   const orderHtml = order
     .sort((a, b) => a.level - b.level)
     .map(({ level, name }) => {
-      const talent = name.startsWith("special_bonus");
+      const talent = name.startsWith("special_bonus") && name !== "special_bonus_attributes";
       const shown = talent && level >= 27 && level <= 30 ? [10, 15, 20, 25][level - 27] : level; // talent tier keys since 7.40
       return `<button class="skill${talent ? " talent" : ""}"${tipAttr(abilityTips.get(name))}><b>${shown}</b>${talent ? "" : `<img src="${CDN}/abilities/${name}.png" alt="" loading="lazy" onerror="this.remove()">`}<span>${esc(abilityName(name))}</span></button>`;
     })
