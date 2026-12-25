@@ -198,6 +198,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
       ...(notes.alt ? [notes.alt] : []),
       ...(HERO_OVERVIEW[g.hero] ? [HERO_OVERVIEW[g.hero]] : []),
     ] },
+    { name: "innate", priority: 8, lines: section("INNATE (every hero has one; no skill point needed)", innateLines(c, g)) },
     { name: "invoker", priority: 8, lines: section("INVOKER: BUILD AND SPELLS", invokerLines) },
     { name: "spirit bear", priority: 8, lines: g.hero === "lone_druid" ? section("SPIRIT BEAR", bearOverview(c)) : [] },
     { name: "lane", priority: 7, lines: section(`LANE (Pos ${stats.position}, ${stats.bracketLabel})`, laneLines(c, stats)) },
@@ -1289,6 +1290,48 @@ export function repairOrder(g: Guide, ult: string | undefined, priority: string[
     g.abilityOrder.set(level, pick);
     count.set(pick, (count.get(pick) ?? 0) + 1);
   }
+}
+
+/** The basic skill this guide maxes first (its 4th point comes earliest), for advice that depends on it. */
+function firstMaxed(c: Constants, g: Guide): string | undefined {
+  const count = new Map<string, number>();
+  for (const level of [...g.abilityOrder.keys()].filter((l) => l <= 22).sort((a, b) => a - b)) {
+    const ab = g.abilityOrder.get(level)!;
+    if (ab.startsWith("special_bonus")) continue;
+    const k = (count.get(ab) ?? 0) + 1;
+    count.set(ab, k);
+    if (k === 4) return ab;
+  }
+  return undefined;
+}
+
+/**
+ * What to do with an innate that hands you a choice. Only for innates whose game text describes the choice; the
+ * advice is reasoning from that text and the guide's own skill order, said as a suggestion (no stats record it).
+ */
+const INNATE_ADVICE: Record<string, (c: Constants, g: Guide) => string[]> = {
+  winter_wyvern_eldwurms_edda: (c, g) => {
+    const first = firstMaxed(c, g);
+    const name = first ? c.feedAbility(first)?.title ?? c.abilityDisplay(first) : undefined;
+    return [
+      "- The skill level comes straight away, but the intelligence bonus is a share of your intelligence when you consume the book: earlier gives the level sooner, later gives more intelligence.",
+      ...(name ? [`- Suggestion: pick ${name}, the skill this guide maxes first.`] : []),
+    ];
+  },
+};
+
+/**
+ * The hero's innate abilities, from the game's own text (owner's question 25/12/2026: Winter Wyvern's Eldwurm's
+ * Edda wasn't mentioned anywhere). Innates have no skill point, so they don't appear in the skill order.
+ */
+function innateLines(c: Constants, g: Guide): string[] {
+  const out: string[] = [];
+  for (const a of c.heroFeed(g.hero)?.abilities ?? []) {
+    if (!a.innate || !a.desc) continue;
+    out.push(`- ${a.title}: ${a.desc.replace(/\s+/g, " ").trim()}`);
+    out.push(...(INNATE_ADVICE[a.name]?.(c, g) ?? []));
+  }
+  return out;
 }
 
 /**

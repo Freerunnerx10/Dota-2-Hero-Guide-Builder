@@ -7,6 +7,7 @@ Dates are UTC (DD/MM/YYYY).
 ## [Unreleased]
 
 ### Added
+- **Innate in every guide:** the overview now has an INNATE section with the hero's innate ability, from the game's own text (e.g. Axe's One Man Army, Winter Wyvern's Eldwurm's Edda). Winter Wyvern's also says what consuming the book early or late does, and suggests the skill to pick (the one the guide maxes first). (25/12/2026)
 - **Skip single positions:** `skipHeroes` in `local.config.json` now also takes one position, e.g. `"antimage:2"` or `"Anti-Mage:2"`. Skipped guides are not built again by `--add-new-positions` and installed ones are no longer updated. (22/12/2026)
 - **Guides to delete, on the preview page:** after every update a red box at the top of the page lists installed guides you should delete, with the reason: duplicate copies, guides on your skip list, and positions the hero is now played in under 5% of its games (shown to one decimal, e.g. 4.7%). The tool still never deletes anything. The page's header now shows only the time of the last update. (22/12/2026)
 - **`--add-new-positions` now adds new heroes too:** heroes you have no guides for yet (e.g. Bex) get guides for each position they're played in 15%+ of their games, so the usual update picks up a newly released hero. Heroes listed under `skipHeroes` in `local.config.json` are left out. (10/12/2026)

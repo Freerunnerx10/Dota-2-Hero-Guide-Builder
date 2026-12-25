@@ -527,3 +527,10 @@ test("every level up to 22 has a skill point: the Attribute Bonus takes the ones
   assert.equal([...g.abilityOrder.values()].filter((a) => a === "special_bonus_attributes").length, 7);
   assert.ok(g.abilityOrder.get(18) && g.abilityOrder.get(18) !== "special_bonus_attributes", "ultimate at 18");
 });
+
+test("the overview explains the hero's innate, from the game text", async () => {
+  const { SAMPLE_AXE } = await import("../scripts/sample-guide.js");
+  const g = buildGuide(c, SAMPLE_AXE, 0, "7.41f");
+  const innate = c.heroFeed("axe")?.abilities.find((a) => a.innate);
+  if (innate) assert.match(g.overview, new RegExp(`INNATE[^\\n]*\\n- ${innate.title}: `));
+});
