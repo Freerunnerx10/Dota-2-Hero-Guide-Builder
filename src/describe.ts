@@ -20,10 +20,12 @@ export interface Stats {
   pr: number;
   winRate: number;
   avgMinute?: number;
+  /** pr counts only the games long enough to reach late game (late items, see `lateGamesOnly` in builder.ts). */
+  longGames?: boolean;
 }
 
 export function statLine(s: Stats): string {
-  return `${pct(s.pr)} picked · ${pct(s.winRate)} WR${s.avgMinute != null ? ` · avg min ${Math.round(s.avgMinute)}` : ""}`;
+  return `${pct(s.pr)} picked${s.longGames ? " in games past 35 min" : ""} · ${pct(s.winRate)} WR${s.avgMinute != null ? ` · avg min ${Math.round(s.avgMinute)}` : ""}`;
 }
 
 // Layout: header, blank line, WHAT IT DOES (one fact per line), blank line, USE/BUY section.

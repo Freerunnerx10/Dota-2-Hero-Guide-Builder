@@ -11,6 +11,8 @@ export interface ItemStat {
   unit: Unit; // Lone Druid: whether it usually ends up on the Spirit Bear
   /** Win rate when bought by the typical minute vs later (STRATZ), when the gap is meaningful. */
   timing?: { by: number; early: number; late: number };
+  /** Set by the builder: pr is the share of games that reached late game, not of all games. */
+  longGames?: boolean;
 }
 
 export interface SkillOrder {

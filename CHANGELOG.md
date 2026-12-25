@@ -102,6 +102,7 @@ Dates are UTC (DD/MM/YYYY).
   - Recent changes from Valve's patch notes.
 
 ### Changed
+- **Late items rated against long games:** items bought after 35 minutes are now judged by how often players buy them in games that last that long, not in all games (only about 25-40% of games get there). Late Game groups now show what players buy when a game goes long, e.g. Boots of Travel and Aeon Disk for Bane Pos 4, which had no Late Game — Situational before. Their tooltips say "picked in games past 35 min". (25/12/2026)
 - **Shorter README:** cut to what you need to set up, update and publish. Release and download badges replaced with ones that say what the project is, plus live daily build and test status. (24/12/2026)
 - **Update-Guides-From-Cloud.bat adds new guides every time:** one double-click now gets the latest tool, uses the cloud build's game data and stats, updates every installed guide and adds guides for new heroes and positions, with no `--add-new-positions` needed. (24/12/2026)
 - **Neutral item win rates only from 30+ games:** a neutral item, enchantment or pair shows its win rate only when 30 or more games are behind it; otherwise just how often it is picked. A handful of games could show 75% or 20% by chance. (22/12/2026)

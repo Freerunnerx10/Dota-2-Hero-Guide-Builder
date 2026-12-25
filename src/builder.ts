@@ -174,7 +174,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
       "HOW TO READ",
       `- Starting Items: the most common opening that fits your ${STARTING_GOLD} starting gold.`,
       ...(g.itemCategories.some((cat) => cat.title === CAT_STARTING_ALT) ? ["- 'Alternative Start' is a different opening: buy it instead of the Starting Items, not as well."] : []),
-      "- Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order. When no item reaches that at a stage, it shows the most-bought ones instead.",
+      "- Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order. When no item reaches that at a stage, it shows the most-bought ones instead. Late Game and Super Late numbers count only games that last past 35 minutes.",
       "- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.",
       `- '${ROLE_ITEMS[stats.position]?.name ?? "Role"} Items — Laning' are common lane picks for this position, and Losing Lane is what to buy if the lane goes badly. Mid Game — Situational ends with this position's common mid game picks: choose by matchup.`,
       ...(c.neutrals.some((t) => t.pools?.length) ? ["- Neutral Tier groups: the game offers one item from each of its 4 item groups, and your options are fixed when the game starts: see them in the shop's Neutrals tab. Each tier has three rows: Best (the 4 items players pick most), Other Items (the rest, in order, for when none of the best is offered to you) and Enchantment (best first; hover it for why). Take the highest-listed item you're offered."] : []),
@@ -547,8 +547,8 @@ function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions
   const ld = g.hero === "lone_druid";
   const forBear = ld ? bearParts(c, stats, opt.situationalFloor) : new Set<string>();
   const isBear = (e: ItemStat) => e.unit === "spirit_bear" || forBear.has(e.item);
-  const pool = stats.items.filter((e) => !isBear(e) && e.avgMinute != null);
-  const bearPool = stats.items.filter((e) => isBear(e) && e.avgMinute != null);
+  const pool = lateGamesOnly(stats, stats.items.filter((e) => !isBear(e) && e.avgMinute != null));
+  const bearPool = lateGamesOnly(stats, stats.items.filter((e) => isBear(e) && e.avgMinute != null));
   const owners: { prefix: string; pool: ItemStat[]; bear: boolean }[] = ld
     ? [{ prefix: "Spirit Bear — ", pool: bearPool, bear: true }, { prefix: "Lone Druid — ", pool, bear: false }]
     : [{ prefix: "", pool, bear: false }];
@@ -881,6 +881,33 @@ function bearOverview(c: Constants): string[] {
     ...(f.ownAghanims ? ["The bear has its own Aghanim's Scepter and Shard upgrades."] : []),
     ...(f.neutralCopy ? ["The bear gets a copy of Lone Druid's neutral item (with its own cooldown)."] : []),
   ];
+}
+
+/** Late items are never rated against fewer than this share of games, so thin game-length data can't inflate them. */
+const LATE_REACH_MIN = 0.15;
+
+/**
+ * Share of this hero's games that last past MID_END minutes, from OpenDota's game-length data (under 25, 25-40 and
+ * 40+ minutes; the 25-40 bin is taken as even). Undefined without enough games.
+ */
+export function lateReach(stats: BuildStats): number | undefined {
+  const p = stats.powerCurve;
+  if (!p) return undefined;
+  const total = p.early.games + p.mid.games + p.late.games;
+  if (total < 300) return undefined;
+  const reach = (p.late.games + (p.mid.games * (40 - MID_END)) / 15) / total;
+  return Math.min(1, Math.max(LATE_REACH_MIN, reach));
+}
+
+/**
+ * Items bought after MID_END minutes are rated against the games that last that long, not all games: only about
+ * 25-40% of games get there, so a late item every long game buys could never pass the bars (owner's question
+ * 25/12/2026: Bane Pos 4 had no Late Game — Situational; Boots of Travel 2% of all games, about 7% of long ones).
+ */
+function lateGamesOnly(stats: BuildStats, items: ItemStat[]): ItemStat[] {
+  const reach = lateReach(stats);
+  if (!reach || reach >= 1) return items;
+  return items.map((e) => ((e.avgMinute ?? 0) >= MID_END ? { ...e, pr: Math.min(1, e.pr / reach), longGames: true } : e));
 }
 
 /** A cheap item that builds into others (Perseverance, Kaya): a part on the way, not a late-game choice. */
