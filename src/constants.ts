@@ -107,6 +107,25 @@ export class Constants {
     const name = internal.startsWith("item_") ? internal : `item_${internal}`;
     return this.builtInto.get(name) ?? [];
   }
+  /** Components of a current item from the game files (item_ names, a recipe counted once). */
+  components(internal: string): string[] {
+    const name = internal.startsWith("item_") ? internal : `item_${internal}`;
+    return [...new Set(this.game?.items?.[name]?.components ?? [])];
+  }
+  /** Every current shop item that has `root` among its parts at any depth (Boots -> Arcane Boots -> Guardian Greaves). */
+  builtFrom(root: string): string[] {
+    const found = new Set<string>([root]);
+    let grew = true;
+    while (grew) {
+      grew = false;
+      for (const [key, v] of Object.entries(this.game?.items ?? {})) {
+        if (v.source !== "shop" || v.obsolete || found.has(key)) continue;
+        if ((v.components ?? []).some((comp) => found.has(comp))) (found.add(key), (grew = true));
+      }
+    }
+    found.delete(root);
+    return [...found];
+  }
   item(internal: string): OdItem | undefined {
     return this.items[internal.replace(/^item_/, "")];
   }

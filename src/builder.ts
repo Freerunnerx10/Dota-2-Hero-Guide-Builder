@@ -598,7 +598,7 @@ function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions
 
   addLosingLane(c, g, stats, pool);
   if (ld) addBearUntimed(c, g, stats, opt);
-  ensureBoots(c, g, pool);
+  ensureBoots(c, g, pool, opt);
   addRoleItems(c, g, stats, pool, opt);
   if (opt.lateStaples) addLateStaples(c, g, pool, stats.heroId, trustStats(stats, pool));
   addSuperLateSituational(c, g, stats, pool, opt);
@@ -862,14 +862,38 @@ function bearOverview(c: Constants): string[] {
   ];
 }
 
-const BOOTS = new Set([
-  "item_boots", "item_power_treads", "item_phase_boots", "item_arcane_boots", "item_tranquil_boots",
-  "item_guardian_greaves", "item_boots_of_bearing", "item_travel_boots", "item_travel_boots_2", "item_wraith_pact",
-]);
+/** Boots upgrades bought in at least this share of games go in the Boots group, at most BOOTS_PICK_MAX of them. */
+const BOOTS_PICK_MIN = 0.1;
+const BOOTS_PICK_MAX = 3;
 
-function ensureBoots(c: Constants, g: Guide, pool: ItemStat[]) {
-  if (g.itemCategories.some((cat) => cat.items.some((i) => BOOTS.has(i)))) return;
-  const ranked = pool.filter((e) => BOOTS.has(e.item)).sort((a, b) => b.pr - a.pr).slice(0, 2);
+/**
+ * Boots. Players often split between upgrades (Windranger Pos 4: Power Treads 43%, Arcane Boots 25%, Tranquil Boots 6%),
+ * so no single pair reaches the core line even though nearly every game buys boots. When no boots are core but boots
+ * together are bought in core-line share of games, a "Boots — Pick One" group lists Boots of Speed and the most-bought
+ * upgrades (owner's report 25/12/2026). Which items are boots comes from the game's recipes, so new boots are included.
+ */
+function ensureBoots(c: Constants, g: Guide, pool: ItemStat[], opt: BuilderOptions) {
+  const family = new Set(["item_boots", ...c.builtFrom("item_boots")]);
+  if (g.itemCategories.some((cat) => CORE_TITLE.test(cat.title) && cat.items.some((i) => family.has(i)))) return;
+  // Boots of Speed and the boots built straight from it: about one per game, so their shares add up.
+  const firstPair = pool.filter((e) => e.item === "item_boots" || c.components(e.item).includes("item_boots"));
+  const share = Math.min(1, firstPair.reduce((sum, e) => sum + e.pr, 0));
+  const after = g.itemCategories.filter((cat) => cat.title === CAT_STARTING || cat.title === CAT_STARTING_ALT).length;
+  if (firstPair.length && share >= opt.coreThreshold) {
+    const ups = pool
+      .filter((e) => family.has(e.item) && e.item !== "item_boots" && e.pr >= BOOTS_PICK_MIN)
+      .sort((a, b) => b.pr - a.pr)
+      .slice(0, BOOTS_PICK_MAX);
+    const listed = new Set(["item_boots", ...ups.map((e) => e.item)]);
+    for (const cat of g.itemCategories) cat.items = cat.items.filter((i) => !listed.has(i));
+    g.itemCategories = g.itemCategories.filter((cat) => cat.items.length);
+    tip(c, g, "item_boots", "BOOTS", `boots are bought in about ${pct(share)} of games${ups.length ? "; upgrade them into one of the boots listed next" : ""}`);
+    for (const e of ups) tip(c, g, e.item, "BOOTS", `pick one · ${statLine(e)}`);
+    g.itemCategories.splice(after, 0, { title: ups.length > 1 ? "Boots — Pick One" : "Boots", items: [...listed] });
+    return;
+  }
+  if (g.itemCategories.some((cat) => cat.items.some((i) => family.has(i)))) return;
+  const ranked = pool.filter((e) => family.has(e.item)).sort((a, b) => b.pr - a.pr).slice(0, 2);
   const items = ranked.map((e) => e.item);
   for (const e of ranked) tip(c, g, e.item, "BOOTS", `usually skipped · ${statLine(e)}`);
   // No boots in the stats at all means there's no data, not that players skip them (most heroes buy boots).
@@ -878,7 +902,6 @@ function ensureBoots(c: Constants, g: Guide, pool: ItemStat[]) {
     items.push("item_boots");
     tip(c, g, "item_boots", "BOOTS", "no boots data for this hero and position yet; most heroes buy boots early");
   }
-  const after = g.itemCategories.filter((cat) => cat.title === CAT_STARTING || cat.title === CAT_STARTING_ALT).length;
   g.itemCategories.splice(after, 0, { title: noData ? "Boots (no data yet)" : "Boots (usually skipped)", items });
 }
 
