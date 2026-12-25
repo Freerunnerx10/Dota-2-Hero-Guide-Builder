@@ -35,13 +35,19 @@ function tooltip(header: string, what: string[], useLabel: string, use: string):
 
 const sentences = (s: string, n = 2, max = 190) => clip((clean(s).match(/[^.!?]+[.!?]+/g) ?? [clean(s)]).slice(0, n).join(" ").trim(), max);
 
-let itemTextCache: Record<string, { sections: { type: string; title: string; text: string }[] }> | undefined;
+let itemTextCache: Record<string, { name?: string; sections: { type: string; title: string; text: string }[] }> | undefined;
 function gameItemText() {
   if (!itemTextCache) {
     const file = "knowledge/game/item-text.json";
     itemTextCache = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")).items : {};
   }
   return itemTextCache!;
+}
+
+/** An item's display name: OpenDota's, else the game's own (new items OpenDota hasn't listed yet), else from its id. */
+export function itemName(c: Constants, item: string): string {
+  const id = item.startsWith("item_") ? item : `item_${item}`;
+  return c.item(id)?.dname ?? gameItemText()[id]?.name ?? id.replace(/^item_/, "").replace(/_/g, " ").replace(/\b\w/g, (x) => x.toUpperCase());
 }
 
 /**
@@ -112,7 +118,7 @@ export function itemReason(c: Constants, hero: string, name: string, heroNote?: 
   return first(ITEM_NOTES[key]?.[0] || CORE_WHY[name] || "");
 }
 
-export type ItemKind = "STARTING" | "CORE" | "MOST BOUGHT" | "SITUATIONAL" | "STAPLE" | "BOOTS" | "NEUTRAL" | "ROLE" | "LOSING LANE";
+export type ItemKind = "STARTING" | "CORE" | "MOST BOUGHT" | "BUILD STEP" | "SITUATIONAL" | "STAPLE" | "BOOTS" | "NEUTRAL" | "ROLE" | "LOSING LANE";
 
 /** When to buy each "Losing Lane" item (the regen and survival group). */
 const LOSING_LANE_WHEN: Record<string, string> = {

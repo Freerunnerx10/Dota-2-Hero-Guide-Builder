@@ -72,9 +72,11 @@ test("Axe overview keeps the published skill order and talent lines", async () =
 test("item groups, talents in the ability order, and tooltips", () => {
   const g = buildGuide(c, axe, 0, "7.41f");
   const cats = Object.fromEntries(g.itemCategories.map((x) => [x.title, x.items]));
-  assert.deepEqual(cats["Early Game (0-12 min)"], ["item_magic_wand", "item_phase_boots"]);
+  assert.deepEqual(cats["Early Game (0-12 min)"], ["item_boots", "item_magic_wand", "item_phase_boots"], "Boots of Speed listed first: it is the first step to core Phase Boots");
+  assert.match(g.itemTooltips.get("item_boots")!, /^BUILD STEP · buy it first.*then upgrade it into Phase Boots/);
   assert.deepEqual(cats["Mid Game (12-35 min)"], ["item_blade_mail", "item_blink"]);
-  assert.equal(cats["Mid Game — Situational"][0], "item_lotus_orb", "the hero's own picks first, then the role's");
+  assert.deepEqual(cats["Mid Game — Situational"].slice(0, 2), ["item_pers", "item_lotus_orb"], "the hero's own picks first (Perseverance listed as the step to Lotus Orb), then the role's");
+  assert.match(g.itemTooltips.get("item_pers")!, /^BUILD STEP · buy it on the way to Lotus Orb/);
   assert.ok(cats["Neutral Tier 1 — Enchantment"]?.includes("item_enhancement_brawny"));
   assert.equal(g.abilityOrder.get(27), "special_bonus_unique_axe_8", "level 10 talent at key 27 (7.40 layout)");
   assert.ok(!g.abilityOrder.get(10)?.startsWith("special_bonus"), "level 10 is a skill point");
@@ -94,7 +96,7 @@ test("Lone Druid gets Spirit Bear groups", () => {
   const cats = Object.fromEntries(g.itemCategories.map((x) => [x.title, x.items]));
   // Each phase: the bear's group, then Lone Druid's. Items with no purchase time go in "Spirit Bear — Situational (any time)".
   assert.deepEqual(cats["Spirit Bear — Mid Game (12-35 min)"], ["item_maelstrom"]);
-  assert.deepEqual(cats["Lone Druid — Early Game (0-12 min)"], ["item_phase_boots"]);
+  assert.deepEqual(cats["Lone Druid — Early Game (0-12 min)"], ["item_boots", "item_phase_boots"]);
   assert.deepEqual(cats["Spirit Bear — Situational (any time)"], ["item_basher"]);
   const titles = g.itemCategories.map((x) => x.title);
   assert.ok(titles.indexOf("Lone Druid — Early Game (0-12 min)") < titles.indexOf("Spirit Bear — Mid Game (12-35 min)"));
@@ -444,7 +446,8 @@ test("item groups in play order, one Blink upgrade, parts of shown items dropped
   assert.ok(at(/ Items — Laning$/) < at(/^Losing Lane/) && at(/^Losing Lane/) < at(/^Early Game \(/), "lane groups sit together before the core");
   const items = g.itemCategories.flatMap((x) => x.items);
   assert.ok(items.includes("item_octarine_core"));
-  assert.ok(!items.includes("item_soul_booster"), "Soul Booster is bought on the way to Octarine Core");
+  assert.equal(items.indexOf("item_soul_booster"), items.indexOf("item_octarine_core") - 1, "Soul Booster listed once, straight before Octarine Core");
+  assert.match(g.itemTooltips.get("item_soul_booster")!, /^BUILD STEP · buy it on the way to Octarine Core/);
   const superLate = g.itemCategories.find((x) => x.title === "Super Late & Turbo")!.items;
   assert.deepEqual(superLate.filter((i) => /_blink$/.test(i) && i !== "item_blink"), ["item_overwhelming_blink"], "one Blink upgrade, the most bought");
   assert.ok(!superLate.includes("item_moon_shard"), "Moon Shard isn't bought by this hero's players");

@@ -3,7 +3,7 @@ import { fitGold, STARTING_GOLD } from "./starting-kit.js";
 import { CAT_STARTING, ROLE, type Guide, type ItemCategory } from "./guide.js";
 import { HERO_OVERVIEW } from "./ability-notes.js";
 import { recentChangeLines } from "./patch-notes.js";
-import { abilityTooltip, itemReason, itemTooltip, MIN_WR_GAMES, pct, statLine, wrPart } from "./describe.js";
+import { abilityTooltip, itemName, itemReason, itemTooltip, MIN_WR_GAMES, pct, statLine, wrPart } from "./describe.js";
 import { HERO_NOTES, ROLE_NOTES } from "./hero-notes.js";
 import { HERO_ITEM_NOTES } from "./item-pairs.js";
 import { fitsHero, ITEM_FIT, ROLE_ITEMS } from "./role-items.js";
@@ -619,7 +619,50 @@ function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions
   dropPartsOfCore(c, g);
   dropPartsOfShown(c, g, pool);
   dropOrphanBlessing(g);
+  addBuildSteps(c, g, pool);
   orderGroups(g);
+}
+
+/** A part costing at least this much is a build step worth listing (Mekansm, Drum, Arcane Boots, Tranquil Boots). */
+const STEP_MIN_COST = 900;
+
+/**
+ * Build steps: a listed item whose recipe needs a big part that isn't listed anywhere gets that part straight before it
+ * in the same group (Guardian Greaves needs Mekansm; Boots of Bearing needs Drum of Endurance and Tranquil Boots).
+ * Before, parts like these were dropped as "parts of a shown item" or never passed the bars, so the guide skipped a
+ * whole item (owner's Winter Wyvern Pos 5 report, 25/12/2026). Boots of Speed is handled by ensureBoots.
+ */
+function addBuildSteps(c: Constants, g: Guide, pool: ItemStat[]) {
+  const byName = new Map(pool.map((e) => [e.item, e]));
+  const shown = () => new Set(g.itemCategories.flatMap((cat) => cat.items));
+  for (const cat of g.itemCategories) {
+    if (groupPhase(cat.title) < 0) continue;
+    const out: string[] = [];
+    for (const item of cat.items) {
+      const listed = shown();
+      for (const part of c.components(item)) {
+        if (part.startsWith("item_recipe") || listed.has(part) || out.includes(part)) continue;
+        if (!c.components(part).length || (c.game?.items?.[part]?.cost ?? 0) < STEP_MIN_COST || !c.isCurrent(part)) continue;
+        out.push(part);
+        const e = byName.get(part);
+        tip(c, g, part, "BUILD STEP", `buy it on the way to ${itemName(c, item)}${e ? ` · ${statLine(e)}` : ""}`);
+      }
+      out.push(item);
+    }
+    cat.items = out;
+  }
+  // Other boots listed as options next to core boots (Tranquil Boots beside core Arcane Boots) are a swap, not a second
+  // pair: say so in their tooltip.
+  const boots = (i: string) => c.components(i).includes("item_boots");
+  const core = g.itemCategories.find((cat) => CORE_TITLE.test(cat.title) && cat.items.some(boots))?.items.find(boots);
+  if (!core) return;
+  for (const cat of g.itemCategories) {
+    if (CORE_TITLE.test(cat.title)) continue;
+    for (const i of cat.items) {
+      const t = g.itemTooltips.get(i);
+      if (i !== core && boots(i) && t) g.itemTooltips.set(i, t.replace(/^([A-Z ]+ · )/, `$1instead of ${itemName(c, core)} · `));
+    }
+  }
 }
 
 /** Phase of an item group: 0 laning/early, 1 mid, 2 late, 3 super late; -1 for groups outside the timeline. */
@@ -931,7 +974,29 @@ const BOOTS_PICK_MAX = 3;
  */
 function ensureBoots(c: Constants, g: Guide, pool: ItemStat[], opt: BuilderOptions) {
   const family = new Set(["item_boots", ...c.builtFrom("item_boots")]);
-  if (g.itemCategories.some((cat) => CORE_TITLE.test(cat.title) && cat.items.some((i) => family.has(i)))) return;
+  const coreBoots = g.itemCategories.filter((cat) => CORE_TITLE.test(cat.title) && cat.items.some((i) => family.has(i)));
+  if (coreBoots.length) {
+    // Upgraded boots are core (Arcane Boots at 13 min): Boots of Speed goes first, in the stage it's bought in (about
+    // 6 min), so the guide shows the step (owner's Winter Wyvern report, 25/12/2026). Its own pick rate is low because
+    // the stats count each game's final boots.
+    const upgrade = coreBoots[0].items.find((i) => family.has(i))!;
+    if (upgrade === "item_boots" || coreBoots.some((cat) => cat.items.includes("item_boots"))) return;
+    // Listed elsewhere (a Situational group) it would be dropped later as a part of the core upgrade: move it.
+    for (const cat of g.itemCategories) cat.items = cat.items.filter((i) => i !== "item_boots");
+    g.itemCategories = g.itemCategories.filter((cat) => cat.items.length);
+    const e = pool.find((x) => x.item === "item_boots");
+    const minute = e?.avgMinute ?? 5;
+    const label = minute < EARLY_END ? "Early Game" : minute < MID_END ? "Mid Game" : "Late Game";
+    const target = g.itemCategories.find((cat) => CORE_TITLE.test(cat.title) && cat.title.startsWith(label)) ?? coreBoots[0];
+    // In buy-time order: before the first item bought later (in the upgrade's own group, before the upgrade at most).
+    const when = (i: string) => pool.find((x) => x.item === i)?.avgMinute ?? Infinity;
+    let at = target.items.findIndex((i) => when(i) > minute);
+    if (at < 0) at = target.items.length;
+    if (target === coreBoots[0]) at = Math.min(at, target.items.indexOf(upgrade));
+    target.items.splice(at, 0, "item_boots");
+    tip(c, g, "item_boots", "BUILD STEP", `buy it first${e ? ` (about ${Math.round(minute)} min)` : ""}, then upgrade it into ${itemName(c, upgrade)}`);
+    return;
+  }
   // Boots of Speed and the boots built straight from it: about one per game, so their shares add up.
   const firstPair = pool.filter((e) => e.item === "item_boots" || c.components(e.item).includes("item_boots"));
   const share = Math.min(1, firstPair.reduce((sum, e) => sum + e.pr, 0));
