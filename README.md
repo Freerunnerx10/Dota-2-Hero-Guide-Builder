@@ -34,7 +34,7 @@
 
 1. Install [Node.js](https://nodejs.org) (v18.17+) and [Git](https://git-scm.com).
 2. Clone this repository and run `npm install` in it.
-3. On GitHub, add your [STRATZ token](https://stratz.com/api) as a repository secret named `STRATZ_TOKEN` (Settings > Secrets and variables > Actions). It expires on **[date removed]**.
+3. On GitHub, add your [STRATZ token](https://stratz.com/api) as a repository secret named `STRATZ_TOKEN` (Settings > Secrets and variables > Actions).
 4. Optional: get an email when the daily build fails (profile picture > Settings > Notifications > Actions > Email, only failed workflows).
 
 ## Update your guides
