@@ -110,7 +110,7 @@ export function itemReason(c: Constants, hero: string, name: string, heroNote?: 
   return first(ITEM_NOTES[key]?.[0] || CORE_WHY[name] || "");
 }
 
-export type ItemKind = "STARTING" | "CORE" | "SITUATIONAL" | "STAPLE" | "BOOTS" | "NEUTRAL" | "ROLE" | "LOSING LANE";
+export type ItemKind = "STARTING" | "CORE" | "MOST BOUGHT" | "SITUATIONAL" | "STAPLE" | "BOOTS" | "NEUTRAL" | "ROLE" | "LOSING LANE";
 
 /** When to buy each "Losing Lane" item (the regen and survival group). */
 const LOSING_LANE_WHEN: Record<string, string> = {

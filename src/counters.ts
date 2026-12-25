@@ -337,7 +337,6 @@ export const ABILITY_COUNTERS: { hero: string; ability: string; how: CounterHow;
   { hero: "dazzle", ability: "Weave", how: "armor_cut", reason: "Dazzle's spells reduce enemy armor." },
   { hero: "templar_assassin", ability: "Meld", how: "armor_cut", reason: "The attack that breaks Meld reduces armor." },
   { hero: "antimage", ability: "Mana Break", how: "mana_burn", reason: "Attacks burn mana." },
-  { hero: "nyx_assassin", ability: "Mana Burn", how: "mana_burn", reason: "Nyx's damage burns mana." },
   { hero: "nyx_assassin", ability: "Mind Flare", how: "mana_burn", reason: "Burns part of the target's mana." },
   // stuns and other disables that interrupt channeled spells
   { hero: "antimage", ability: "Mana Void", how: "stun", reason: "Mini-stuns the main target." },

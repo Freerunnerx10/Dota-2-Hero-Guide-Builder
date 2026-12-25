@@ -174,7 +174,7 @@ export function buildGuide(c: Constants, stats: BuildStats, slot: number, patch:
       "HOW TO READ",
       `- Starting Items: the most common opening that fits your ${STARTING_GOLD} starting gold.`,
       ...(g.itemCategories.some((cat) => cat.title === CAT_STARTING_ALT) ? ["- 'Alternative Start' is a different opening: buy it instead of the Starting Items, not as well."] : []),
-      "- Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order.",
+      "- Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order. When no item reaches that at a stage, it shows the most-bought ones instead.",
       "- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.",
       `- '${ROLE_ITEMS[stats.position]?.name ?? "Role"} Items — Laning' are common lane picks for this position, and Losing Lane is what to buy if the lane goes badly. Mid Game — Situational ends with this position's common mid game picks: choose by matchup.`,
       ...(c.neutrals.some((t) => t.pools?.length) ? ["- Neutral Tier groups: the game offers one item from each of its 4 item groups, and your options are fixed when the game starts: see them in the shop's Neutrals tab. Each tier has three rows: Best (the 4 items players pick most), Other Items (the rest, in order, for when none of the best is offered to you) and Enchantment (best first; hover it for why). Take the highest-listed item you're offered."] : []),
@@ -584,12 +584,26 @@ function addItems(c: Constants, g: Guide, stats: BuildStats, opt: BuilderOptions
     const coreBar = (item: string) => bar(opt.coreThreshold, opt.buffers.core, prev && prev.core.has(item));
     const sitBar = (item: string) => bar(floor, opt.buffers.situational, inGroup(item, sitTitle));
     const core = entries.filter((e) => e.pr >= coreBar(e.item)).sort((a, b) => a.avgMinute! - b.avgMinute!);
+    // Late on, a cheap part (Perseverance, Kaya) is a step towards something else, not a late-game choice.
+    const lateChoice = (e: ItemStat) => pi < 2 || owner.bear || !isPart(c, e.item);
     const sit = stickyTop(
-      entries.filter((e) => e.pr >= sitBar(e.item) && e.pr < coreBar(e.item)).sort((a, b) => b.pr - a.pr),
+      entries.filter((e) => e.pr >= sitBar(e.item) && e.pr < coreBar(e.item) && lateChoice(e)).sort((a, b) => b.pr - a.pr),
       opt.maxSituational, (e) => e.pr, (e) => inGroup(e.item, sitTitle), opt.buffers.situational,
     );
-    if (core.length) g.itemCategories.push({ title: label, items: core.map((e) => e.item) });
+    // No core item at this stage (common for supports late on): the most-bought ones lead, so every stage has a main
+    // group before its Situational one (owner's request 25/12/2026: "Late Game — Situational" with no "Late Game").
+    const top = !core.length && !owner.bear ? sit.splice(0, sit.length >= 4 ? 2 : 1) : [];
+    // Late Game: when the usual bar leaves the main or Situational group empty, items bought in LATE_FILL_FLOOR+ of
+    // games fill it, so a long game always has a Late Game and a Late Game — Situational group.
+    if (pi === 2 && !owner.bear) {
+      const used = new Set([...core, ...top, ...sit].map((e) => e.item));
+      const spare = entries.filter((e) => !used.has(e.item) && e.pr >= LATE_FILL_FLOOR && lateChoice(e)).sort((a, b) => b.pr - a.pr);
+      if (!core.length && !top.length && spare.length) top.push(spare.shift()!);
+      if (!sit.length) sit.push(...spare.slice(0, 3));
+    }
+    if (core.length || top.length) g.itemCategories.push({ title: label, items: [...core, ...top].map((e) => e.item) });
     if (sit.length) g.itemCategories.push({ title: sitTitle, items: sit.map((e) => e.item) });
+    for (const e of top) tip(c, g, e.item, "MOST BOUGHT", `most bought at this stage (none is core) · ${statLine(e)}`);
     // Bear tooltips are written after Lone Druid's, so an item both carry keeps his tooltip plus the bear's part.
     for (const e of core) (owner.bear ? bearTips.push([e, "CORE"]) : (tip(c, g, e.item, "CORE", statLine(e)), addTiming(g, e)));
     for (const e of sit) (owner.bear ? bearTips.push([e, "SITUATIONAL"]) : tip(c, g, e.item, "SITUATIONAL", statLine(e)));
@@ -791,10 +805,17 @@ const SUPER_LATE_SIT = "Super Late & Turbo — Situational";
 function addSuperLateSituational(c: Constants, g: Guide, stats: BuildStats, pool: ItemStat[], opt: BuilderOptions) {
   const role = ROLE_ITEMS[stats.position];
   const fromStats = pool
-    .filter((e) => (e.avgMinute ?? 0) >= EARLY_END * 2 && e.pr >= bar(0.03, 0.01, opt.previous ? opt.previous.groupOf.get(e.item) === SUPER_LATE_SIT : undefined) && e.pr < opt.coreThreshold)
+    .filter((e) => (e.avgMinute ?? 0) >= MID_END && !isPart(c, e.item) && e.pr >= bar(0.03, 0.01, opt.previous ? opt.previous.groupOf.get(e.item) === SUPER_LATE_SIT : undefined) && e.pr < opt.coreThreshold)
     .sort((a, b) => b.pr - a.pr)
     .map((e) => e.item);
   const items = rolePicks(c, g, stats, pool, [...new Set([...fromStats, ...(role?.late ?? [])])], opt.roleItemsPerGroup, opt, SUPER_LATE_SIT);
+  // Always a Super Late & Turbo — Situational group (owner's request 25/12/2026): when nothing passes, the position's
+  // late options that aren't shown yet, the ones this hero's players buy most first.
+  if (!items.length) {
+    const shown = new Set(g.itemCategories.flatMap((cat) => cat.items));
+    const pr = (i: string) => pool.find((e) => e.item === i)?.pr ?? 0;
+    items.push(...(role?.late ?? []).filter((i) => c.isCurrent(i) && !shown.has(i)).sort((a, b) => pr(b) - pr(a)).slice(0, 2));
+  }
   if (!items.length) return;
   g.itemCategories.push({ title: SUPER_LATE_SIT, items });
   for (const i of items) roleTip(c, g, i, role?.name ?? "Late", pool);
@@ -862,6 +883,15 @@ function bearOverview(c: Constants): string[] {
   ];
 }
 
+/** A cheap item that builds into others (Perseverance, Kaya): a part on the way, not a late-game choice. */
+const PART_MAX_COST = 2500;
+function isPart(c: Constants, item: string): boolean {
+  return c.buildsInto(item).length > 0 && (c.game?.items?.[item]?.cost ?? 0) < PART_MAX_COST;
+}
+
+/** Late Game items bought in at least this share of games fill an otherwise empty Late Game group. */
+const LATE_FILL_FLOOR = 0.02;
+
 /** Boots upgrades bought in at least this share of games go in the Boots group, at most BOOTS_PICK_MAX of them. */
 const BOOTS_PICK_MIN = 0.1;
 const BOOTS_PICK_MAX = 3;
@@ -924,7 +954,8 @@ function addLateStaples(c: Constants, g: Guide, pool: ItemStat[], heroId: number
   const present = new Set(g.itemCategories.flatMap((cat) => cat.items));
   const wanted = (name: string) => {
     if (!trusted) return name === "item_black_king_bar" || name === "item_aghanims_shard";
-    if (name === "item_ultimate_scepter_2") return pr(name) >= STAPLE_MIN_PR || pr("item_ultimate_scepter") >= BLESSING_SCEPTER_PR;
+    // Blessing only with Scepter in the guide (dropOrphanBlessing would remove it later and could leave the group empty).
+    if (name === "item_ultimate_scepter_2") return present.has("item_ultimate_scepter") && (pr(name) >= STAPLE_MIN_PR || pr("item_ultimate_scepter") >= BLESSING_SCEPTER_PR);
     return pr(name) >= STAPLE_MIN_PR;
   };
   const items: string[] = [];
@@ -934,6 +965,17 @@ function addLateStaples(c: Constants, g: Guide, pool: ItemStat[], heroId: number
     const e = byName.get(name);
     const stat = e ? statLine(e) : "super-late pickup, rarely reached in pubs";
     tip(c, g, name, "STAPLE", name === "item_ultimate_scepter_2" ? `${stat} · the upgrade of Aghanim's Scepter: buy it once you have Scepter and need its slot back` : stat);
+  }
+  // Always a Super Late & Turbo group (owner's request 25/12/2026): with nothing at 1%, the staples this hero's players
+  // buy most, else Black King Bar and Aghanim's Shard, which suit nearly every hero in a long game.
+  if (!items.length) {
+    const fallback = ["item_black_king_bar", "item_aghanims_shard", ...(blink ? [blink] : []), "item_moon_shard", "item_refresher", "item_travel_boots"]
+      .filter((n) => !present.has(n)).sort((a, b) => pr(b) - pr(a)).slice(0, 2);
+    for (const name of fallback) {
+      items.push(name);
+      const e = byName.get(name);
+      tip(c, g, name, "STAPLE", e && e.pr > 0 ? `${statLine(e)} · rarely needed, for very long games` : "for very long games, where most heroes want it");
+    }
   }
   if (items.length) g.itemCategories.push({ title: "Super Late & Turbo", items });
 }

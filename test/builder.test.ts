@@ -181,8 +181,14 @@ test("role item groups, late situational and super-late situational", async () =
   assert.match(g.itemTooltips.get("item_flask")!, /^LOSING LANE · /);
   assert.ok(cats["Mid Game — Situational"]?.includes("item_crimson_guard"), "the role's mid game picks join Mid Game — Situational");
   assert.ok(!titles.some((t) => / Items — Mid Game$/.test(t)));
-  assert.deepEqual(cats["Late Game — Situational"]?.slice(0, 2), ["item_shivas_guard", "item_assault"], "late items at a lower pick-rate bar");
+  // No late item is core here, so the most-bought one leads Late Game and the rest are Late Game — Situational.
+  assert.deepEqual(cats["Late Game (35+ min)"], ["item_shivas_guard"], "most-bought late item leads when none is core");
+  assert.match(g.itemTooltips.get("item_shivas_guard")!, /^MOST BOUGHT · /);
+  assert.deepEqual(cats["Late Game — Situational"]?.slice(0, 1), ["item_assault"], "late items at a lower pick-rate bar");
+  assert.ok(cats["Super Late & Turbo"]?.length, "always a Super Late & Turbo group");
   assert.ok(cats["Super Late & Turbo — Situational"]?.length);
+  const order = ["Late Game (35+ min)", "Late Game — Situational", "Super Late & Turbo", "Super Late & Turbo — Situational"].map((t) => titles.indexOf(t));
+  assert.deepEqual([...order].sort((a, b) => a - b), order, "late groups in order");
   const shown = g.itemCategories.filter((x) => !/Starting|Neutral/.test(x.title)).flatMap((x) => x.items);
   assert.deepEqual(shown.filter((x, i) => shown.indexOf(x) !== i), [], "no item in two groups");
   assert.match(g.itemTooltips.get("item_crimson_guard")!, /^ROLE · Offlane option/);
