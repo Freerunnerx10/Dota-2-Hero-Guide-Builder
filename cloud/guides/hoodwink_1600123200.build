@@ -1,0 +1,1999 @@
+"guidedata"
+{
+	"Hero"		"hoodwink"
+	"Title"		"Hoodwink Mid · Pos 2 · 44% WR"
+	"Role"		"#DOTA_HeroGuide_Role_Core"
+	"GameplayVersion"		"7.42a"
+	"Overview"		"Hoodwink Mid · Pos 2 · 44% WR
+SOURCE: STRATZ (items, talents, skill order) and OpenDota (neutral items) — most played build in Ancient to Immortal pubs, last 8 days. 821 matches · 44% win rate.
+
+HOW TO READ
+- Starting Items: the most common opening that fits your 600 starting gold.
+- Early / Mid / Late Game are CORE items: bought in 50%+ of games, in purchase order. When no item reaches that at a stage, it shows the most-bought ones instead. Late Game and Super Late numbers count only games that last past 35 minutes.
+- Categories ending in 'Situational' are conditional. Hover an item to see what it does and when to buy it.
+- 'Mid Items — Laning' are common lane picks for this position, and Losing Lane is what to buy if the lane goes badly. Mid Game — Situational ends with this position's common mid game picks: choose by matchup.
+- Neutral Tier groups: the game offers one item from each of its 4 item groups, and your options are fixed when the game starts: see them in the shop's Neutrals tab. Each tier has three rows: Best (the 4 items players pick most), Other Items (the rest, in order, for when none of the best is offered to you) and Enchantment (best first; hover it for why). Take the highest-listed item you're offered.
+
+BUILD PLAN (the core items, in order)
+- In lane: Magic Wand, Boots of Speed, Power Treads.
+- Next: Maelstrom (about 16 min): Chain lightning and attack speed.
+- Then: Crystalys (about 27 min): Critical strike and damage.
+- Then: Mjollnir (about 34 min): Chain lightning and attack speed.
+- Then: Black King Bar (about 34 min): Spell immunity.
+- After that: pick from 'Mid Game — Situational' by what the game needs (hover an item for when to buy it).
+
+YOUR JOB (Pos 2 Mid)
+- Win the mid lane: last hit, deny the enemy's creeps, and take the runes on your side.
+- After your first key item, move to other lanes to get kills and help take towers.
+- You set the pace in the mid game: join fights early rather than farming alone.
+
+PLAYSTYLE
+- Bushwhack stuns enemies that are near a tree: throw it when enemies stand by trees.
+- Sharpshooter charges up a big shot that breaks and slows the target: fire it from the trees after a disable, at full charge.
+- Scurry makes you faster and lets you walk through units and trees: use it to escape or to chase.
+
+SKILL ORDER
+1. Acorn Shot | 2. Bushwhack | 3. Acorn Shot | 4. Bushwhack | 5. Acorn Shot | 6. Sharpshooter | 7. Acorn Shot | 8. Bushwhack | 9. Bushwhack | 10. Scurry | 11. Scurry | 12. Sharpshooter | 13. Scurry | 14. Scurry | 18. Sharpshooter
+
+INNATE (every hero has one; no skill point needed)
+- Mistwoods Wayfarer: Hoodwink has a chance to redirect enemy attacks to a nearby tree.
+
+LANE (Pos 2, Ancient to Immortal)
+- Lane · You win 27%, draw 30% and lose 35% of lanes.
+- Lane · Hardest lane opponents: Sniper (lose 40% of lanes)
+- Lane · Easiest lane opponents: Invoker (win 39% of lanes)
+This hero often loses its lane: the 'Losing Lane — Regen & Survival' items help you survive it, and a lost lane isn't a lost game.
+
+WIN RATE THIS PATCH (Pos 2, all ranks)
+- Trend · 44.6% win rate this patch (18212 games), about the same from 43.3% last patch.
+
+GAME LENGTH (win rate of this hero, all positions)
+- Game length · Under 25 minutes: 53% win rate
+- Game length · 25 to 40 minutes: 49% win rate
+- Game length · Over 40 minutes: 49% win rate
+About as strong early as late: play to your lane and items rather than the clock.
+
+TARGETS (what players of this hero in this role reach: a typical game / a good game)
+- Target · Gold per minute: 962 typical, 1016 good
+- Target · Experience per minute: 1142 typical, 1254 good
+- Target · Last hits per minute (whole game): 26.2 typical, 30.8 good
+From 18 recent Divine+ games of this hero in Pos 2 (OpenDota). Behind these after 10 minutes? Spend more time farming lanes and camps between fights.
+
+TALENTS (the pick most players take, and the other option)
+Level 10: +50 Bushwhack Damage — 58% picked, 39% WR. Other option: +200 Health (42% picked, 46% WR)
+Level 15: +15 Agility — 52% picked, 44% WR. Other option: +1 Scurry Ability Charge (48% picked, 44% WR)
+Level 20: +2 Acorn Shot Bounces — 85% picked, 49% WR. Other option: Sharpshooter Provides Vision While Charging (15% picked, 52% WR)
+Level 25: 2 Acorn Shot Charges — 75% picked, 61% WR. Other option: +350 Sharpshooter Max Damage (25% picked, 52% WR)
+
+NEUTRAL ITEMS (per tier: trinket + enhancement)
+Tier 1 (0:00): Ash Legion Shield (14%, all Pos 2) + Quickened (26%, all Pos 2); most picked pair: Kobold Cup + Quickened (15% of pairs, all Pos 2)
+Tier 2 (15:00): Gunpowder Gauntlet (27%, all Pos 2) + Alert (30%, all Pos 2); most picked pair: Imp Claw + Alert (25% of pairs, all Pos 2)
+Tier 3 (30:00): Vile Phial (25%, all Pos 2) + Alert (33%, all Pos 2); most often picked together (29% of pairs, all Pos 2)
+Tier 4 (50:00): Conjurer's Catalyst (100%, all Pos 2) + Timeless (100%, all Pos 2)
+
+COUNTERED BY (items enemies may buy against you)
+- Scurry (evasion): Monkey King Bar, Bloodthorn
+- Scurry (mobility): Orchid Malevolence, Scythe of Vyse, Rod of Atos, Abyssal Blade
+
+MATCHUPS (win rates)
+Your win rate against each hero in Divine/Immortal games, all positions. Where a skill explains it, the reason follows.
+Strong against:
+- Beastmaster: 49% WR in 143 matches
+- Lifestealer: 52% WR in 121 matches; your Sharpshooter answers their Feast
+- Kez: 57% WR in 107 matches
+- Storm Spirit: 53% WR in 114 matches
+- Grimstroke: 49% WR in 144 matches
+Weak against:
+- Spirit Breaker: 41% WR in 109 matches
+- Slark: 43% WR in 147 matches; their Pounce answers your Scurry
+- Kunkka: 42% WR in 110 matches
+- Primal Beast: 42% WR in 130 matches
+- Sand King: 40% WR in 212 matches
+Good with (on your team):
+- Faceless Void: 55% WR in 128 matches together
+- Axe: 50% WR in 103 matches together
+- Queen of Pain: 48% WR in 118 matches together
+- Void Spirit: 51% WR in 268 matches together
+- Earthshaker: 53% WR in 214 matches together
+
+Guide and data updated: 26/12/2026 06:46 UTC"
+	"GuideRevision"		"1"
+	"AssociatedWorkshopItemID"		"0x0000000000000000"
+	"OriginalCreatorID"		"0x0000000000000000"
+	"GuideFormatVersion"		"2"
+	"TimeUpdated"		"0x000000006B2F62C1"
+	"TimePublished"		"0x0000000000000000"
+	"ItemBuild"
+	{
+		"Items"
+		{
+			"#DOTA_Item_Build_Starting_Items"
+			{
+				"item"		"item_tango"
+				"item"		"item_branches"
+				"item"		"item_faerie_fire"
+				"item"		"item_circlet"
+				"item"		"item_slippers"
+				"item"		"item_ward_observer"
+			}
+			"Mid Items — Laning"
+			{
+				"item"		"item_null_talisman"
+				"item"		"item_bottle"
+			}
+			"Losing Lane — Regen & Survival"
+			{
+				"item"		"item_flask"
+				"item"		"item_enchanted_mango"
+				"item"		"item_wraith_band"
+				"item"		"item_infused_raindrop"
+			}
+			"Early Game (0-12 min)"
+			{
+				"item"		"item_magic_wand"
+				"item"		"item_boots"
+				"item"		"item_power_treads"
+			}
+			"Early Game — Situational"
+			{
+				"item"		"item_arcane_boots"
+				"item"		"item_falcon_blade"
+			}
+			"Mid Game (12-35 min)"
+			{
+				"item"		"item_maelstrom"
+				"item"		"item_lesser_crit"
+			}
+			"Mid Game — Situational"
+			{
+				"item"		"item_greater_crit"
+				"item"		"item_dragon_lance"
+				"item"		"item_desolator"
+				"item"		"item_travel_boots"
+				"item"		"item_kaya"
+				"item"		"item_pers"
+				"item"		"item_blink"
+				"item"		"item_ultimate_scepter"
+				"item"		"item_cyclone"
+				"item"		"item_oblivion_staff"
+				"item"		"item_witch_blade"
+				"item"		"item_orchid"
+			}
+			"Late Game (35+ min)"
+			{
+				"item"		"item_mjollnir"
+				"item"		"item_black_king_bar"
+			}
+			"Late Game — Situational"
+			{
+				"item"		"item_skadi"
+				"item"		"item_monkey_king_bar"
+			}
+			"Super Late & Turbo"
+			{
+				"item"		"item_aghanims_shard"
+				"item"		"item_swift_blink"
+				"item"		"item_ultimate_scepter_2"
+			}
+			"Super Late & Turbo — Situational"
+			{
+				"item"		"item_ethereal_blade"
+				"item"		"item_dagon_4"
+				"item"		"item_dagon_5"
+				"item"		"item_sheepstick"
+				"item"		"item_mage_slayer"
+				"item"		"item_satanic"
+				"item"		"item_travel_boots_2"
+			}
+			"Neutral Tier 1 (0:00) — Best"
+			{
+				"item"		"item_ash_legion_shield"
+				"item"		"item_weighted_dice"
+				"item"		"item_kobold_cup"
+				"item"		"item_dormant_curio"
+			}
+			"Neutral Tier 1 — Other Items"
+			{
+				"item"		"item_chipped_vest"
+				"item"		"item_pogo_stick"
+				"item"		"item_red_ledger"
+				"item"		"item_possessed_mask"
+				"item"		"item_polliwog_charm"
+				"item"		"item_stonefeather_satchel"
+				"item"		"item_foragers_kit"
+				"item"		"item_seeds_of_serenity"
+			}
+			"Neutral Tier 1 — Enchantment"
+			{
+				"item"		"item_enhancement_quickened"
+				"item"		"item_enhancement_alert"
+				"item"		"item_enhancement_brawny"
+				"item"		"item_enhancement_vital"
+			}
+			"Neutral Tier 2 (15:00) — Best"
+			{
+				"item"		"item_gunpowder_gauntlets"
+				"item"		"item_imp_claw"
+				"item"		"item_mana_draught"
+				"item"		"item_spellslinger"
+			}
+			"Neutral Tier 2 — Other Items"
+			{
+				"item"		"item_safety_bubble"
+				"item"		"item_partisans_brand"
+				"item"		"item_jidi_pollen_bag"
+				"item"		"item_crippling_crossbow"
+				"item"		"item_metamorphic_mandible"
+				"item"		"item_psychic_headband"
+				"item"		"item_brick"
+				"item"		"item_defiant_shell"
+			}
+			"Neutral Tier 2 — Enchantment"
+			{
+				"item"		"item_enhancement_alert"
+				"item"		"item_enhancement_quickened"
+				"item"		"item_enhancement_brawny"
+				"item"		"item_enhancement_nimble"
+				"item"		"item_enhancement_vital"
+			}
+			"Neutral Tier 3 (30:00) — Best"
+			{
+				"item"		"item_vile_phial"
+				"item"		"item_enchanters_bauble"
+				"item"		"item_ceremonial_robe"
+				"item"		"item_dandelion_amulet"
+			}
+			"Neutral Tier 3 — Other Items"
+			{
+				"item"		"item_serrated_shiv"
+				"item"		"item_revenants_brooch"
+				"item"		"item_prophets_pendulum"
+				"item"		"item_rattlecage"
+				"item"		"item_idol_of_screeauk"
+				"item"		"item_balmhook"
+				"item"		"item_stormcrafter"
+				"item"		"item_harmonizer"
+			}
+			"Neutral Tier 3 — Enchantment"
+			{
+				"item"		"item_enhancement_alert"
+				"item"		"item_enhancement_greedy"
+				"item"		"item_enhancement_quickened"
+				"item"		"item_enhancement_brawny"
+				"item"		"item_enhancement_nimble"
+			}
+			"Neutral Tier 4 (50:00) — Best"
+			{
+				"item"		"item_conjurers_catalyst"
+			}
+			"Neutral Tier 4 — Other Items"
+			{
+				"item"		"item_fallen_sky"
+				"item"		"item_flicker"
+				"item"		"item_minotaur_horn"
+				"item"		"item_mind_breaker"
+				"item"		"item_divine_regalia"
+				"item"		"item_heavy_blade"
+				"item"		"item_helm_of_the_hivemind"
+				"item"		"item_dezun_bloodrite"
+				"item"		"item_giants_ring"
+				"item"		"item_demonicon"
+				"item"		"item_riftshadow_prism"
+			}
+			"Neutral Tier 4 — Enchantment"
+			{
+				"item"		"item_enhancement_timeless"
+				"item"		"item_enhancement_audacious"
+				"item"		"item_enhancement_evolved"
+				"item"		"item_enhancement_fleetfooted"
+				"item"		"item_enhancement_vampiric"
+			}
+		}
+		"ItemTooltips"
+		{
+			"item_tango"		"STARTING · in 100% of starting inventories
+
+WHAT IT DOES
+USE - Devour: Consumes a target tree to gain 7 health regeneration for 16 seconds.  Consuming an Ironwood Tree doubles the heal duration.
+
+USE IT FOR
+Regen while laning or farming; eat trees when hurt.
+
+PAIRS WITH
+- Iron Branch: plant an Iron Branch, then eat the planted tree with a Tango for double heal duration.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration."
+			"item_branches"		"STARTING · in 100% of starting inventories
+
+WHAT IT DOES
+Stats: +1 All Attributes
+USE - Plant Tree: Targets the ground to plant a happy little tree that lasts for 20 seconds.
+
+USE IT FOR
+Cheap stats and a plantable tree. Two Iron Branches upgrade a Magic Stick into a Magic Wand.
+
+PAIRS WITH
+- Tango: plant an Iron Branch and eat the tree with a Tango for double heal duration.
+- Magic Stick: 2 Iron Branches upgrade a Magic Stick into a Magic Wand, which adds stats.
+
+BUILDS INTO
+Magic Wand
+
+COUNTERED BY
+No direct counter."
+			"item_faerie_fire"		"STARTING · in 66% of starting inventories
+
+WHAT IT DOES
+Stats: +2 Damage
+USE - Imbue: Instantly restores 85 health.
+
+USE IT FOR
+Emergency heal and tiny damage boost.
+
+PAIRS WITH
+- Magic Stick: Stick for repeated small heals, Fire for one big emergency heal.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration.
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_circlet"		"STARTING · in 38% of starting inventories
+
+WHAT IT DOES
+Stats: +2 All Attributes
+
+USE IT FOR
+All attributes.
+
+BUILDS INTO
+Bracer, Wraith Band, Null Talisman, Urn of Shadows
+
+COUNTERED BY
+No direct counter: it only gives attributes or health."
+			"item_slippers"		"STARTING · in 32% of starting inventories
+
+WHAT IT DOES
+Stats: +3 Agility
+
+USE IT FOR
+Agility.
+
+BUILDS INTO
+Wraith Band, Orb of Corrosion
+
+COUNTERED BY
+No direct counter: it only gives attributes or health."
+			"item_ward_observer"		"STARTING · in 28% of starting inventories
+
+WHAT IT DOES
+USE - Plant: Plants an Observer Ward, an invisible watcher that gives ground vision in a 1600 radius to your team.  Lasts 6 minutes.
+
+USE IT FOR
+Gives vision of a lane, jungle entrance or objective.
+
+COUNTERED BY
+- Items: Sentry Ward, Gem of True Sight
+True Sight shows the ward so it can be destroyed."
+			"item_magic_wand"		"CORE · 79% picked · 45% WR · avg min 5
+
+WHAT IT DOES
+Stats: +3 All Attributes
+ACTIVE - Energy Charge: Instantly restores 15 health and mana per charge stored.  Max 20 charges.
+
+USE IT FOR
+The upgraded Magic Stick (Stick + 2 Iron Branches): same burst heal and mana, plus extra stats.
+
+PAIRS WITH
+- Faerie Fire: use the Wand for burst mana/health in fights and Fire as the emergency heal.
+
+BUILDS INTO
+Holy Locket
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration.
+
+TIMING
+Bought by 4 min: 46% WR. Later: 42% WR.
+Players who get it on time win more often (partly because winning players farm faster): farm efficiently and don't delay it for other items."
+			"item_power_treads"		"CORE · 64% picked · 43% WR · avg min 10
+
+WHAT IT DOES
+Stats: +45 Move Speed (Ranged Heroes), +55 Move Speed (Melee Heroes), +10 Selected Attribute, +25 Attack Speed
+ACTIVE - Switch Attribute: Switches between +10 Strength, +10 Agility, or +10 Intelligence.  Movement speed bonuses from multiple pairs of boots do not stack.
+
+USE IT FOR
+Move speed, attack speed and a switchable attribute.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed boots plus attack-speed items give a fast early farm.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_wraith_band"		"LOSING LANE · buy these if your lane is going badly · 45% picked · 42% WR · avg min 3
+
+WHAT IT DOES
+Stats: +5 Agility, +2 Strength, +2 Intelligence, +10 Attack Speed, +1.75 Armor
+
+USE IT FOR
+Cheap agility and damage for early lane fights.
+
+BUY IT WHEN
+You're being pushed around in lane: cheap stats make you tankier and hit harder.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_boots"		"BUILD STEP · buy it first (about 9 min), then upgrade it into Power Treads
+
+WHAT IT DOES
+Stats: +45 Movement Speed
+Movement speed bonuses from multiple pairs of boots do not stack.
+
+USE IT FOR
+Basic move speed.
+
+BUILDS INTO
+Boots of Travel, Phase Boots, Power Treads, Arcane Boots
+
+COUNTERED BY
+No direct counter: it only gives attributes or health."
+			"item_arcane_boots"		"SITUATIONAL · instead of Power Treads · 24% picked · 39% WR · avg min 9
+
+WHAT IT DOES
+Stats: +50 Movement Speed, +0.25 Mana Regeneration, +150 Mana
+ACTIVE - Replenish: Restores 150 mana to all nearby allies.
+PASSIVE - Basilius Aura: Grants 1 mana regeneration to allies.  Radius: 1200 Movement speed bonuses from multiple pairs of boots do not stack.
+
+USE IT FOR
+Move speed, mana, and an active that restores mana to nearby allies.
+
+BUY IT WHEN
+Buy for mana-hungry cores or to support your team's spell use.
+
+PAIRS WITH
+- Aether Lens / Cheese: mana for a hero that spams spells.
+
+BUILDS INTO
+Guardian Greaves
+
+COUNTERED BY
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana."
+			"item_falcon_blade"		"SITUATIONAL · 21% picked · 42% WR · avg min 7
+
+WHAT IT DOES
+Stats: +200 Health, +1.8 Mana Regeneration, +14 Damage
+
+USE IT FOR
+Damage and mana.
+
+BUY IT WHEN
+Early item on junglers.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana."
+			"item_maelstrom"		"CORE · 78% picked · 40% WR · avg min 16
+
+WHAT IT DOES
+Stats: +25 Damage, +25 Attack Speed
+PASSIVE - Chain Lightning: Grants a 25% chance on attack to release a bolt of electricity that leaps between 4 targets within a 650 radius, dealing 110 magical damage to each.  Lightning proc pierces evasion.
+
+USE IT FOR
+Chain lightning and attack speed.
+
+PAIRS WITH
+- Mask of Madness / Echo Sabre: attack-speed items stack with Maelstrom's lightning.
+
+BUILDS INTO
+Mjollnir
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+
+TIMING
+Bought by 16 min: 45% WR. Later: 31% WR.
+Players who get it on time win more often (partly because winning players farm faster): farm efficiently and don't delay it for other items."
+			"item_lesser_crit"		"CORE · 72% picked · 47% WR · avg min 27
+
+WHAT IT DOES
+Stats: +32 Damage
+PASSIVE - Critical Strike: Grants each attack a 30% chance to deal 160% damage.
+
+USE IT FOR
+Critical strike and damage.
+
+PAIRS WITH
+- Mask of Madness: more attacks means more crit chances.
+
+BUILDS INTO
+Daedalus
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_greater_crit"		"SITUATIONAL · 53% picked · 56% WR · avg min 33
+
+WHAT IT DOES
+Stats: +88 Damage
+PASSIVE - Critical Strike: Grants each attack a 30% chance to deal 225% damage.
+
+USE IT FOR
+Large critical strike chance.
+
+BUY IT WHEN
+Buy on carries to burst targets, towers and Roshan.
+
+PAIRS WITH
+- Desolator / Blight Stone: armor reduction makes big crits hit harder.
+- Mask of Madness: more attacks means more crit chances.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_dragon_lance"		"SITUATIONAL · 44% picked · 48% WR · avg min 26
+
+WHAT IT DOES
+Stats: +15 Agility, +10 Strength, +130 Attack Range (Ranged Only), +25 Attack Range (Melee Only)
+
+USE IT FOR
+Attribute stats and bonus range.
+
+BUY IT WHEN
+Buy on ranged carries for safe attacks.
+
+BUILDS INTO
+Hurricane Pike, Abyssal Blade, Harpoon, Hydra's Breath
+
+COUNTERED BY
+No direct counter."
+			"item_desolator"		"SITUATIONAL · 33% picked · 45% WR · avg min 22
+
+WHAT IT DOES
+Stats: +55 Damage
+PASSIVE - Corruption: Your attacks reduce the target's armor by -6 for 7 seconds.
+PASSIVE - Soul Stealer: Desolator gains +2 damage every time an enemy hero dies while affected by Corruption, to a maximum of 30.
+
+USE IT FOR
+Armor reduction and damage.
+
+BUY IT WHEN
+Buy to kill towers and tanky heroes faster.
+
+PAIRS WITH
+- Greater Crit: armor reduction multiplies crit damage.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_travel_boots"		"SITUATIONAL · instead of Power Treads · 29% picked · 53% WR · avg min 28
+
+WHAT IT DOES
+Stats: +90 Movement Speed, TOWN PORTAL SCROLL COOLDOWN: 40
+UPGRADE - Town Portal Scroll: Upgrades your Town Portal Scroll, allowing it to target units, reduces cooldown and does not consume a charge on usage.  Movement speed bonuses from multiple pairs of boots do not stack.
+
+USE IT FOR
+Teleport to any allied unit.
+
+BUY IT WHEN
+Buy to farm and defend across the map.
+
+PAIRS WITH
+- Black King Bar: teleport in, then BKB.
+
+BUILDS INTO
+Boots of Travel 2
+
+COUNTERED BY
+- Movement speed: Rod of Atos, Gleipnir, Eye of Skadi, Diffusal Blade, Scythe of Vyse; heroes: Crystal Maiden (Frostbite), Meepo (Earthbind), Naga Siren (Ensnare) and 15 more. Slows, roots and Hex keep a fast hero in place."
+			"item_kaya"		"SITUATIONAL · 29% picked · 46% WR · avg min 16
+
+WHAT IT DOES
+Stats: +16 Intelligence, +6% Spell Amplification, +20% Mana Regen Amplification
+
+USE IT FOR
+Spell amplification and mana.
+
+BUY IT WHEN
+Buy on spell casters.
+
+BUILDS INTO
+Meteor Hammer, Kaya and Sange, Yasha and Kaya
+
+COUNTERED BY
+- Magic damage: Black King Bar, Pipe of Insight, Glimmer Cape, Mage Slayer; heroes: Oracle (Fate's Edict), Anti-Mage (Counterspell), Lifestealer (Rage) and 4 more. Magic resistance and barriers soak magic damage; Mage Slayer also lowers the attacked hero's spell damage.
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana."
+			"item_pers"		"SITUATIONAL · 24% picked · 55% WR · avg min 23
+
+WHAT IT DOES
+Stats: +5.5 Health Regeneration, +2.25 Mana Regeneration
+
+USE IT FOR
+Mana and health regen.
+
+BUY IT WHEN
+Buy as a component for Refresher.
+
+BUILDS INTO
+Phylactery, Linken's Sphere, Lotus Orb, Battle Fury
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration.
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana."
+			"item_blink"		"SITUATIONAL · 23% picked · 53% WR · avg min 27
+
+WHAT IT DOES
+ACTIVE - Blink: Teleport to a target point up to 1200 units away.  Blink Dagger cannot be used for 3 seconds after taking damage from an enemy hero or Roshan.
+
+USE IT FOR
+Short-range teleport for initiation or escape.
+
+BUY IT WHEN
+Standard initiation tool for most heroes.
+
+PAIRS WITH
+- Your stun or disable: blink in range, then cast the disable before enemies react.
+- Black King Bar: BKB first, then Blink in so you are not locked down.
+
+BUILDS INTO
+Overwhelming Blink, Swift Blink, Arcane Blink
+
+COUNTERED BY
+- Items: Rod of Atos, Scythe of Vyse, Abyssal Blade
+- Heroes: Crystal Maiden (Frostbite), Meepo (Earthbind), Naga Siren (Ensnare), Treant Protector (Overgrowth), Underlord (Pit of Malice), Medusa (Gorgon's Grasp) and 12 more
+Damage puts Blink on a short cooldown; roots, hex and stuns stop it.
+- Escape: Scythe of Vyse, Nullifier; heroes: Lion (Hex), Shadow Shaman (Hex). Hex and Nullifier stop item use."
+			"item_ultimate_scepter"		"SITUATIONAL · 21% picked · 49% WR · avg min 32
+
+WHAT IT DOES
+Stats: +10 All Attributes, +175 Health, +175 Mana
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Upgrades your ultimate and often another ability.
+
+BUY IT WHEN
+Buy when the upgrade is strong on your hero.
+
+ON HOODWINK
+- Adds Decoy: Hoodwink turns invisible, increasing her movement speed, and creates a decoy illusion that starts aiming a decreased damage Sharpshooter at the nearest enemy hero. If the illusion is attacked or hit…
+- Sharpshooter: Increases arrow speed and movement speed slow.
+
+BUILDS INTO
+Aghanim's Blessing
+
+COUNTERED BY
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana."
+			"item_mjollnir"		"MOST BOUGHT · most bought at this stage (none is core) · 22% picked · 61% WR · avg min 34
+
+WHAT IT DOES
+Stats: +25 Damage, +90 Attack Speed
+ACTIVE - Static Charge: Places a charged shield on a target unit for 12 seconds which has a 20% chance to release a 225 magical damage shocking bolt at a nearby attacker and 4 additional enemies.
+PASSIVE - Chain Lightning: Grants a 25% chance on attack to release a bolt of electricity that leaps between 12 targets within a 650 radius, dealing 180 magical damage to each.  Lightning proc pierces evasion.
+
+USE IT FOR
+Chain lightning and attack speed.
+
+PAIRS WITH
+- Maelstrom component: Mjollnir is the upgrade; farm with Maelstrom first.
+
+GOOD AGAINST
+- Illusions: Chaos Knight, Dark Seer, Naga Siren, Phantom Lancer, Spectre, Terrorblade. Chain lightning hits many illusions at once.
+- Summons: Beastmaster, Brewmaster, Broodmother, Chen, Clinkz, Enchantress, Enigma, Lone Druid and 8 more. Chain lightning clears groups of summoned units.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_black_king_bar"		"MOST BOUGHT · most bought at this stage (none is core) · 21% picked · 45% WR · avg min 34
+
+WHAT IT DOES
+Stats: +10 Strength, +24 Damage
+ACTIVE - Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage.
+
+USE IT FOR
+Spell immunity.
+
+PAIRS WITH
+- Blink Dagger: BKB before you jump in so you can't be disabled on arrival.
+
+GOOD AGAINST
+- Magic damage: Ancient Apparition, Arc Warden, Crystal Maiden, Gyrocopter, Huskar, Invoker, Jakiro, Keeper of the Light and 25 more. Spell immunity and magic resistance block most magic damage.
+- Big disable: Axe, Beastmaster, Centaur Warrunner, Clockwerk, Dark Seer, Dark Willow, Death Prophet, Disruptor and 24 more. Spell immunity stops most stuns and disables during the fight.
+
+COUNTERED BY
+- Items: Abyssal Blade
+Physical attacks still hurt, and some stuns (like Abyssal Blade's) go through debuff immunity. Wait it out before using your disables.
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_skadi"		"SITUATIONAL · 20% picked in games past 35 min · 68% WR · avg min 39
+
+WHAT IT DOES
+Stats: +32 All Attributes
+PASSIVE - Cold Attack: Attacks lower enemy movement by -20% if they are melee and -40% if they are ranged.  Attacks also lower enemy attack speed by -25% and Health Restoration by 50%.
+
+USE IT FOR
+Slow, stats and health.
+
+BUY IT WHEN
+Buy vs mobile heroes you can't catch.
+
+PAIRS WITH
+- Manta Style: Skadi slows while Manta gives speed and illusions.
+
+GOOD AGAINST
+- Healing: Abaddon, Alchemist, Bloodseeker, Chen, Dawnbreaker, Dazzle, Death Prophet, Dragon Knight and 22 more. Attacks reduce the target's health restoration and slow it.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_monkey_king_bar"		"SITUATIONAL · 18% picked in games past 35 min · 53% WR · avg min 39
+
+WHAT IT DOES
+Stats: +55 Damage, +50 Attack Speed
+PASSIVE - Pierce: Grants each attack a 80% chance to pierce through evasion and deal 70 bonus magical damage if the attacker is a hero or 30 if the attacker is an illusion.
+
+USE IT FOR
+True strike and bonus damage.
+
+BUY IT WHEN
+Buy vs evasion (Phantom Assassin, Windranger, Bloodseeker w/ Butterfly).
+
+PAIRS WITH
+- Disables: stun the target first so evasion heroes can't dodge your pierce hits.
+
+GOOD AGAINST
+- Evasion: Brewmaster, Phantom Assassin, Windranger. Most attacks pierce evasion.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_flask"		"LOSING LANE · buy these if your lane is going badly
+
+WHAT IT DOES
+USE - Salve: Grants 30 health regeneration to the target for 13 seconds.  If the unit is attacked by an enemy hero or Roshan, the effect is lost.
+
+USE IT FOR
+Strong healing over time when you are not being attacked.
+
+BUY IT WHEN
+You keep losing health in lane faster than you can get it back. Use it out of the fight: damage from enemy heroes cancels it.
+
+PAIRS WITH
+- Clarity: heals and mana together keep a support in lane.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration."
+			"item_enchanted_mango"		"LOSING LANE · buy these if your lane is going badly
+
+WHAT IT DOES
+Stats: +0.4 Health Regeneration
+USE - Eat Mango: Instantly restores 100 mana.
+
+USE IT FOR
+Instant mana to cast a key spell, and can be shared.
+
+BUY IT WHEN
+You need a little health regen, or mana for one more spell, right away.
+
+COUNTERED BY
+No direct counter."
+			"item_infused_raindrop"		"LOSING LANE · buy these if your lane is going badly · 16% picked · 43% WR · avg min 7
+
+WHAT IT DOES
+Stats: +0.6 Mana Regeneration
+PASSIVE - Magical Damage Block: Consumes a charge to block 120 magic damage from damage instances over 75 damage.  Comes with 6 charges.
+
+USE IT FOR
+Blocks magic damage and gives mana regen.
+
+BUY IT WHEN
+The enemy lane deals a lot of magic damage with spells: it blocks part of each big hit.
+
+COUNTERED BY
+- Magic resistance: Bloodstone, Parasma. Physical damage ignores it; these lower magic resistance.
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana."
+			"item_null_talisman"		"ROLE · Mid option · 9% picked · 44% WR · avg min 2
+
+WHAT IT DOES
+Stats: +5 Intelligence, +2 Strength, +2 Agility, +60 Mana, +1.0 Mana Regeneration
+
+USE IT FOR
+Cheap intelligence and damage for mana users.
+
+BUY IT WHEN
+Early item on intelligence heroes.
+
+COUNTERED BY
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana."
+			"item_bottle"		"ROLE · Mid option · 9% picked · 36% WR · avg min 2
+
+WHAT IT DOES
+ACTIVE - Regenerate: Consumes a charge to restore 110 health and 60 mana over 2. 7 seconds.
+PASSIVE - Store Rune: Runes can be stored in the Bottle for later use by right-clicking them.  Unused runes will automatically activate after 90 seconds.
+
+USE IT FOR
+Restores health and mana and stores runes.
+
+BUY IT WHEN
+Mid heroes who want to control runes and trade in lane.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration.
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana."
+			"item_cyclone"		"ROLE · Mid option · 5% picked · 37% WR · avg min 31
+
+WHAT IT DOES
+Stats: +10 Intelligence, +2.5 Mana Regeneration, +20 Movement Speed
+ACTIVE - Cyclone: Sweeps a target unit up into a cyclone, making them invulnerable for 2. 5 seconds.
+
+USE IT FOR
+Makes a target invulnerable for a short time.
+
+BUY IT WHEN
+Buy to dodge a key disable or to protect an ally.
+
+BUILDS INTO
+Wind Waker
+
+GOOD AGAINST
+- Channeled spell: Bane, Crystal Maiden, Dawnbreaker, Drow Ranger, Elder Titan, Enigma, Keeper of the Light, Lich and 13 more. Cast on the enemy, the cyclone interrupts the channel.
+
+COUNTERED BY
+- Items: Nullifier, Scythe of Vyse
+- Heroes: Lion (Hex), Shadow Shaman (Hex)
+Stop them using items before they can cast it on themselves.
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana."
+			"item_witch_blade"		"ROLE · Mid option · 3% picked · 46% WR · avg min 23
+
+WHAT IT DOES
+Stats: +40 Attack Speed, +12 Intelligence, +1.5 Mana Regeneration, +5 Armor, +300 Projectile Speed
+PASSIVE - Witch Blade: Causes your next attack to apply a poison for 4 seconds, slowing by 25% and dealing 0. 75x your intelligence as damage every second.
+
+USE IT FOR
+Attack speed and poison.
+
+BUY IT WHEN
+Buy on agility casters.
+
+BUILDS INTO
+Parasma
+
+COUNTERED BY
+- Armor: Orb of Blight, Orb of Corrosion, Desolator, Assault Cuirass; heroes: Slardar (Corrosive Haze), Dazzle (Weave), Templar Assassin (Meld). Armor reduction lowers it; magic damage ignores armor.
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana."
+			"item_orchid"		"ROLE · Mid option · 3% picked · 57% WR · avg min 26
+
+WHAT IT DOES
+Stats: +35 Attack Speed, +20 Damage, +2.5 Mana Regeneration, +12 Intelligence
+ACTIVE - Soul Burn: Silences the target unit for 5 seconds.  At the end of the silence, 30% of the damage received while silenced is inflicted as bonus magical damage.
+
+USE IT FOR
+Silence and burst damage.
+
+BUY IT WHEN
+Buy to stop escapes and channeling.
+
+PAIRS WITH
+- Bloodthorn: Bloodthorn replaces Orchid; get one, not both.
+
+BUILDS INTO
+Bloodthorn
+
+GOOD AGAINST
+- Mobility: Anti-Mage, Batrider, Broodmother, Clockwerk, Dark Willow, Dawnbreaker, Earth Spirit, Ember Spirit and 27 more. Silence stops escape spells before they can be cast.
+- Channeled spell: Bane, Crystal Maiden, Dawnbreaker, Drow Ranger, Elder Titan, Enigma, Keeper of the Light, Lich and 13 more. Silence interrupts a channeled spell.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana."
+			"item_aghanims_shard"		"STAPLE · 5% picked · 44% WR · avg min 29
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades an existing ability or adds a new ability to your hero.
+
+USE IT FOR
+Upgrades one of your abilities or adds a new one.
+
+BUY IT WHEN
+Buy when the Shard grants an ability you want for the matchup.
+
+ON HOODWINK
+- Adds Hunter's Boomerang: Tosses a boomerang in an arc. Upon contact, it returns to Hoodwink. The boomerang will deal damage as it passes through or hits enemies, and apply a debuff that causes affected enemies to be slowed a…
+
+COUNTERED BY
+No direct counter."
+			"item_swift_blink"		"STAPLE · 3% picked in games past 35 min · 70% WR · avg min 45
+
+WHAT IT DOES
+Stats: +25 Agility
+ACTIVE - Swift Blink: Teleport to a target point up to 1200 units away.  After teleportation, you gain 40% phased movement speed and +35 Agility for 6 seconds.
+
+USE IT FOR
+Blink with an attack speed boost.
+
+BUY IT WHEN
+Buy as an agility carry blink.
+
+PAIRS WITH
+- Butterfly / Greater Crit: agility Blink for carry initiations.
+
+COUNTERED BY
+- Items: Rod of Atos, Scythe of Vyse, Abyssal Blade
+- Heroes: Crystal Maiden (Frostbite), Meepo (Earthbind), Naga Siren (Ensnare), Treant Protector (Overgrowth), Underlord (Pit of Malice), Medusa (Gorgon's Grasp) and 12 more
+Damage puts Blink on a short cooldown; roots, hex and stuns stop it.
+- Escape: Scythe of Vyse, Nullifier; heroes: Lion (Hex), Shadow Shaman (Hex). Hex and Nullifier stop item use."
+			"item_ultimate_scepter_2"		"STAPLE · 5% picked in games past 35 min · 63% WR · avg min 52 · the upgrade of Aghanim's Scepter: buy it once you have Scepter and need its slot back
+
+WHAT IT DOES
+PASSIVE - Ability Upgrade: Upgrades the ultimate, and some abilities, of all heroes.
+
+USE IT FOR
+Consumable version that frees the inventory slot.
+
+BUY IT WHEN
+Consume it once you own the Scepter you want.
+
+ON HOODWINK
+- Adds Decoy: Hoodwink turns invisible, increasing her movement speed, and creates a decoy illusion that starts aiming a decreased damage Sharpshooter at the nearest enemy hero. If the illusion is attacked or hit…
+- Sharpshooter: Increases arrow speed and movement speed slow.
+
+PAIRS WITH
+- Blink Dagger: free a slot and keep a Blink.
+
+COUNTERED BY
+No direct counter."
+			"item_ethereal_blade"		"ROLE · Mid option · 17% picked · 48% WR · avg min 30
+
+WHAT IT DOES
+Stats: +25 All Attributes
+ACTIVE - Ether Blast: Converts the target unit to ethereal form, rendering them immune to physical damage, but unable to attack and -30% more vulnerable to magic damage.  Enemy targets are also slowed by -80%, a…
+
+USE IT FOR
+Makes a target ethereal and magnifies magic damage.
+
+BUY IT WHEN
+Buy vs right-click carries or to burst with magic.
+
+PAIRS WITH
+- Magic nukes: Ethereal increases magic damage taken, so cast nukes after it.
+
+COUNTERED BY
+- Cast on you: Linken's Sphere, Black King Bar; heroes: Anti-Mage (Counterspell), Lifestealer (Rage), Juggernaut (Blade Fury) and 2 more. Linken's Sphere blocks it; Black King Bar makes you immune to its effect."
+			"item_dagon_5"		"ROLE · Mid option · 10% picked in games past 35 min · 54% WR · avg min 36
+
+WHAT IT DOES
+Stats: +6 / 7 / 8 / 9 / 10 All Attributes, +200 / 210 / 220 / 230 / 240 Health, +350 / 375 / 400 / 425 / 450 Mana, +60 / 90 / 120 / 150 / 180 Cast Range
+ACTIVE - Energy Burst: Emits a powerful burst of magical damage upon a targeted enemy unit.
+
+USE IT FOR
+Upgraded Dagon for large burst.
+
+BUY IT WHEN
+Buy to finish squishy heroes in long games.
+
+COUNTERED BY
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana."
+			"item_sheepstick"		"ROLE · Mid option · 9% picked in games past 35 min · 53% WR · avg min 41
+
+WHAT IT DOES
+Stats: +30 Intelligence, +8.5 Mana Regeneration
+ACTIVE - Hex: Turns a target unit into a harmless critter for 2. 8 seconds.
+
+USE IT FOR
+Hex that disables and slows.
+
+BUY IT WHEN
+Buy to lock down the most dangerous carry.
+
+PAIRS WITH
+- Blink Dagger: Hex the target right after you arrive.
+
+GOOD AGAINST
+- Mobility: Anti-Mage, Batrider, Broodmother, Clockwerk, Dark Willow, Dawnbreaker, Earth Spirit, Ember Spirit and 27 more. Hex stops spells and items, including escapes.
+- Channeled spell: Bane, Crystal Maiden, Dawnbreaker, Drow Ranger, Elder Titan, Enigma, Keeper of the Light, Lich and 13 more. Hex interrupts a channeled spell.
+
+COUNTERED BY
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana."
+			"item_mage_slayer"		"ROLE · Mid option · 9% picked · 49% WR · avg min 16
+
+WHAT IT DOES
+Stats: +18% Magic Resistance, +5.5 Health Regeneration, +2.5 Mana Regeneration, +12 Damage
+PASSIVE - Mage Slayer: Places a debuff when you attack enemies, dealing 35 physical damage per second and causing them to do 40% less spell damage for 3 seconds.
+
+USE IT FOR
+Reduces enemy magic damage and slows spellcasters.
+
+BUY IT WHEN
+Buy vs spell casters with right-click.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration.
+- Magic resistance: Bloodstone, Parasma. Physical damage ignores it; these lower magic resistance.
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_satanic"		"ROLE · Mid option · 6% picked in games past 35 min · 60% WR · avg min 41
+
+WHAT IT DOES
+Stats: +25 Strength, +25 Damage, +25% Lifesteal
+ACTIVE - Unholy Rage: Increases Lifesteal percentage to 175% for 6 seconds.
+PASSIVE - Lifesteal: Heals the attacker for a percentage of physical damage dealt.
+
+USE IT FOR
+Lifesteal active and strength.
+
+BUY IT WHEN
+Buy when you are the primary damage and want survivability vs physical damage.
+
+PAIRS WITH
+- Butterfly / Greater Crit: Satanic sustain keeps you alive while you deal damage.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration.
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage."
+			"item_travel_boots_2"		"ROLE · Mid option · 5% picked in games past 35 min · 68% WR · avg min 53
+
+WHAT IT DOES
+Stats: +110 Movement Speed, TOWN PORTAL SCROLL COOLDOWN: 40, TOWN PORTAL SCROLL CHANNEL TIME: 2
+UPGRADE - Town Portal Scroll: Upgrades your Town Portal Scroll, allowing it to target units and heroes, reduces cooldown, channel time and does not consume a charge on usage.  Movement speed bonuses from multiple pairs…
+
+USE IT FOR
+Upgraded Travel Boots with extra move speed and a long-range teleport.
+
+BUY IT WHEN
+Buy as a late-game luxury to split-push.
+
+COUNTERED BY
+- Channeling: Scythe of Vyse, Abyssal Blade, Eul's Scepter of Divinity; heroes: Lion (Hex), Shadow Shaman (Hex). Stuns, Hex and Eul's interrupt the channel.
+- Movement speed: Rod of Atos, Gleipnir, Eye of Skadi, Diffusal Blade, Scythe of Vyse; heroes: Crystal Maiden (Frostbite), Meepo (Earthbind), Naga Siren (Ensnare) and 15 more. Slows, roots and Hex keep a fast hero in place."
+			"item_oblivion_staff"		"BUILD STEP · buy it on the way to Witch Blade · 8% picked · 45% WR · avg min 23
+
+WHAT IT DOES
+Stats: +10 Intelligence, +35 Attack Speed, +1.25 Mana Regeneration
+
+USE IT FOR
+Cheap damage and mana.
+
+BUILDS INTO
+Witch Blade, Orchid Malevolence, Bloodthorn
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana."
+			"item_dagon_4"		"BUILD STEP · buy it on the way to Dagon · 7% picked · 50% WR · avg min 35
+
+WHAT IT DOES
+Stats: +6 / 7 / 8 / 9 / 10 All Attributes, +200 / 210 / 220 / 230 / 240 Health, +350 / 375 / 400 / 425 / 450 Mana, +60 / 90 / 120 / 150 / 180 Cast Range
+ACTIVE - Energy Burst: Emits a powerful burst of magical damage upon a targeted enemy unit.  Upgradable.
+
+USE IT FOR
+Upgraded Dagon for more burst.
+
+BUILDS INTO
+Dagon
+
+COUNTERED BY
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana."
+			"item_seeds_of_serenity"		"NEUTRAL · Tier 1 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+ACTIVE - Verdurous Dale: Target the ground with a 400 radius.  Provides health regeneration to all allied units while they are in the area of effect equal to 3 + 25% of the caster's health regeneration at the time…
+
+USE IT FOR
+T1. Group regen in an area.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Pollywog Charm and Forager's Kit, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_ash_legion_shield"		"NEUTRAL · Tier 1 · popular with Pos 2 players (all heroes): 14% picked
+
+WHAT IT DOES
+ACTIVE - Shield Wall: Reduce your own movement speed by 20 to provide a 180 physical damage barrier to allied player controlled targets in a 800 unit radius.  Lasts for 6 seconds.
+
+USE IT FOR
+T1. Physical damage barrier for nearby allies.
+
+COUNTERED BY
+- Armor: Orb of Blight, Orb of Corrosion, Desolator, Assault Cuirass; heroes: Slardar (Corrosive Haze), Dazzle (Weave), Templar Assassin (Meld). Armor reduction lowers it; magic damage ignores armor.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Chipped Vest and Possessed Mask, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_weighted_dice"		"NEUTRAL · Tier 1 · popular with Pos 2 players (all heroes): 14% picked
+
+WHAT IT DOES
+PASSIVE - Loaded: Increases your base damage maximum by 8.  When calculating your base damage or creep bounty from last hits, the value is computed 2 times and the highest value is taken.
+
+USE IT FOR
+T1. Better damage rolls and last-hit gold.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Dormant Curio and Red Ledger, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_kobold_cup"		"NEUTRAL · Tier 1 · popular with Pos 2 players (all heroes): 11% picked
+
+WHAT IT DOES
+ACTIVE - One for the Road: Increases movement speed of all allied units by 10% in a 1000 unit radius around the caster for 8 seconds.
+
+USE IT FOR
+T1. Team move speed burst.
+
+COUNTERED BY
+- Movement speed: Rod of Atos, Gleipnir, Eye of Skadi, Diffusal Blade, Scythe of Vyse; heroes: Crystal Maiden (Frostbite), Meepo (Earthbind), Naga Siren (Ensnare) and 15 more. Slows, roots and Hex keep a fast hero in place.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Stonefeather Satchel and Tumbler's Toy, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered.
+
+MOST PICKED WITH
+- Tier 1: Quickened (15% of pairs, all Pos 2)"
+			"item_dormant_curio"		"NEUTRAL · Tier 1 · popular with Pos 2 players (all heroes): 11% picked
+
+WHAT IT DOES
+PASSIVE - Hidden Potential: Neutral Artifacts you craft while holding a Dormant Curio have their potency increased by 30%.
+
+USE IT FOR
+T1. Makes crafted neutral items stronger.
+
+COUNTERED BY
+No direct counter.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Red Ledger and Weighted Dice, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_chipped_vest"		"NEUTRAL · Tier 1 · popular with Pos 2 players (all heroes): 11% picked
+
+WHAT IT DOES
+PASSIVE - Chipper: Every time you are attacked, you return 40 damage to heroes and 20 damage to creeps.
+
+USE IT FOR
+T1. Returns damage to every attacker.
+
+COUNTERED BY
+Only attacks trigger it: spells avoid the returned damage.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Ash Legion Shield and Possessed Mask, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_pogo_stick"		"NEUTRAL · Tier 1 · popular with Pos 2 players (all heroes): 9% picked
+
+WHAT IT DOES
+ACTIVE - Vault: Propels your hero forward 350 units.  Tumbler's Toy gets disabled for 3 seconds if its owner receives damage from a player source.
+
+USE IT FOR
+T1. Short forward jump.
+
+COUNTERED BY
+Damage from a player turns it off for a few seconds, so hit the hero before it jumps away.
+- Escape: Scythe of Vyse, Nullifier; heroes: Lion (Hex), Shadow Shaman (Hex). Hex and Nullifier stop item use.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Kobold Cup and Stonefeather Satchel, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_red_ledger"		"NEUTRAL · Tier 1 · popular with Pos 2 players (all heroes): 9% picked
+
+WHAT IT DOES
+ACTIVE - Most Wanted: Generates a list of hero bounties.  Killing a hero on the list grants 50 gold plus an additional 12 for every level higher the target is than you.
+
+USE IT FOR
+T1. Marks enemy heroes with bounties; killing one gives extra gold.
+
+COUNTERED BY
+No direct counter.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Dormant Curio and Weighted Dice, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_possessed_mask"		"NEUTRAL · Tier 1 · popular with Pos 2 players (all heroes): 6% picked
+
+WHAT IT DOES
+PASSIVE - Lifesteal: Heals the attacker for 7 HP on each attack.
+
+USE IT FOR
+T1. Lifesteal on every attack for early sustain.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Chipped Vest and Ash Legion Shield, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_polliwog_charm"		"NEUTRAL · Tier 1 · popular with Pos 2 players (all heroes): 6% picked
+
+WHAT IT DOES
+ACTIVE - Ribbit: Increases the health regeneration of a target ally by 8 for 14 seconds.  While standing in water, the blessed unit also moves 10% faster.
+
+USE IT FOR
+T1. Health regen for an ally; faster in water.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Seeds of Serenity and Forager's Kit, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_stonefeather_satchel"		"NEUTRAL · Tier 1 · popular with Pos 2 players (all heroes): 6% picked
+
+WHAT IT DOES
+TOGGLE - Transmogrify: Toggle to switch the contents of the Satchel between a pound of Feathers or Rocks.  Feathers: increase movement speed by 15 and distance of forced movement effects applied to the wearer by…
+
+USE IT FOR
+T1. Toggle between move speed or heavier force effects.
+
+COUNTERED BY
+- Movement speed: Rod of Atos, Gleipnir, Eye of Skadi, Diffusal Blade, Scythe of Vyse; heroes: Crystal Maiden (Frostbite), Meepo (Earthbind), Naga Siren (Ensnare) and 15 more. Slows, roots and Hex keep a fast hero in place.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Kobold Cup and Tumbler's Toy, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_foragers_kit"		"NEUTRAL · Tier 1 · popular with Pos 2 players (all heroes): 3% picked
+
+WHAT IT DOES
+PASSIVE - Forage: When the cooldown is ready, nearby trees that can be foraged will appear.  By standing next to a tree for 0.
+
+USE IT FOR
+T1. Lets you forage trees for items or gold.
+
+COUNTERED BY
+No direct counter.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Pollywog Charm and Seeds of Serenity, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_psychic_headband"		"NEUTRAL · Tier 2 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+ACTIVE - Psychic Push: Pushes the target unit away from you 400 distance.
+
+USE IT FOR
+T2. Pushes an enemy away.
+
+COUNTERED BY
+- Escape: Scythe of Vyse, Nullifier; heroes: Lion (Hex), Shadow Shaman (Hex). Hex and Nullifier stop item use.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Safety Bubble and Metamorphic Mandible, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_brick"		"NEUTRAL · Tier 2 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+ACTIVE - Brick: Tosses a brick at the target enemy, removing 200 from any active barrier and dealing 150 physical damage.
+
+USE IT FOR
+T2. Throw a brick that breaks barriers and deals physical damage.
+
+COUNTERED BY
+- Cast on you: Linken's Sphere, Black King Bar; heroes: Anti-Mage (Counterspell), Lifestealer (Rage), Juggernaut (Blade Fury) and 2 more. Linken's Sphere blocks it; Black King Bar makes you immune to its effect.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Jidi Pollen Bag and Crippling Crossbow, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_defiant_shell"		"NEUTRAL · Tier 2 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+PASSIVE - Reciprocity: When attacked, the hero counter-attacks a target within their attack range for 80% of their regular attack damage.
+
+USE IT FOR
+T2. Counter-attacks when you are attacked.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Imp Claw and Gunpowder Gauntlet, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_gunpowder_gauntlets"		"NEUTRAL · Tier 2 · popular with Pos 2 players (all heroes): 27% picked
+
+WHAT IT DOES
+PASSIVE - Beat the Crowd: Your next attack deals an additional 40 magic damage and splashes to units within 250 units for 60% of the original attack's damage plus the additional magic damage.
+
+USE IT FOR
+T2. Your next attack splashes to nearby enemies and adds magic damage.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Imp Claw and Defiant Shell, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_imp_claw"		"NEUTRAL · Tier 2 · popular with Pos 2 players (all heroes): 13% picked
+
+WHAT IT DOES
+PASSIVE - Critical Strike: Empowers your next attack, causing it to be a critical strike dealing 130% damage.
+
+USE IT FOR
+T2. Your next attack is a critical strike.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Gunpowder Gauntlet and Defiant Shell, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered.
+
+MOST PICKED WITH
+- Tier 2: Alert (25% of pairs, all Pos 2)"
+			"item_mana_draught"		"NEUTRAL · Tier 2 · popular with Pos 2 players (all heroes): 13% picked
+
+WHAT IT DOES
+ACTIVE - Bottoms Up: Restores 90 + 3% of the caster's maximum mana over 6 seconds.  If the hero is attacked by an enemy hero or Roshan, the effect is lost.
+PASSIVE - Fill Up: Cooldown Speed of Mana Draught is increased by 30% while in water.
+
+USE IT FOR
+T2. Mana restore over time.
+
+COUNTERED BY
+Hitting the hero with an enemy hero's attack cancels the mana restore.
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Partisan's Brand and Spellslinger, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_spellslinger"		"NEUTRAL · Tier 2 · popular with Pos 2 players (all heroes): 10% picked
+
+WHAT IT DOES
+PASSIVE - Salvo: 20% of the mana used to cast abilities is recovered over 8 seconds.
+
+USE IT FOR
+T2. Recovers part of the mana you use.
+
+COUNTERED BY
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Partisan's Brand and Mana Draught, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_safety_bubble"		"NEUTRAL · Tier 2 · popular with Pos 2 players (all heroes): 7% picked
+
+WHAT IT DOES
+PASSIVE - Bubbled Up: Equipped Hero has a 125 HP Barrier against enemy damage.  Barrier fully regenerates after not receiving damage for 8 seconds.
+
+USE IT FOR
+T2. A small barrier that refills when you avoid damage for a few seconds.
+
+COUNTERED BY
+No direct counter.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Psychic Headband and Metamorphic Mandible, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_partisans_brand"		"NEUTRAL · Tier 2 · popular with Pos 2 players (all heroes): 7% picked
+
+WHAT IT DOES
+PASSIVE - Brand: Increases spell damage dealt to player controlled targets by 7%.
+
+USE IT FOR
+T2. More spell damage to player heroes.
+
+COUNTERED BY
+- Magic damage: Black King Bar, Pipe of Insight, Glimmer Cape, Mage Slayer; heroes: Oracle (Fate's Edict), Anti-Mage (Counterspell), Lifestealer (Rage) and 4 more. Magic resistance and barriers soak magic damage; Mage Slayer also lowers the attacked hero's spell damage.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Spellslinger and Mana Draught, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_jidi_pollen_bag"		"NEUTRAL · Tier 2 · popular with Pos 2 players (all heroes): 3% picked
+
+WHAT IT DOES
+ACTIVE - Pollinate: Spreads pollen on all enemy units in a 900 unit radius for 9 seconds, decreasing their health restoration by 65% and dealing damage per second, the total equal to 9% of their maximum health.
+
+USE IT FOR
+T2. Reduces healing and deals health damage to nearby enemies.
+
+COUNTERED BY
+- Area effect: Black King Bar; heroes: Lifestealer (Rage), Juggernaut (Blade Fury), Omniknight (Repel) and 1 more. Black King Bar makes you immune to its slow or stun.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Brick and Crippling Crossbow, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_crippling_crossbow"		"NEUTRAL · Tier 2 · popular with Pos 2 players (all heroes): 3% picked
+
+WHAT IT DOES
+ACTIVE - Hobble: Hits an enemy for 25 damage, then slows them by 65% and reduces Health Restoration by 40% for 4 seconds.  The slow gradually fades over the duration of the spell.
+
+USE IT FOR
+T2. Slows and reduces enemy healing at range.
+
+COUNTERED BY
+- Cast on you: Linken's Sphere, Black King Bar; heroes: Anti-Mage (Counterspell), Lifestealer (Rage), Juggernaut (Blade Fury) and 2 more. Linken's Sphere blocks it; Black King Bar makes you immune to its effect.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Jidi Pollen Bag and Brick, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_metamorphic_mandible"		"NEUTRAL · Tier 2 · popular with Pos 2 players (all heroes): 3% picked
+
+WHAT IT DOES
+ACTIVE - Pupate: Enter into an insect form for 5 seconds, increasing magic resistance by 40% and movement speed by 15%.  While an insect, your size is decreased and your armor is reduced by 30%.
+
+USE IT FOR
+T2. Becomes an insect for magic resist and speed.
+
+COUNTERED BY
+- Magic resistance: Bloodstone, Parasma. Physical damage ignores it; these lower magic resistance.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Psychic Headband and Safety Bubble, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_idol_of_screeauk"		"NEUTRAL · Tier 3 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+ACTIVE - False Flight: Gain 60% slow resistance, phased movement, and 40% evasion for 6. 5 seconds.
+
+USE IT FOR
+T3. Slow resistance, phase and evasion.
+
+COUNTERED BY
+- Evasion: Monkey King Bar, Bloodthorn; heroes: Tusk (Walrus PUNCH!), Monkey King (Boundless Strike), Mars (God's Rebuke) and 1 more. These give attacks a chance to pierce evasion (Bloodthorn: always, against the silenced target).
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Prophet's Pendulum and Dandelion Amulet, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_balmhook"		"NEUTRAL · Tier 3 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+PASSIVE - Shepherd's Protection: Targeting a friendly unit with a spell increases their Health Regeneration by 12 for 12 seconds.
+
+USE IT FOR
+T3. Your spells on an ally give them health regeneration.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Rattlecage and Stormcrafter, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_stormcrafter"		"NEUTRAL · Tier 3 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+PASSIVE - Bottled Lightning: Zaps 2 enemy targets within 700 range, dealing 90 damage and a 40% slow for 0. 4 seconds.
+
+USE IT FOR
+T3. Zaps nearby enemies and slows them.
+
+COUNTERED BY
+- Area effect: Black King Bar; heroes: Lifestealer (Rage), Juggernaut (Blade Fury), Omniknight (Repel) and 1 more. Black King Bar makes you immune to its slow or stun.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Balmhook and Rattlecage, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_harmonizer"		"NEUTRAL · Tier 3 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+PASSIVE - Balance: Gain 7% spell mana cost reduction for every ability off cooldown and 9% Spell Lifesteal for every ability on cooldown.
+
+USE IT FOR
+T3. Cheaper spells while your abilities are ready, and spell lifesteal while they are on cooldown.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Enchanter's Bauble and Ceremonial Robe, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_vile_phial"		"NEUTRAL · Tier 3 · popular with Pos 2 players (all heroes): 25% picked
+
+WHAT IT DOES
+PASSIVE - Toxic Tincture: Attacking the same enemy 4 times within 10 seconds poisons them for 5 seconds, reducing their Health Restoration by 35% and dealing 40 damage per second.
+
+USE IT FOR
+T3. Hitting the same enemy several times poisons it and cuts its healing.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Serrated Shiv and Revenant's Brooch, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered.
+
+MOST PICKED WITH
+- Tier 3: Alert (29% of pairs, all Pos 2)"
+			"item_enchanters_bauble"		"NEUTRAL · Tier 3 · popular with Pos 2 players (all heroes): 17% picked
+
+WHAT IT DOES
+PASSIVE - Enchant: Increases the bonuses of the item's Neutral Enchantment by 10%.  Every time this item is crafted again the bonus is increased by 35%.
+
+USE IT FOR
+T3. Boosts your neutral enchantment.
+
+COUNTERED BY
+No direct counter.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Ceremonial Robe and Harmonizer, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_ceremonial_robe"		"NEUTRAL · Tier 3 · popular with Pos 2 players (all heroes): 17% picked
+
+WHAT IT DOES
+PASSIVE - Ceremonial Aura: Lowers enemy Status Resistance by 10% and Magic Resistance by 10%.
+
+USE IT FOR
+T3. Aura that lowers nearby enemies' status and magic resistance.
+
+COUNTERED BY
+- Magic resistance: Bloodstone, Parasma. Physical damage ignores it; these lower magic resistance.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Enchanter's Bauble and Harmonizer, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_dandelion_amulet"		"NEUTRAL · Tier 3 · popular with Pos 2 players (all heroes): 8% picked
+
+WHAT IT DOES
+PASSIVE - Magical Damage Block: Every 10s, blocks up to 300 magic damage from damage instances over 75 damage.
+
+USE IT FOR
+T3. Blocks a large magic damage hit periodically.
+
+COUNTERED BY
+- Magic resistance: Bloodstone, Parasma. Physical damage ignores it; these lower magic resistance.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Prophet's Pendulum and Idol of Scree'auk, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_serrated_shiv"		"NEUTRAL · Tier 3 · popular with Pos 2 players (all heroes): 8% picked
+
+WHAT IT DOES
+PASSIVE - Gut 'Em: Attacks have a 30% chance to have True Strike and deal 10% of the target's current health as bonus physical damage.  Deals a flat bonus of 200 against Roshan.
+
+USE IT FOR
+T3. True strike chance and bonus health damage.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Vile Phial and Revenant's Brooch, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_revenants_brooch"		"NEUTRAL · Tier 3 · popular with Pos 2 players (all heroes): 8% picked
+
+WHAT IT DOES
+PASSIVE - Ghastly Strike: Grants each attack a 15% chance to deal an additional 50% of the attack's damage as bonus magical damage.
+
+USE IT FOR
+T3. Attacks sometimes deal extra magical damage.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Vile Phial and Serrated Shiv, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_prophets_pendulum"		"NEUTRAL · Tier 3 · popular with Pos 2 players (all heroes): 8% picked
+
+WHAT IT DOES
+PASSIVE - Linger: 30% of incoming damage is delayed over 8 seconds.
+
+USE IT FOR
+T3. Delays part of incoming damage.
+
+COUNTERED BY
+No direct counter.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Dandelion Amulet and Idol of Scree'auk, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_rattlecage"		"NEUTRAL · Tier 3 · popular with Pos 2 players (all heroes): 8% picked
+
+WHAT IT DOES
+PASSIVE - Reverberate: After taking 220 damage from any source, the wearer fires a projectile at up to 2 random enemies in a 600 radius, prioritizing heroes, that deal 110 physical damage and slow the targets mov…
+
+USE IT FOR
+T3. Fires projectiles when you take damage.
+
+COUNTERED BY
+- Area effect: Black King Bar; heroes: Lifestealer (Rage), Juggernaut (Blade Fury), Omniknight (Repel) and 1 more. Black King Bar makes you immune to its slow or stun.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Balmhook and Stormcrafter, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_fallen_sky"		"NEUTRAL · Tier 4 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+ACTIVE - Fallen Sky: Transform into a meteor that strikes down at the target area after 1 seconds in a 315 AoE, stunning enemies for 1. 6 seconds and dealing impact damage.
+
+USE IT FOR
+T4. Meteor that stuns an area.
+
+COUNTERED BY
+- Area effect: Black King Bar; heroes: Lifestealer (Rage), Juggernaut (Blade Fury), Omniknight (Repel) and 1 more. Black King Bar makes you immune to its slow or stun.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Flicker and Minotaur Horn, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_flicker"		"NEUTRAL · Tier 4 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+ACTIVE - Flicker: Dispells debuffs and blinks you in a random forward direction for a random distance between 200 and 600.  If cast within 3 seconds of receiving player damage, it will blink in place.
+
+USE IT FOR
+T4. Dispels you and blinks you a random distance forward.
+
+COUNTERED BY
+- Escape: Scythe of Vyse, Nullifier; heroes: Lion (Hex), Shadow Shaman (Hex). Hex and Nullifier stop item use.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Fallen Sky and Minotaur Horn, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_minotaur_horn"		"NEUTRAL · Tier 4 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+ACTIVE - Lesser Avatar: Applies a basic dispel.  Grants 60% magic resistance and immunity to reflected and pure damage for 3s.
+
+USE IT FOR
+T4. Short protection from enemy spells, with a basic dispel and magic resistance.
+
+COUNTERED BY
+- Magic resistance: Bloodstone, Parasma. Physical damage ignores it; these lower magic resistance.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Fallen Sky and Flicker, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_mind_breaker"		"NEUTRAL · Tier 4 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+PASSIVE - Silence Strike: The next attack silences the hit enemy for 2 seconds.
+
+USE IT FOR
+T4. Your next attack silences the target.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Divine Regalia and Witchbane, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_divine_regalia"		"NEUTRAL · Tier 4 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+PASSIVE - Exalted: Increases outgoing damage by 25%.  Dying permanently disables this Neutral Item and the current Enchantment is lost.
+
+USE IT FOR
+T4. More outgoing damage; dying disables it.
+
+COUNTERED BY
+Dying turns it off for good: focus the holder.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Mind Breaker and Witchbane, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_heavy_blade"		"NEUTRAL · Tier 4 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+ACTIVE - Cleanse: Dispel all enemies and allies in a 300 unit radius.
+PASSIVE - Subjugate: Your attacks deal bonus magical damage equal to 4% of your target's Max Mana.
+
+USE IT FOR
+T4. Dispels in an area and burns mana.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Mind Breaker and Divine Regalia, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_helm_of_the_hivemind"		"NEUTRAL · Tier 4 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+PASSIVE - Brood Awakening: Merge consciousness with an unknown monarch, gaining 120 cast range.  Bonus cast range is increased by 80 and maximum health is decreased by 8% for every assimilated hero on both teams.
+
+USE IT FOR
+T4. More cast range, but less maximum health.
+
+COUNTERED BY
+No direct counter.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Dezun Bloodrite and Conjurer's Catalyst, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_dezun_bloodrite"		"NEUTRAL · Tier 4 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+PASSIVE - Blood Invocation: Spells have a 20% larger Area of Effect, but now additionally cost health equal to 25% of their mana cost.
+
+USE IT FOR
+T4. Larger spell area at a health cost.
+
+COUNTERED BY
+No direct counter.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Helm of the Hivemind and Conjurer's Catalyst, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_giants_ring"		"NEUTRAL · Tier 4 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+Stats: +60% Model Scale
+PASSIVE - Giant's Foot: Can path over any terrain and deals 100% of your strength per second to units you are standing ontop of.
+
+USE IT FOR
+T4. Walk over any terrain and damage units you stand on.
+
+COUNTERED BY
+- Movement speed: Rod of Atos, Gleipnir, Eye of Skadi, Diffusal Blade, Scythe of Vyse; heroes: Crystal Maiden (Frostbite), Meepo (Earthbind), Naga Siren (Ensnare) and 15 more. Slows, roots and Hex keep a fast hero in place.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Book of the Dead and Riftshadow Prism, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_demonicon"		"NEUTRAL · Tier 4 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+ACTIVE - Greater Demonic Summoning: Summon 2 demonic warriors and 2 demonic archers that last 65 seconds.  The Warrior burns mana every hit and deals magical damage to whoever kills it.
+
+USE IT FOR
+T4. Summons warriors and archers.
+
+COUNTERED BY
+- Summons: Mjollnir, Radiance, Battle Fury; heroes: Clinkz (Burning Barrage with Aghanim's Shard), Nature's Prophet (Wrath of Nature), Phantom Lancer (Spirit Lance with Aghanim's Scepter) and 6 more. Area damage clears summoned units.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Giant's Ring and Riftshadow Prism, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_riftshadow_prism"		"NEUTRAL · Tier 4 option · no pick data yet; the game offers one random item from each of its 4 item groups
+
+WHAT IT DOES
+ACTIVE - Refract: Spend 4% of your current life total to create a full health strong illusion that lasts for 20 seconds.  The illusion has 60% outgoing damage, takes 200% of incoming damage, and has 100% Ite…
+
+USE IT FOR
+T4. Creates an illusion to distract enemies.
+
+COUNTERED BY
+- Items: Mjollnir, Radiance, Battle Fury, Scythe of Vyse
+- Heroes: Clinkz (Burning Barrage with Aghanim's Shard), Nature's Prophet (Wrath of Nature), Phantom Lancer (Spirit Lance with Aghanim's Scepter), Lion (Hex), Shadow Shaman (Hex), Disruptor (Glimpse) and 6 more
+The illusion takes extra damage: area damage clears it and Hex destroys it.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Giant's Ring and Book of the Dead, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_conjurers_catalyst"		"NEUTRAL · Tier 4 · popular with Pos 2 players (all heroes): 100% picked
+
+WHAT IT DOES
+PASSIVE - Spellover: Dealing 150 spell damage to an enemy causes them to overheat and deal damage to their allies in a 300 unit radius.  Hero targets deal 80 damage to their allies, other targets deal 20 damage.
+
+USE IT FOR
+T4. Spell damage splashes to nearby enemies.
+
+COUNTERED BY
+- Magic damage: Black King Bar, Pipe of Insight, Glimmer Cape, Mage Slayer; heroes: Oracle (Fate's Edict), Anti-Mage (Counterspell), Lifestealer (Rage) and 4 more. Magic resistance and barriers soak magic damage; Mage Slayer also lowers the attacked hero's spell damage.
+
+OFFERED
+The game offers one random item from each of the 4 item groups. This one shares a group with Helm of the Hivemind and Dezun Bloodrite, so only one of the 3 can be offered. Take the highest-listed item in this tier that you are offered."
+			"item_enhancement_quickened"		"NEUTRAL · Tier 1 enhancement · popular with this position (all heroes): 26% picked
+
+WHAT IT DOES
+At Tier 1 (level 1):
+Stats: +14 Movement Speed
+At Tier 2 (level 2):
+Stats: +22 Movement Speed, +130 Mana
+At Tier 3 (level 3):
+Stats: +30 Movement Speed, +200 Mana, +15% Evasion
+Offered at Tier 1 (level 1), Tier 2 (level 2), Tier 3 (level 3): later tiers offer stronger versions.
+
+COUNTERED BY
+- Evasion: Monkey King Bar, Bloodthorn; heroes: Tusk (Walrus PUNCH!), Monkey King (Boundless Strike), Mars (God's Rebuke) and 1 more. These give attacks a chance to pierce evasion (Bloodthorn: always, against the silenced target).
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana.
+
+WHY
+Tier 1: first choice. Pos 2 players (all heroes) pick it in 26% of crafts, ahead of Alert (23%).
+Tier 2: option 2, picked in 13% of crafts. Take it if Alert doesn't suit your game.
+Tier 3: option 3, picked in 8% of crafts. Take it if Alert doesn't suit your game.
+
+MOST PICKED WITH
+- Tier 1: Kobold Cup (15% of pairs, all Pos 2)"
+			"item_enhancement_alert"		"NEUTRAL · Tier 1 enhancement · popular with this position (all heroes): 23% picked
+
+WHAT IT DOES
+At Tier 1 (level 1):
+Stats: +8 Attack Speed
+At Tier 2 (level 2):
+Stats: +18 Attack Speed, +150 Bonus Night Vision
+At Tier 3 (level 3):
+Stats: +28 Attack Speed, +200 Bonus Night Vision, +80 Attack Range (Ranged Only), +40 Attack Range (Melee Only)
+Offered at Tier 1 (level 1), Tier 2 (level 2), Tier 3 (level 3): later tiers offer stronger versions.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+
+WHY
+Tier 1: option 2, picked in 23% of crafts. Take it if Quickened doesn't suit your game.
+Tier 2: first choice. Pos 2 players (all heroes) pick it in 30% of crafts, ahead of Quickened (13%).
+Tier 3: first choice. Pos 2 players (all heroes) pick it in 33% of crafts, ahead of Greedy (8%).
+
+MOST PICKED WITH
+- Tier 2: Imp Claw (25% of pairs, all Pos 2)
+- Tier 3: Vile Phial (29% of pairs, all Pos 2)"
+			"item_enhancement_brawny"		"NEUTRAL · Tier 1 enhancement · popular with this position (all heroes): 9% picked
+
+WHAT IT DOES
+At Tier 1 (level 1):
+Stats: +110 Health
+At Tier 2 (level 2):
+Stats: +170 Health, +4 Health Regeneration
+At Tier 3 (level 3):
+Stats: +230 Health, +8 Health Regeneration, +16% Lifesteal
+Offered at Tier 1 (level 1), Tier 2 (level 2), Tier 3 (level 3): later tiers offer stronger versions.
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration.
+
+WHY
+Tier 1: option 3, picked in 9% of crafts. Take it if Quickened doesn't suit your game.
+Tier 2: option 3, picked in 7% of crafts. Take it if Alert doesn't suit your game.
+Tier 3: option 4, picked in 8% of crafts. Take it if Alert doesn't suit your game."
+			"item_enhancement_vital"		"NEUTRAL · Tier 1 enhancement option (no pick data yet)
+
+WHAT IT DOES
+At Tier 1 (level 1):
+Stats: +2.25 Health Regeneration
+At Tier 2 (level 2):
+Stats: +3 Health Regeneration, +0.8 Mana Regeneration
+Offered at Tier 1 (level 1), Tier 2 (level 2): later tiers offer stronger versions.
+
+COUNTERED BY
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana.
+
+WHY
+Tier 1: no pick data yet. Pick by what you need: see WHAT IT DOES.
+Tier 2: no pick data yet. Pick by what you need: see WHAT IT DOES."
+			"item_enhancement_nimble"		"NEUTRAL · Tier 2 enhancement · popular with this position (all heroes): 3% picked
+
+WHAT IT DOES
+At Tier 2 (level 1):
+Stats: +6% Movement Speed, +12 Damage, -2 Health Regeneration
+At Tier 3 (level 2):
+Stats: +8% Movement Speed, +18 Damage, -3 Health Regeneration
+Offered at Tier 2 (level 1), Tier 3 (level 2): later tiers offer stronger versions.
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+- Movement speed: Rod of Atos, Gleipnir, Eye of Skadi, Diffusal Blade, Scythe of Vyse; heroes: Crystal Maiden (Frostbite), Meepo (Earthbind), Naga Siren (Ensnare) and 15 more. Slows, roots and Hex keep a fast hero in place.
+
+WHY
+Tier 2: option 4, picked in 3% of crafts. Take it if Alert doesn't suit your game.
+Tier 3: no pick data yet. Pick by what you need: see WHAT IT DOES."
+			"item_enhancement_greedy"		"NEUTRAL · Tier 3 enhancement · popular with this position (all heroes): 8% picked
+
+WHAT IT DOES
+At Tier 3 (level 1):
+Stats: +GPM BONUS 80, +200 Mana, -70 Attack Damage
+
+COUNTERED BY
+- Mana: Diffusal Blade, Disperser; heroes: Anti-Mage (Mana Break), Nyx Assassin (Mind Flare). Mana burn drains the extra mana.
+
+WHY
+Tier 3: option 2, picked in 8% of crafts. Take it if Alert doesn't suit your game."
+			"item_enhancement_timeless"		"NEUTRAL · Tier 4 enhancement · popular with this position (all heroes): 100% picked
+
+WHAT IT DOES
+At Tier 4 (level 1):
+Stats: +15% Debuff Duration, +10% Spell Amplification
+
+COUNTERED BY
+- Magic damage: Black King Bar, Pipe of Insight, Glimmer Cape, Mage Slayer; heroes: Oracle (Fate's Edict), Anti-Mage (Counterspell), Lifestealer (Rage) and 4 more. Magic resistance and barriers soak magic damage; Mage Slayer also lowers the attacked hero's spell damage.
+
+WHY
+Tier 4: first choice. Pos 2 players (all heroes) pick it in 100% of crafts."
+			"item_enhancement_audacious"		"NEUTRAL · Tier 4 enhancement option (no pick data yet)
+
+WHAT IT DOES
+At Tier 4 (level 1):
+Stats: +100 Attack Speed, +80 Magic Attack Damage, +10% Incoming Damage
+
+COUNTERED BY
+- Right-click damage: Heaven's Halberd, Ghost Scepter, Butterfly, Blade Mail; heroes: Oracle (Fate's Edict), Invoker (Deafening Blast), Treant Protector (Leech Seed) and 5 more. Disarms, evasion and Ghost Scepter stop attacks; Blade Mail returns the damage.
+
+WHY
+Tier 4: no pick data yet. Pick by what you need: see WHAT IT DOES."
+			"item_enhancement_evolved"		"NEUTRAL · Tier 4 enhancement option (no pick data yet)
+
+WHAT IT DOES
+At Tier 4 (level 1):
+Stats: +20% Item Potency, +20 Primary Attribute
+
+COUNTERED BY
+No direct counter.
+
+WHY
+Tier 4: no pick data yet. Pick by what you need: see WHAT IT DOES."
+			"item_enhancement_fleetfooted"		"NEUTRAL · Tier 4 enhancement option (no pick data yet)
+
+WHAT IT DOES
+At Tier 4 (level 1):
+Stats: +115 Movement Speed
+
+COUNTERED BY
+- Movement speed: Rod of Atos, Gleipnir, Eye of Skadi, Diffusal Blade, Scythe of Vyse; heroes: Crystal Maiden (Frostbite), Meepo (Earthbind), Naga Siren (Ensnare) and 15 more. Slows, roots and Hex keep a fast hero in place.
+
+WHY
+Tier 4: no pick data yet. Pick by what you need: see WHAT IT DOES."
+			"item_enhancement_vampiric"		"NEUTRAL · Tier 4 enhancement option (no pick data yet)
+
+WHAT IT DOES
+At Tier 4 (level 1):
+Stats: +30% Lifesteal, +20% Spell Lifesteal, +300 Night Vision
+
+COUNTERED BY
+- Healing: Orb of Frost, Orb of Corrosion, Spirit Vessel, Eye of Skadi, Crippling Crossbow; heroes: Ancient Apparition (Ice Blast), Doom (Doom), Pudge (Rot with Aghanim's Scepter) and 2 more. Healing reduction cuts its healing and regeneration.
+
+WHY
+Tier 4: no pick data yet. Pick by what you need: see WHAT IT DOES."
+		}
+	}
+	"AbilityBuild"
+	{
+		"AbilityOrder"
+		{
+			"1"		"hoodwink_acorn_shot"
+			"2"		"hoodwink_bushwhack"
+			"3"		"hoodwink_acorn_shot"
+			"4"		"hoodwink_bushwhack"
+			"5"		"hoodwink_acorn_shot"
+			"6"		"hoodwink_sharpshooter"
+			"7"		"hoodwink_acorn_shot"
+			"8"		"hoodwink_bushwhack"
+			"9"		"hoodwink_bushwhack"
+			"10"		"hoodwink_scurry"
+			"11"		"hoodwink_scurry"
+			"12"		"hoodwink_sharpshooter"
+			"13"		"hoodwink_scurry"
+			"14"		"hoodwink_scurry"
+			"15"		"special_bonus_attributes"
+			"16"		"special_bonus_attributes"
+			"17"		"special_bonus_attributes"
+			"18"		"hoodwink_sharpshooter"
+			"19"		"special_bonus_attributes"
+			"20"		"special_bonus_attributes"
+			"21"		"special_bonus_attributes"
+			"22"		"special_bonus_attributes"
+			"27"		"special_bonus_unique_hoodwink_bushwhack_damage"
+			"28"		"special_bonus_agility_15"
+			"29"		"special_bonus_unique_hoodwink_acorn_shot_bounces"
+			"30"		"special_bonus_unique_hoodwink_acorn_shot_charges"
+		}
+		"AbilityTooltips"
+		{
+			"hoodwink_acorn_shot"		"ABILITY · skill it at levels 1, 3, 5, 7
+
+WHAT IT DOES
+Fires Hoodwink's attack with an acorn at the target unit.  The acorn bounces to nearby targets, slowing them and dealing a percentage of Hoodwink's attack with bonus damage.  If point targeted, a tree is created at the target position and the acorn will bounce to nearby targets.  The ability may be placed on alt-cast to force this behavior.
+Cooldown: 19 / 16 / 13 / 10s
+Mana: 70 / 80 / 90 / 100
+Pierces BKB: No
+
+USE IT FOR
+A bouncing shot that slows. Use it to harass, and ground-target it to plant a tree for Bushwhack.
+
+GOOD TO KNOW
+- A planted tree lasts 20 seconds.
+- Bounces seek units in the fog but not invisible units."
+			"hoodwink_bushwhack"		"ABILITY · skill it at levels 2, 4, 8, 9
+
+WHAT IT DOES
+Tosses a net trap that stuns enemies if they are near a tree in the area.  Affected enemies take damage over time and are pulled towards the tree nearest to them within the target area, and have their vision reduced to 0 for the duration of the stun.
+Cooldown: 15 / 14 / 13 / 12s
+Mana: 90 / 100 / 110 / 120
+
+USE IT FOR
+Net trap that stuns enemies near a tree, pulling them to it and damaging them. Plant a tree with Acorn Shot first.
+
+GOOD TO KNOW
+- Destroying the tree frees the target.
+- It does not hit invisible units.
+
+COUNTERS
+- Channeled spell: Bane, Crystal Maiden, Dawnbreaker, Drow Ranger, Elder Titan, Enigma, Keeper of the Light, Lich and 13 more. Stuns enemies near a tree."
+			"hoodwink_sharpshooter"		"ABILITY · skill it at levels 6, 12, 18
+
+WHAT IT DOES
+Hoodwink charges up and fires a deadly bolt from her crossbow, dealing heavy damage, break and slow to an enemy Hero.  The damage and debuff duration scale up to max after 3 seconds, and the bolt is fired automatically after 5 seconds.  Hoodwink is knocked backwards for a distance of 350 from the force of the shot.  Creeps hit by the bolt are damaged for half the values.
+Cooldown: 45s
+Mana: 150 / 200 / 250
+Pierces BKB: No
+
+USE IT FOR
+Charge a bolt that deals heavy damage, break and slow. Hold it for the full charge for max damage.
+
+GOOD TO KNOW
+- You cannot move and are disarmed while charging.
+- The charge timer is visible to everyone.
+- You can change the aim with move orders.
+
+AGHANIM'S SCEPTER
+Increases arrow speed and movement speed slow.
+
+COUNTERS
+- Passive: Anti-Mage, Axe, Bristleback, Centaur Warrunner, Drow Ranger, Enchantress, Faceless Void, Huskar and 9 more. Applies Break to the hero hit."
+			"hoodwink_scurry"		"ABILITY · skill it at levels 10, 11, 13, 14
+
+WHAT IT DOES
+Hoodwink gains bonus movement speed, phased movement, and tree-walking for a brief time.
+Mana: 35
+
+USE IT FOR
+Speed, phasing and tree-walking. Use it to escape or chase, and to hide in trees.
+
+COUNTERED BY
+- Monkey King Bar: Most attacks pierce evasion.
+- Bloodthorn: Silences, and attacks on the silenced target have True Strike.
+- Orchid Malevolence: Silence stops escape spells before they can be cast.
+- Scythe of Vyse: Hex stops spells and items, including escapes.
+- Rod of Atos: Roots the target so it cannot walk or blink away.
+- Abyssal Blade: Stun that goes through spell immunity.
+- Heroes: Tusk (Walrus PUNCH!), Monkey King (Boundless Strike), Mars (God's Rebuke), Kez (Talon Toss), Silencer (Global Silence, Last Word), Skywrath Mage (Ancient Seal) and 27 more"
+			"special_bonus_unique_hoodwink_bushwhack_damage"		"TALENT · level 10 · 58% picked · 39% WR
+
+WHAT IT DOES
++50 Bushwhack Damage
+
+OTHER OPTION
++200 Health (42% picked, 46% WR)"
+			"special_bonus_agility_15"		"TALENT · level 15 · 52% picked · 44% WR
+
+WHAT IT DOES
++15 Agility
+
+OTHER OPTION
++1 Scurry Ability Charge (48% picked, 44% WR)"
+			"special_bonus_unique_hoodwink_acorn_shot_bounces"		"TALENT · level 20 · 85% picked · 49% WR
+
+WHAT IT DOES
++2 Acorn Shot Bounces
+
+OTHER OPTION
+Sharpshooter Provides Vision While Charging (15% picked, 52% WR)"
+			"special_bonus_unique_hoodwink_acorn_shot_charges"		"TALENT · level 25 · 75% picked · 61% WR
+
+WHAT IT DOES
+2 Acorn Shot Charges
+
+OTHER OPTION
++350 Sharpshooter Max Damage (25% picked, 52% WR)"
+		}
+	}
+}

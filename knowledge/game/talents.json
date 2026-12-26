@@ -1,0 +1,5381 @@
+{
+ "fetchedAt": "2026-12-26T05:24:13.037Z",
+ "heroes": {
+  "antimage": [
+   {
+    "name": "special_bonus_unique_antimage_counterspell_reflect_duration",
+    "level": 10,
+    "title": "+25% Counterspell Reflected Spell Debuff Duration"
+   },
+   {
+    "name": "special_bonus_unique_antimage_mana_break_damage",
+    "level": 10,
+    "title": "+10% Mana Break Mana Burned As Damage"
+   },
+   {
+    "name": "special_bonus_unique_antimage_5",
+    "level": 15,
+    "title": "+9%/18% Persecutor Min/Max Movement Slow"
+   },
+   {
+    "name": "special_bonus_unique_antimage_4",
+    "level": 15,
+    "title": "+10% Counterspell Magic Resistance"
+   },
+   {
+    "name": "special_bonus_unique_antimage_3",
+    "level": 20,
+    "title": "+125 Blink Cast Range"
+   },
+   {
+    "name": "special_bonus_unique_antimage_8",
+    "level": 20,
+    "title": "+0.8s Mana Void Stun"
+   },
+   {
+    "name": "special_bonus_unique_antimage",
+    "level": 25,
+    "title": "-1s Blink Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_antimage_2",
+    "level": 25,
+    "title": "-50s Mana Void Cooldown"
+   }
+  ],
+  "axe": [
+   {
+    "name": "special_bonus_unique_axe_culling_blade_speed_duration",
+    "level": 10,
+    "title": "+3s Culling Blade Kill Buff Bonus Duration"
+   },
+   {
+    "name": "special_bonus_unique_axe_8",
+    "level": 10,
+    "title": "+8% Movement Speed per active Battle Hunger"
+   },
+   {
+    "name": "special_bonus_unique_axe",
+    "level": 15,
+    "title": "+8 Battle Hunger Damage Per Second"
+   },
+   {
+    "name": "special_bonus_unique_axe_7",
+    "level": 15,
+    "title": "+10 Berserker's Call Armor"
+   },
+   {
+    "name": "special_bonus_strength_15",
+    "level": 20,
+    "title": "+15 Strength"
+   },
+   {
+    "name": "special_bonus_unique_axe_4",
+    "level": 20,
+    "title": "+40 Counter Helix Damage"
+   },
+   {
+    "name": "special_bonus_unique_axe_2",
+    "level": 25,
+    "title": "+70 Berserker's Call AoE"
+   },
+   {
+    "name": "special_bonus_unique_axe_5",
+    "level": 25,
+    "title": "+150 Culling Blade Damage"
+   }
+  ],
+  "bane": [
+   {
+    "name": "special_bonus_unique_bane_8",
+    "level": 10,
+    "title": "+125 Brain Sap Cast Range"
+   },
+   {
+    "name": "special_bonus_unique_bane_11",
+    "level": 10,
+    "title": "+20% Enfeeble Cast Range Reduction"
+   },
+   {
+    "name": "special_bonus_unique_bane_10",
+    "level": 15,
+    "title": "+13 Enfeeble Damage Per Second"
+   },
+   {
+    "name": "special_bonus_unique_bane_9",
+    "level": 15,
+    "title": "+5% Fiend's Grip Max Mana Drain"
+   },
+   {
+    "name": "special_bonus_unique_bane_5",
+    "level": 20,
+    "title": "-3s Nightmare Cooldown"
+   },
+   {
+    "name": "special_bonus_movement_speed_30",
+    "level": 20,
+    "title": "+30 Movement Speed"
+   },
+   {
+    "name": "special_bonus_unique_bane_2",
+    "level": 25,
+    "title": "+275 Brain Sap Damage/Heal"
+   },
+   {
+    "name": "special_bonus_unique_bane_3",
+    "level": 25,
+    "title": "+3s Fiend's Grip Duration"
+   }
+  ],
+  "bloodseeker": [
+   {
+    "name": "special_bonus_hp_200",
+    "level": 10,
+    "title": "+200 Health"
+   },
+   {
+    "name": "special_bonus_unique_bloodseeker_5",
+    "level": 10,
+    "title": "+30 Bloodrage Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_bloodseeker",
+    "level": 15,
+    "title": "-0.7% Bloodrage Max Health DPS"
+   },
+   {
+    "name": "special_bonus_unique_bloodseeker_2",
+    "level": 15,
+    "title": "+100 Blood Rite Damage"
+   },
+   {
+    "name": "special_bonus_unique_bloodseeker_3",
+    "level": 20,
+    "title": "+400 Rupture Cast Range"
+   },
+   {
+    "name": "special_bonus_agility_15",
+    "level": 20,
+    "title": "+15 Agility"
+   },
+   {
+    "name": "special_bonus_unique_bloodseeker_7",
+    "level": 25,
+    "title": "+3.0s Blood Rite Silence Duration"
+   },
+   {
+    "name": "special_bonus_unique_bloodseeker_4",
+    "level": 25,
+    "title": "+15% Max Thirst Move Speed"
+   }
+  ],
+  "crystal_maiden": [
+   {
+    "name": "special_bonus_hp_200",
+    "level": 10,
+    "title": "+200 Health"
+   },
+   {
+    "name": "special_bonus_intelligence_12",
+    "level": 10,
+    "title": "+12 Intelligence"
+   },
+   {
+    "name": "special_bonus_unique_crystal_maiden_frostbite_castrange",
+    "level": 15,
+    "title": "+100 Frostbite Cast Range"
+   },
+   {
+    "name": "special_bonus_unique_crystal_maiden_5",
+    "level": 15,
+    "title": "-4.5s Crystal Nova Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_crystal_maiden_glacial_guard_mana_multiplier",
+    "level": 20,
+    "title": "+20% Glacial Guard Mana Spent To Barrier"
+   },
+   {
+    "name": "special_bonus_unique_crystal_maiden_3",
+    "level": 20,
+    "title": "+45 Freezing Field Damage"
+   },
+   {
+    "name": "special_bonus_unique_crystal_maiden_1",
+    "level": 25,
+    "title": "+1.0s Frostbite Duration"
+   },
+   {
+    "name": "special_bonus_unique_crystal_maiden_2",
+    "level": 25,
+    "title": "+300 Crystal Nova Damage"
+   }
+  ],
+  "drow_ranger": [
+   {
+    "name": "special_bonus_unique_drow_ranger_7",
+    "level": 10,
+    "title": "-18% Frost Arrows Mana Cost"
+   },
+   {
+    "name": "special_bonus_unique_drow_ranger_2",
+    "level": 10,
+    "title": "+1 Multishot Arrow Per Wave"
+   },
+   {
+    "name": "special_bonus_attack_range_75",
+    "level": 15,
+    "title": "+75 Attack Range"
+   },
+   {
+    "name": "special_bonus_unique_drow_ranger_6",
+    "level": 15,
+    "title": "-6s Multishot Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_drow_ranger_gust_selfmovespeed",
+    "level": 20,
+    "title": "50% Gust Self Movement Speed"
+   },
+   {
+    "name": "special_bonus_unique_drow_ranger_1",
+    "level": 20,
+    "title": "+25% Multishot Damage"
+   },
+   {
+    "name": "special_bonus_unique_drow_ranger_3",
+    "level": 25,
+    "title": "+8% Marksmanship Chance"
+   },
+   {
+    "name": "special_bonus_unique_drow_ranger_8",
+    "level": 25,
+    "title": "+2 Multishot Waves"
+   }
+  ],
+  "earthshaker": [
+   {
+    "name": "special_bonus_attack_base_damage_25",
+    "level": 10,
+    "title": "+25 Base Damage"
+   },
+   {
+    "name": "special_bonus_unique_earthshaker_4",
+    "level": 10,
+    "title": "+75 Fissure Damage"
+   },
+   {
+    "name": "special_bonus_unique_earthshaker_3",
+    "level": 15,
+    "title": "+200 Fissure Range"
+   },
+   {
+    "name": "special_bonus_unique_earthshaker_6",
+    "level": 15,
+    "title": "+50 Aftershock Damage"
+   },
+   {
+    "name": "special_bonus_unique_earthshaker_2",
+    "level": 20,
+    "title": "+45 Echo Damage"
+   },
+   {
+    "name": "special_bonus_unique_earthshaker_totem_damage",
+    "level": 20,
+    "title": "+65% Enchant Totem Damage"
+   },
+   {
+    "name": "special_bonus_unique_earthshaker_echo_cd",
+    "level": 25,
+    "title": "-50% Echo Slam Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_earthshaker",
+    "level": 25,
+    "title": "-1.5s Enchant Totem Cooldown"
+   }
+  ],
+  "juggernaut": [
+   {
+    "name": "special_bonus_unique_juggernaut_5",
+    "level": 10,
+    "title": "-12s Healing Ward Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_juggernaut_3",
+    "level": 10,
+    "title": "-1.0s Bladeform Stack Gain Interval"
+   },
+   {
+    "name": "special_bonus_unique_juggernaut_omnislash_cooldown",
+    "level": 15,
+    "title": "-15s Omnislash Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_juggernaut_blade_fury_movespeed",
+    "level": 15,
+    "title": "45 Movement Speed During Blade Fury"
+   },
+   {
+    "name": "special_bonus_unique_juggernaut_4",
+    "level": 20,
+    "title": "+15% Blade Dance Crit Damage"
+   },
+   {
+    "name": "special_bonus_unique_juggernaut_blade_fury_cooldown",
+    "level": 20,
+    "title": "-3s Blade Fury Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_juggernaut_omnislash_duration",
+    "level": 25,
+    "title": "+1s Omnislash Duration"
+   },
+   {
+    "name": "special_bonus_unique_juggernaut_blade_dance_lifesteal",
+    "level": 25,
+    "title": "+40% Blade Dance Lifesteal"
+   }
+  ],
+  "mirana": [
+   {
+    "name": "special_bonus_unique_mirana_3",
+    "level": 10,
+    "title": "-2s Starstorm Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_mirana_6",
+    "level": 10,
+    "title": "+150 Leap Distance"
+   },
+   {
+    "name": "special_bonus_unique_mirana_5",
+    "level": 15,
+    "title": "Moonlight Shadow gives +20% Evasion"
+   },
+   {
+    "name": "special_bonus_unique_mirana_1",
+    "level": 15,
+    "title": "+100 Leap Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_mirana_7",
+    "level": 20,
+    "title": "+150 Starstorm Damage"
+   },
+   {
+    "name": "special_bonus_unique_mirana_quiver_damage",
+    "level": 20,
+    "title": "+50 Celestial Quiver Damage"
+   },
+   {
+    "name": "special_bonus_unique_mirana_2",
+    "level": 25,
+    "title": "+2 Multishot Sacred Arrows"
+   },
+   {
+    "name": "special_bonus_unique_mirana_4",
+    "level": 25,
+    "title": "-30s Moonlight Shadow Cooldown"
+   }
+  ],
+  "nevermore": [
+   {
+    "name": "special_bonus_unique_nevermore_7",
+    "level": 10,
+    "title": "+30 Shadowraze Stack Damage"
+   },
+   {
+    "name": "special_bonus_unique_nevermore_frenzy_max_collection_count",
+    "level": 10,
+    "title": "+2 Feast of Souls Souls Collected Per Hero"
+   },
+   {
+    "name": "special_bonus_unique_nevermore_3",
+    "level": 15,
+    "title": "-1/-2% Presence Armor/Resist Reduction"
+   },
+   {
+    "name": "special_bonus_unique_nevermore_frenzy_heal_per_soul",
+    "level": 15,
+    "title": "Feast of Souls Heals 25 HP Per Soul"
+   },
+   {
+    "name": "special_bonus_unique_nevermore_1",
+    "level": 20,
+    "title": "+5 Necromastery Max Souls"
+   },
+   {
+    "name": "special_bonus_unique_nevermore_6",
+    "level": 20,
+    "title": "+0.5s Requiem Fear and Slow Duration"
+   },
+   {
+    "name": "special_bonus_unique_nevermore_frenzy_castspeed",
+    "level": 25,
+    "title": "Feast of Souls Grants +30% Cast Speed"
+   },
+   {
+    "name": "special_bonus_unique_nevermore_raze_procsattacks",
+    "level": 25,
+    "title": "Shadowraze Applies Attack Damage"
+   }
+  ],
+  "morphling": [
+   {
+    "name": "special_bonus_magic_resistance_15",
+    "level": 10,
+    "title": "+15% Magic Resistance"
+   },
+   {
+    "name": "special_bonus_unique_morphling_8",
+    "level": 10,
+    "title": "+12s Morph Duration"
+   },
+   {
+    "name": "special_bonus_unique_morphling_1",
+    "level": 15,
+    "title": "+250 Waveform Range"
+   },
+   {
+    "name": "special_bonus_attack_range_75",
+    "level": 15,
+    "title": "+75 Attack Range"
+   },
+   {
+    "name": "special_bonus_unique_morphling_7",
+    "level": 20,
+    "title": "-3s Adaptive Strike Cooldown"
+   },
+   {
+    "name": "special_bonus_agility_15",
+    "level": 20,
+    "title": "+15 Agility"
+   },
+   {
+    "name": "special_bonus_unique_morphling_waveform_cooldown",
+    "level": 25,
+    "title": "-40% Waveform Cooldown"
+   },
+   {
+    "name": "special_bonus_strength_35",
+    "level": 25,
+    "title": "+35 Strength"
+   }
+  ],
+  "phantom_lancer": [
+   {
+    "name": "special_bonus_unique_phantom_lancer_lance_slow_duration",
+    "level": 10,
+    "title": "+1.0s Spirit Lance Slow Duration"
+   },
+   {
+    "name": "special_bonus_unique_phantom_lancer_doppelwalk_cast_range",
+    "level": 10,
+    "title": "+125 Doppelganger Cast Range"
+   },
+   {
+    "name": "special_bonus_unique_phantom_lancer_lance_damage",
+    "level": 15,
+    "title": "+80 Spirit Lance Damage"
+   },
+   {
+    "name": "special_bonus_unique_phantom_lancer_juxtapose_illusio_proc_chance",
+    "level": 15,
+    "title": "+4% Juxtapose Illusion Trigger Chance"
+   },
+   {
+    "name": "special_bonus_unique_phantom_lancer_illusion_lances",
+    "level": 20,
+    "title": "40% Illusion Spirit Lance Damage"
+   },
+   {
+    "name": "special_bonus_unique_phantom_lancer_juxtapose_damage_in",
+    "level": 20,
+    "title": "-70% Juxtapose Illusion Damage Taken"
+   },
+   {
+    "name": "special_bonus_unique_phantom_lancer_4",
+    "level": 25,
+    "title": "-3s Doppelganger Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_phantom_lancer_illusory_armaments_duration",
+    "level": 25,
+    "title": "+2s Illusory Armaments Duration"
+   }
+  ],
+  "puck": [
+   {
+    "name": "special_bonus_unique_puck_orb_damage",
+    "level": 10,
+    "title": "+35 Illusory Orb Damage"
+   },
+   {
+    "name": "special_bonus_unique_puck_7",
+    "level": 10,
+    "title": "+1.25s Waning Rift Silence Duration"
+   },
+   {
+    "name": "special_bonus_unique_puck_5",
+    "level": 15,
+    "title": "+2% Puckish Health and Mana Restoration"
+   },
+   {
+    "name": "special_bonus_unique_puck_6",
+    "level": 15,
+    "title": "+60 Waning Rift Damage"
+   },
+   {
+    "name": "special_bonus_unique_puck_2",
+    "level": 20,
+    "title": "-2.0s Waning Rift Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_puck_coil_damage",
+    "level": 20,
+    "title": "+200 Initial/Break Dream Coil Damage"
+   },
+   {
+    "name": "special_bonus_unique_puck",
+    "level": 25,
+    "title": "-30s Dream Coil Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_puck_rift_radius",
+    "level": 25,
+    "title": "+350 Waning Rift Radius/Max Distance"
+   }
+  ],
+  "pudge": [
+   {
+    "name": "special_bonus_armor_5",
+    "level": 10,
+    "title": "+5 Armor"
+   },
+   {
+    "name": "special_bonus_unique_pudge_4",
+    "level": 10,
+    "title": "-10% Rot Slow"
+   },
+   {
+    "name": "special_bonus_spell_lifesteal_8",
+    "level": 15,
+    "title": "+8% Spell Lifesteal"
+   },
+   {
+    "name": "special_bonus_unique_pudge_7",
+    "level": 15,
+    "title": "+150 Meat Hook Damage"
+   },
+   {
+    "name": "special_bonus_unique_pudge_6",
+    "level": 20,
+    "title": "+0.75s Dismember Duration"
+   },
+   {
+    "name": "special_bonus_unique_pudge_5",
+    "level": 20,
+    "title": "-4s Meat Hook Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_pudge_3",
+    "level": 25,
+    "title": "1.5x Dismember Damage/Heal"
+   },
+   {
+    "name": "special_bonus_unique_pudge_1",
+    "level": 25,
+    "title": "1.5x Flesh Heap and Meat Shield bonuses"
+   }
+  ],
+  "razor": [
+   {
+    "name": "special_bonus_unique_razor_4",
+    "level": 10,
+    "title": "+0.75s Plasma Field Slow Duration"
+   },
+   {
+    "name": "special_bonus_armor_4",
+    "level": 10,
+    "title": "+4 Armor"
+   },
+   {
+    "name": "special_bonus_unique_razor",
+    "level": 15,
+    "title": "+6 Static Link Damage Steal"
+   },
+   {
+    "name": "special_bonus_strength_12",
+    "level": 15,
+    "title": "+12 Strength"
+   },
+   {
+    "name": "special_bonus_unique_razor_storm_surge_damage_and_slow",
+    "level": 20,
+    "title": "+35% Storm Surge Slow and Damage"
+   },
+   {
+    "name": "special_bonus_unique_razor_2",
+    "level": 20,
+    "title": "-0.1s Eye of the Storm Strike Interval"
+   },
+   {
+    "name": "special_bonus_unique_razor_plasmafield_second_ring",
+    "level": 25,
+    "title": "Creates A Second Plasma Field Delayed By 0.8s"
+   },
+   {
+    "name": "special_bonus_unique_razor_static_link_aspd",
+    "level": 25,
+    "title": "Static Link Steals Attack Speed"
+   }
+  ],
+  "sand_king": [
+   {
+    "name": "special_bonus_unique_sand_king_3",
+    "level": 10,
+    "title": "+12% Stinger Slow"
+   },
+   {
+    "name": "special_bonus_unique_sand_king_caustic_finale_radius",
+    "level": 10,
+    "title": "+100 Caustic Finale Radius"
+   },
+   {
+    "name": "special_bonus_unique_sand_king_2",
+    "level": 15,
+    "title": "+25 Sand Storm Damage Per Second"
+   },
+   {
+    "name": "special_bonus_unique_sand_king_8",
+    "level": 15,
+    "title": "-15s Epicenter Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_sand_king_7",
+    "level": 20,
+    "title": "-3s Burrowstrike Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_sand_king",
+    "level": 20,
+    "title": "+6 Epicenter Pulses"
+   },
+   {
+    "name": "special_bonus_unique_sand_king_scorpion_strike_damage",
+    "level": 25,
+    "title": "+125 Stinger Damage"
+   },
+   {
+    "name": "special_bonus_unique_sand_king_4",
+    "level": 25,
+    "title": "35% Sand Storm Slow and Blind"
+   }
+  ],
+  "storm_spirit": [
+   {
+    "name": "special_bonus_hp_175",
+    "level": 10,
+    "title": "+175 Health"
+   },
+   {
+    "name": "special_bonus_mp_regen_150",
+    "level": 10,
+    "title": "+1.5 Mana Regen"
+   },
+   {
+    "name": "special_bonus_unique_storm_spirit_overload_aspd",
+    "level": 15,
+    "title": "-60.0/-25.0% Overload Attack/Movement Speed Slow"
+   },
+   {
+    "name": "special_bonus_unique_storm_spirit_5",
+    "level": 15,
+    "title": "+60 Static Remnant Damage"
+   },
+   {
+    "name": "special_bonus_unique_storm_spirit",
+    "level": 20,
+    "title": "+0.2s Electric Vortex Duration"
+   },
+   {
+    "name": "special_bonus_unique_storm_spirit_8",
+    "level": 20,
+    "title": "-1.25s Static Remnant Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_storm_spirit_7",
+    "level": 25,
+    "title": "2x Overload Attack Bounce"
+   },
+   {
+    "name": "special_bonus_unique_storm_spirit_4",
+    "level": 25,
+    "title": "450 Distance Auto Remnant in Ball Lightning"
+   }
+  ],
+  "sven": [
+   {
+    "name": "special_bonus_unique_sven_5",
+    "level": 10,
+    "title": "+3.5s Warcry Duration"
+   },
+   {
+    "name": "special_bonus_unique_sven_gods_strength_slow_resist",
+    "level": 10,
+    "title": "+20% God's Strength Slow Resistance"
+   },
+   {
+    "name": "special_bonus_unique_sven_3",
+    "level": 15,
+    "title": "-12s God's Strength Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_sven_8",
+    "level": 15,
+    "title": "+25% Great Cleave Damage"
+   },
+   {
+    "name": "special_bonus_unique_sven_stormhammer_cooldown",
+    "level": 20,
+    "title": "-25% Storm Hammer Cooldown and Mana Cost"
+   },
+   {
+    "name": "special_bonus_unique_sven_7",
+    "level": 20,
+    "title": "+8 Warcry Armor"
+   },
+   {
+    "name": "special_bonus_unique_sven_2",
+    "level": 25,
+    "title": "+50% God's Strength Damage"
+   },
+   {
+    "name": "special_bonus_unique_sven_4",
+    "level": 25,
+    "title": "+1s Storm Hammer Stun Duration"
+   }
+  ],
+  "tiny": [
+   {
+    "name": "special_bonus_unique_tiny_4",
+    "level": 10,
+    "title": "+150 Avalanche Cast Range"
+   },
+   {
+    "name": "special_bonus_unique_tiny_6",
+    "level": 10,
+    "title": "+3 Tree Grab Attacks"
+   },
+   {
+    "name": "special_bonus_strength_10",
+    "level": 15,
+    "title": "+10 Strength"
+   },
+   {
+    "name": "special_bonus_unique_tiny",
+    "level": 15,
+    "title": "+90 Avalanche Damage"
+   },
+   {
+    "name": "special_bonus_unique_tiny_7",
+    "level": 20,
+    "title": "+60 Tree Grab Base Damage"
+   },
+   {
+    "name": "special_bonus_unique_tiny_5",
+    "level": 20,
+    "title": "Toss Requires No Target"
+   },
+   {
+    "name": "special_bonus_unique_tiny_3",
+    "level": 25,
+    "title": "-8s Avalanche Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_tiny_2",
+    "level": 25,
+    "title": "2 Toss Charges"
+   }
+  ],
+  "vengefulspirit": [
+   {
+    "name": "special_bonus_unique_vengeful_spirit_swap_damage",
+    "level": 10,
+    "title": "+150 Nether Swap Enemy Damage"
+   },
+   {
+    "name": "special_bonus_unique_vengeful_spirit_missile_castrange",
+    "level": 10,
+    "title": "+100 Magic Missile Cast Range"
+   },
+   {
+    "name": "special_bonus_unique_vengeful_spirit_4",
+    "level": 15,
+    "title": "-3 Wave of Terror Armor"
+   },
+   {
+    "name": "special_bonus_unique_vengeful_spirit_1",
+    "level": 15,
+    "title": "+0.3s Magic Missile Stun Duration"
+   },
+   {
+    "name": "special_bonus_unique_vengeful_spirit_wave_of_terror_steal",
+    "level": 20,
+    "title": "Wave Of Terror Steals 25% Of Reduced Damage And Armor"
+   },
+   {
+    "name": "special_bonus_unique_vengeful_spirit_5",
+    "level": 20,
+    "title": "-2s Magic Missile Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_vengeful_spirit_2",
+    "level": 25,
+    "title": "+16% Vengeance Aura Base Damage Bonus"
+   },
+   {
+    "name": "special_bonus_unique_vengeful_spirit_9",
+    "level": 25,
+    "title": "-18s Nether Swap Cooldown"
+   }
+  ],
+  "windrunner": [
+   {
+    "name": "special_bonus_unique_windranger_powershot_slow",
+    "level": 10,
+    "title": "+1s Powershot Slow Duration"
+   },
+   {
+    "name": "special_bonus_unique_windranger_4",
+    "level": 10,
+    "title": "+0.75s Windrun Duration"
+   },
+   {
+    "name": "special_bonus_unique_windranger_5",
+    "level": 15,
+    "title": "+40 Tailwind Max Movespeed"
+   },
+   {
+    "name": "special_bonus_unique_windranger_3",
+    "level": 15,
+    "title": "-15% Powershot Reduction"
+   },
+   {
+    "name": "special_bonus_unique_windranger_6",
+    "level": 20,
+    "title": "+0.75s Shackleshot Duration"
+   },
+   {
+    "name": "special_bonus_unique_windranger_8",
+    "level": 20,
+    "title": "-8% Focus Fire Damage Reduction"
+   },
+   {
+    "name": "special_bonus_unique_windranger_7",
+    "level": 25,
+    "title": "Powershot Executes Enemy Heroes Under 16% Max HP"
+   },
+   {
+    "name": "special_bonus_unique_windranger_2",
+    "level": 25,
+    "title": "Focus Fire Kills Advance Cooldown by 16s"
+   }
+  ],
+  "zuus": [
+   {
+    "name": "special_bonus_unique_zeus",
+    "level": 10,
+    "title": "+1 Heavenly Jump Target"
+   },
+   {
+    "name": "special_bonus_hp_200",
+    "level": 10,
+    "title": "+200 Health"
+   },
+   {
+    "name": "special_bonus_unique_zeus_4",
+    "level": 15,
+    "title": "+65 Thundergod's Wrath Damage"
+   },
+   {
+    "name": "special_bonus_unique_zeus_6",
+    "level": 15,
+    "title": "-20% Arc Lightning Mana Cost / Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_zeus_2",
+    "level": 20,
+    "title": "+60 Arc Lightning Damage"
+   },
+   {
+    "name": "special_bonus_unique_zeus_3",
+    "level": 20,
+    "title": "+0.5s Lightning Bolt Ministun"
+   },
+   {
+    "name": "special_bonus_unique_zeus_5",
+    "level": 25,
+    "title": "325 AoE Lightning Bolt"
+   },
+   {
+    "name": "special_bonus_unique_zeus_jump_charges",
+    "level": 25,
+    "title": "3 Heavenly Jump Charges"
+   }
+  ],
+  "kunkka": [
+   {
+    "name": "special_bonus_unique_kunkka_rum_duration",
+    "level": 10,
+    "title": "+1s Admiral's Rum Buff Duration"
+   },
+   {
+    "name": "special_bonus_unique_kunkka_tidebringer_slow",
+    "level": 10,
+    "title": "Tidebringer applies -60% slow for 1s"
+   },
+   {
+    "name": "special_bonus_unique_kunkka_7",
+    "level": 15,
+    "title": "+25% Torrent Damage/Knock Up Duration"
+   },
+   {
+    "name": "special_bonus_unique_kunkka_2",
+    "level": 15,
+    "title": "+80 Tidebringer Damage"
+   },
+   {
+    "name": "special_bonus_unique_kunkka_torrent_cooldown",
+    "level": 20,
+    "title": "-4s Torrent Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_kunkka_4",
+    "level": 20,
+    "title": "+80% Tidebringer Cleave Damage"
+   },
+   {
+    "name": "special_bonus_spell_aoe_75",
+    "level": 25,
+    "title": "+75 Spell Area of Effect"
+   },
+   {
+    "name": "special_bonus_unique_kunkka_tidebringer_armor_pierce",
+    "level": 25,
+    "title": "Tidebringer Ignores 25% Armor"
+   }
+  ],
+  "lina": [
+   {
+    "name": "special_bonus_unique_lina_4",
+    "level": 10,
+    "title": "+100 Light Strike Array Cast Range"
+   },
+   {
+    "name": "special_bonus_unique_lina_1",
+    "level": 10,
+    "title": "-3s Dragon Slave Cooldown"
+   },
+   {
+    "name": "special_bonus_attack_damage_30",
+    "level": 15,
+    "title": "+30 Damage"
+   },
+   {
+    "name": "special_bonus_unique_lina_3",
+    "level": 15,
+    "title": "+110 Light Strike Array Damage"
+   },
+   {
+    "name": "special_bonus_unique_lina_6",
+    "level": 20,
+    "title": "-20s Laguna Blade Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_lina_2",
+    "level": 20,
+    "title": "+10/1% Fiery Soul Per Stack"
+   },
+   {
+    "name": "special_bonus_unique_lina_7",
+    "level": 25,
+    "title": "+1s Slow Burn Duration"
+   },
+   {
+    "name": "special_bonus_unique_lina_crit_debuff",
+    "level": 25,
+    "title": "150% Attack Crit On Targets Affected By Slow Burn"
+   }
+  ],
+  "lich": [
+   {
+    "name": "special_bonus_unique_lich_8",
+    "level": 10,
+    "title": "+10% Frost Shield Damage Reduction"
+   },
+   {
+    "name": "special_bonus_unique_lich_6",
+    "level": 10,
+    "title": "+125 Frost Blast Radius and Area Damage"
+   },
+   {
+    "name": "special_bonus_unique_lich_2",
+    "level": 15,
+    "title": "+0.3s Sinister Gaze Duration"
+   },
+   {
+    "name": "special_bonus_unique_lich_3",
+    "level": 15,
+    "title": "-3.5s Frost Blast Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_lich_4",
+    "level": 20,
+    "title": "2 Frost Shield Charges"
+   },
+   {
+    "name": "special_bonus_unique_lich_7",
+    "level": 20,
+    "title": "Chain Frost on Death"
+   },
+   {
+    "name": "special_bonus_unique_lich_1",
+    "level": 25,
+    "title": "Frost Shield Provides +50 HP Regen"
+   },
+   {
+    "name": "special_bonus_unique_lich_5",
+    "level": 25,
+    "title": "Chain Frost Unlimited Bounces"
+   }
+  ],
+  "lion": [
+   {
+    "name": "special_bonus_unique_lion_6",
+    "level": 10,
+    "title": "+10% Mana Drain Slow"
+   },
+   {
+    "name": "special_bonus_movement_speed_20",
+    "level": 10,
+    "title": "+20 Movement Speed"
+   },
+   {
+    "name": "special_bonus_unique_lion_5",
+    "level": 15,
+    "title": "-2.0s Hex Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_lion_11",
+    "level": 15,
+    "title": "+45 Mana Drain Mana Per Second"
+   },
+   {
+    "name": "special_bonus_unique_lion_8",
+    "level": 20,
+    "title": "+20 Finger of Death Damage Per Kill"
+   },
+   {
+    "name": "special_bonus_unique_lion_10",
+    "level": 20,
+    "title": "Earth Spike affects a 30 degree cone"
+   },
+   {
+    "name": "special_bonus_unique_lion_4",
+    "level": 25,
+    "title": "+250 AoE Hex"
+   },
+   {
+    "name": "special_bonus_unique_lion_2",
+    "level": 25,
+    "title": "+600 Earth Spike cast range/travel distance"
+   }
+  ],
+  "shadow_shaman": [
+   {
+    "name": "special_bonus_unique_shadow_shaman_6",
+    "level": 10,
+    "title": "+170 Shackles Total Damage"
+   },
+   {
+    "name": "special_bonus_mp_regen_175",
+    "level": 10,
+    "title": "+1.75 Mana Regen"
+   },
+   {
+    "name": "special_bonus_unique_shadow_shaman_8",
+    "level": 15,
+    "title": "+160 Serpent Wards Attack Range"
+   },
+   {
+    "name": "special_bonus_unique_shadow_shaman_7",
+    "level": 15,
+    "title": "Hex Breaks"
+   },
+   {
+    "name": "special_bonus_unique_shadow_shaman_2",
+    "level": 20,
+    "title": "+1.5s Shackles Duration"
+   },
+   {
+    "name": "special_bonus_unique_shadow_shaman_1",
+    "level": 20,
+    "title": "+50% Serpent Wards Max HP"
+   },
+   {
+    "name": "special_bonus_unique_shadow_shaman_3",
+    "level": 25,
+    "title": "+250 Ether Shock Damage"
+   },
+   {
+    "name": "special_bonus_unique_shadow_shaman_4",
+    "level": 25,
+    "title": "+1 Ward Attack Targets"
+   }
+  ],
+  "slardar": [
+   {
+    "name": "special_bonus_unique_slardar_7",
+    "level": 10,
+    "title": "+2s Guardian Sprint Duration"
+   },
+   {
+    "name": "special_bonus_hp_175",
+    "level": 10,
+    "title": "+175 Health"
+   },
+   {
+    "name": "special_bonus_unique_slardar_4",
+    "level": 15,
+    "title": "-1.5s Slithereen Crush Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_slardar_5",
+    "level": 15,
+    "title": "-3 Corrosive Haze Armor"
+   },
+   {
+    "name": "special_bonus_unique_slardar",
+    "level": 20,
+    "title": "+125 Slithereen Crush Damage"
+   },
+   {
+    "name": "special_bonus_unique_slardar_6",
+    "level": 20,
+    "title": "+16% Seaborn Sentinel Bonus Attack Damage"
+   },
+   {
+    "name": "special_bonus_unique_slardar_2",
+    "level": 25,
+    "title": "+200 Bash of the Deep Damage"
+   },
+   {
+    "name": "special_bonus_unique_slardar_3",
+    "level": 25,
+    "title": "Corrosive Haze Undispellable"
+   }
+  ],
+  "tidehunter": [
+   {
+    "name": "special_bonus_unique_tidehunter_3",
+    "level": 10,
+    "title": "-10% Anchor Smash Damage Reduction"
+   },
+   {
+    "name": "special_bonus_unique_tidehunter_5",
+    "level": 10,
+    "title": "-20% Gush Slow"
+   },
+   {
+    "name": "special_bonus_unique_tidehunter_2",
+    "level": 15,
+    "title": "+90 Gush Damage"
+   },
+   {
+    "name": "special_bonus_unique_tidehunter_ravage_cooldown",
+    "level": 15,
+    "title": "-15s Ravage Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_tidehunter_smash_on_blubber",
+    "level": 20,
+    "title": "Kraken Shell Cleanse triggers Anchor Smash"
+   },
+   {
+    "name": "special_bonus_unique_tidehunter",
+    "level": 20,
+    "title": "-4 Gush Armor"
+   },
+   {
+    "name": "special_bonus_unique_tidehunter_7",
+    "level": 25,
+    "title": "+1.0s Ravage Stun Duration"
+   },
+   {
+    "name": "special_bonus_unique_tidehunter_10",
+    "level": 25,
+    "title": "Anchor Smash affects buildings"
+   }
+  ],
+  "witch_doctor": [
+   {
+    "name": "special_bonus_unique_witch_doctor_4",
+    "level": 10,
+    "title": "-25% Voodoo Restoration Mana Per Second"
+   },
+   {
+    "name": "special_bonus_hp_175",
+    "level": 10,
+    "title": "+175 Health"
+   },
+   {
+    "name": "special_bonus_unique_witch_doctor_6",
+    "level": 15,
+    "title": "-3.0s Paralyzing Cask Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_witch_doctor_7",
+    "level": 15,
+    "title": "+4s Maledict Duration"
+   },
+   {
+    "name": "special_bonus_unique_witch_doctor_maledict_spread",
+    "level": 20,
+    "title": "Maledict bursts deal 75% damage in a 800 AoE"
+   },
+   {
+    "name": "special_bonus_unique_witch_doctor_2",
+    "level": 20,
+    "title": "+1% Target Max Health Voodoo Restoration Heal"
+   },
+   {
+    "name": "special_bonus_unique_witch_doctor_3",
+    "level": 25,
+    "title": "+6 Paralyzing Cask Bounces"
+   },
+   {
+    "name": "special_bonus_unique_witch_doctor_5",
+    "level": 25,
+    "title": "+35 Death Ward Damage"
+   }
+  ],
+  "riki": [
+   {
+    "name": "special_bonus_unique_riki_7",
+    "level": 10,
+    "title": "+50 Smoke Screen Radius"
+   },
+   {
+    "name": "special_bonus_unique_riki_8",
+    "level": 10,
+    "title": "+10% Cloak and Dagger Movement Speed"
+   },
+   {
+    "name": "special_bonus_unique_riki_tricks_dmg",
+    "level": 15,
+    "title": "15% of Riki's Base damage added to Tricks of the Trade"
+   },
+   {
+    "name": "special_bonus_unique_riki_3",
+    "level": 15,
+    "title": "-3s Smoke Screen Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_riki_1",
+    "level": 20,
+    "title": "+0.3 Backstab Multiplier"
+   },
+   {
+    "name": "special_bonus_unique_riki_5",
+    "level": 20,
+    "title": "-1s Blink Strike Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_riki_6",
+    "level": 25,
+    "title": "-4s Tricks of the Trade Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_riki_9",
+    "level": 25,
+    "title": "+500 Blink Strike Cast Range"
+   }
+  ],
+  "enigma": [
+   {
+    "name": "special_bonus_unique_enigma_4",
+    "level": 10,
+    "title": "+10 Eidolon Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_enigma_6",
+    "level": 10,
+    "title": "+40 Black Hole Damage Per Second"
+   },
+   {
+    "name": "special_bonus_hp_250",
+    "level": 15,
+    "title": "+250 Health"
+   },
+   {
+    "name": "special_bonus_unique_enigma_5",
+    "level": 15,
+    "title": "+100 Event Horizon Radius"
+   },
+   {
+    "name": "special_bonus_unique_enigma_9",
+    "level": 20,
+    "title": "+200 Midnight Pulse Radius"
+   },
+   {
+    "name": "special_bonus_unique_enigma_3",
+    "level": 20,
+    "title": "+25 Eidolon Damage"
+   },
+   {
+    "name": "special_bonus_unique_enigma_2",
+    "level": 25,
+    "title": "+4 Malefice Instances"
+   },
+   {
+    "name": "special_bonus_unique_enigma",
+    "level": 25,
+    "title": "+4 Demonic Summoning Eidolons"
+   }
+  ],
+  "tinker": [
+   {
+    "name": "special_bonus_unique_tinker_march_duration",
+    "level": 10,
+    "title": "+1.0s March of the Machines Duration"
+   },
+   {
+    "name": "special_bonus_mana_reduction_10",
+    "level": 10,
+    "title": "+10% Manacost/Manaloss Reduction"
+   },
+   {
+    "name": "special_bonus_unique_tinker_deploy_turrets_knockback",
+    "level": 15,
+    "title": "+100 Deploy Turrets Tinker Knockback"
+   },
+   {
+    "name": "special_bonus_unique_tinker",
+    "level": 15,
+    "title": "+50 Laser Damage"
+   },
+   {
+    "name": "special_bonus_unique_tinker_deploy_turrets_missile_damage",
+    "level": 20,
+    "title": "+45 Deploy Turrets Missile Damage"
+   },
+   {
+    "name": "special_bonus_unique_tinker_5",
+    "level": 20,
+    "title": "-0.5s Keen Conveyance Channel Time"
+   },
+   {
+    "name": "special_bonus_unique_tinker_4",
+    "level": 25,
+    "title": "300 AoE Laser"
+   },
+   {
+    "name": "special_bonus_unique_tinker_rearm_channel_time",
+    "level": 25,
+    "title": "-0.25s Time to Rearm"
+   }
+  ],
+  "sniper": [
+   {
+    "name": "special_bonus_unique_sniper_5",
+    "level": 10,
+    "title": "+50 Take Aim Passive Attack Range"
+   },
+   {
+    "name": "special_bonus_unique_sniper_headshot_damage",
+    "level": 10,
+    "title": "+30 Headshot Damage"
+   },
+   {
+    "name": "special_bonus_unique_sniper_6",
+    "level": 15,
+    "title": "+45 Attack Speed During Take Aim"
+   },
+   {
+    "name": "special_bonus_unique_sniper_1",
+    "level": 15,
+    "title": "+150 Assassinate Damage"
+   },
+   {
+    "name": "special_bonus_unique_sniper_4",
+    "level": 20,
+    "title": "+2s Take Aim Duration"
+   },
+   {
+    "name": "special_bonus_unique_sniper_shrapnel_damage",
+    "level": 20,
+    "title": "+30% Shrapnel Damage"
+   },
+   {
+    "name": "special_bonus_unique_sniper_2",
+    "level": 25,
+    "title": "-30s Shrapnel Charge Restore Time"
+   },
+   {
+    "name": "special_bonus_unique_sniper_3",
+    "level": 25,
+    "title": "+50 Max Headshot Knockback Distance"
+   }
+  ],
+  "necrolyte": [
+   {
+    "name": "special_bonus_unique_necrophos_6",
+    "level": 10,
+    "title": "-2.5s Ghost Shroud Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_necrophos_heartstopper_regen_duration",
+    "level": 10,
+    "title": "+2s Sadist Stack Duration"
+   },
+   {
+    "name": "special_bonus_unique_necrophos_3",
+    "level": 15,
+    "title": "+15% Ghost Shroud Movement Slow"
+   },
+   {
+    "name": "special_bonus_unique_necrophos_4",
+    "level": 15,
+    "title": "+60 Death Pulse Heal"
+   },
+   {
+    "name": "special_bonus_spell_aoe_50",
+    "level": 20,
+    "title": "+50 Spell Area of Effect"
+   },
+   {
+    "name": "special_bonus_unique_necrophos_5",
+    "level": 20,
+    "title": "+20% Heartstopper Regen Reduction"
+   },
+   {
+    "name": "special_bonus_unique_necrophos_reaper_scythe_damage_per_health",
+    "level": 25,
+    "title": "+0.3 Reaper's Scythe Damage Per Missing HP"
+   },
+   {
+    "name": "special_bonus_unique_necrophos",
+    "level": 25,
+    "title": "-2.5s Death Pulse Cooldown"
+   }
+  ],
+  "warlock": [
+   {
+    "name": "special_bonus_unique_warlock_5",
+    "level": 10,
+    "title": "+4% Fatal Bonds Damage"
+   },
+   {
+    "name": "special_bonus_unique_warlock_7",
+    "level": 10,
+    "title": "Shadow Word Increases Movespeed by 8%"
+   },
+   {
+    "name": "special_bonus_unique_warlock_10",
+    "level": 15,
+    "title": "+8 Upheaval Attack Speed per second on Allies"
+   },
+   {
+    "name": "special_bonus_unique_warlock_shadow_word_damage",
+    "level": 15,
+    "title": "+15 Shadow Word Damage/Heal"
+   },
+   {
+    "name": "special_bonus_unique_warlock_1",
+    "level": 20,
+    "title": "25% Damage Resistance for Chaotic Offering Golems"
+   },
+   {
+    "name": "special_bonus_unique_warlock_3",
+    "level": 20,
+    "title": "+50 Upheaval Damage"
+   },
+   {
+    "name": "special_bonus_unique_warlock_4",
+    "level": 25,
+    "title": "Summons a Golem on death"
+   },
+   {
+    "name": "special_bonus_unique_warlock_fatal_bonds_count",
+    "level": 25,
+    "title": "+5 Fatal Bonds Targets"
+   }
+  ],
+  "beastmaster": [
+   {
+    "name": "special_bonus_armor_4",
+    "level": 10,
+    "title": "+4 Armor"
+   },
+   {
+    "name": "special_bonus_unique_beastmaster_9",
+    "level": 10,
+    "title": "+1.5% Wild Axes Damage Amp Per Stack"
+   },
+   {
+    "name": "special_bonus_unique_beastmaster_5",
+    "level": 15,
+    "title": "+15 Movespeed to Beastmaster and his summons"
+   },
+   {
+    "name": "special_bonus_unique_beastmaster_4",
+    "level": 15,
+    "title": "+200 Primal Roar Cast Range"
+   },
+   {
+    "name": "special_bonus_unique_beastmaster_2",
+    "level": 20,
+    "title": "+30 Damage to Beastmaster and his summons"
+   },
+   {
+    "name": "special_bonus_unique_beastmaster_6",
+    "level": 20,
+    "title": "+300 Health to Beastmaster and his summons"
+   },
+   {
+    "name": "special_bonus_unique_beastmaster_wild_axe_cooldown",
+    "level": 25,
+    "title": "No Wild Axes Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_beastmaster_7",
+    "level": 25,
+    "title": "-20s Primal Roar Cooldown"
+   }
+  ],
+  "queenofpain": [
+   {
+    "name": "special_bonus_unique_queen_of_pain_1",
+    "level": 10,
+    "title": "+35 Attack Speed against Shadow Striked units"
+   },
+   {
+    "name": "special_bonus_strength_7",
+    "level": 10,
+    "title": "+7 Strength"
+   },
+   {
+    "name": "special_bonus_unique_queen_of_pain_4",
+    "level": 15,
+    "title": "-1s Shadow Strike Damage Interval"
+   },
+   {
+    "name": "special_bonus_attack_damage_35",
+    "level": 15,
+    "title": "+35 Damage"
+   },
+   {
+    "name": "special_bonus_unique_queen_of_pain_2",
+    "level": 20,
+    "title": "+100 Scream of Pain Damage"
+   },
+   {
+    "name": "special_bonus_unique_queen_of_pain_3",
+    "level": 20,
+    "title": "-40s Sonic Wave Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_queen_of_pain_6",
+    "level": 25,
+    "title": "-2s Blink Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_queen_of_pain_7",
+    "level": 25,
+    "title": "+215 Sonic Wave Damage"
+   }
+  ],
+  "venomancer": [
+   {
+    "name": "special_bonus_unique_venomancer_3",
+    "level": 10,
+    "title": "-5s Venomous Gale CD"
+   },
+   {
+    "name": "special_bonus_unique_venomancer_poisonsting_regen_reduction",
+    "level": 10,
+    "title": "15% Poison Sting Health Regen Reduction"
+   },
+   {
+    "name": "special_bonus_unique_venomancer_plague_spread",
+    "level": 15,
+    "title": "+75 Noxious Plague Spread Radius"
+   },
+   {
+    "name": "special_bonus_unique_venomancer_2",
+    "level": 15,
+    "title": "+10% Poison Sting Slow"
+   },
+   {
+    "name": "special_bonus_unique_venomancer_5",
+    "level": 20,
+    "title": "Snakebite Undispellable"
+   },
+   {
+    "name": "special_bonus_unique_venomancer_8",
+    "level": 20,
+    "title": "-2s Plague Ward Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_venomancer_plague_damage",
+    "level": 25,
+    "title": "+2% Noxious Plague Max Health Damage"
+   },
+   {
+    "name": "special_bonus_unique_venomancer",
+    "level": 25,
+    "title": "2.5x Plague Ward HP/Damage"
+   }
+  ],
+  "faceless_void": [
+   {
+    "name": "special_bonus_unique_faceless_void_6",
+    "level": 10,
+    "title": "+6 Time Dilation DPS Per Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_faceless_void_7",
+    "level": 10,
+    "title": "+0.5s Time Walk Backtrack Duration"
+   },
+   {
+    "name": "special_bonus_unique_faceless_void_3",
+    "level": 15,
+    "title": "+35 Time Lock Damage"
+   },
+   {
+    "name": "special_bonus_unique_faceless_void_8",
+    "level": 15,
+    "title": "+125 Time Walk Range"
+   },
+   {
+    "name": "special_bonus_unique_faceless_void",
+    "level": 20,
+    "title": "+80 Attack Speed during Chronosphere"
+   },
+   {
+    "name": "special_bonus_unique_faceless_void_5",
+    "level": 20,
+    "title": "-1.0s Time Walk Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_faceless_void_4",
+    "level": 25,
+    "title": "+20% Backtrack Chance"
+   },
+   {
+    "name": "special_bonus_unique_faceless_void_2",
+    "level": 25,
+    "title": "+125 Chronosphere AoE"
+   }
+  ],
+  "skeleton_king": [
+   {
+    "name": "special_bonus_unique_wraith_king_2",
+    "level": 10,
+    "title": "+8% Vampiric Spirit Lifesteal"
+   },
+   {
+    "name": "special_bonus_unique_wraith_king_facet_1",
+    "level": 10,
+    "title": "+2s Wraithfire Blast Slow Duration"
+   },
+   {
+    "name": "special_bonus_unique_wraith_king_11",
+    "level": 15,
+    "title": "+0.4s Wraithfire Blast Stun Duration"
+   },
+   {
+    "name": "special_bonus_hp_300",
+    "level": 15,
+    "title": "+300 Health"
+   },
+   {
+    "name": "special_bonus_attack_speed_40",
+    "level": 20,
+    "title": "+40 Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_wraith_king_facet_3",
+    "level": 20,
+    "title": "+5 Bone Guard Skeletons Spawned"
+   },
+   {
+    "name": "special_bonus_unique_wraith_king_10",
+    "level": 25,
+    "title": "-2s Mortal Strike Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_wraith_king_4",
+    "level": 25,
+    "title": "Reincarnation Casts Wraithfire Blast"
+   }
+  ],
+  "death_prophet": [
+   {
+    "name": "special_bonus_attack_damage_20",
+    "level": 10,
+    "title": "+20 Damage"
+   },
+   {
+    "name": "special_bonus_hp_200",
+    "level": 10,
+    "title": "+200 Health"
+   },
+   {
+    "name": "special_bonus_unique_death_prophet_silence_aoe",
+    "level": 15,
+    "title": "+125 Silence AoE"
+   },
+   {
+    "name": "special_bonus_unique_death_prophet_5",
+    "level": 15,
+    "title": "-8s Spirit Siphon Replenish Time"
+   },
+   {
+    "name": "special_bonus_unique_death_prophet",
+    "level": 20,
+    "title": "+6 Exorcism Spirits"
+   },
+   {
+    "name": "special_bonus_unique_death_prophet_crypt_swarm_damage",
+    "level": 20,
+    "title": "+110 Crypt Swarm Damage"
+   },
+   {
+    "name": "special_bonus_unique_death_prophet_4",
+    "level": 25,
+    "title": "Unslowable During Exorcism"
+   },
+   {
+    "name": "special_bonus_unique_death_prophet_2",
+    "level": 25,
+    "title": "+1 Witchcraft Spirit"
+   }
+  ],
+  "phantom_assassin": [
+   {
+    "name": "special_bonus_unique_phantom_assassin_4",
+    "level": 10,
+    "title": "+0.5s Phantom Strike Duration"
+   },
+   {
+    "name": "special_bonus_unique_phantom_assassin_7",
+    "level": 10,
+    "title": "-2.5s Stifling Dagger Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_phantom_assassin_3",
+    "level": 15,
+    "title": "+15% Immaterial Evasion"
+   },
+   {
+    "name": "special_bonus_unique_phantom_assassin_5",
+    "level": 15,
+    "title": "+20% Stifling Dagger Damage"
+   },
+   {
+    "name": "special_bonus_unique_phantom_assassin_6",
+    "level": 20,
+    "title": "+200 Phantom Strike Cast Range"
+   },
+   {
+    "name": "special_bonus_unique_phantom_assassin_strike_aspd",
+    "level": 20,
+    "title": "+60 Phantom Strike Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_phantom_assassin_2",
+    "level": 25,
+    "title": "+10% Coup de Grace chance"
+   },
+   {
+    "name": "special_bonus_unique_phantom_assassin",
+    "level": 25,
+    "title": "Triple Strike Stifling Dagger"
+   }
+  ],
+  "pugna": [
+   {
+    "name": "special_bonus_unique_pugna_4",
+    "level": 10,
+    "title": "-1s Nether Blast Cooldown"
+   },
+   {
+    "name": "special_bonus_hp_200",
+    "level": 10,
+    "title": "+200 Health"
+   },
+   {
+    "name": "special_bonus_unique_pugna_decrepify_ally_movespeed",
+    "level": 15,
+    "title": "+30% Decrepify Movement Speed To Allies"
+   },
+   {
+    "name": "special_bonus_unique_pugna_6",
+    "level": 15,
+    "title": "-3s Life Drain Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_pugna_1",
+    "level": 20,
+    "title": "+50 Life Drain Drain Per Second"
+   },
+   {
+    "name": "special_bonus_unique_pugna_5",
+    "level": 20,
+    "title": "+1.5s Decrepify Duration"
+   },
+   {
+    "name": "special_bonus_unique_pugna_2",
+    "level": 25,
+    "title": "+200 Nether Blast Damage"
+   },
+   {
+    "name": "special_bonus_unique_pugna_3",
+    "level": 25,
+    "title": "+1.9 Nether Ward Damage Per Mana"
+   }
+  ],
+  "templar_assassin": [
+   {
+    "name": "special_bonus_unique_templar_assassin_meld_duration",
+    "level": 10,
+    "title": "+1.5s Meld Debuff Duration"
+   },
+   {
+    "name": "special_bonus_unique_templar_assassin_3",
+    "level": 10,
+    "title": "+15% Psionic Trap Slow"
+   },
+   {
+    "name": "special_bonus_unique_templar_assassin_meld_attack_range_bonus",
+    "level": 15,
+    "title": "+225 Meld Attack Range"
+   },
+   {
+    "name": "special_bonus_unique_templar_assassin_6",
+    "level": 15,
+    "title": "+3 Psionic Traps"
+   },
+   {
+    "name": "special_bonus_unique_templar_assassin_4",
+    "level": 20,
+    "title": "Refraction Dispels"
+   },
+   {
+    "name": "special_bonus_unique_templar_assassin_8",
+    "level": 20,
+    "title": "-4 Meld Armor Reduction"
+   },
+   {
+    "name": "special_bonus_unique_templar_assassin_7",
+    "level": 25,
+    "title": "0.8s Meld Hit Bash"
+   },
+   {
+    "name": "special_bonus_unique_templar_assassin",
+    "level": 25,
+    "title": "+4 Refraction Instances"
+   }
+  ],
+  "viper": [
+   {
+    "name": "special_bonus_unique_viper_4",
+    "level": 10,
+    "title": "+1s Viper Strike Duration"
+   },
+   {
+    "name": "special_bonus_unique_viper_1",
+    "level": 10,
+    "title": "+15 Corrosive Skin Damage Per Second"
+   },
+   {
+    "name": "special_bonus_unique_viper_3",
+    "level": 15,
+    "title": "+20/50 Nethertoxin Min/Max Damage"
+   },
+   {
+    "name": "special_bonus_unique_viper_7",
+    "level": 15,
+    "title": "+15% Poison Attack Slow / Damage"
+   },
+   {
+    "name": "special_bonus_unique_viper_2",
+    "level": 20,
+    "title": "+70 Viper Strike DPS"
+   },
+   {
+    "name": "special_bonus_unique_viper_predator_damage",
+    "level": 20,
+    "title": "+0.35 Predator Damage Per Missing Health"
+   },
+   {
+    "name": "special_bonus_unique_viper_nethertoxin_radius",
+    "level": 25,
+    "title": "Nethertoxin Radius increases by 25 every 0.5s"
+   },
+   {
+    "name": "special_bonus_unique_viper_8",
+    "level": 25,
+    "title": "-50% Viper Strike Mana Cost / Cooldown"
+   }
+  ],
+  "luna": [
+   {
+    "name": "special_bonus_unique_luna_7",
+    "level": 10,
+    "title": "-5% Moon Glaives Damage Reduction"
+   },
+   {
+    "name": "special_bonus_unique_luna_4",
+    "level": 10,
+    "title": "+0.5s Lucent Beam Ministun"
+   },
+   {
+    "name": "special_bonus_unique_luna_lunar_orbit_glaive_count",
+    "level": 15,
+    "title": "+1 Lunar Orbit Glaive"
+   },
+   {
+    "name": "special_bonus_unique_luna_1",
+    "level": 15,
+    "title": "+80 Lucent Beam Damage"
+   },
+   {
+    "name": "special_bonus_unique_luna_6",
+    "level": 20,
+    "title": "-40.0s Eclipse Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_luna_lunar_orbit_speed_damage",
+    "level": 20,
+    "title": "1.5x Lunar Orbit Damage / Speed"
+   },
+   {
+    "name": "special_bonus_unique_luna_3",
+    "level": 25,
+    "title": "+25/50 Lunar Blessing Allied/Self Damage"
+   },
+   {
+    "name": "special_bonus_unique_luna_5",
+    "level": 25,
+    "title": "Lucent Beam Hits 2 Additional Targets"
+   }
+  ],
+  "dragon_knight": [
+   {
+    "name": "special_bonus_attack_damage_12",
+    "level": 10,
+    "title": "+12 Damage"
+   },
+   {
+    "name": "special_bonus_unique_dragon_knight_3",
+    "level": 10,
+    "title": "-2s Breathe Fire Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_dragon_knight_2",
+    "level": 15,
+    "title": "+0.3s Dragon Tail Stun"
+   },
+   {
+    "name": "special_bonus_hp_300",
+    "level": 15,
+    "title": "+300 Health"
+   },
+   {
+    "name": "special_bonus_unique_dragon_knight_7",
+    "level": 20,
+    "title": "+125 Elder Dragon Form Attack Range"
+   },
+   {
+    "name": "special_bonus_unique_dragon_knight_9",
+    "level": 20,
+    "title": "+180 Breathe Fire Damage"
+   },
+   {
+    "name": "special_bonus_unique_dragon_knight",
+    "level": 25,
+    "title": "+12 Dragon Blood HP Regen/Armor"
+   },
+   {
+    "name": "special_bonus_unique_dragon_knight_wyrms_wrath_damage",
+    "level": 25,
+    "title": "+50% Wyrm's Wrath Bonuses"
+   }
+  ],
+  "dazzle": [
+   {
+    "name": "special_bonus_unique_dazzle_1",
+    "level": 10,
+    "title": "-15% Poison Touch Slow"
+   },
+   {
+    "name": "special_bonus_unique_dazzle_shadow_wave_cast_range",
+    "level": 10,
+    "title": "+100 Shadow Wave Cast Range"
+   },
+   {
+    "name": "special_bonus_unique_dazzle_3",
+    "level": 15,
+    "title": "+50 Poison Touch DPS"
+   },
+   {
+    "name": "special_bonus_unique_dazzle_2",
+    "level": 15,
+    "title": "+45 Shadow Wave Heal / Damage"
+   },
+   {
+    "name": "special_bonus_unique_dazzle_shallow_grave_cooldown",
+    "level": 20,
+    "title": "-3s Shallow Grave Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_dazzle_nothl_projection_cooldown",
+    "level": 20,
+    "title": "-15s Nothl Projection Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_dazzle_poison_touch_undispellable",
+    "level": 25,
+    "title": "Poison Touch Undispellable"
+   },
+   {
+    "name": "special_bonus_unique_dazzle_shallow_grave_duration",
+    "level": 25,
+    "title": "+1s Shallow Grave Duration"
+   }
+  ],
+  "rattletrap": [
+   {
+    "name": "special_bonus_unique_clockwerk_battery_assault_duration",
+    "level": 10,
+    "title": "+2.5s Battery Assault Duration"
+   },
+   {
+    "name": "special_bonus_unique_clockwerk_hookshot_damage",
+    "level": 10,
+    "title": "+75 Hookshot Damage"
+   },
+   {
+    "name": "special_bonus_unique_clockwerk_5",
+    "level": 15,
+    "title": "-8s Hookshot Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_clockwerk_3",
+    "level": 15,
+    "title": "+25 Battery Assault Damage"
+   },
+   {
+    "name": "special_bonus_unique_clockwerk_4",
+    "level": 20,
+    "title": "Rocket Flare True Sight"
+   },
+   {
+    "name": "special_bonus_unique_clockwerk_2",
+    "level": 20,
+    "title": "+80 Power Cogs Mana Burn"
+   },
+   {
+    "name": "special_bonus_unique_clockwerk_rocket_flare_charges",
+    "level": 25,
+    "title": "3 Rocket Flare Charges"
+   },
+   {
+    "name": "special_bonus_unique_clockwerk",
+    "level": 25,
+    "title": "-0.25s Battery Assault Interval"
+   }
+  ],
+  "leshrac": [
+   {
+    "name": "special_bonus_mp_regen_150",
+    "level": 10,
+    "title": "+1.5 Mana Regen"
+   },
+   {
+    "name": "special_bonus_armor_4",
+    "level": 10,
+    "title": "+4 Armor"
+   },
+   {
+    "name": "special_bonus_unique_leshrac_6",
+    "level": 15,
+    "title": "+80 Lightning Storm Damage"
+   },
+   {
+    "name": "special_bonus_unique_leshrac_4",
+    "level": 15,
+    "title": "+10% Damage Reduction during Pulse Nova"
+   },
+   {
+    "name": "special_bonus_unique_leshrac_1",
+    "level": 20,
+    "title": "+10 Diabolic Edict Explosions"
+   },
+   {
+    "name": "special_bonus_unique_leshrac_3",
+    "level": 20,
+    "title": "+30 Pulse Nova Damage"
+   },
+   {
+    "name": "special_bonus_unique_leshrac_7",
+    "level": 25,
+    "title": "Diabolic Edict Hits An Additional Target"
+   },
+   {
+    "name": "special_bonus_unique_leshrac_pulse_nova_lightning",
+    "level": 25,
+    "title": "Pulse Nova triggers Lightning Storm"
+   }
+  ],
+  "furion": [
+   {
+    "name": "special_bonus_unique_furion_6",
+    "level": 10,
+    "title": "-10s Nature's Call Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_furion_5",
+    "level": 10,
+    "title": "+30 Wrath of Nature Base Damage"
+   },
+   {
+    "name": "special_bonus_unique_furion_2",
+    "level": 15,
+    "title": "+50 Treant Movement Speed"
+   },
+   {
+    "name": "special_bonus_hp_300",
+    "level": 15,
+    "title": "+300 Health"
+   },
+   {
+    "name": "special_bonus_unique_furion_7",
+    "level": 20,
+    "title": "-20s Wrath of Nature Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_furion_force_of_nature_treants",
+    "level": 20,
+    "title": "+2 Nature's Call Treants"
+   },
+   {
+    "name": "special_bonus_unique_furion_3",
+    "level": 25,
+    "title": "Removed Teleportation Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_furion",
+    "level": 25,
+    "title": "3x Treant HP/Damage"
+   }
+  ],
+  "life_stealer": [
+   {
+    "name": "special_bonus_all_stats_4",
+    "level": 10,
+    "title": "+4 All Attributes"
+   },
+   {
+    "name": "special_bonus_movement_speed_15",
+    "level": 10,
+    "title": "+15 Movement Speed"
+   },
+   {
+    "name": "special_bonus_unique_lifestealer_infest_damage",
+    "level": 15,
+    "title": "+175 Infest Damage"
+   },
+   {
+    "name": "special_bonus_unique_lifestealer_4",
+    "level": 15,
+    "title": "50 Attack Speed on Open Wounds Target"
+   },
+   {
+    "name": "special_bonus_unique_lifestealer_infest_target_bonus",
+    "level": 20,
+    "title": "+12% Infest Target Movespeed/Health"
+   },
+   {
+    "name": "special_bonus_unique_lifestealer_6",
+    "level": 20,
+    "title": "+25% Open Wounds Lifesteal"
+   },
+   {
+    "name": "special_bonus_unique_lifestealer_3",
+    "level": 25,
+    "title": "+1.0% Feast Heal and Damage"
+   },
+   {
+    "name": "special_bonus_unique_lifestealer",
+    "level": 25,
+    "title": "+1.0s Rage Duration"
+   }
+  ],
+  "dark_seer": [
+   {
+    "name": "special_bonus_unique_dark_seer_7",
+    "level": 10,
+    "title": "+15% Wall of Replica Illusion Damage"
+   },
+   {
+    "name": "special_bonus_armor_4",
+    "level": 10,
+    "title": "+4 Armor"
+   },
+   {
+    "name": "special_bonus_unique_dark_seer_2",
+    "level": 15,
+    "title": "-4s Vacuum Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_dark_seer_6",
+    "level": 15,
+    "title": "-1.5s Surge Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_dark_seer_13",
+    "level": 20,
+    "title": "-40s Wall of Replica Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_dark_seer",
+    "level": 20,
+    "title": "+50 Ion Shell Damage"
+   },
+   {
+    "name": "special_bonus_unique_dark_seer_14",
+    "level": 25,
+    "title": "2 Ion Shell Charges"
+   },
+   {
+    "name": "special_bonus_unique_dark_seer_3",
+    "level": 25,
+    "title": "350 AoE Surge"
+   }
+  ],
+  "clinkz": [
+   {
+    "name": "special_bonus_unique_clinkz_1",
+    "level": 10,
+    "title": "+1.0s Strafe Duration"
+   },
+   {
+    "name": "special_bonus_unique_clinkz_10",
+    "level": 10,
+    "title": "-4s Skeleton Walk Cooldown"
+   },
+   {
+    "name": "special_bonus_attack_range_50",
+    "level": 15,
+    "title": "+50 Attack Range"
+   },
+   {
+    "name": "special_bonus_unique_clinkz_8",
+    "level": 15,
+    "title": "+300 Death Pact Bonus Health"
+   },
+   {
+    "name": "special_bonus_unique_clinkz_7",
+    "level": 20,
+    "title": "+40 Strafe Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_clinkz_skeletons",
+    "level": 20,
+    "title": "+2 Skeleton Walk Skeletons"
+   },
+   {
+    "name": "special_bonus_unique_clinkz_4",
+    "level": 25,
+    "title": "-9s Strafe Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_clinkz_3",
+    "level": 25,
+    "title": "Searing Arrows Multishot"
+   }
+  ],
+  "omniknight": [
+   {
+    "name": "special_bonus_unique_omniknight_2",
+    "level": 10,
+    "title": "+200 Repel Cast Range"
+   },
+   {
+    "name": "special_bonus_attack_base_damage_30",
+    "level": 10,
+    "title": "+30 Base Damage"
+   },
+   {
+    "name": "special_bonus_unique_omniknight_3",
+    "level": 15,
+    "title": "-0.5s Hammer of Purity Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_omniknight_7",
+    "level": 15,
+    "title": "-20s Guardian Angel Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_omniknight_degen_aura_radius",
+    "level": 20,
+    "title": "+150 Degen Aura Radius"
+   },
+   {
+    "name": "special_bonus_unique_omniknight_6",
+    "level": 20,
+    "title": "-3s Purification Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_omniknight_1",
+    "level": 25,
+    "title": "+160 Purification Damage/Heal"
+   },
+   {
+    "name": "special_bonus_unique_omniknight_4",
+    "level": 25,
+    "title": "+75% Hammer of Purity Bonus Base Damage"
+   }
+  ],
+  "enchantress": [
+   {
+    "name": "special_bonus_unique_enchantress_enchant_armor",
+    "level": 10,
+    "title": "+5 Armor for Enchantress and her units"
+   },
+   {
+    "name": "special_bonus_unique_enchantress_6",
+    "level": 10,
+    "title": "+30 Movespeed during Nature's Attendants"
+   },
+   {
+    "name": "special_bonus_unique_enchantress_enchant_attackspeed",
+    "level": 15,
+    "title": "+30 Attack Speed for Enchantress and her units"
+   },
+   {
+    "name": "special_bonus_unique_enchantress_5",
+    "level": 15,
+    "title": "+8 Nature's Attendants Heal"
+   },
+   {
+    "name": "special_bonus_unique_enchantress_2",
+    "level": 20,
+    "title": "+9 Nature's Attendants Wisps"
+   },
+   {
+    "name": "special_bonus_unique_enchantress_enchant_health_damage",
+    "level": 20,
+    "title": "+200 Health / +30 Damage for Enchantress and her units"
+   },
+   {
+    "name": "special_bonus_unique_enchantress_4",
+    "level": 25,
+    "title": "+6.5% Impetus Damage"
+   },
+   {
+    "name": "special_bonus_unique_enchantress_3",
+    "level": 25,
+    "title": "-80 Untouchable Attack Slow"
+   }
+  ],
+  "huskar": [
+   {
+    "name": "special_bonus_unique_huskar_3",
+    "level": 10,
+    "title": "+0.75s Inner Fire Duration"
+   },
+   {
+    "name": "special_bonus_unique_huskar_4",
+    "level": 10,
+    "title": "+2s Life Break Slow Duration"
+   },
+   {
+    "name": "special_bonus_unique_huskar_2",
+    "level": 15,
+    "title": "+5 Burning Spear Burn Damage"
+   },
+   {
+    "name": "special_bonus_lifesteal_12",
+    "level": 15,
+    "title": "+12% Lifesteal"
+   },
+   {
+    "name": "special_bonus_unique_huskar_6",
+    "level": 20,
+    "title": "+30% Berserker's Blood Regen"
+   },
+   {
+    "name": "special_bonus_unique_huskar_7",
+    "level": 20,
+    "title": "-5s Life Break Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_huskar_5",
+    "level": 25,
+    "title": "+6s Burning Spear Duration"
+   },
+   {
+    "name": "special_bonus_unique_huskar",
+    "level": 25,
+    "title": "+22% Life Break Damage"
+   }
+  ],
+  "night_stalker": [
+   {
+    "name": "special_bonus_unique_night_stalker_4",
+    "level": 10,
+    "title": "-1s Void Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_night_stalker_crippling_fear_damage",
+    "level": 10,
+    "title": "+15 Crippling Fear DPS"
+   },
+   {
+    "name": "special_bonus_unique_night_stalker_3",
+    "level": 15,
+    "title": "+25 Dark Ascension Damage"
+   },
+   {
+    "name": "special_bonus_unique_night_stalker_hunter_status_resist",
+    "level": 15,
+    "title": "20% Hunter in the Night Status Resistance"
+   },
+   {
+    "name": "special_bonus_unique_night_stalker_crippling_fear_radius",
+    "level": 20,
+    "title": "+75 Crippling Fear Radius"
+   },
+   {
+    "name": "special_bonus_strength_15",
+    "level": 20,
+    "title": "+15 Strength"
+   },
+   {
+    "name": "special_bonus_unique_night_stalker_2",
+    "level": 25,
+    "title": "+100 Midnight Feast Lifesteal"
+   },
+   {
+    "name": "special_bonus_unique_night_stalker",
+    "level": 25,
+    "title": "-35s Dark Ascension Cooldown"
+   }
+  ],
+  "broodmother": [
+   {
+    "name": "special_bonus_unique_broodmother_3",
+    "level": 10,
+    "title": "+80 Spawn Spiderlings Damage"
+   },
+   {
+    "name": "special_bonus_unique_broodmother_6",
+    "level": 10,
+    "title": "+20% Insatiable Hunger Lifesteal"
+   },
+   {
+    "name": "special_bonus_unique_broodmother_2",
+    "level": 15,
+    "title": "+5 Incapacitating Bite Attack Bonus"
+   },
+   {
+    "name": "special_bonus_unique_broodmother_4",
+    "level": 15,
+    "title": "+15% Incapacitating Bite Slow/Miss Chance"
+   },
+   {
+    "name": "special_bonus_unique_broodmother_5",
+    "level": 20,
+    "title": "-6s Spin Web Charge Restore Time"
+   },
+   {
+    "name": "special_bonus_unique_broodmother_7",
+    "level": 20,
+    "title": "+350 Spiderlings Health"
+   },
+   {
+    "name": "special_bonus_unique_broodmother_1",
+    "level": 25,
+    "title": "-0.15s BAT during Insatiable Hunger"
+   },
+   {
+    "name": "special_bonus_unique_broodmother_web_speed",
+    "level": 25,
+    "title": "+7% Spin Web Move Speed and Ignore Speed Limit"
+   }
+  ],
+  "bounty_hunter": [
+   {
+    "name": "special_bonus_unique_bounty_hunter_5",
+    "level": 10,
+    "title": "+0.35s Shuriken Toss Slow"
+   },
+   {
+    "name": "special_bonus_attack_damage_30",
+    "level": 10,
+    "title": "+30 Damage"
+   },
+   {
+    "name": "special_bonus_unique_bounty_hunter_9",
+    "level": 15,
+    "title": "-20% Damage Taken in Shadow Walk"
+   },
+   {
+    "name": "special_bonus_unique_bounty_hunter_3",
+    "level": 15,
+    "title": "+50 Track Gold"
+   },
+   {
+    "name": "special_bonus_unique_bounty_hunter_2",
+    "level": 20,
+    "title": "+160 Shuriken Toss Damage"
+   },
+   {
+    "name": "special_bonus_unique_bounty_hunter",
+    "level": 20,
+    "title": "+50 Jinada Gold Steal"
+   },
+   {
+    "name": "special_bonus_unique_bounty_hunter_8",
+    "level": 25,
+    "title": "Track Grants Shared Vision"
+   },
+   {
+    "name": "special_bonus_unique_bounty_hunter_jinada_no_cooldown",
+    "level": 25,
+    "title": "No Cooldown on Jinada"
+   }
+  ],
+  "weaver": [
+   {
+    "name": "special_bonus_unique_weaver_shukuchi_movespeed",
+    "level": 10,
+    "title": "+50 Shukuchi Movement Speed"
+   },
+   {
+    "name": "special_bonus_unique_weaver_threads_of_fate_damage",
+    "level": 10,
+    "title": "+5% Threads of Fate Damage Per Thread"
+   },
+   {
+    "name": "special_bonus_unique_weaver_1",
+    "level": 15,
+    "title": "+90 Shukuchi Damage"
+   },
+   {
+    "name": "special_bonus_unique_weaver_4",
+    "level": 15,
+    "title": "+1 Swarm Pip Health"
+   },
+   {
+    "name": "special_bonus_unique_weaver_2",
+    "level": 20,
+    "title": "+60 Bonus Damage On Geminate"
+   },
+   {
+    "name": "special_bonus_unique_weaver_3",
+    "level": 20,
+    "title": "+0.5 Swarm Armor Reduction Per Attack"
+   },
+   {
+    "name": "special_bonus_unique_weaver_6",
+    "level": 25,
+    "title": "-3s Shukuchi Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_weaver_5",
+    "level": 25,
+    "title": "+1 Geminate Attack"
+   }
+  ],
+  "jakiro": [
+   {
+    "name": "special_bonus_unique_jakiro_4",
+    "level": 10,
+    "title": "-30 Liquid Fire Attack Speed Slow"
+   },
+   {
+    "name": "special_bonus_unique_jakiro_6",
+    "level": 10,
+    "title": "+100 Ice Path Damage"
+   },
+   {
+    "name": "special_bonus_attack_range_175",
+    "level": 15,
+    "title": "+175 Attack Range"
+   },
+   {
+    "name": "special_bonus_unique_jakiro_dualbreath_cooldown",
+    "level": 15,
+    "title": "-3.5s Dual Breath Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_jakiro",
+    "level": 20,
+    "title": "+0.4s Ice Path Stun Duration"
+   },
+   {
+    "name": "special_bonus_unique_jakiro_7",
+    "level": 20,
+    "title": "+25 Macropyre Damage"
+   },
+   {
+    "name": "special_bonus_unique_jakiro_2",
+    "level": 25,
+    "title": "+100% Dual Breath Damage and Range"
+   },
+   {
+    "name": "special_bonus_unique_jakiro_3",
+    "level": 25,
+    "title": "+3.5% Liquid Frost and Fire Max Health Damage"
+   }
+  ],
+  "batrider": [
+   {
+    "name": "special_bonus_unique_batrider_3",
+    "level": 10,
+    "title": "+5% Firefly Max Movement Speed Bonus"
+   },
+   {
+    "name": "special_bonus_unique_batrider_smoldering_resin_ticks",
+    "level": 10,
+    "title": "+1s Smoldering Resin Duration"
+   },
+   {
+    "name": "special_bonus_unique_batrider_4",
+    "level": 15,
+    "title": "+30 Firefly Damage Per Second"
+   },
+   {
+    "name": "special_bonus_unique_batrider_7",
+    "level": 15,
+    "title": "+2% Sticky Napalm Movement Slow Per Stack"
+   },
+   {
+    "name": "special_bonus_unique_batrider_6",
+    "level": 20,
+    "title": "Attacks apply 1 Stack of Sticky Napalm"
+   },
+   {
+    "name": "special_bonus_unique_batrider_5",
+    "level": 20,
+    "title": "-6s Flamebreak Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_batrider_1",
+    "level": 25,
+    "title": "+0.75s Flaming Lasso Duration"
+   },
+   {
+    "name": "special_bonus_unique_batrider_2",
+    "level": 25,
+    "title": "Flamebreak applies 3 Sticky Napalm Stacks"
+   }
+  ],
+  "chen": [
+   {
+    "name": "special_bonus_unique_chen_11",
+    "level": 10,
+    "title": "+75 Penitence Damage"
+   },
+   {
+    "name": "special_bonus_unique_chen_zealot",
+    "level": 10,
+    "title": "Anointed Zealot gains +25% Health/Damage"
+   },
+   {
+    "name": "special_bonus_unique_chen_5",
+    "level": 15,
+    "title": "+12% Zealot Controlled Unit Damage/Spell Amp"
+   },
+   {
+    "name": "special_bonus_unique_chen_8",
+    "level": 15,
+    "title": "-15% Penitence Slow"
+   },
+   {
+    "name": "special_bonus_unique_chen_divine_favor_healing",
+    "level": 20,
+    "title": "+15% Divine Favor Heal Amplification"
+   },
+   {
+    "name": "special_bonus_unique_chen_4",
+    "level": 20,
+    "title": "+1300 Zealot Controlled Unit Minimum Health"
+   },
+   {
+    "name": "special_bonus_unique_chen_12",
+    "level": 25,
+    "title": "Hand of God applies a Strong Dispel"
+   },
+   {
+    "name": "special_bonus_unique_chen_2",
+    "level": 25,
+    "title": "Hand of God Fully Heals Chen and His Creeps"
+   }
+  ],
+  "spectre": [
+   {
+    "name": "special_bonus_unique_spectre",
+    "level": 10,
+    "title": "-3s Spectral Dagger Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_spectre_2",
+    "level": 10,
+    "title": "+10 Desolate Damage"
+   },
+   {
+    "name": "special_bonus_unique_spectre_shadow_step_duration",
+    "level": 15,
+    "title": "+0.75s Shadow Step Duration"
+   },
+   {
+    "name": "special_bonus_unique_spectre_6",
+    "level": 15,
+    "title": "+80 Spectral Dagger Damage"
+   },
+   {
+    "name": "special_bonus_hp_300",
+    "level": 20,
+    "title": "+300 Health"
+   },
+   {
+    "name": "special_bonus_unique_spectre_3",
+    "level": 20,
+    "title": "+12% Spectral Dagger Slow/Bonus"
+   },
+   {
+    "name": "special_bonus_unique_spectre_4",
+    "level": 25,
+    "title": "+12% All Spectre Illusion Damage"
+   },
+   {
+    "name": "special_bonus_unique_spectre_5",
+    "level": 25,
+    "title": "+4% Dispersion"
+   }
+  ],
+  "doom_bringer": [
+   {
+    "name": "special_bonus_magic_resistance_10",
+    "level": 10,
+    "title": "+10% Magic Resistance"
+   },
+   {
+    "name": "special_bonus_unique_doom_4",
+    "level": 10,
+    "title": "+0.2s Infernal Blade Stun Duration"
+   },
+   {
+    "name": "special_bonus_unique_doom_6",
+    "level": 15,
+    "title": "+7% Scorched Earth Movement Speed"
+   },
+   {
+    "name": "special_bonus_unique_doom_1",
+    "level": 15,
+    "title": "+1.5% Infernal Blade Max HP As Damage"
+   },
+   {
+    "name": "special_bonus_unique_doom_9",
+    "level": 20,
+    "title": "-10s Doom Cooldown"
+   },
+   {
+    "name": "special_bonus_attack_damage_66",
+    "level": 20,
+    "title": "+66 Damage"
+   },
+   {
+    "name": "special_bonus_unique_doom_10",
+    "level": 25,
+    "title": "Doom applies Mute"
+   },
+   {
+    "name": "special_bonus_unique_doom_11",
+    "level": 25,
+    "title": "Permanent Scorched Earth with 66 Damage"
+   }
+  ],
+  "ancient_apparition": [
+   {
+    "name": "special_bonus_unique_ancient_apparition_7",
+    "level": 10,
+    "title": "+300 Chilling Touch Attack Range"
+   },
+   {
+    "name": "special_bonus_unique_ancient_apparition_cold_feet_distance",
+    "level": 10,
+    "title": "+150 Cold Feet Break Distance"
+   },
+   {
+    "name": "special_bonus_unique_ancient_apparition_bone_chill",
+    "level": 15,
+    "title": "Bone Chill Slows by 2%"
+   },
+   {
+    "name": "special_bonus_unique_ancient_apparition_2",
+    "level": 15,
+    "title": "+65 Chilling Touch Damage"
+   },
+   {
+    "name": "special_bonus_unique_ancient_apparition_ice_vortex_duration",
+    "level": 20,
+    "title": "+4s Ice Blast Frostbitten Duration"
+   },
+   {
+    "name": "special_bonus_unique_ancient_apparition_3",
+    "level": 20,
+    "title": "Cold Feet Leashes"
+   },
+   {
+    "name": "special_bonus_unique_ancient_apparition_1",
+    "level": 25,
+    "title": "450 AoE Cold Feet"
+   },
+   {
+    "name": "special_bonus_unique_ancient_apparition_5",
+    "level": 25,
+    "title": "+4% Ice Blast Kill Threshold"
+   }
+  ],
+  "ursa": [
+   {
+    "name": "special_bonus_unique_ursa_4",
+    "level": 10,
+    "title": "+9s Fury Swipes Reset Time"
+   },
+   {
+    "name": "special_bonus_mp_regen_175",
+    "level": 10,
+    "title": "+1.75 Mana Regen"
+   },
+   {
+    "name": "special_bonus_unique_ursa_maul_health",
+    "level": 15,
+    "title": "+0.5% Maul Health As Damage"
+   },
+   {
+    "name": "special_bonus_unique_ursa_8",
+    "level": 15,
+    "title": "+25% Enrage Status Resistance"
+   },
+   {
+    "name": "special_bonus_unique_ursa_2",
+    "level": 20,
+    "title": "+300 Earthshock Radius"
+   },
+   {
+    "name": "special_bonus_unique_ursa",
+    "level": 20,
+    "title": "+6 Fury Swipes Damage"
+   },
+   {
+    "name": "special_bonus_unique_ursa_3",
+    "level": 25,
+    "title": "Earthshock has 2 Charges"
+   },
+   {
+    "name": "special_bonus_unique_ursa_7",
+    "level": 25,
+    "title": "+3 Overpower Attacks"
+   }
+  ],
+  "spirit_breaker": [
+   {
+    "name": "special_bonus_night_vision_500",
+    "level": 10,
+    "title": "+500 Night Vision"
+   },
+   {
+    "name": "special_bonus_armor_4",
+    "level": 10,
+    "title": "+4 Armor"
+   },
+   {
+    "name": "special_bonus_unique_spirit_breaker_2",
+    "level": 15,
+    "title": "-3s Bulldoze Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_spirit_breaker_increased_charge_speed",
+    "level": 15,
+    "title": "+50 Charge of Darkness Bonus Speed"
+   },
+   {
+    "name": "special_bonus_unique_bull_rush_movement_increase",
+    "level": 20,
+    "title": "+8%/+2% Empowering Haste Movespeed Bonus"
+   },
+   {
+    "name": "special_bonus_unique_spirit_breaker_shield",
+    "level": 20,
+    "title": "Bulldoze 375 All Damage Barrier"
+   },
+   {
+    "name": "special_bonus_unique_spirit_breaker_3",
+    "level": 25,
+    "title": "+20% Greater Bash Damage"
+   },
+   {
+    "name": "special_bonus_unique_spirit_breaker_4",
+    "level": 25,
+    "title": "-4s Charge of Darkness Cooldown"
+   }
+  ],
+  "gyrocopter": [
+   {
+    "name": "special_bonus_unique_gyrocopter_homing_missile_damage",
+    "level": 10,
+    "title": "+25% Homing Missile Damage"
+   },
+   {
+    "name": "special_bonus_hp_175",
+    "level": 10,
+    "title": "+175 Health"
+   },
+   {
+    "name": "special_bonus_unique_gyrocopter_6",
+    "level": 15,
+    "title": "+0.3s Homing Missile Stun Duration"
+   },
+   {
+    "name": "special_bonus_unique_gyrocopter_5",
+    "level": 15,
+    "title": "-10s Call Down Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_gyrocopter_2",
+    "level": 20,
+    "title": "+3 Flak Cannon Attacks"
+   },
+   {
+    "name": "special_bonus_unique_gyrocopter_3",
+    "level": 20,
+    "title": "+14 Rocket Barrage Damage"
+   },
+   {
+    "name": "special_bonus_unique_gyrocopter_1",
+    "level": 25,
+    "title": "-6s Flak Cannon Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_gyrocopter_4",
+    "level": 25,
+    "title": "2x Afterburner Movespeed"
+   }
+  ],
+  "alchemist": [
+   {
+    "name": "special_bonus_unique_alchemist_weaponry_power",
+    "level": 10,
+    "title": "+1% Corrosive Weaponry Slow / Damage Reduction Per Stack"
+   },
+   {
+    "name": "special_bonus_unique_alchemist",
+    "level": 10,
+    "title": "+150 Unstable Concoction Radius"
+   },
+   {
+    "name": "special_bonus_unique_alchemist_5",
+    "level": 15,
+    "title": "+1 Acid Spray Armor Reduction"
+   },
+   {
+    "name": "special_bonus_unique_alchemist_7",
+    "level": 15,
+    "title": "Greevil's Greed provides +3 Damage per stack"
+   },
+   {
+    "name": "special_bonus_unique_alchemist_8",
+    "level": 20,
+    "title": "-0.1s Chemical Rage Base Attack Time"
+   },
+   {
+    "name": "special_bonus_unique_alchemist_2",
+    "level": 20,
+    "title": "+400 Unstable Concoction Max Damage"
+   },
+   {
+    "name": "special_bonus_unique_alchemist_6",
+    "level": 25,
+    "title": "+50 Chemical Rage Movement Speed"
+   },
+   {
+    "name": "special_bonus_unique_alchemist_4",
+    "level": 25,
+    "title": "+50 Chemical Rage Regeneration"
+   }
+  ],
+  "invoker": [
+   {
+    "name": "special_bonus_unique_invoker_ice_wall_dps",
+    "level": 10,
+    "title": "+40 Ice Wall DPS"
+   },
+   {
+    "name": "special_bonus_unique_invoker_3",
+    "level": 10,
+    "title": "-5s Tornado Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_invoker_5",
+    "level": 15,
+    "title": "+25 Alacrity Damage/Speed"
+   },
+   {
+    "name": "special_bonus_unique_invoker_9",
+    "level": 15,
+    "title": "-6s Cold Snap Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_invoker_13",
+    "level": 20,
+    "title": "2x Quas/Wex/Exort Active Bonuses"
+   },
+   {
+    "name": "special_bonus_unique_invoker_forged_spirit_armor_reduction",
+    "level": 20,
+    "title": "+50% Forged Spirit Armor Reduction"
+   },
+   {
+    "name": "special_bonus_unique_invoker_2",
+    "level": 25,
+    "title": "Radial Deafening Blast"
+   },
+   {
+    "name": "special_bonus_unique_invoker_additional_chaos_meteors",
+    "level": 25,
+    "title": "+2 Chaos Meteors"
+   }
+  ],
+  "silencer": [
+   {
+    "name": "special_bonus_attack_speed_25",
+    "level": 10,
+    "title": "+25 Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_silencer_brain_drain_damage",
+    "level": 10,
+    "title": "+7% Suffer In Silence Silenced Target Damage"
+   },
+   {
+    "name": "special_bonus_unique_silencer_7",
+    "level": 15,
+    "title": "-15s Global Silence Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_silencer_arcane_curse_duration",
+    "level": 15,
+    "title": "+2s/+1s Arcane Curse Base/Penalty Duration"
+   },
+   {
+    "name": "special_bonus_unique_silencer_5",
+    "level": 20,
+    "title": "+40s Glaives of Wisdom Int Steal Duration"
+   },
+   {
+    "name": "special_bonus_unique_silencer_4",
+    "level": 20,
+    "title": "250 AoE Last Word"
+   },
+   {
+    "name": "special_bonus_unique_silencer_3",
+    "level": 25,
+    "title": "+30% Glaives of Wisdom Damage"
+   },
+   {
+    "name": "special_bonus_unique_silencer_global_duration",
+    "level": 25,
+    "title": "+2s Global Silence Duration"
+   }
+  ],
+  "obsidian_destroyer": [
+   {
+    "name": "special_bonus_unique_outworld_devourer_astral_castrange",
+    "level": 10,
+    "title": "+100 Astral Imprisonment Cast Range"
+   },
+   {
+    "name": "special_bonus_mp_200",
+    "level": 10,
+    "title": "+200 Mana"
+   },
+   {
+    "name": "special_bonus_unique_outworld_devourer_flux_restore",
+    "level": 15,
+    "title": "+5% Essence Flux Mana Restored"
+   },
+   {
+    "name": "special_bonus_unique_outworld_devourer_3",
+    "level": 15,
+    "title": "+0.8% of Current Mana as Movement Speed"
+   },
+   {
+    "name": "special_bonus_unique_outworld_devourer_barrier",
+    "level": 20,
+    "title": "-7s Objurgation Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_outworld_devourer_4",
+    "level": 20,
+    "title": "+12% Astral Imprisonment Mana Capacity Steal"
+   },
+   {
+    "name": "special_bonus_unique_outworld_devourer",
+    "level": 25,
+    "title": "+1.5% Arcane Orb Damage"
+   },
+   {
+    "name": "special_bonus_unique_outworld_devourer_5",
+    "level": 25,
+    "title": "-60s Sanity's Eclipse Cooldown"
+   }
+  ],
+  "lycan": [
+   {
+    "name": "special_bonus_unique_lycan_howl_armor",
+    "level": 10,
+    "title": "+3 Howl Armor Reduction"
+   },
+   {
+    "name": "special_bonus_unique_lycan_3",
+    "level": 10,
+    "title": "+14 Wolves Damage"
+   },
+   {
+    "name": "special_bonus_unique_lycan_7",
+    "level": 15,
+    "title": "+375 Summon Wolves Health"
+   },
+   {
+    "name": "special_bonus_unique_lycan_8",
+    "level": 15,
+    "title": "-15s Shapeshift Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_lycan_1",
+    "level": 20,
+    "title": "+7s Shapeshift Duration"
+   },
+   {
+    "name": "special_bonus_unique_lycan_4",
+    "level": 20,
+    "title": "+2% Pack Hunter Bonus Damage Per Stack"
+   },
+   {
+    "name": "special_bonus_unique_lycan_5",
+    "level": 25,
+    "title": "Howl Reduces Total Attack Damage"
+   },
+   {
+    "name": "special_bonus_unique_lycan_2",
+    "level": 25,
+    "title": "-25% Summon Wolves BAT"
+   }
+  ],
+  "brewmaster": [
+   {
+    "name": "special_bonus_unique_brewmaster_2",
+    "level": 10,
+    "title": "+10 Brewlings Base Damage"
+   },
+   {
+    "name": "special_bonus_unique_brewmaster_brewed_up_duration",
+    "level": 10,
+    "title": "+2/1s Drunken Brawler Brew Up / Extend Duration"
+   },
+   {
+    "name": "special_bonus_unique_brewmaster_5",
+    "level": 15,
+    "title": "+40% Cinder Brew Damage/Duration"
+   },
+   {
+    "name": "special_bonus_unique_brewmaster",
+    "level": 15,
+    "title": "+600 Brewlings Health"
+   },
+   {
+    "name": "special_bonus_unique_brewmaster_primal_split_cooldown",
+    "level": 20,
+    "title": "-12s Primal Split Cooldown"
+   },
+   {
+    "name": "special_bonus_attack_speed_110",
+    "level": 20,
+    "title": "+110 Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_brewmaster_drunken_brawler_stance_bonus",
+    "level": 25,
+    "title": "1.5x Drunken Brawler Stance Bonuses"
+   },
+   {
+    "name": "special_bonus_unique_brewmaster_4",
+    "level": 25,
+    "title": "Cinder Brew applies Fear when ignited"
+   }
+  ],
+  "shadow_demon": [
+   {
+    "name": "special_bonus_unique_shadow_demon_4",
+    "level": 10,
+    "title": "+15% Shadow Poison Damage"
+   },
+   {
+    "name": "special_bonus_strength_8",
+    "level": 10,
+    "title": "+8 Strength"
+   },
+   {
+    "name": "special_bonus_movement_speed_20",
+    "level": 15,
+    "title": "+20 Movement Speed"
+   },
+   {
+    "name": "special_bonus_unique_shadow_demon_3",
+    "level": 15,
+    "title": "-1s Shadow Poison Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_shadow_demon_disseminate_damage",
+    "level": 20,
+    "title": "+15% Disseminate Shared Damage"
+   },
+   {
+    "name": "special_bonus_unique_shadow_demon_9",
+    "level": 20,
+    "title": "-20s Demonic Purge Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_shadow_demon_purge_poison",
+    "level": 25,
+    "title": "Demonic Purge Applies Shadow Poison"
+   },
+   {
+    "name": "special_bonus_unique_shadow_demon_7",
+    "level": 25,
+    "title": "2 Charges of Disruption"
+   }
+  ],
+  "lone_druid": [
+   {
+    "name": "special_bonus_unique_lone_druid_2",
+    "level": 10,
+    "title": "+5s True Form Duration"
+   },
+   {
+    "name": "special_bonus_unique_lone_druid_1",
+    "level": 10,
+    "title": "+20 Entangle Root Damage Per Second"
+   },
+   {
+    "name": "special_bonus_unique_lone_druid_4",
+    "level": 15,
+    "title": "-4s Savage Roar Cooldown"
+   },
+   {
+    "name": "special_bonus_agility_12",
+    "level": 15,
+    "title": "+12 Agility"
+   },
+   {
+    "name": "special_bonus_unique_lone_druid_savage_roar_aoe",
+    "level": 20,
+    "title": "+125 Savage Roar Radius"
+   },
+   {
+    "name": "special_bonus_attack_speed_55",
+    "level": 20,
+    "title": "+55 Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_lone_druid_8",
+    "level": 25,
+    "title": "True Form provides 70% Slow Resistance"
+   },
+   {
+    "name": "special_bonus_unique_lone_druid_entangle_duration",
+    "level": 25,
+    "title": "+0.6s Entangle Root Duration"
+   }
+  ],
+  "chaos_knight": [
+   {
+    "name": "special_bonus_unique_chaos_knight_6",
+    "level": 10,
+    "title": "+30% Chaos Strike Lifesteal"
+   },
+   {
+    "name": "special_bonus_unique_chaos_knight_2",
+    "level": 10,
+    "title": "+225 Reality Rift Pull Distance"
+   },
+   {
+    "name": "special_bonus_unique_chaos_knight_8",
+    "level": 15,
+    "title": "-3s Chaos Bolt Cooldown"
+   },
+   {
+    "name": "special_bonus_strength_10",
+    "level": 15,
+    "title": "+10 Strength"
+   },
+   {
+    "name": "special_bonus_unique_chaos_knight_3",
+    "level": 20,
+    "title": "+0.6 Min/Max Chaos Bolt Duration"
+   },
+   {
+    "name": "special_bonus_unique_chaos_knight",
+    "level": 20,
+    "title": "Reality Rift Pierces Spell Immunity"
+   },
+   {
+    "name": "special_bonus_unique_chaos_knight_5",
+    "level": 25,
+    "title": "+10% Chaos Strike Chance"
+   },
+   {
+    "name": "special_bonus_unique_chaos_knight_7",
+    "level": 25,
+    "title": "-125% Phantasm Illusion Incoming Damage"
+   }
+  ],
+  "meepo": [
+   {
+    "name": "special_bonus_strength_6",
+    "level": 10,
+    "title": "+6 Strength"
+   },
+   {
+    "name": "special_bonus_unique_meepo_3",
+    "level": 10,
+    "title": "-1.5s Earthbind Cooldown"
+   },
+   {
+    "name": "special_bonus_evasion_15",
+    "level": 15,
+    "title": "+15% Evasion"
+   },
+   {
+    "name": "special_bonus_unique_meepo_2",
+    "level": 15,
+    "title": "+40 Poof Damage"
+   },
+   {
+    "name": "special_bonus_unique_meepo_4",
+    "level": 20,
+    "title": "Earthbind grants True Strike on Targets"
+   },
+   {
+    "name": "special_bonus_unique_meepo_6",
+    "level": 20,
+    "title": "+6 Ransack Health Steal"
+   },
+   {
+    "name": "special_bonus_hp_400",
+    "level": 25,
+    "title": "+400 Health"
+   },
+   {
+    "name": "special_bonus_unique_meepo_poof_cast_point",
+    "level": 25,
+    "title": "-.75s Poof Cast Duration"
+   }
+  ],
+  "treant": [
+   {
+    "name": "special_bonus_unique_treant_8",
+    "level": 10,
+    "title": "+3s Living Armor Duration"
+   },
+   {
+    "name": "special_bonus_attack_base_damage_50",
+    "level": 10,
+    "title": "+50 Base Damage"
+   },
+   {
+    "name": "special_bonus_unique_treant_3",
+    "level": 15,
+    "title": "+10% Leech Seed Damage to Healing"
+   },
+   {
+    "name": "special_bonus_unique_treant_9",
+    "level": 15,
+    "title": "+25 Nature's Grasp Damage"
+   },
+   {
+    "name": "special_bonus_unique_treant_13",
+    "level": 20,
+    "title": "+20 Living Armor Damage Block"
+   },
+   {
+    "name": "special_bonus_unique_treant_2",
+    "level": 20,
+    "title": "+80 Leech Seed Bonus Damage"
+   },
+   {
+    "name": "special_bonus_unique_treant_14",
+    "level": 25,
+    "title": "-5s Leech Seed Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_treant_7",
+    "level": 25,
+    "title": "450 AoE Living Armor"
+   }
+  ],
+  "ogre_magi": [
+   {
+    "name": "special_bonus_unique_ogre_magi_4",
+    "level": 10,
+    "title": "+10 Ignite Burn Damage"
+   },
+   {
+    "name": "special_bonus_unique_ogre_magi_dumb_luck_mana",
+    "level": 10,
+    "title": "+3/0.01 Dumb Luck Mana/Mana Regen Per Strength"
+   },
+   {
+    "name": "special_bonus_attack_damage_80",
+    "level": 15,
+    "title": "+80 Damage"
+   },
+   {
+    "name": "special_bonus_unique_ogre_magi",
+    "level": 15,
+    "title": "+20/35 Bloodlust / Self Attack Speed"
+   },
+   {
+    "name": "special_bonus_strength_25",
+    "level": 20,
+    "title": "+25 Strength"
+   },
+   {
+    "name": "special_bonus_unique_ogre_magi_2",
+    "level": 20,
+    "title": "+125 Fireblast Damage"
+   },
+   {
+    "name": "special_bonus_unique_ogre_magi_3",
+    "level": 25,
+    "title": "17% Fireblast chance on attack"
+   },
+   {
+    "name": "special_bonus_unique_ogre_magi_multicast_chance",
+    "level": 25,
+    "title": "+10% Multicast Chance"
+   }
+  ],
+  "undying": [
+   {
+    "name": "special_bonus_unique_undying_8",
+    "level": 10,
+    "title": "+30 Decay Damage"
+   },
+   {
+    "name": "special_bonus_unique_undying_7",
+    "level": 10,
+    "title": "-15s Tombstone Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_undying_6",
+    "level": 15,
+    "title": "+12 Soul Rip Damage/Heal"
+   },
+   {
+    "name": "special_bonus_unique_undying",
+    "level": 15,
+    "title": "+20 Zombie Damage"
+   },
+   {
+    "name": "special_bonus_unique_undying_2",
+    "level": 20,
+    "title": "-2s Decay Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_undying_5",
+    "level": 20,
+    "title": "+4 Tombstone Pip Health"
+   },
+   {
+    "name": "special_bonus_unique_undying_4",
+    "level": 25,
+    "title": "+50% Flesh Golem Strength Bonus"
+   },
+   {
+    "name": "special_bonus_unique_undying_3",
+    "level": 25,
+    "title": "Tombstone On Death"
+   }
+  ],
+  "rubick": [
+   {
+    "name": "special_bonus_unique_rubick_4",
+    "level": 10,
+    "title": "-2s Telekinesis Cooldown"
+   },
+   {
+    "name": "special_bonus_hp_200",
+    "level": 10,
+    "title": "+200 Health"
+   },
+   {
+    "name": "special_bonus_unique_rubick_6",
+    "level": 15,
+    "title": "-40% Stolen Spells Mana Cost"
+   },
+   {
+    "name": "special_bonus_unique_rubick_3",
+    "level": 15,
+    "title": "-4s Fade Bolt Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_rubick_fade_bolt_spell_reduction",
+    "level": 20,
+    "title": "+12% Fade Bolt Damage Reduction"
+   },
+   {
+    "name": "special_bonus_unique_rubick_8",
+    "level": 20,
+    "title": "Telekinesis Landing Deals 300 Damage"
+   },
+   {
+    "name": "special_bonus_unique_rubick_curiosity_factor",
+    "level": 25,
+    "title": "1.5x Curiosity Bonuses"
+   },
+   {
+    "name": "special_bonus_unique_rubick_5",
+    "level": 25,
+    "title": "+30% Spell Amp For Stolen Spells"
+   }
+  ],
+  "disruptor": [
+   {
+    "name": "special_bonus_movement_speed_20",
+    "level": 10,
+    "title": "+20 Movement Speed"
+   },
+   {
+    "name": "special_bonus_unique_disruptor_consecutive_strike_damage",
+    "level": 10,
+    "title": "+15 Thunder Strike Damage per Strike"
+   },
+   {
+    "name": "special_bonus_unique_disruptor_9",
+    "level": 15,
+    "title": "+15%/300 Glimpse Distance To Damage/Max"
+   },
+   {
+    "name": "special_bonus_unique_disruptor",
+    "level": 15,
+    "title": "+60 Static Storm Max DPS"
+   },
+   {
+    "name": "special_bonus_unique_disruptor_5",
+    "level": 20,
+    "title": "+1s Kinetic Field Duration"
+   },
+   {
+    "name": "special_bonus_unique_disruptor_8",
+    "level": 20,
+    "title": "+75 Static Storm Radius"
+   },
+   {
+    "name": "special_bonus_unique_disruptor_4",
+    "level": 25,
+    "title": "2 Glimpse Charges"
+   },
+   {
+    "name": "special_bonus_unique_disruptor_thunder_strike_strikes",
+    "level": 25,
+    "title": "+6 Thunder Strike Strikes"
+   }
+  ],
+  "nyx_assassin": [
+   {
+    "name": "special_bonus_unique_nyx_4",
+    "level": 10,
+    "title": "+25% Spiked Carapace Damage Reflect"
+   },
+   {
+    "name": "special_bonus_unique_nyx_3",
+    "level": 10,
+    "title": "+0.2s Impale Stun Duration"
+   },
+   {
+    "name": "special_bonus_unique_nyx_vendetta_damage",
+    "level": 15,
+    "title": "+50 Vendetta Damage"
+   },
+   {
+    "name": "special_bonus_unique_nyx_jolt_cooldown",
+    "level": 15,
+    "title": "-3s Mind Flare Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_nyx_6",
+    "level": 20,
+    "title": "+0.6s Spiked Carapace Stun Duration"
+   },
+   {
+    "name": "special_bonus_unique_nyx_2",
+    "level": 20,
+    "title": "+140 Impale Damage"
+   },
+   {
+    "name": "special_bonus_unique_nyx_assassin_scarab_metabolism",
+    "level": 25,
+    "title": "Permanent 2x Scarab Metabolism"
+   },
+   {
+    "name": "special_bonus_agility_80",
+    "level": 25,
+    "title": "+80 Agility"
+   }
+  ],
+  "naga_siren": [
+   {
+    "name": "special_bonus_unique_naga_siren_reel_in_speed",
+    "level": 10,
+    "title": "+125 Reel In Pull Speed"
+   },
+   {
+    "name": "special_bonus_unique_naga_siren_2",
+    "level": 10,
+    "title": "+30% Rip Tide Damage"
+   },
+   {
+    "name": "special_bonus_unique_naga_siren_4",
+    "level": 15,
+    "title": "+10% Mirror Image Damage"
+   },
+   {
+    "name": "special_bonus_unique_naga_siren_eelskin_evasion",
+    "level": 15,
+    "title": "+3% Eelskin Evasion Per Naga"
+   },
+   {
+    "name": "special_bonus_unique_naga_siren_5",
+    "level": 20,
+    "title": "-25s Song of the Siren Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_naga_siren_6",
+    "level": 20,
+    "title": "-6s Mirror Image Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_naga_siren",
+    "level": 25,
+    "title": "+1 Mirror Image Illusion"
+   },
+   {
+    "name": "special_bonus_agility_25",
+    "level": 25,
+    "title": "+25 Agility"
+   }
+  ],
+  "keeper_of_the_light": [
+   {
+    "name": "special_bonus_unique_keeper_of_the_light_8",
+    "level": 10,
+    "title": "+40% Blinding Light Miss"
+   },
+   {
+    "name": "special_bonus_unique_keeper_of_the_light_illuminate_cooldown",
+    "level": 10,
+    "title": "-2s Illuminate Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_keeper_of_the_light_11",
+    "level": 15,
+    "title": "+25% Spirit Form Bright Speed Bonus"
+   },
+   {
+    "name": "special_bonus_unique_keeper_of_the_light_5",
+    "level": 15,
+    "title": "+90 Blinding Light Damage"
+   },
+   {
+    "name": "special_bonus_unique_keeper_of_the_light_2",
+    "level": 20,
+    "title": "+15s Spirit Form Duration"
+   },
+   {
+    "name": "special_bonus_unique_keeper_of_the_light_3",
+    "level": 20,
+    "title": "+8% Solar Bind Magic Resistance Reduction"
+   },
+   {
+    "name": "special_bonus_unique_keeper_of_the_light_14",
+    "level": 25,
+    "title": "Chakra Magic Strong Dispels"
+   },
+   {
+    "name": "special_bonus_unique_keeper_of_the_light",
+    "level": 25,
+    "title": "+175 Illuminate Damage"
+   }
+  ],
+  "wisp": [
+   {
+    "name": "special_bonus_unique_wisp_overcharge_duration",
+    "level": 10,
+    "title": "+1s Overcharge Duration"
+   },
+   {
+    "name": "special_bonus_strength_8",
+    "level": 10,
+    "title": "+8 Strength"
+   },
+   {
+    "name": "special_bonus_unique_wisp_3",
+    "level": 15,
+    "title": "+5% Tether Movement Speed"
+   },
+   {
+    "name": "special_bonus_unique_wisp",
+    "level": 15,
+    "title": "+40% Spirits Damage"
+   },
+   {
+    "name": "special_bonus_unique_wisp_10",
+    "level": 20,
+    "title": "+0.2% Overcharge Max HP Regen Bonus"
+   },
+   {
+    "name": "special_bonus_unique_wisp_6",
+    "level": 20,
+    "title": "-30s Relocate Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_wisp_relocate_delay",
+    "level": 25,
+    "title": "-2.0s Relocate Cast Delay"
+   },
+   {
+    "name": "special_bonus_unique_wisp_4",
+    "level": 25,
+    "title": "Attack Tethered Ally's Target (50% damage)"
+   }
+  ],
+  "visage": [
+   {
+    "name": "special_bonus_unique_visage_soul_assumption_cooldown",
+    "level": 10,
+    "title": "-1s Soul Assumption Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_visage_7",
+    "level": 10,
+    "title": "+6 Visage and Familiars Base Damage"
+   },
+   {
+    "name": "special_bonus_unique_visage_grave_chill_duration",
+    "level": 15,
+    "title": "+2s Grave Chill Duration"
+   },
+   {
+    "name": "special_bonus_unique_visage_3",
+    "level": 15,
+    "title": "Soul Assumption Hits 3 Targets"
+   },
+   {
+    "name": "special_bonus_unique_visage_4",
+    "level": 20,
+    "title": "+30 Soul Assumption Damage Per Charge"
+   },
+   {
+    "name": "special_bonus_unique_visage_1",
+    "level": 20,
+    "title": "+1 Armor Corruption to Visage and Familiars"
+   },
+   {
+    "name": "special_bonus_unique_visage_cloak_recovery_time",
+    "level": 25,
+    "title": "-2s Gravekeeper's Cloak Recovery Time"
+   },
+   {
+    "name": "special_bonus_unique_visage_6",
+    "level": 25,
+    "title": "+1 Familiar"
+   }
+  ],
+  "slark": [
+   {
+    "name": "special_bonus_unique_slark_6",
+    "level": 10,
+    "title": "-0.75s Dark Pact Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_slark",
+    "level": 10,
+    "title": "+0.5s Pounce Leash"
+   },
+   {
+    "name": "special_bonus_unique_slark_2",
+    "level": 15,
+    "title": "+70 Dark Pact Damage"
+   },
+   {
+    "name": "special_bonus_unique_slark_8",
+    "level": 15,
+    "title": "+30 Shadow Dance Regen"
+   },
+   {
+    "name": "special_bonus_unique_slark_4",
+    "level": 20,
+    "title": "+20s Essence Shift Duration"
+   },
+   {
+    "name": "special_bonus_unique_slark_7",
+    "level": 20,
+    "title": "+100 Shadow Dance Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_slark_3",
+    "level": 25,
+    "title": "+1.25s Shadow Dance Duration"
+   },
+   {
+    "name": "special_bonus_unique_slark_5",
+    "level": 25,
+    "title": "+1 Agility gain/stolen per Essence Shift Stack"
+   }
+  ],
+  "medusa": [
+   {
+    "name": "special_bonus_unique_medusa_gorgons_grasp_duration",
+    "level": 10,
+    "title": "+0.4s Gorgon's Grasp Duration"
+   },
+   {
+    "name": "special_bonus_unique_medusa_8",
+    "level": 10,
+    "title": "+12% Stone Gaze Bonus Physical Damage"
+   },
+   {
+    "name": "special_bonus_unique_medusa_gorgons_grasp_radius",
+    "level": 15,
+    "title": "+50 Gorgon's Grasp Initial Radius"
+   },
+   {
+    "name": "special_bonus_unique_medusa_5",
+    "level": 15,
+    "title": "-4s Mystic Snake Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_medusa_snake_damage",
+    "level": 20,
+    "title": "+40% Mystic Snake Damage / Mana Gain"
+   },
+   {
+    "name": "special_bonus_unique_medusa_2",
+    "level": 20,
+    "title": "+12% Split Shot Outgoing Damage"
+   },
+   {
+    "name": "special_bonus_unique_medusa",
+    "level": 25,
+    "title": "+3s Stone Gaze Duration"
+   },
+   {
+    "name": "special_bonus_intelligence_40",
+    "level": 25,
+    "title": "+40 Intelligence"
+   }
+  ],
+  "troll_warlord": [
+   {
+    "name": "special_bonus_unique_troll_warlord_whirling_axes_debuff_duration",
+    "level": 10,
+    "title": "+2.5s Whirling Axes Debuff Duration"
+   },
+   {
+    "name": "special_bonus_unique_troll_warlord_2",
+    "level": 10,
+    "title": "+20 Berserker's Rage Movement Speed"
+   },
+   {
+    "name": "special_bonus_unique_troll_warlord_5",
+    "level": 15,
+    "title": "+4 Fervor Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_troll_warlord",
+    "level": 15,
+    "title": "+1s Battle Trance Duration"
+   },
+   {
+    "name": "special_bonus_unique_troll_warlord_battle_trance_movespeed",
+    "level": 20,
+    "title": "Allies Receive Battle Trance Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_troll_warlord_3",
+    "level": 20,
+    "title": "+160 Whirling Axes Damage"
+   },
+   {
+    "name": "special_bonus_unique_troll_warlord_6",
+    "level": 25,
+    "title": "Whirling Axes Pierce Magic Immunity"
+   },
+   {
+    "name": "special_bonus_unique_troll_warlord_4",
+    "level": 25,
+    "title": "Battle Trance Strong Dispels"
+   }
+  ],
+  "centaur": [
+   {
+    "name": "special_bonus_hp_regen_4_5",
+    "level": 10,
+    "title": "+4.5 Health Regen"
+   },
+   {
+    "name": "special_bonus_movement_speed_15",
+    "level": 10,
+    "title": "+15 Movement Speed"
+   },
+   {
+    "name": "special_bonus_strength_10",
+    "level": 15,
+    "title": "+10 Strength"
+   },
+   {
+    "name": "special_bonus_unique_centaur_4",
+    "level": 15,
+    "title": "+25% Double Edge Strength Damage"
+   },
+   {
+    "name": "special_bonus_unique_centaur_3",
+    "level": 20,
+    "title": "+45 Retaliate Damage"
+   },
+   {
+    "name": "special_bonus_unique_centaur_5",
+    "level": 20,
+    "title": "-30s Stampede Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_centaur_1",
+    "level": 25,
+    "title": "Gains Retaliate Aura"
+   },
+   {
+    "name": "special_bonus_unique_centaur_2",
+    "level": 25,
+    "title": "+1.0s Hoof Stomp Duration"
+   }
+  ],
+  "magnataur": [
+   {
+    "name": "special_bonus_mp_regen_150",
+    "level": 10,
+    "title": "+1.5 Mana Regen"
+   },
+   {
+    "name": "special_bonus_unique_magnus_6",
+    "level": 10,
+    "title": "+1.25s Skewer Slow Duration"
+   },
+   {
+    "name": "special_bonus_unique_magnus_reverse_polarity_stats",
+    "level": 15,
+    "title": "+14 All Attributes per hero hit with Reverse Polarity"
+   },
+   {
+    "name": "special_bonus_unique_magnus_7",
+    "level": 15,
+    "title": "-5s Skewer Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_magnus",
+    "level": 20,
+    "title": "+125 Shockwave Damage"
+   },
+   {
+    "name": "special_bonus_unique_magnus_skewer_damage_distance",
+    "level": 20,
+    "title": "+15% Skewer Damage Per Distance Travelled"
+   },
+   {
+    "name": "special_bonus_unique_magnus_2",
+    "level": 25,
+    "title": "Shockwave Returns to Magnus"
+   },
+   {
+    "name": "special_bonus_unique_magnus_5",
+    "level": 25,
+    "title": "+0.8s Reverse Polarity Stun Duration"
+   }
+  ],
+  "shredder": [
+   {
+    "name": "special_bonus_unique_timbersaw_reactive_armor_regen_per_stack",
+    "level": 10,
+    "title": "+0.25 Reactive Armor Regeneration Per Stack"
+   },
+   {
+    "name": "special_bonus_mp_regen_150",
+    "level": 10,
+    "title": "+1.5 Mana Regen"
+   },
+   {
+    "name": "special_bonus_unique_timbersaw_5",
+    "level": 15,
+    "title": "+2% Whirling Death Stat Loss"
+   },
+   {
+    "name": "special_bonus_unique_timbersaw_2",
+    "level": 15,
+    "title": "+6 Max / +1 Hero Attack Reactive Armor Stacks"
+   },
+   {
+    "name": "special_bonus_unique_timbersaw_exposure_therapy_health",
+    "level": 20,
+    "title": "Exposure Therapy Heals for 12 HP Per Tree Destroyed"
+   },
+   {
+    "name": "special_bonus_unique_timbersaw_4",
+    "level": 20,
+    "title": "+6% Chakram Slow"
+   },
+   {
+    "name": "special_bonus_unique_timbersaw",
+    "level": 25,
+    "title": "+65 Whirling Death Tree Bonus Damage"
+   },
+   {
+    "name": "special_bonus_unique_timbersaw_3",
+    "level": 25,
+    "title": "+75% Timber Chain Range/Projectile Speed"
+   }
+  ],
+  "bristleback": [
+   {
+    "name": "special_bonus_attack_speed_25",
+    "level": 10,
+    "title": "+25 Attack Speed"
+   },
+   {
+    "name": "special_bonus_mp_regen_150",
+    "level": 10,
+    "title": "+1.5 Mana Regen"
+   },
+   {
+    "name": "special_bonus_unique_bristleback_5",
+    "level": 15,
+    "title": "+250 Goo Cast Range"
+   },
+   {
+    "name": "special_bonus_unique_bristleback_6",
+    "level": 15,
+    "title": "+8%/4% Bristleback Back/Side Damage Reduction"
+   },
+   {
+    "name": "special_bonus_hp_regen_25",
+    "level": 20,
+    "title": "+25 Health Regen"
+   },
+   {
+    "name": "special_bonus_unique_bristleback_2",
+    "level": 20,
+    "title": "+20 Quill Stack Damage"
+   },
+   {
+    "name": "special_bonus_unique_bristleback",
+    "level": 25,
+    "title": "-35 Bristleback Damage Threshold"
+   },
+   {
+    "name": "special_bonus_unique_bristleback_3",
+    "level": 25,
+    "title": "+18 Warpath Damage Per Stack"
+   }
+  ],
+  "tusk": [
+   {
+    "name": "special_bonus_unique_tusk_3",
+    "level": 10,
+    "title": "+2s Tag Team Duration"
+   },
+   {
+    "name": "special_bonus_unique_tusk_7",
+    "level": 10,
+    "title": "+0.75s Walrus Punch Stun Duration"
+   },
+   {
+    "name": "special_bonus_hp_325",
+    "level": 15,
+    "title": "+325 Health"
+   },
+   {
+    "name": "special_bonus_unique_tusk_2",
+    "level": 15,
+    "title": "+120 Snowball Damage"
+   },
+   {
+    "name": "special_bonus_unique_tusk_6",
+    "level": 20,
+    "title": "-6s Snowball Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_tusk",
+    "level": 20,
+    "title": "+75% Walrus Punch Crit"
+   },
+   {
+    "name": "special_bonus_unique_tusk_shard_dps",
+    "level": 25,
+    "title": "Ice Shards slow by 50% and deal 110 DPS"
+   },
+   {
+    "name": "special_bonus_unique_tusk_4",
+    "level": 25,
+    "title": "12% Chance Walrus Punch"
+   }
+  ],
+  "skywrath_mage": [
+   {
+    "name": "special_bonus_unique_skywrath_scion_shield_barrier",
+    "level": 10,
+    "title": "+5 Shield Of The Scion Barrier"
+   },
+   {
+    "name": "special_bonus_unique_skywrath_6",
+    "level": 10,
+    "title": "+125 Arcane Bolt Cast Range"
+   },
+   {
+    "name": "special_bonus_unique_skywrath",
+    "level": 15,
+    "title": "-5s Ancient Seal Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_skywrath_concussive_shot_slow",
+    "level": 15,
+    "title": "+25% Concussive Shot Slow"
+   },
+   {
+    "name": "special_bonus_unique_skywrath_4",
+    "level": 20,
+    "title": "Global Concussive Shot"
+   },
+   {
+    "name": "special_bonus_unique_skywrath_3",
+    "level": 20,
+    "title": "-8% Ancient Seal Increased Magic Damage"
+   },
+   {
+    "name": "special_bonus_unique_skywrath_2",
+    "level": 25,
+    "title": "+1.5x Arcane Bolt Int Multiplier"
+   },
+   {
+    "name": "special_bonus_unique_skywrath_5",
+    "level": 25,
+    "title": "+350 Mystic Flare Damage"
+   }
+  ],
+  "abaddon": [
+   {
+    "name": "special_bonus_unique_abaddon_5",
+    "level": 10,
+    "title": "+20 Curse of Avernus DPS"
+   },
+   {
+    "name": "special_bonus_unique_abaddon_7",
+    "level": 10,
+    "title": "+125 Mist Coil Cast Range"
+   },
+   {
+    "name": "special_bonus_unique_abaddon_6",
+    "level": 15,
+    "title": "+10% Withering Mist Health Restoration Reduction"
+   },
+   {
+    "name": "special_bonus_unique_abaddon_borrowed_time_cd",
+    "level": 15,
+    "title": "-10s Borrowed Time Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_abaddon",
+    "level": 20,
+    "title": "+80 Aphotic Shield Barrier Amount"
+   },
+   {
+    "name": "special_bonus_unique_abaddon_4",
+    "level": 20,
+    "title": "+2s Borrowed Time Duration"
+   },
+   {
+    "name": "special_bonus_unique_abaddon_3",
+    "level": 25,
+    "title": "+50 Curse of Avernus Attack Speed Bonus"
+   },
+   {
+    "name": "special_bonus_unique_abaddon_2",
+    "level": 25,
+    "title": "2 Aphotic Shield Charges"
+   }
+  ],
+  "elder_titan": [
+   {
+    "name": "special_bonus_cleave_40",
+    "level": 10,
+    "title": "+40% Cleave"
+   },
+   {
+    "name": "special_bonus_unique_elder_titan_2",
+    "level": 10,
+    "title": "+65 Echo Stomp Damage"
+   },
+   {
+    "name": "special_bonus_unique_elder_titan_bonus_spirit_speed",
+    "level": 15,
+    "title": "+3.5% Astral Spirit Bonus Move Speed Per Hero"
+   },
+   {
+    "name": "special_bonus_unique_elder_titan_4",
+    "level": 15,
+    "title": "+210 Echo Stomp Wake Damage"
+   },
+   {
+    "name": "special_bonus_unique_elder_titan",
+    "level": 20,
+    "title": "+30 Astral Spirit Bonus Damage per Hero"
+   },
+   {
+    "name": "special_bonus_unique_elder_titan_5",
+    "level": 20,
+    "title": "+150 Natural Order Radius"
+   },
+   {
+    "name": "special_bonus_unique_elder_titan_3",
+    "level": 25,
+    "title": "-60s Earth Splitter Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_elder_titan_momentum_attack_speed",
+    "level": 25,
+    "title": "40% of Bonus Movement Speed as Attack Speed"
+   }
+  ],
+  "legion_commander": [
+   {
+    "name": "special_bonus_unique_legion_commander_overwhelming_odds_attack_speed",
+    "level": 10,
+    "title": "+30 Overwhelming Odds Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_legion_commander_outfight_them_armor",
+    "level": 10,
+    "title": "+1 Outfight Them! Armor"
+   },
+   {
+    "name": "special_bonus_unique_legion_commander_6",
+    "level": 15,
+    "title": "+40 Press The Attack HP Regen"
+   },
+   {
+    "name": "special_bonus_unique_legion_commander_4",
+    "level": 15,
+    "title": "+35 Overwhelming Odds Damage per Hero"
+   },
+   {
+    "name": "special_bonus_unique_legion_commander_duel_duration",
+    "level": 20,
+    "title": "+0.75s Duel Duration"
+   },
+   {
+    "name": "special_bonus_unique_legion_commander_3",
+    "level": 20,
+    "title": "-1 Moment of Courage Attacks To Trigger"
+   },
+   {
+    "name": "special_bonus_unique_legion_commander_moment_of_courage_crit",
+    "level": 25,
+    "title": "Moment of Courage Has a 180% Critical Strike"
+   },
+   {
+    "name": "special_bonus_unique_legion_commander_duel_refresh_on_victory",
+    "level": 25,
+    "title": "Duel Advances Cooldown by 25s On Victory"
+   }
+  ],
+  "ember_spirit": [
+   {
+    "name": "special_bonus_attack_damage_12",
+    "level": 10,
+    "title": "+12 Damage"
+   },
+   {
+    "name": "special_bonus_unique_ember_spirit_1",
+    "level": 10,
+    "title": "+165 Flame Guard Barrier Amount"
+   },
+   {
+    "name": "special_bonus_unique_ember_spirit_3",
+    "level": 15,
+    "title": "+70% Flame Guard Damage Per Second"
+   },
+   {
+    "name": "special_bonus_unique_ember_spirit_2",
+    "level": 15,
+    "title": "+0.8s Searing Chains Duration"
+   },
+   {
+    "name": "special_bonus_unique_ember_spirit_6",
+    "level": 20,
+    "title": "+45 Sleight of Fist Hero Damage"
+   },
+   {
+    "name": "special_bonus_unique_ember_spirit_chains_dps",
+    "level": 20,
+    "title": "+50 Searing Chains Damage"
+   },
+   {
+    "name": "special_bonus_unique_ember_spirit_4",
+    "level": 25,
+    "title": "2 Sleight of Fist Charges"
+   },
+   {
+    "name": "special_bonus_unique_ember_spirit_5",
+    "level": 25,
+    "title": "-12s Remnant Charge Restore Time"
+   }
+  ],
+  "earth_spirit": [
+   {
+    "name": "special_bonus_unique_earth_spirit_7",
+    "level": 10,
+    "title": "-2.0s Boulder Smash Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_earth_spirit_4",
+    "level": 10,
+    "title": "+150 Rolling Boulder Distance"
+   },
+   {
+    "name": "special_bonus_unique_earth_spirit_rolling_boulder_stun",
+    "level": 15,
+    "title": "+0.4s Rolling Boulder Stun Duration"
+   },
+   {
+    "name": "special_bonus_unique_earth_spirit_6",
+    "level": 15,
+    "title": "+80 Boulder Smash Damage"
+   },
+   {
+    "name": "special_bonus_unique_earth_spirit_8",
+    "level": 20,
+    "title": "+35 Magnetize Damage Per Second"
+   },
+   {
+    "name": "special_bonus_unique_earth_spirit_5",
+    "level": 20,
+    "title": "+225 Geomagnetic Grip Remnant Damage"
+   },
+   {
+    "name": "special_bonus_unique_earth_spirit_2",
+    "level": 25,
+    "title": "Earth Spirit Magnetizes himself"
+   },
+   {
+    "name": "special_bonus_unique_earth_spirit",
+    "level": 25,
+    "title": "+250% Rolling Boulder Damage from Strength"
+   }
+  ],
+  "terrorblade": [
+   {
+    "name": "special_bonus_unique_terrorblade_2",
+    "level": 10,
+    "title": "+1s Reflection Duration"
+   },
+   {
+    "name": "special_bonus_unique_terrorblade_4",
+    "level": 10,
+    "title": "-2s Conjure Image Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_terrorblade_metamorphosis_cooldown",
+    "level": 15,
+    "title": "-10s Metamorphosis Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_terrorblade_sunder_hp_threshold",
+    "level": 15,
+    "title": "-25% Sunder Minimum HP Swap"
+   },
+   {
+    "name": "special_bonus_all_stats_10",
+    "level": 20,
+    "title": "+10 All Attributes"
+   },
+   {
+    "name": "special_bonus_unique_terrorblade_5",
+    "level": 20,
+    "title": "+8s Conjure Image Duration"
+   },
+   {
+    "name": "special_bonus_unique_terrorblade",
+    "level": 25,
+    "title": "-30s Sunder Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_terrorblade_3",
+    "level": 25,
+    "title": "+30s Metamorphosis Duration"
+   }
+  ],
+  "phoenix": [
+   {
+    "name": "special_bonus_unique_phoenix_6",
+    "level": 10,
+    "title": "+25% Icarus Dive Slow"
+   },
+   {
+    "name": "special_bonus_unique_phoenix_dying_light_damage",
+    "level": 10,
+    "title": "+1% Dying Light Missing Health as Damage"
+   },
+   {
+    "name": "special_bonus_unique_phoenix_3",
+    "level": 15,
+    "title": "+20 Fire Spirits Damage Per Second"
+   },
+   {
+    "name": "special_bonus_hp_regen_25",
+    "level": 15,
+    "title": "+25 Health Regen"
+   },
+   {
+    "name": "special_bonus_unique_phoenix_5",
+    "level": 20,
+    "title": "+1.25% Max Health Sun Ray Damage"
+   },
+   {
+    "name": "special_bonus_unique_phoenix_2",
+    "level": 20,
+    "title": "+0.6s Supernova Stun Duration"
+   },
+   {
+    "name": "special_bonus_unique_phoenix_1",
+    "level": 25,
+    "title": "+2 Supernova Pip Health"
+   },
+   {
+    "name": "special_bonus_unique_phoenix_4",
+    "level": 25,
+    "title": "+1000 Icarus Dive Cast Range"
+   }
+  ],
+  "oracle": [
+   {
+    "name": "special_bonus_unique_oracle_2",
+    "level": 10,
+    "title": "+0.5s Fortune's End Duration"
+   },
+   {
+    "name": "special_bonus_unique_oracle_9",
+    "level": 10,
+    "title": "+8 Armor False Promise"
+   },
+   {
+    "name": "special_bonus_unique_oracle_3",
+    "level": 15,
+    "title": "+100 Fortune's End Radius"
+   },
+   {
+    "name": "special_bonus_unique_oracle_8",
+    "level": 15,
+    "title": "+25% Purifying Flames Enemy Damage"
+   },
+   {
+    "name": "special_bonus_unique_oracle_6",
+    "level": 20,
+    "title": "-20s False Promise Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_oracle_5",
+    "level": 20,
+    "title": "-1s Purifying Flames Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_oracle_7",
+    "level": 25,
+    "title": "Fortune's End constantly Dispels"
+   },
+   {
+    "name": "special_bonus_unique_oracle",
+    "level": 25,
+    "title": "+1.5s False Promise Duration"
+   }
+  ],
+  "techies": [
+   {
+    "name": "special_bonus_unique_techies_6",
+    "level": 10,
+    "title": "+1 Proximity Mines Max Charges"
+   },
+   {
+    "name": "special_bonus_mp_150",
+    "level": 10,
+    "title": "+150 Mana"
+   },
+   {
+    "name": "special_bonus_unique_techies",
+    "level": 15,
+    "title": "+175 Blast Off! Damage"
+   },
+   {
+    "name": "special_bonus_unique_techies_tazer_duration",
+    "level": 15,
+    "title": "+25% Reactive Tazer Buff and Disarm Duration"
+   },
+   {
+    "name": "special_bonus_unique_techies_2",
+    "level": 20,
+    "title": "+160 Sticky Bomb Damage"
+   },
+   {
+    "name": "special_bonus_unique_techies_5",
+    "level": 20,
+    "title": "-15s Blast Off! Cooldown"
+   },
+   {
+    "name": "special_bonus_attack_damage_253",
+    "level": 25,
+    "title": "+253 Damage"
+   },
+   {
+    "name": "special_bonus_unique_techies_4",
+    "level": 25,
+    "title": "Sticky Bomb 1.5s Stun on Explosion"
+   }
+  ],
+  "winter_wyvern": [
+   {
+    "name": "special_bonus_unique_winter_wyvern_5",
+    "level": 10,
+    "title": "+15 Cold Embrace Base Heal Per Second"
+   },
+   {
+    "name": "special_bonus_attack_damage_30",
+    "level": 10,
+    "title": "+30 Damage"
+   },
+   {
+    "name": "special_bonus_unique_winter_wyvern_6",
+    "level": 15,
+    "title": "+3s Arctic Burn Debuff Duration"
+   },
+   {
+    "name": "special_bonus_unique_winter_wyvern_2",
+    "level": 15,
+    "title": "+175 Splinter Blast Shatter Radius"
+   },
+   {
+    "name": "special_bonus_unique_winter_wyvern_1",
+    "level": 20,
+    "title": "+10% Arctic Burn Slow"
+   },
+   {
+    "name": "special_bonus_unique_winter_wyvern_7",
+    "level": 20,
+    "title": "+90 Splinter Blast Damage"
+   },
+   {
+    "name": "special_bonus_unique_winter_wyvern_3",
+    "level": 25,
+    "title": "+60 Winter's Curse Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_winter_wyvern_4",
+    "level": 25,
+    "title": "Splinter Blast 1s Stun"
+   }
+  ],
+  "arc_warden": [
+   {
+    "name": "special_bonus_unique_arc_warden_5",
+    "level": 10,
+    "title": "+200 Flux Cast Range"
+   },
+   {
+    "name": "special_bonus_hp_200",
+    "level": 10,
+    "title": "+200 Health"
+   },
+   {
+    "name": "special_bonus_unique_arc_warden_4",
+    "level": 15,
+    "title": "+20% Flux Slow"
+   },
+   {
+    "name": "special_bonus_unique_arc_warden_3",
+    "level": 15,
+    "title": "+25 Magnetic Field Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_arc_warden_7",
+    "level": 20,
+    "title": "+30s Spark Wraith Duration"
+   },
+   {
+    "name": "special_bonus_all_stats_7",
+    "level": 20,
+    "title": "+7 All Attributes"
+   },
+   {
+    "name": "special_bonus_unique_arc_warden_9",
+    "level": 25,
+    "title": "-4s Magnetic Field Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_arc_warden",
+    "level": 25,
+    "title": "+240 Spark Wraith Damage"
+   }
+  ],
+  "abyssal_underlord": [
+   {
+    "name": "special_bonus_unique_underlord_7",
+    "level": 10,
+    "title": "+5% Invading Force Movement Bonus/Barrier"
+   },
+   {
+    "name": "special_bonus_unique_underlord_8",
+    "level": 10,
+    "title": "+15s Atrophy Aura Duration"
+   },
+   {
+    "name": "special_bonus_unique_underlord_6",
+    "level": 15,
+    "title": "Pit of Malice Slows by 20%"
+   },
+   {
+    "name": "special_bonus_unique_underlord_5",
+    "level": 15,
+    "title": "-5s Firestorm Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_underlord_4",
+    "level": 20,
+    "title": "+0.6% Firestorm Burn Damage"
+   },
+   {
+    "name": "special_bonus_unique_underlord_3",
+    "level": 20,
+    "title": "+10% Atrophy Aura Attack Damage Reduction/Gain"
+   },
+   {
+    "name": "special_bonus_unique_underlord",
+    "level": 25,
+    "title": "+0.4s Pit of Malice Root"
+   },
+   {
+    "name": "special_bonus_unique_underlord_9",
+    "level": 25,
+    "title": "160 DPS in 700 Radius Around Fiend's Gate"
+   }
+  ],
+  "monkey_king": [
+   {
+    "name": "special_bonus_unique_monkey_king_7",
+    "level": 10,
+    "title": "+200 Tree Dance Cast Range"
+   },
+   {
+    "name": "special_bonus_unique_monkey_king_9",
+    "level": 10,
+    "title": "+0.25s Boundless Strike Stun Duration"
+   },
+   {
+    "name": "special_bonus_unique_monkey_king_8",
+    "level": 15,
+    "title": "0 Cooldown Primal Spring"
+   },
+   {
+    "name": "special_bonus_unique_monkey_king_2",
+    "level": 15,
+    "title": "+110 Jingu Mastery Damage"
+   },
+   {
+    "name": "special_bonus_unique_monkey_king_3",
+    "level": 20,
+    "title": "Jingu Mastery Undispellable"
+   },
+   {
+    "name": "special_bonus_unique_monkey_king_10",
+    "level": 20,
+    "title": "+60% Boundless Strike Critical Damage"
+   },
+   {
+    "name": "special_bonus_unique_monkey_king_11",
+    "level": 25,
+    "title": "-1 Jingu Mastery Required Hits"
+   },
+   {
+    "name": "special_bonus_unique_monkey_king_6",
+    "level": 25,
+    "title": "Additional Wukong's Command Ring"
+   }
+  ],
+  "pangolier": [
+   {
+    "name": "special_bonus_unique_pangolier_luckyshot_armor",
+    "level": 10,
+    "title": "+2 Lucky Shot Armor Reduction"
+   },
+   {
+    "name": "special_bonus_unique_pangolier",
+    "level": 10,
+    "title": "+200 Swashbuckle Slash Range"
+   },
+   {
+    "name": "special_bonus_unique_pangolier_4",
+    "level": 15,
+    "title": "-2s Swashbuckle Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_pangolier_shield_crash_herostacks",
+    "level": 15,
+    "title": "+125 Shield Crash Barrier"
+   },
+   {
+    "name": "special_bonus_unique_pangolier_6",
+    "level": 20,
+    "title": "+2s Rolling Thunder Duration"
+   },
+   {
+    "name": "special_bonus_unique_pangolier_shield_crash_cooldown",
+    "level": 20,
+    "title": "-1.5s Shield Crash Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_pangolier_3",
+    "level": 25,
+    "title": "+20% Attack Damage as Swashbuckle Damage"
+   },
+   {
+    "name": "special_bonus_unique_pangolier_5",
+    "level": 25,
+    "title": "-15s Rolling Thunder Cooldown"
+   }
+  ],
+  "dark_willow": [
+   {
+    "name": "special_bonus_unique_dark_willow_6",
+    "level": 10,
+    "title": "+1.0s Bedlam Duration"
+   },
+   {
+    "name": "special_bonus_intelligence_12",
+    "level": 10,
+    "title": "+12 Intelligence"
+   },
+   {
+    "name": "special_bonus_unique_dark_willow_4",
+    "level": 15,
+    "title": "+30 Bedlam Damage"
+   },
+   {
+    "name": "special_bonus_unique_dark_willow_7",
+    "level": 15,
+    "title": "-20s Terrorize Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_dark_willow_1",
+    "level": 20,
+    "title": "+1.5s Shadow Realm Duration"
+   },
+   {
+    "name": "special_bonus_unique_dark_willow_3",
+    "level": 20,
+    "title": "-7s Bramble Maze CD"
+   },
+   {
+    "name": "special_bonus_unique_dark_willow_bedlam_targets",
+    "level": 25,
+    "title": "+2 Bedlam Attack Targets"
+   },
+   {
+    "name": "special_bonus_unique_dark_willow_2",
+    "level": 25,
+    "title": "500 Terrorize Impact Damage"
+   }
+  ],
+  "grimstroke": [
+   {
+    "name": "special_bonus_unique_grimstroke_8",
+    "level": 10,
+    "title": "+65 Phantom's Embrace DPS"
+   },
+   {
+    "name": "special_bonus_unique_grimstroke_7",
+    "level": 10,
+    "title": "-4s Ink Swell Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_grimstroke_soul_chain_reflect_damage",
+    "level": 15,
+    "title": "+25.0% Soulbind Spell Damage"
+   },
+   {
+    "name": "special_bonus_unique_grimstroke_6",
+    "level": 15,
+    "title": "+15% Ink Swell Movement Speed"
+   },
+   {
+    "name": "special_bonus_unique_grimstroke_2",
+    "level": 20,
+    "title": "+70% Stroke of Fate Damage"
+   },
+   {
+    "name": "special_bonus_unique_grimstroke_4",
+    "level": 20,
+    "title": "+1 Phantom Pip Health"
+   },
+   {
+    "name": "special_bonus_unique_grimstroke_1",
+    "level": 25,
+    "title": "+150 Ink Swell Radius"
+   },
+   {
+    "name": "special_bonus_unique_grimstroke_3",
+    "level": 25,
+    "title": "+70% Stroke of Fate Speed and Travel Range"
+   }
+  ],
+  "mars": [
+   {
+    "name": "special_bonus_unique_mars_bulwark_damage_reduction",
+    "level": 10,
+    "title": "+10%/+5% Bulwark Front/Side Damage Reduction"
+   },
+   {
+    "name": "special_bonus_mp_regen_150",
+    "level": 10,
+    "title": "+1.5 Mana Regen"
+   },
+   {
+    "name": "special_bonus_unique_mars_rebuke_cooldown",
+    "level": 15,
+    "title": "-1.5s God's Rebuke Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_mars_spear_bonus_damage",
+    "level": 15,
+    "title": "+100 Spear Of Mars Damage"
+   },
+   {
+    "name": "special_bonus_unique_mars_arena_of_blood_damage",
+    "level": 20,
+    "title": "+70 Arena Of Blood Spear Damage"
+   },
+   {
+    "name": "special_bonus_unique_mars_spear_stun_duration",
+    "level": 20,
+    "title": "+0.5s Spear of Mars Stun"
+   },
+   {
+    "name": "special_bonus_unique_mars_gods_rebuke_extra_crit",
+    "level": 25,
+    "title": "God's Rebuke +65% Crit"
+   },
+   {
+    "name": "special_bonus_unique_mars_arena_of_blood_hp_regen",
+    "level": 25,
+    "title": "Arena Of Blood Grants Team +180 HP Regen"
+   }
+  ],
+  "void_spirit": [
+   {
+    "name": "special_bonus_mp_regen_150",
+    "level": 10,
+    "title": "+1.5 Mana Regen"
+   },
+   {
+    "name": "special_bonus_unique_void_spirit_4",
+    "level": 10,
+    "title": "+40 Resonant Pulse Damage"
+   },
+   {
+    "name": "special_bonus_unique_void_spirit_resonant_pulse_barrier",
+    "level": 15,
+    "title": "+20% Resonant Pulse Barrier"
+   },
+   {
+    "name": "special_bonus_unique_void_spirit_2",
+    "level": 15,
+    "title": "+65 Aether Remnant Damage"
+   },
+   {
+    "name": "special_bonus_unique_void_spirit_dissimilate_outerring",
+    "level": 20,
+    "title": "Outer Dissimilate Ring"
+   },
+   {
+    "name": "special_bonus_unique_void_spirit_1",
+    "level": 20,
+    "title": "-3s Astral Step Charge Restore Time"
+   },
+   {
+    "name": "special_bonus_unique_void_spirit_8",
+    "level": 25,
+    "title": "140% Astral Step Crit"
+   },
+   {
+    "name": "special_bonus_unique_void_spirit_3",
+    "level": 25,
+    "title": "Dissimilate Roots for 2s"
+   }
+  ],
+  "snapfire": [
+   {
+    "name": "special_bonus_unique_snapfire_7",
+    "level": 10,
+    "title": "+70 Scatterblast Damage"
+   },
+   {
+    "name": "special_bonus_unique_snapfire_5",
+    "level": 10,
+    "title": "+30 Mortimer Kisses Burn DPS"
+   },
+   {
+    "name": "special_bonus_unique_snapfire_2",
+    "level": 15,
+    "title": "+2 Lil' Shredder Attacks"
+   },
+   {
+    "name": "special_bonus_cast_range_125",
+    "level": 15,
+    "title": "+125 Cast Range"
+   },
+   {
+    "name": "special_bonus_unique_snapfire_8",
+    "level": 20,
+    "title": "+2 Lil' Shredder Targets"
+   },
+   {
+    "name": "special_bonus_unique_snapfire_scatterblast_knockback",
+    "level": 20,
+    "title": "+1.0s Scatterblast Base Slow and Knockback"
+   },
+   {
+    "name": "special_bonus_unique_snapfire_6",
+    "level": 25,
+    "title": "+60% Lil' Shredder Attack Damage"
+   },
+   {
+    "name": "special_bonus_unique_snapfire_1",
+    "level": 25,
+    "title": "+6 Mortimer Kisses Launched"
+   }
+  ],
+  "hoodwink": [
+   {
+    "name": "special_bonus_unique_hoodwink_bushwhack_damage",
+    "level": 10,
+    "title": "+50 Bushwhack Damage"
+   },
+   {
+    "name": "special_bonus_hp_200",
+    "level": 10,
+    "title": "+200 Health"
+   },
+   {
+    "name": "special_bonus_unique_hoodwink_scurry_charges",
+    "level": 15,
+    "title": "+1 Scurry Ability Charge"
+   },
+   {
+    "name": "special_bonus_agility_15",
+    "level": 15,
+    "title": "+15 Agility"
+   },
+   {
+    "name": "special_bonus_unique_hoodwink_sharpshooter_vision",
+    "level": 20,
+    "title": "Sharpshooter Provides Vision While Charging"
+   },
+   {
+    "name": "special_bonus_unique_hoodwink_acorn_shot_bounces",
+    "level": 20,
+    "title": "+2 Acorn Shot Bounces"
+   },
+   {
+    "name": "special_bonus_unique_hoodwink_sharpshooter_damage",
+    "level": 25,
+    "title": "+350 Sharpshooter Max Damage"
+   },
+   {
+    "name": "special_bonus_unique_hoodwink_acorn_shot_charges",
+    "level": 25,
+    "title": "2 Acorn Shot Charges"
+   }
+  ],
+  "dawnbreaker": [
+   {
+    "name": "special_bonus_unique_dawnbreaker_luminosity_crit",
+    "level": 10,
+    "title": "+20% Luminosity Critical Strike Damage"
+   },
+   {
+    "name": "special_bonus_unique_dawnbreaker_celestial_hammer_targets_allies",
+    "level": 10,
+    "title": "Celestial Hammer Trail Grants Movement Speed to Allies"
+   },
+   {
+    "name": "special_bonus_unique_dawnbreaker_celestial_hammer_damage",
+    "level": 15,
+    "title": "+40% Celestial Hammer Trail/Hammer Damage"
+   },
+   {
+    "name": "special_bonus_unique_dawnbreaker_solar_guardian_cooldown",
+    "level": 15,
+    "title": "-20s Solar Guardian Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_dawnbreaker_solar_guardian_radius",
+    "level": 20,
+    "title": "+150 Solar Guardian Radius"
+   },
+   {
+    "name": "special_bonus_unique_dawnbreaker_luminosity_attack_count",
+    "level": 20,
+    "title": "-1 Luminosity Attacks Required"
+   },
+   {
+    "name": "special_bonus_unique_dawnbreaker_fire_wreath_cooldown",
+    "level": 25,
+    "title": "-4s Starbreaker Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_dawnbreaker_celestial_hammer_cast_range",
+    "level": 25,
+    "title": "+80% Celestial Hammer Cast Range/Speed"
+   }
+  ],
+  "marci": [
+   {
+    "name": "special_bonus_unique_marci_dispose_slow",
+    "level": 10,
+    "title": "+1.5s Dispose Slow Duration"
+   },
+   {
+    "name": "special_bonus_unique_marci_rebound_radius",
+    "level": 10,
+    "title": "+50 Rebound Landing Radius"
+   },
+   {
+    "name": "special_bonus_unique_marci_grapple_damage",
+    "level": 15,
+    "title": "+115 Dispose Damage"
+   },
+   {
+    "name": "special_bonus_unique_marci_guardian_damage",
+    "level": 15,
+    "title": "+20% Bodyguard Damage"
+   },
+   {
+    "name": "special_bonus_unique_marci_grapple_stun_duration",
+    "level": 20,
+    "title": "+0.75s Rebound Stun Duration"
+   },
+   {
+    "name": "special_bonus_unique_marci_unleash_speed",
+    "level": 20,
+    "title": "+15% Unleash Movement Speed"
+   },
+   {
+    "name": "special_bonus_unique_marci_unleash_extend_duration",
+    "level": 25,
+    "title": "Unleash Duration Extended By 6s On Kill"
+   },
+   {
+    "name": "special_bonus_unique_marci_guardian_strong_dispel",
+    "level": 25,
+    "title": "Bodyguard Strong Dispels"
+   }
+  ],
+  "primal_beast": [
+   {
+    "name": "special_bonus_attack_damage_25",
+    "level": 10,
+    "title": "+25 Damage"
+   },
+   {
+    "name": "special_bonus_unique_primal_beast_trample_magic_resist",
+    "level": 10,
+    "title": "+25% Magic Resistance During Trample"
+   },
+   {
+    "name": "special_bonus_unique_primal_beast_trample_cooldown",
+    "level": 15,
+    "title": "-5s Trample Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_primal_beast_uproar_armor",
+    "level": 15,
+    "title": "+6 Uproar Armor Per Stack"
+   },
+   {
+    "name": "special_bonus_unique_primal_beast_trample_attack_damage",
+    "level": 20,
+    "title": "+20% Trample Attack Multiplier"
+   },
+   {
+    "name": "special_bonus_unique_primal_beast_roar_dispells",
+    "level": 20,
+    "title": "Basic Self-Dispel on Uproar Cast"
+   },
+   {
+    "name": "special_bonus_unique_primal_beast_colossal_trample",
+    "level": 25,
+    "title": "Colossal 2x Bonuses During Trample"
+   },
+   {
+    "name": "special_bonus_unique_primal_beast_pulverize_duration",
+    "level": 25,
+    "title": "+67% Pulverize Duration"
+   }
+  ],
+  "muerta": [
+   {
+    "name": "special_bonus_unique_muerta_dead_shot_range",
+    "level": 10,
+    "title": "+300 Dead Shot Cast Range"
+   },
+   {
+    "name": "special_bonus_attack_speed_20",
+    "level": 10,
+    "title": "+20 Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_muerta_the_calling_num_revenants",
+    "level": 15,
+    "title": "The Calling summons 2 additional revenants"
+   },
+   {
+    "name": "special_bonus_intelligence_15",
+    "level": 15,
+    "title": "+15 Intelligence"
+   },
+   {
+    "name": "special_bonus_unique_muerta_pierce_the_veil_duration",
+    "level": 20,
+    "title": "+2s Pierce the Veil Duration"
+   },
+   {
+    "name": "special_bonus_unique_muerta_the_calling_slow",
+    "level": 20,
+    "title": "-20% The Calling Movement Slow"
+   },
+   {
+    "name": "special_bonus_unique_muerta_gunslinger_double_shot_chance",
+    "level": 25,
+    "title": "+15% Gunslinger Chance"
+   },
+   {
+    "name": "special_bonus_unique_muerta_dead_shot_charges",
+    "level": 25,
+    "title": "2 Dead Shot Charges"
+   }
+  ],
+  "ringmaster": [
+   {
+    "name": "special_bonus_unique_ringmaster_dagger_charge",
+    "level": 10,
+    "title": "+1 Impalement Arts Charge"
+   },
+   {
+    "name": "special_bonus_unique_ringmaster_whip_radius",
+    "level": 10,
+    "title": "+75 Tame the Beasts Radius"
+   },
+   {
+    "name": "special_bonus_unique_ringmaster_dagger_penetrates",
+    "level": 15,
+    "title": "Impalement Arts Penetrates One Target"
+   },
+   {
+    "name": "special_bonus_unique_ringmaster_whip_debuff_immunity",
+    "level": 15,
+    "title": "Debuff Immunity While Channeling Tame the Beasts"
+   },
+   {
+    "name": "special_bonus_unique_ringmaster_dagger_bleed_and_slow_duration",
+    "level": 20,
+    "title": "+2s Impalement Arts Bleed and Slow Duration"
+   },
+   {
+    "name": "special_bonus_unique_ringmaster_whip_damage",
+    "level": 20,
+    "title": "+75/+300 Tame the Beasts Min/Max Damage"
+   },
+   {
+    "name": "special_bonus_unique_ringmaster_wheel_radius",
+    "level": 25,
+    "title": "+150 Wheel of Wonder Radius and Range"
+   },
+   {
+    "name": "special_bonus_unique_ringmaster_the_box_strong_dispel_and_flying",
+    "level": 25,
+    "title": "Escape Act Grants Strong Dispel and Flying"
+   }
+  ],
+  "kez": [
+   {
+    "name": "special_bonus_unique_kez_switch_weapons_swap_bonus",
+    "level": 10,
+    "title": "+6% Switch Discipline Swap Bonuses"
+   },
+   {
+    "name": "special_bonus_unique_kez_raptor_dance_radius",
+    "level": 10,
+    "title": "+50 Raptor Dance Radius"
+   },
+   {
+    "name": "special_bonus_unique_kez_falcon_rush_duration",
+    "level": 15,
+    "title": "+2.0s Falcon Rush Duration"
+   },
+   {
+    "name": "special_bonus_unique_kez_raptor_dance_strikes",
+    "level": 15,
+    "title": "+1 Raptor Dance Strike"
+   },
+   {
+    "name": "special_bonus_unique_kez_kazura_katana_bleed_damage",
+    "level": 20,
+    "title": "+3.5% Kazurai Katana Damage Per Second"
+   },
+   {
+    "name": "special_bonus_unique_kez_falcon_rush_attack_speed",
+    "level": 20,
+    "title": "40 Bonus Attack Speed During Falcon Rush"
+   },
+   {
+    "name": "special_bonus_unique_kez_mark_damage",
+    "level": 25,
+    "title": "+80% Shodo Sai Critical Strike"
+   },
+   {
+    "name": "special_bonus_unique_kez_echo_slash_strike_count",
+    "level": 25,
+    "title": "+1 Echo Slash Attack"
+   }
+  ],
+  "largo": [
+   {
+    "name": "special_bonus_unique_largo_1",
+    "level": 10,
+    "title": "+15 Frogstomp Damage"
+   },
+   {
+    "name": "special_bonus_unique_largo_2",
+    "level": 10,
+    "title": "2.5x Catchy Lick Health Regen"
+   },
+   {
+    "name": "special_bonus_unique_largo_3",
+    "level": 15,
+    "title": "1% Croak of Genius Max Health DPS"
+   },
+   {
+    "name": "special_bonus_unique_largo_4",
+    "level": 15,
+    "title": "+100 Catchy Lick Cast Range / +50 Pull Distance"
+   },
+   {
+    "name": "special_bonus_unique_largo_8",
+    "level": 20,
+    "title": "2 Catchy Lick Charges"
+   },
+   {
+    "name": "special_bonus_unique_largo_6",
+    "level": 20,
+    "title": "50% Groovin' Armor Aura"
+   },
+   {
+    "name": "special_bonus_unique_largo_7",
+    "level": 25,
+    "title": "+30% Amphibian Rhapsody Song Effects"
+   },
+   {
+    "name": "special_bonus_unique_largo_5",
+    "level": 25,
+    "title": "2x Frogstomp Stomps/Interval"
+   }
+  ],
+  "bex": [
+   {
+    "name": "special_bonus_unique_bex_cosmic_horrors_cooldown",
+    "level": 10,
+    "title": "-2s Cosmic Horrors Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_bex_eldritch_grasp_radius",
+    "level": 10,
+    "title": "+50 Eldritch Grasp Radius"
+   },
+   {
+    "name": "special_bonus_unique_bex_cosmic_horrors_health",
+    "level": 15,
+    "title": "+175 Cosmic Horror Health"
+   },
+   {
+    "name": "special_bonus_unique_bex_howling_mass_cooldown",
+    "level": 15,
+    "title": "-15s The Howling Mass Cooldown"
+   },
+   {
+    "name": "special_bonus_unique_bex_madness_magic_resist_debuff_per_stack",
+    "level": 20,
+    "title": "-0.2% Magic Resist per Madness stack"
+   },
+   {
+    "name": "special_bonus_unique_bex_engorge_shield_per_hero",
+    "level": 20,
+    "title": "Engorge adds 350 Howling Mass barrier per hero"
+   },
+   {
+    "name": "special_bonus_unique_bex_horror_haste",
+    "level": 25,
+    "title": "+100 Cosmic Horror Movespeed / +100 Attack Speed"
+   },
+   {
+    "name": "special_bonus_unique_bex_madness_debuff_duration",
+    "level": 25,
+    "title": "+1.0s Madness Duration"
+   }
+  ]
+ }
+}
