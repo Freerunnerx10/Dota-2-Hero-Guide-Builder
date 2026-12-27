@@ -29,6 +29,8 @@ async function curl(url: string, headers: Record<string, string>, body?: string)
 }
 
 let lastRequest = 0;
+/** Waits before each try of a GET: the first at once, then two retries. */
+export const RETRY_WAITS_MS = [0, 5_000, 20_000];
 
 type FetchOpts = { ttlMs: number; delayMs?: number; headers?: Record<string, string> };
 
@@ -44,8 +46,22 @@ export async function getText(url: string, cacheName: string, opts: FetchOpts, e
 
   const wait = (opts.delayMs ?? 1000) - (Date.now() - lastRequest);
   if (wait > 0) await new Promise((r) => setTimeout(r, wait));
-  const { status, body } = await curl(url, opts.headers ?? {});
-  lastRequest = Date.now();
+  // A server error (5xx) or a dropped connection is usually brief: try again after 5 s, then 20 s. One 503 from
+  // raw.githubusercontent.com failed the whole daily build on 27/12/2026. 429s are left to the callers' own waits.
+  let status = 0;
+  let body = "";
+  for (const [attempt, pause] of RETRY_WAITS_MS.entries()) {
+    if (pause) await new Promise((r) => setTimeout(r, pause));
+    try {
+      ({ status, body } = await curl(url, opts.headers ?? {}));
+    } catch (e) {
+      if (attempt === RETRY_WAITS_MS.length - 1) throw e;
+      continue;
+    } finally {
+      lastRequest = Date.now();
+    }
+    if (status < 500) break;
+  }
   if (status === 403)
     throw new BlockedError(`${url} returned 403 (bot protection). Run from a home connection, not a VPN/datacenter.`);
   if (status < 200 || status >= 300) throw new Error(`${url} -> HTTP ${status}`);
