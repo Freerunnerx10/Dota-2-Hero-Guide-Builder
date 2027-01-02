@@ -1,0 +1,993 @@
+{
+ "checkedAt": "2026-10-15T12:11:26.740Z",
+ "heroes": {
+  "antimage": [
+   "Blink",
+   "Counterspell",
+   "Mana Break",
+   "Mana Void",
+   "Persecutor"
+  ],
+  "axe": [
+   "Battle Hunger",
+   "Berserker's Call",
+   "Counter Helix",
+   "Culling Blade",
+   "One Man Army"
+  ],
+  "bane": [
+   "Brain Sap",
+   "Enfeeble",
+   "Fiend's Grip",
+   "Ichor of Nyctasha",
+   "Nightmare"
+  ],
+  "bloodseeker": [
+   "Blood Rite",
+   "Bloodrage",
+   "Rupture",
+   "Sanguivore",
+   "Thirst"
+  ],
+  "crystal_maiden": [
+   "Arcane Aura",
+   "Crystal Clone",
+   "Crystal Nova",
+   "Freezing Field",
+   "Frostbite",
+   "Glacial Guard"
+  ],
+  "drow_ranger": [
+   "Frost Arrows",
+   "Glacier",
+   "Gust",
+   "Marksmanship",
+   "Multishot",
+   "Precision Aura"
+  ],
+  "earthshaker": [
+   "Aftershock",
+   "Echo Slam",
+   "Enchant Totem",
+   "Fissure",
+   "Slugger"
+  ],
+  "juggernaut": [
+   "Blade Dance",
+   "Blade Fury",
+   "Bladeform",
+   "Healing Ward",
+   "Omnislash",
+   "Swiftslash"
+  ],
+  "mirana": [
+   "Celestial Quiver",
+   "Leap",
+   "Moonlight Shadow",
+   "Sacred Arrow",
+   "Starstorm"
+  ],
+  "morphling": [
+   "Adaptive Strike",
+   "Attribute Shift (Agility Gain)",
+   "Attribute Shift (Strength Gain)",
+   "Ebb and Flow",
+   "Morph",
+   "Waveform"
+  ],
+  "nevermore": [
+   "Feast of Souls",
+   "Necromastery",
+   "Presence of the Dark Lord",
+   "Requiem of Souls",
+   "Shadowraze"
+  ],
+  "phantom_lancer": [
+   "Doppelganger",
+   "Illusory Armaments",
+   "Juxtapose",
+   "Phantom Rush",
+   "Spirit Lance"
+  ],
+  "puck": [
+   "Dream Coil",
+   "Illusory Orb",
+   "Phase Shift",
+   "Puckish",
+   "Waning Rift"
+  ],
+  "pudge": [
+   "Dismember",
+   "Flesh Heap",
+   "Meat Hook",
+   "Meat Shield",
+   "Rot"
+  ],
+  "razor": [
+   "Eye of the Storm",
+   "Plasma Field",
+   "Static Link",
+   "Storm Surge",
+   "Unstable Current"
+  ],
+  "sand_king": [
+   "Burrowstrike",
+   "Caustic Finale",
+   "Epicenter",
+   "Sand Storm",
+   "Stinger"
+  ],
+  "storm_spirit": [
+   "Ball Lightning",
+   "Electric Vortex",
+   "Galvanized",
+   "Overload",
+   "Static Remnant"
+  ],
+  "sven": [
+   "God's Strength",
+   "Great Cleave",
+   "Storm Hammer",
+   "Warcry",
+   "Wrath of God"
+  ],
+  "tiny": [
+   "Avalanche",
+   "Grow",
+   "Insurmountable",
+   "Toss",
+   "Tree Grab",
+   "Tree Throw",
+   "Tree Volley"
+  ],
+  "vengefulspirit": [
+   "Magic Missile",
+   "Nether Swap",
+   "Retribution",
+   "Vengeance Aura",
+   "Wave of Terror"
+  ],
+  "windrunner": [
+   "Focus Fire",
+   "Gale Force",
+   "Powershot",
+   "Shackleshot",
+   "Tailwind",
+   "Windrun"
+  ],
+  "zuus": [
+   "Arc Lightning",
+   "Heavenly Jump",
+   "Lightning Bolt",
+   "Lightning Hands",
+   "Nimbus",
+   "Static Field",
+   "Thundergod's Wrath"
+  ],
+  "kunkka": [
+   "Admiral's Rum",
+   "Ghostship",
+   "Tidal Wave",
+   "Tidebringer",
+   "Torrent",
+   "X Marks the Spot"
+  ],
+  "lina": [
+   "Dragon Slave",
+   "Fiery Soul",
+   "Flame Cloak",
+   "Laguna Blade",
+   "Light Strike Array",
+   "Slow Burn"
+  ],
+  "lion": [
+   "Earth Spike",
+   "Finger of Death",
+   "Hex",
+   "Mana Drain",
+   "To Hell and Back"
+  ],
+  "shadow_shaman": [
+   "Ether Shock",
+   "Fowl Play",
+   "Hex",
+   "Mass Serpent Ward",
+   "Shackles",
+   "Urnaconda"
+  ],
+  "slardar": [
+   "Bash of the Deep",
+   "Corrosive Haze",
+   "Guardian Sprint",
+   "Seaborn Sentinel",
+   "Slithereen Crush"
+  ],
+  "tidehunter": [
+   "Anchor Smash",
+   "Dead in the Water",
+   "Gush",
+   "Kraken Shell",
+   "Leviathan's Catch",
+   "Ravage"
+  ],
+  "witch_doctor": [
+   "Death Ward",
+   "Gris-Gris",
+   "Maledict",
+   "Paralyzing Cask",
+   "Voodoo Restoration",
+   "Voodoo Switcheroo"
+  ],
+  "lich": [
+   "Chain Frost",
+   "Frost Blast",
+   "Frost Shield",
+   "Ice Spire",
+   "Sacrifice",
+   "Sinister Gaze"
+  ],
+  "riki": [
+   "Backstab",
+   "Blink Strike",
+   "Cloak and Dagger",
+   "Smoke Screen",
+   "Tricks of the Trade"
+  ],
+  "enigma": [
+   "Black Hole",
+   "Demonic Summoning",
+   "Event Horizon",
+   "Malefice",
+   "Midnight Pulse"
+  ],
+  "tinker": [
+   "Deploy Turrets",
+   "Eureka!",
+   "Laser",
+   "March of the Machines",
+   "Rearm",
+   "Warp Flare"
+  ],
+  "sniper": [
+   "Assassinate",
+   "Concussive Grenade",
+   "Headshot",
+   "Keen Scope",
+   "Shrapnel",
+   "Take Aim"
+  ],
+  "necrolyte": [
+   "Death Pulse",
+   "Death Seeker",
+   "Ghost Shroud",
+   "Heartstopper Aura",
+   "Reaper's Scythe",
+   "Sadist"
+  ],
+  "warlock": [
+   "Chaotic Offering",
+   "Eldritch Summoning",
+   "Fatal Bonds",
+   "Shadow Word",
+   "Upheaval"
+  ],
+  "beastmaster": [
+   "Drums of Slom",
+   "Inner Beast",
+   "Primal Roar",
+   "Summon Raptors",
+   "Summon Razorback",
+   "Wild Axes"
+  ],
+  "queenofpain": [
+   "Blink",
+   "Scream Of Pain",
+   "Shadow Strike",
+   "Sonic Wave",
+   "Succubus"
+  ],
+  "venomancer": [
+   "Noxious Plague",
+   "Plague Ward",
+   "Poison Sting",
+   "Snakebite",
+   "Venomous Gale"
+  ],
+  "faceless_void": [
+   "Chronosphere",
+   "Distortion Field",
+   "Reverse Time Walk",
+   "Time Dilation",
+   "Time Lock",
+   "Time Walk"
+  ],
+  "skeleton_king": [
+   "Bone Guard",
+   "Mortal Strike",
+   "Reincarnation",
+   "Vampiric Spirit",
+   "Wraithfire Blast"
+  ],
+  "death_prophet": [
+   "Crypt Swarm",
+   "Exorcism",
+   "Silence",
+   "Spirit Siphon",
+   "Witchcraft"
+  ],
+  "phantom_assassin": [
+   "Blur",
+   "Coup de Grace",
+   "Fan of Knives",
+   "Immaterial",
+   "Phantom Strike",
+   "Stifling Dagger"
+  ],
+  "pugna": [
+   "Decrepify",
+   "Life Drain",
+   "Nether Blast",
+   "Nether Ward",
+   "Oblivion Savant"
+  ],
+  "templar_assassin": [
+   "Inner Peace",
+   "Meld",
+   "Psi Blades",
+   "Psionic Projection",
+   "Psionic Trap",
+   "Refraction"
+  ],
+  "viper": [
+   "Corrosive Skin",
+   "Nethertoxin",
+   "Nosedive",
+   "Poison Attack",
+   "Predator",
+   "Viper Strike"
+  ],
+  "luna": [
+   "Eclipse",
+   "Lucent Beam",
+   "Lunar Blessing",
+   "Lunar Orbit",
+   "Moon Glaives"
+  ],
+  "dragon_knight": [
+   "Breathe Fire",
+   "Dragon Blood",
+   "Dragon Tail",
+   "Elder Dragon Form",
+   "Fireball",
+   "Wyrm's Wrath"
+  ],
+  "dazzle": [
+   "Nothl Projection",
+   "Poison Touch",
+   "Shadow Wave",
+   "Shallow Grave",
+   "Weave"
+  ],
+  "rattletrap": [
+   "Armor Power",
+   "Battery Assault",
+   "Hookshot",
+   "Jetpack",
+   "Overclocking",
+   "Power Cogs",
+   "Rocket Flare"
+  ],
+  "leshrac": [
+   "Defilement",
+   "Diabolic Edict",
+   "Lightning Storm",
+   "Nihilism",
+   "Pulse Nova",
+   "Split Earth"
+  ],
+  "furion": [
+   "Curse of the Oldgrowth",
+   "Nature's Call",
+   "Spirit of the Forest",
+   "Sprout",
+   "Teleportation",
+   "Wrath of Nature"
+  ],
+  "life_stealer": [
+   "Feast",
+   "Ghoul Frenzy",
+   "Infest",
+   "Open Wounds",
+   "Rage"
+  ],
+  "dark_seer": [
+   "Ion Shell",
+   "Normal Punch",
+   "Quick Wit",
+   "Surge",
+   "Vacuum",
+   "Wall of Replica"
+  ],
+  "clinkz": [
+   "Burning Army",
+   "Burning Barrage",
+   "Death Pact",
+   "Infernal Shred",
+   "Searing Arrows",
+   "Skeleton Walk",
+   "Strafe"
+  ],
+  "omniknight": [
+   "Degen Aura",
+   "Guardian Angel",
+   "Hammer of Purity",
+   "Purification",
+   "Repel"
+  ],
+  "enchantress": [
+   "Enchant",
+   "Impetus",
+   "Little Friends",
+   "Nature's Attendants",
+   "Rabble-Rouser",
+   "Sproink",
+   "Untouchable"
+  ],
+  "huskar": [
+   "Berserker's Blood",
+   "Blood Magic",
+   "Burning Spear",
+   "Inner Fire",
+   "Life Break"
+  ],
+  "night_stalker": [
+   "Crippling Fear",
+   "Dark Ascension",
+   "Hunter in the Night",
+   "Midnight Feast",
+   "Void"
+  ],
+  "broodmother": [
+   "Incapacitating Bite",
+   "Insatiable Hunger",
+   "Spawn Spiderlings",
+   "Spider's Milk",
+   "Spin Web",
+   "Spinner's Snare"
+  ],
+  "bounty_hunter": [
+   "Big Game Hunter",
+   "Friendly Shadow",
+   "Jinada",
+   "Shadow Walk",
+   "Shuriken Toss",
+   "Track"
+  ],
+  "weaver": [
+   "Geminate Attack",
+   "Shukuchi",
+   "The Swarm",
+   "Threads of Fate",
+   "Time Lapse"
+  ],
+  "jakiro": [
+   "Double Trouble",
+   "Dual Breath",
+   "Ice Path",
+   "Liquid Fire",
+   "Liquid Frost",
+   "Macropyre"
+  ],
+  "batrider": [
+   "Firefly",
+   "Flamebreak",
+   "Flaming Lasso",
+   "Smoldering Resin",
+   "Sticky Napalm"
+  ],
+  "chen": [
+   "Divine Favor",
+   "Hand of God",
+   "Holy Persuasion",
+   "Penitence",
+   "Zealot"
+  ],
+  "spectre": [
+   "Desolate",
+   "Dispersion",
+   "Haunt",
+   "Shadow Step",
+   "Spectral Dagger"
+  ],
+  "ancient_apparition": [
+   "Bone Chill",
+   "Chilling Touch",
+   "Cold Feet",
+   "Ice Blast",
+   "Ice Vortex"
+  ],
+  "doom_bringer": [
+   "Devour",
+   "Doom",
+   "Infernal Blade",
+   "Lvl ? Pain",
+   "Scorched Earth"
+  ],
+  "ursa": [
+   "Earthshock",
+   "Enrage",
+   "Fury Swipes",
+   "Maul",
+   "Overpower"
+  ],
+  "spirit_breaker": [
+   "Bulldoze",
+   "Charge of Darkness",
+   "Empowering Haste",
+   "Greater Bash",
+   "Nether Strike",
+   "Planar Pocket"
+  ],
+  "gyrocopter": [
+   "Afterburner",
+   "Call Down",
+   "Flak Cannon",
+   "Homing Missile",
+   "Rocket Barrage",
+   "Side Gunner"
+  ],
+  "alchemist": [
+   "Acid Spray",
+   "Berserk Potion",
+   "Chemical Rage",
+   "Corrosive Weaponry",
+   "Greevil's Greed",
+   "Unstable Concoction"
+  ],
+  "invoker": [
+   "Alacrity",
+   "Chaos Meteor",
+   "Cold Snap",
+   "Deafening Blast",
+   "E.M.P.",
+   "Exort",
+   "Forge Spirit",
+   "Ghost Walk",
+   "Ice Wall",
+   "Invoke",
+   "Quas",
+   "Sun Strike",
+   "Tornado",
+   "Wex"
+  ],
+  "silencer": [
+   "Arcane Curse",
+   "Glaives of Wisdom",
+   "Global Silence",
+   "Last Word",
+   "Suffer In Silence"
+  ],
+  "obsidian_destroyer": [
+   "Arcane Orb",
+   "Astral Imprisonment",
+   "Essence Flux",
+   "Objurgation",
+   "Sanity's Eclipse"
+  ],
+  "lycan": [
+   "Apex Predator",
+   "Feral Impulse",
+   "Howl",
+   "Shapeshift",
+   "Summon Wolves",
+   "Wolf Bite"
+  ],
+  "brewmaster": [
+   "Cinder Brew",
+   "Drunken Brawler",
+   "Liquid Courage",
+   "Primal Split",
+   "Thunder Clap"
+  ],
+  "shadow_demon": [
+   "Demonic Cleanse",
+   "Demonic Purge",
+   "Disruption",
+   "Disseminate",
+   "Menace",
+   "Shadow Poison"
+  ],
+  "lone_druid": [
+   "Entangle",
+   "Savage Roar",
+   "Spirit Link",
+   "Summon Spirit Bear",
+   "True Form"
+  ],
+  "chaos_knight": [
+   "Chaos Bolt",
+   "Chaos Strike",
+   "Fundamental Forging",
+   "Phantasm",
+   "Reality Rift"
+  ],
+  "meepo": [
+   "Dig",
+   "Divided We Stand",
+   "Earthbind",
+   "Geomancy",
+   "MegaMeepo",
+   "MegaMeepo Fling",
+   "Poof",
+   "Ransack"
+  ],
+  "treant": [
+   "Eyes In The Forest",
+   "Leech Seed",
+   "Living Armor",
+   "Nature's Grasp",
+   "Nature's Guise",
+   "Overgrowth"
+  ],
+  "ogre_magi": [
+   "Bloodlust",
+   "Dumb Luck",
+   "Fire Shield",
+   "Fireblast",
+   "Ignite",
+   "Multicast",
+   "Unrefined Fireblast"
+  ],
+  "undying": [
+   "Ceaseless Dirge",
+   "Decay",
+   "Flesh Golem",
+   "Soul Rip",
+   "Tombstone"
+  ],
+  "rubick": [
+   "Arcane Supremacy",
+   "Curiosity",
+   "Fade Bolt",
+   "Spell Steal",
+   "Telekinesis"
+  ],
+  "disruptor": [
+   "Electromagnetic Repulsion",
+   "Glimpse",
+   "Kinetic Fence",
+   "Kinetic Field",
+   "Static Storm",
+   "Thunder Strike"
+  ],
+  "nyx_assassin": [
+   "Burrow",
+   "Impale",
+   "Mana Burn",
+   "Mind Flare",
+   "Spiked Carapace",
+   "Vendetta"
+  ],
+  "naga_siren": [
+   "Eelskin",
+   "Ensnare",
+   "Mirror Image",
+   "Rip Tide",
+   "Song of the Siren"
+  ],
+  "keeper_of_the_light": [
+   "Blinding Light",
+   "Bright Speed",
+   "Chakra Magic",
+   "Illuminate",
+   "Solar Bind",
+   "Spirit Form",
+   "Will-O-Wisp"
+  ],
+  "wisp": [
+   "Equilibrium",
+   "Overcharge",
+   "Relocate",
+   "Spirits",
+   "Spirits In",
+   "Spirits Out",
+   "Tether"
+  ],
+  "visage": [
+   "Grave Chill",
+   "Gravekeeper's Cloak",
+   "Silent as the Grave",
+   "Soul Assumption",
+   "Summon Familiars"
+  ],
+  "slark": [
+   "Dark Pact",
+   "Depth Shroud",
+   "Essence Shift",
+   "Pounce",
+   "Saltwater Shiv",
+   "Shadow Dance"
+  ],
+  "medusa": [
+   "Cold Blooded",
+   "Gorgon's Grasp",
+   "Mana Shield",
+   "Mystic Snake",
+   "Split Shot",
+   "Stone Gaze"
+  ],
+  "troll_warlord": [
+   "Battle Stance",
+   "Battle Trance",
+   "Berserker's Rage",
+   "Fervor",
+   "Whirling Axes (Melee)",
+   "Whirling Axes (Ranged)"
+  ],
+  "centaur": [
+   "Double Edge",
+   "Hoof Stomp",
+   "Horsepower",
+   "Retaliate",
+   "Stampede",
+   "Work Horse"
+  ],
+  "magnataur": [
+   "Empower",
+   "Horn Toss",
+   "Reverse Polarity",
+   "Shockwave",
+   "Skewer",
+   "Solid Core"
+  ],
+  "shredder": [
+   "Chakram",
+   "Exposure Therapy",
+   "Flamethrower",
+   "Reactive Armor",
+   "Timber Chain",
+   "Whirling Death"
+  ],
+  "bristleback": [
+   "Bristleback",
+   "Hairball",
+   "Prickly",
+   "Quill Spray",
+   "Viscous Nasal Goo",
+   "Warpath"
+  ],
+  "tusk": [
+   "Bitter Chill",
+   "Drinking Buddies",
+   "Ice Shards",
+   "Snowball",
+   "Tag Team",
+   "Walrus Kick",
+   "Walrus PUNCH!"
+  ],
+  "skywrath_mage": [
+   "Ancient Seal",
+   "Arcane Bolt",
+   "Concussive Shot",
+   "Mystic Flare",
+   "Shield of the Scion"
+  ],
+  "abaddon": [
+   "Aphotic Shield",
+   "Borrowed Time",
+   "Curse of Avernus",
+   "Mist Coil",
+   "Withering Mist"
+  ],
+  "elder_titan": [
+   "Astral Spirit",
+   "Earth Splitter",
+   "Echo Stomp",
+   "Momentum",
+   "Natural Order"
+  ],
+  "legion_commander": [
+   "Duel",
+   "Moment of Courage",
+   "Outfight Them!",
+   "Overwhelming Odds",
+   "Press The Attack"
+  ],
+  "techies": [
+   "Blast Off!",
+   "M.A.D.",
+   "Minefield Sign",
+   "Proximity Mines",
+   "Reactive Tazer",
+   "Sticky Bomb"
+  ],
+  "ember_spirit": [
+   "Activate Fire Remnant",
+   "Fire Remnant",
+   "Flame Guard",
+   "Immolation",
+   "Searing Chains",
+   "Sleight of Fist"
+  ],
+  "earth_spirit": [
+   "Boulder Smash",
+   "Enchant Remnant",
+   "Geomagnetic Grip",
+   "Magnetize",
+   "Rolling Boulder",
+   "Stone Remnant"
+  ],
+  "abyssal_underlord": [
+   "Atrophy Aura",
+   "Fiend's Gate",
+   "Firestorm",
+   "Invading Force",
+   "Pit of Malice"
+  ],
+  "terrorblade": [
+   "Conjure Image",
+   "Dark Unity",
+   "Demon Zeal",
+   "Metamorphosis",
+   "Reflection",
+   "Sunder",
+   "Terror Wave"
+  ],
+  "phoenix": [
+   "Dying Light",
+   "Fire Spirits",
+   "Icarus Dive",
+   "Sun Ray",
+   "Supernova"
+  ],
+  "oracle": [
+   "False Promise",
+   "Fate's Edict",
+   "Fortune's End",
+   "Prognosticate",
+   "Purifying Flames",
+   "Rain of Destiny"
+  ],
+  "winter_wyvern": [
+   "Arctic Burn",
+   "Cold Embrace",
+   "Eldwurm's Edda",
+   "Splinter Blast",
+   "Winter's Curse"
+  ],
+  "arc_warden": [
+   "Flux",
+   "Magnetic Field",
+   "Runic Infusion",
+   "Spark Wraith",
+   "Tempest Double"
+  ],
+  "monkey_king": [
+   "Boundless Strike",
+   "Changing of the Guard",
+   "Jingu Mastery",
+   "Mischief",
+   "Tree Dance",
+   "Wukong's Command"
+  ],
+  "dark_willow": [
+   "Bedlam",
+   "Bramble Maze",
+   "Cursed Crown",
+   "Pixie Dust",
+   "Shadow Realm",
+   "Terrorize"
+  ],
+  "pangolier": [
+   "Fortune Favors the Bold",
+   "Lucky Shot",
+   "Roll Up",
+   "Rolling Thunder",
+   "Shield Crash",
+   "Swashbuckle"
+  ],
+  "grimstroke": [
+   "Dark Portrait",
+   "Ink Swell",
+   "Ink Trail",
+   "Phantom's Embrace",
+   "Soulbind",
+   "Stroke of Fate"
+  ],
+  "hoodwink": [
+   "Acorn Shot",
+   "Bushwhack",
+   "Decoy",
+   "Hunter's Boomerang",
+   "Mistwoods Wayfarer",
+   "Scurry",
+   "Sharpshooter"
+  ],
+  "void_spirit": [
+   "Aether Remnant",
+   "Astral Step",
+   "Dissimilate",
+   "Intrinsic Edge",
+   "Resonant Pulse"
+  ],
+  "snapfire": [
+   "Boomstick",
+   "Firesnap Cookie",
+   "Gobble Up",
+   "Lil' Shredder",
+   "Mortimer Kisses",
+   "Scatterblast",
+   "Spit Out"
+  ],
+  "mars": [
+   "Arena Of Blood",
+   "Bulwark",
+   "Dauntless",
+   "God's Rebuke",
+   "Spear of Mars"
+  ],
+  "ringmaster": [
+   "Dark Carnival Barker",
+   "Escape Act",
+   "Funhouse Mirror",
+   "Impalement Arts",
+   "Spotlight",
+   "Strongman Tonic",
+   "Tame the Beasts",
+   "Unicycle",
+   "Wheel of Wonder",
+   "Whoopee Cushion"
+  ],
+  "dawnbreaker": [
+   "Break of Dawn",
+   "Celestial Hammer",
+   "Luminosity",
+   "Solar Guardian",
+   "Starbreaker"
+  ],
+  "marci": [
+   "Bodyguard",
+   "Dispose",
+   "Rebound",
+   "Special Delivery",
+   "Unleash"
+  ],
+  "primal_beast": [
+   "Colossal",
+   "Onslaught",
+   "Pulverize",
+   "Rock Throw",
+   "Trample",
+   "Uproar"
+  ],
+  "muerta": [
+   "Dead Shot",
+   "Gunslinger",
+   "Pierce the Veil",
+   "Spectral Slug",
+   "Supernatural",
+   "The Calling"
+  ],
+  "kez": [
+   "Echo Slash",
+   "Falcon Rush",
+   "Grappling Claw",
+   "Kazurai Katana",
+   "Raptor Dance",
+   "Raven's Veil",
+   "Shodo Sai",
+   "Switch Discipline",
+   "Talon Toss"
+  ],
+  "largo": [
+   "Amphibian Rhapsody",
+   "Bullbelly Blitz",
+   "Catchy Lick",
+   "Croak of Genius",
+   "Encore",
+   "Frogstomp",
+   "Hotfeet Hustle",
+   "Island Elixir"
+  ]
+ }
+}
